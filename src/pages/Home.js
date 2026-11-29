@@ -4,9 +4,10 @@ import { setPageSeo } from '../utils/seo';
 import ClinicsServed from '../components/ClinicsServed';
 import HeroVideo from '../components/HeroVideo';
 import HeroStory from '../components/HeroStory';
-import DrPriyankaFilm from '../components/DrPriyankaFilm';
+import ClientVideos from '../components/ClientVideos';
+import YouTubeFacade from '../components/YouTubeFacade';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { HERO, VSL, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -22,6 +23,9 @@ const Check = () => (
 );
 
 const Home = () => {
+  // The VSL takes the hero's video slot once its YouTube id is set (src/data/homeOneProduct.js VSL_YOUTUBE_ID).
+  const vslLive = Boolean(VSL.youtubeId);
+
   useEffect(() => {
     setPageSeo({
       // Same strings in scripts/prerender.js (slug '') and public/index.html.
@@ -37,8 +41,9 @@ const Home = () => {
       {/* 1. HERO (owner 2026-11-28, copy + storyboard approved): "Run your clinic without the stress.", three numbered
           outcomes, one call to action (the call with Jayesh) and the animation (src/components/HeroStory.js).
           Phone order (owner 28 Nov): words, button, animation, outcomes. Wide screens: words, outcomes, button left; animation right.
-          The Sterling team film with Dr Priyanka stays in the hero (owner 28 Nov: "put it back immediately");
-          the animation has its own section below Dr Priyanka's film. */}
+          Video slot (owner 29 Nov): the VSL, as a click-to-play YouTube facade, once VSL_YOUTUBE_ID is set. Until then
+          the Sterling team film stays here exactly as before (owner 28 Nov: "put it back immediately"); once the VSL
+          is live, that film moves into "See what our clients say about us" below. */}
       <section className="ch-hero lux-hero hero3">
         <div className="ch-container hero3-grid">
           <div className="ch-hero-text hero3-top">
@@ -46,8 +51,20 @@ const Home = () => {
             <h1 className="ch-hero-title">{HERO.title}</h1>
             <p className="ch-hero-sub">{HERO.sub}</p>
           </div>
-          <div className="hero3-anim">
-            <HeroVideo />
+          <div className={`hero3-anim${vslLive ? ' hero3-vsl' : ''}`}>
+            {vslLive ? (
+              <YouTubeFacade
+                id={VSL.youtubeId}
+                title={VSL.title}
+                playLabel={VSL.playLabel}
+                poster={VSL.poster}
+                vertical={VSL.vertical}
+                eager
+                className="vsl"
+              />
+            ) : (
+              <HeroVideo />
+            )}
           </div>
           <ol className="hero3-cards">
             {HERO.outcomes.map((o, i) => (
@@ -67,9 +84,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 1b. HEAR IT FROM DR PRIYANKA (owner 2026-11-28, "Section under the hero"): one film, English | हिंदी,
-          loads only on tap. Words: src/data/homeOneProduct.js (DR_PRIYANKA_FILM). */}
-      <DrPriyankaFilm />
+      {/* 1b. SEE WHAT OUR CLIENTS SAY ABOUT US (owner 2026-11-29): every client film, directly under the hero.
+          Replaces "Hear it from Dr Priyanka" (28 Nov). Films load only on tap. Words: src/data/homeOneProduct.js
+          (CLIENT_VIDEOS). */}
+      <ClientVideos vslLive={vslLive} />
 
       {/* 1c. HOW IT WORKS, the animation (owner 28 Nov: "find a separate place for the animation"). */}
       <section className="ch-section hero3-story-section" id="how-it-works" aria-labelledby="op-story-title">
