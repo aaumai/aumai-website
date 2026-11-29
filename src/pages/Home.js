@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
 import ClinicsServed from '../components/ClinicsServed';
 import HeroVideo from '../components/HeroVideo';
-import HeroStory from '../components/HeroStory';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { DR_RAJESH_FILM, DR_TARUN_INDU_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -35,7 +34,7 @@ const Home = () => {
   return (
     <div className="ch-home ho op">
       {/* 1. HERO (owner 2026-11-28, copy + storyboard approved): "Run your clinic without the stress.", three numbered
-          outcomes, one call to action (the call with Jayesh) and the animation (src/components/HeroStory.js).
+          outcomes, one call to action (the call with Jayesh).
           Phone order (owner 28 Nov): words, button, animation, outcomes. Wide screens: words, outcomes, button left; animation right.
           The Sterling team film with Dr Priyanka stays in the hero (owner 28 Nov: "put it back immediately");
           the animation has its own section below Dr Priyanka's film. */}
@@ -71,15 +70,13 @@ const Home = () => {
           loads only on tap. Words: src/data/homeOneProduct.js (DR_PRIYANKA_FILM). */}
       <DrPriyankaFilm />
 
-      {/* 1c. HOW IT WORKS, the animation (owner 28 Nov: "find a separate place for the animation"). */}
-      <section className="ch-section hero3-story-section" id="how-it-works" aria-labelledby="op-story-title">
-        <div className="ch-container hero3-story-wrap">
-          <h2 id="op-story-title" className="ch-h2 op-center">How it works</h2>
-          <div className="hero3-story">
-            <HeroStory />
-          </div>
-        </div>
-      </section>
+      {/* 1c. HEAR IT FROM DR RAJESH (owner 2026-11-29): the same film section. Words: homeOneProduct.js (DR_RAJESH_FILM). */}
+      <DrPriyankaFilm film={DR_RAJESH_FILM} />
+
+      {/* 1d. HEAR IT FROM DR TARUN AND INDU (owner 2026-11-29). Words: homeOneProduct.js (DR_TARUN_INDU_FILM). */}
+      <DrPriyankaFilm film={DR_TARUN_INDU_FILM} />
+
+      {/* "How it works" (the HeroStory animation) was removed on 2026-11-29 (owner). It is in git history. */}
 
       {/* Dental clinics Aumy serves (consented clinics only): src/data/clinicsServed.js */}
       <ClinicsServed />

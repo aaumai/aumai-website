@@ -425,6 +425,13 @@ function homeContent() {
         <p>${esc(DRP.line)}</p>
         <p><a href="${DRP.cta.to}">${esc(DRP.cta.label)}</a></p>
       </div></section>
+      ${[HOME.DR_RAJESH_FILM, HOME.DR_TARUN_INDU_FILM].map((F) => `<section id="${F.id}"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(F.eyebrow)}</p>
+        <h2>${esc(F.title)}</h2>
+        <p>${F.versions.map((v) => '<a href="' + v.src + '" lang="' + v.lang + '"><strong>Watch: ' + esc(F.title) + '</strong></a>').join(' · ')}</p>
+        <p><strong>${esc(F.who)}</strong></p>
+        <p>${esc(F.line)}</p>
+      </div></section>`).join('')}
       <section><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">Across India</p>
         ${clinicsStripHtml()}

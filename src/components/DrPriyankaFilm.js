@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { DR_PRIYANKA_FILM as F } from '../data/homeOneProduct';
+import { DR_PRIYANKA_FILM } from '../data/homeOneProduct';
 import { markVideoTouched } from '../utils/videoFocus';
 
 /**
@@ -13,7 +13,8 @@ import { markVideoTouched } from '../utils/videoFocus';
  * other film by itself. Words and files: src/data/homeOneProduct.js (DR_PRIYANKA_FILM), mirrored in
  * scripts/prerender.js.
  */
-const DrPriyankaFilm = () => {
+// film: any testimonial film object of the same shape (default Dr Priyanka); Dr Rajesh uses it since 2026-11-29.
+const DrPriyankaFilm = ({ film: F = DR_PRIYANKA_FILM }) => {
   const ref = useRef(null);
   const [langKey, setLangKey] = useState(F.versions[0].key);
   const [started, setStarted] = useState(false);
@@ -41,15 +42,15 @@ const DrPriyankaFilm = () => {
   };
 
   return (
-    <section className="ch-section ch-tint op-film" id={F.id} aria-labelledby="op-film-title">
+    <section className="ch-section ch-tint op-film" id={F.id} aria-labelledby={`op-film-title-${F.id}`}>
       <div className="ch-container op-film-grid">
         <div className="op-film-head">
           <span className="ch-eyebrow">{F.eyebrow}</span>
-          <h2 id="op-film-title" className="ch-h2">{F.title}</h2>
+          <h2 id={`op-film-title-${F.id}`} className="ch-h2">{F.title}</h2>
         </div>
 
         <div className="op-film-media">
-          <div className="op-film-switch" role="group" aria-label={F.switchLabel}>
+          {F.versions.length > 1 && (<div className="op-film-switch" role="group" aria-label={F.switchLabel}>
             {F.versions.map((v) => (
               <button
                 key={v.key}
@@ -62,7 +63,7 @@ const DrPriyankaFilm = () => {
                 {v.label}
               </button>
             ))}
-          </div>
+          </div>)}
           <div className="op-film-stage">
             {/* key: a fresh <video> per language, so the old film is dropped and the new one stays unloaded. */}
             <video

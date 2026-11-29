@@ -380,4 +380,47 @@ const ORG_DESCRIPTION =
 const PRODUCT_DESCRIPTION =
   'Aumy is AI dental clinic software for dental clinics in India that runs the clinic: an AI receptionist on WhatsApp and calls answers every enquiry and books it, every appointment is confirmed, and every patient follow-up is done (new enquiries, missed appointments, advised and unfinished treatment, check-ups, patients not seen in a year, after-treatment check-ins, payment reminders, Google reviews), in a 100% digital, paperless clinic: appointments, patient records with tooth charting, X-rays, treatment plans, prescriptions, consent forms, invoices and reports. For dental clinics on Aumy, our team also sets up the Google Business Profile and website and teaches the clinic’s team to keep them that way, and gives the clinic a dental ads plan, taught to its staff or run by us.';
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+// Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'; hook approved:
+// 'Dr Rajesh thought it was a scam till he saw it in action in his clinic'). Same section as Dr Priyanka's film.
+const DR_RAJESH_FILM = {
+  id: 'dr-rajesh',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Hear it from Dr Rajesh',
+  who: 'Dr Rajesh K Reddy · Founder, Dental Planet, Hyderabad',
+  line: 'He thought it was a scam, until he saw it in action in his clinic.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch his story',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'en',
+      label: 'English',
+      lang: 'en',
+      src: '/videos/testimonials/dr-rajesh-reddy-dental-planet.mp4',
+      poster: '/videos/testimonials/dr-rajesh-reddy-dental-planet-poster.jpg',
+    },
+  ],
+};
+
+// Dr Tarun and Indu, The Sterling Dental Clinic (owner 2026-11-29: 'put this also as a separate testimonial').
+const DR_TARUN_INDU_FILM = {
+  id: 'dr-tarun-indu',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Hear it from Dr Tarun and Indu',
+  who: 'Dr Tarun and Indu · The Sterling Dental Clinic, Delhi',
+  line: 'Every patient on one screen. Days of follow-up work, now a few minutes.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch their story',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'en',
+      label: 'English',
+      lang: 'en',
+      src: '/videos/testimonials/sterling-dr-tarun-indu.mp4',
+      poster: '/videos/testimonials/sterling-dr-tarun-indu-poster.jpg',
+    },
+  ],
+};
+
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
