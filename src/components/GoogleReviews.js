@@ -113,7 +113,7 @@ function ReviewCard({ review, compact }) {
 // The featured review: her own line as the heading, the full review, then who she is.
 function HeroReviewCard({ review }) {
   const { ref, open, setOpen, clamped } = useClamp();
-  // "Watch her team's video" only when that video is on this page (the home hero).
+  // "Watch her video" only when that video is on this page (the home hero).
   const [hasVideo, setHasVideo] = useState(false);
   useEffect(() => {
     setHasVideo(Boolean(review.videoId && document.getElementById(review.videoId)));

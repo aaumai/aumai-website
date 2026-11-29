@@ -20,13 +20,12 @@ const HERO_VIDEO = {
   name: 'The Sterling Dental Clinic',
   // Page anchor for this film; Dr Priyanka's hero Google review links "Watch her team's video" to it (googleReviews.js videoId).
   anchorId: 'sterling-video',
-  line: '26 years in Delhi. Their whole team on what changed with Aumy.',
-  src: '/videos/testimonials/sterling-testimonial.mp4',
-  poster: '/videos/testimonials/sterling-testimonial.jpg',
-  duration: 'PT2M10S',
+  line: '26 years in Delhi. Dr Priyanka on what changed with Aumy.',
+  src: '/videos/testimonials/sterling-dr-priyanka-hero.mp4', // Dr Priyanka alone since 2026-11-29 (owner); the team film was sterling-testimonial.mp4
+  poster: '/videos/testimonials/sterling-dr-priyanka-hero.jpg',
+  duration: 'PT1M0S',
   vertical: true,
-  youtube: 'https://youtube.com/shorts/OVR7LEnd96k',
-  description: 'The Sterling Dental Clinic, Delhi (26 years): the founder, the doctor, the CRM and the MIS on moving to Aumy. 2 in 3 patients answered their appointment reminder on WhatsApp (906 of 1,354, 23 Oct–21 Nov 2026), no more Google Sheets, and everything the doctor needs on one screen.',
+  description: 'Dr Priyanka, founder of The Sterling Dental Clinic, Delhi (26 years), on what changed with Aumy: patients who used to slip away now get followed up, reminders and confirmations go out on time, and nothing goes to a patient without her team seeing it first.',
 };
 
 // The full Aumy demo film (owner 2026-10-20), on YouTube; shown on the home page under the hero and leads /demos.
