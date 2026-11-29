@@ -375,6 +375,19 @@ const shortFilmVideoLd = {
   },
 };
 
+// The home hero VSL (owner 2026-11-29), src/data/homeOneProduct.js VSL: only when the id and upload date are filled.
+const vslVideoLd = HOME.VSL.youtubeId && HOME.VSL.uploadDate ? {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: HOME.VSL.title,
+  description: HOME.VSL.description || HOME.SEO.description,
+  thumbnailUrl: HOME.VSL.poster ? `${ORIGIN}${HOME.VSL.poster}` : `https://i.ytimg.com/vi/${HOME.VSL.youtubeId}/hqdefault.jpg`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${HOME.VSL.youtubeId}`,
+  uploadDate: isoDateTime(HOME.VSL.uploadDate),
+  ...(HOME.VSL.duration ? { duration: HOME.VSL.duration } : {}),
+  publisher: { '@type': 'Organization', name: 'AUM AI', logo: { '@type': 'ImageObject', url: `${ORIGIN}${HO.LOGO_URL}` } },
+} : null;
+
 // Module explainer videos on the home page (owner 2026-10-12) — src/data/explainers.js.
 const explainerVideoLd = [EXPL.HERO_VIDEO, ...EXPL.VIDEOS].map((v) => ({
   '@context': 'https://schema.org',
@@ -403,10 +416,18 @@ function howWeWorkHtml(eyebrow = HO.HOW.eyebrow, titleA = HO.HOW.titleA, titleB 
 // Word for word what src/pages/Home.js renders, from src/data/homeOneProduct.js. "Your clinic, handled." and "Aumy is one
 // product. It does four things." left the page on 2026-11-28 (the hero tells the three steps now).
 function homeContent() {
-  const { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL } = HOME;
-  // "Hear it from Dr Priyanka" (owner 2026-11-28): the section under the hero, here as words + a link to each
-  // film (no poster <img>, so the crawler HTML adds no download before the app mounts).
-  const DRP = HOME.DR_PRIYANKA_FILM;
+  const { HERO, VSL, CLIENT_VIDEOS, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL } = HOME;
+  // Hero video slot (owner 2026-11-29): the VSL once VSL_YOUTUBE_ID is set, else the Sterling team film, as on the
+  // React page. "See what our clients say about us" right under it: the same films src/components/ClientVideos.js
+  // shows (HOME.visibleClientVideos), as words + a link to each film (no poster <img>, so the crawler HTML adds no
+  // download before the app mounts).
+  const heroFilm = VSL.youtubeId
+    ? `<p><a href="https://www.youtube.com/watch?v=${VSL.youtubeId}"><strong>Watch: ${esc(VSL.title)}</strong></a></p>`
+    : `<p><a href="${EXPL.HERO_VIDEO.src}"><strong>Watch: ${esc(EXPL.HERO_VIDEO.name)} on Aumy</strong></a> — ${esc(EXPL.HERO_VIDEO.line)}</p>`;
+  const clientFilms = HOME.visibleClientVideos();
+  const filmLinks = (t) => (t.youtubeId
+    ? '<a href="https://www.youtube.com/watch?v=' + t.youtubeId + '"><strong>Watch</strong></a>'
+    : t.versions.map((v) => '<a href="' + v.src + '" lang="' + v.lang + '"><strong>Watch' + (t.versions.length > 1 ? ': ' + esc(v.label) : '') + '</strong></a>').join(' · '));
   return `
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
@@ -415,16 +436,16 @@ function homeContent() {
         <ol>${HERO.outcomes.map((o) => '<li><h2>' + esc(o.title) + '</h2><p>' + esc(o.line) + '</p></li>').join('')}</ol>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
-        <p><a href="${EXPL.HERO_VIDEO.src}"><strong>Watch: ${esc(EXPL.HERO_VIDEO.name)} on Aumy</strong></a> — ${esc(EXPL.HERO_VIDEO.line)}</p>
+        ${heroFilm}
       </div></section>
-      <section id="${DRP.id}"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(DRP.eyebrow)}</p>
-        <h2>${esc(DRP.title)}</h2>
-        <p>${DRP.versions.map((v) => '<a href="' + v.src + '" lang="' + v.lang + '"><strong>Watch: ' + esc(v.label) + '</strong></a>').join(' · ')}</p>
-        <p><strong>${esc(DRP.who)}</strong></p>
-        <p>${esc(DRP.line)}</p>
-        <p><a href="${DRP.cta.to}">${esc(DRP.cta.label)}</a></p>
-      </div></section>
+      ${clientFilms.length ? `<section id="${CLIENT_VIDEOS.id}"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(CLIENT_VIDEOS.eyebrow)}</p>
+        <h2>${esc(CLIENT_VIDEOS.title)}</h2>
+        <ul>
+          ${clientFilms.map((t) => '<li' + (t.anchorId ? ' id="' + t.anchorId + '"' : '') + '><p><strong>' + esc(t.name) + '</strong> · ' + esc(t.clinic) + ', ' + esc(t.city) + '</p>' + (t.quote ? '<blockquote>“' + esc(t.quote) + '”</blockquote>' : '') + (t.line ? '<p>' + esc(t.line) + '</p>' : '') + '<p>' + filmLinks(t) + '</p></li>').join('\n          ')}
+        </ul>
+        <p><a href="${CLIENT_VIDEOS.cta.to}">${esc(CLIENT_VIDEOS.cta.label)}</a></p>
+      </div></section>` : ''}
       <section><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">Across India</p>
         ${clinicsStripHtml()}
@@ -848,7 +869,9 @@ const routes = [
     ogImage: `${ORIGIN}${HOME.SEO.shareImage}`,
     // The Sterling film is back in the hero (owner 28 Nov), so its VideoObject is back too.
     // FAQPage (owner 2026-11-13): the same questions the page shows (HOME.FAQ).
-    jsonld: [orgLd, dentalSoftwareLd, explainerVideoLd[0], faqPageLd(HOME.FAQ.items)],
+    // The VSL (owner 29 Nov) gets its own VideoObject once VSL_YOUTUBE_ID and VSL.uploadDate are both filled. The Sterling
+    // film stays on the page either way (hero until the VSL is live, then "See what our clients say about us").
+    jsonld: [orgLd, dentalSoftwareLd, ...(vslVideoLd ? [vslVideoLd] : []), explainerVideoLd[0], faqPageLd(HOME.FAQ.items)],
     content: homeContent(),
   },
   {

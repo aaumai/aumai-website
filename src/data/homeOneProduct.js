@@ -329,38 +329,110 @@ const FAQ = {
   ],
 };
 
-// "Hear it from Dr Priyanka" (owner 2026-11-28, picked "Section under the hero"): one upright film with an
-// English | हिंदी switch, directly under the hero. src/components/DrPriyankaFilm.js draws it; scripts/prerender.js
-// writes the same words (poster + link). The caption and the line are the owner's wording, keep exactly; no claim
-// beyond them. The film loads only on tap (preload="none"), so it adds nothing to the first page load.
-// Files: public/videos/testimonials/dr-priyanka-miami-{en,hi}.mp4 (720x1280) and -poster.jpg (frame at ~1.5 s).
-const DR_PRIYANKA_FILM = {
-  id: 'dr-priyanka',
-  eyebrow: 'From a dental clinic on Aumy',
-  title: 'Hear it from Dr Priyanka',
-  who: 'Dr Priyanka · The Sterling Dental Clinic, Delhi',
-  line: 'She and Dr Tarun flew to Miami for Thanksgiving. Their clinic didn’t stop.',
+// ── THE VSL IN THE HERO (owner 2026-11-29: "this VSL should also go on our marketing site as a hero") ─────────────
+// The VSL is not shot yet. Paste its YouTube video id here (the part after "watch?v=" or "youtu.be/") and the home
+// hero plays it; that is the only change needed to go live. While it is empty, the hero keeps the Sterling team film
+// exactly as it is today, so nothing on the page looks unfinished.
+const VSL_YOUTUBE_ID = '';
+
+// src/pages/Home.js draws it with src/components/YouTubeFacade.js, a click-to-play facade: only the poster image
+// loads with the page; the YouTube player (youtube-nocookie.com, no tracking cookie) loads when the visitor taps
+// Play. scripts/prerender.js writes the same title and a watch link for crawlers.
+const VSL = {
+  youtubeId: VSL_YOUTUBE_ID,
+  // What a screen reader hears and what the crawler link reads. Plain words, no claim.
+  title: 'See how Aumy runs a dental clinic',
+  playLabel: 'Watch the video',
+  // Optional: a thumbnail of our own in public/ (e.g. '/videos/vsl/vsl-poster.jpg', 1280x720). Empty = YouTube's.
+  poster: '',
+  // false = a landscape 16:9 film (the usual VSL). Set true only if it is shot upright (9:16).
+  vertical: false,
+  // Optional, for the VideoObject in the crawler HTML: the YouTube upload date (YYYY-MM-DD), its length (ISO 8601,
+  // e.g. 'PT6M30S') and one sentence. The VideoObject is written only when the id AND the date are filled.
+  uploadDate: '',
+  duration: '',
+  description: '',
+};
+
+// ── "SEE WHAT OUR CLIENTS SAY ABOUT US" (owner 2026-11-29): directly under the hero ─────────────────────────────────
+// Every client film on the home page, in one list. src/components/ClientVideos.js draws it and scripts/prerender.js
+// writes the same words. Rules for this list:
+//   - a client appears only with their written OK (rules C11/N03): Sterling (Dr Priyanka) has given hers;
+//   - an entry shows only when it has a film: a YouTube id (`youtubeId`) or files of ours (`versions`, src + poster).
+//     An entry with neither stays hidden, so the empty slots below are safe to deploy;
+//   - `line` is our caption (no quote marks). `quote` is the person's OWN words, verbatim, with their OK: never
+//     write one for them;
+//   - `heroUntilVsl: true` = this film is the hero video while VSL_YOUTUBE_ID is empty, so it is left out here until
+//     the VSL takes its place (a film is never shown twice).
+// Moved here on 2026-11-29 from the hero (the Sterling team film) and from "Hear it from Dr Priyanka" (the Miami
+// film, English | हिंदी, owner 2026-11-28). Their captions are the owner's wording: keep exactly.
+const { HERO_VIDEO: STERLING_TEAM_FILM } = require('./explainers');
+
+const CLIENT_VIDEOS = {
+  id: 'client-videos',
+  eyebrow: 'From dental clinics on Aumy',
+  title: 'See what our clients say about us',
+  playLabel: 'Watch',
   switchLabel: 'Video language',
-  playLabel: 'Watch her story',
   // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH).
   cta: { label: 'Book a call with Jayesh', to: '/apply' },
-  versions: [
+  items: [
     {
-      key: 'en',
-      label: 'English',
-      lang: 'en',
-      src: '/videos/testimonials/dr-priyanka-miami-en.mp4',
-      poster: '/videos/testimonials/dr-priyanka-miami-en-poster.jpg',
+      key: 'sterling-miami',
+      // Kept: the old section's anchor, so links to /#dr-priyanka still land on this film.
+      anchorId: 'dr-priyanka',
+      name: 'Dr Priyanka',
+      clinic: 'The Sterling Dental Clinic',
+      city: 'Delhi',
+      line: 'She and Dr Tarun flew to Miami for Thanksgiving. Their clinic didn’t stop.',
+      vertical: true,
+      // Files: public/videos/testimonials/dr-priyanka-miami-{en,hi}.mp4 (720x1280) and -poster.jpg (frame at ~1.5 s).
+      versions: [
+        { key: 'en', label: 'English', lang: 'en', src: '/videos/testimonials/dr-priyanka-miami-en.mp4', poster: '/videos/testimonials/dr-priyanka-miami-en-poster.jpg' },
+        { key: 'hi', label: 'हिंदी', lang: 'hi', src: '/videos/testimonials/dr-priyanka-miami-hi.mp4', poster: '/videos/testimonials/dr-priyanka-miami-hi-poster.jpg' },
+      ],
     },
     {
-      key: 'hi',
-      label: 'हिंदी',
-      lang: 'hi',
-      src: '/videos/testimonials/dr-priyanka-miami-hi.mp4',
-      poster: '/videos/testimonials/dr-priyanka-miami-hi-poster.jpg',
+      key: 'sterling-team',
+      // Kept: Dr Priyanka's Google review links "Watch her team's video" to #sterling-video (googleReviews.js videoId).
+      anchorId: STERLING_TEAM_FILM.anchorId,
+      name: 'Dr Priyanka and her team',
+      clinic: 'The Sterling Dental Clinic',
+      city: 'Delhi',
+      line: STERLING_TEAM_FILM.line,
+      vertical: STERLING_TEAM_FILM.vertical,
+      heroUntilVsl: true,
+      versions: [{ key: 'en', label: 'English', lang: 'en', src: STERLING_TEAM_FILM.src, poster: STERLING_TEAM_FILM.poster }],
+    },
+    // Slots the owner asked for (29 Nov). No film of theirs is on the site yet, so they stay hidden until a YouTube
+    // id is pasted in. Before that: their written OK to be shown, and their name and clinic wording checked with them.
+    // `vertical: true` for a YouTube Short or upright phone video, false for a landscape one.
+    {
+      key: 'vinaykia',
+      name: 'Dr Ronak Oswal',
+      clinic: 'Vinaykia Dental Care',
+      city: 'Pune',
+      line: '',
+      quote: '',
+      vertical: true,
+      youtubeId: '',
+    },
+    {
+      key: 'dental-planet',
+      name: 'Dr Rajesh KK Reddy',
+      clinic: 'Dental Planet',
+      city: 'Hyderabad',
+      line: '',
+      quote: '',
+      vertical: true,
+      youtubeId: '',
     },
   ],
 };
+
+/** The client films to show: only entries with a film, and the hero's film only once the VSL has taken its place. */
+const visibleClientVideos = (vslLive = Boolean(VSL.youtubeId)) =>
+  CLIENT_VIDEOS.items.filter((t) => (t.youtubeId || (t.versions && t.versions.length)) && !(t.heroUntilVsl && !vslLive));
 
 // SEO (same strings in scripts/prerender.js slug '' and public/index.html). Owner 2026-11-13: the title targets
 // "AI Dental Clinic Software" (kept). Description rewritten 2026-11-28 for the new hero (owner approved the
@@ -380,4 +452,4 @@ const ORG_DESCRIPTION =
 const PRODUCT_DESCRIPTION =
   'Aumy is AI dental clinic software for dental clinics in India that runs the clinic: an AI receptionist on WhatsApp and calls answers every enquiry and books it, every appointment is confirmed, and every patient follow-up is done (new enquiries, missed appointments, advised and unfinished treatment, check-ups, patients not seen in a year, after-treatment check-ins, payment reminders, Google reviews), in a 100% digital, paperless clinic: appointments, patient records with tooth charting, X-rays, treatment plans, prescriptions, consent forms, invoices and reports. For dental clinics on Aumy, our team also sets up the Google Business Profile and website and teaches the clinic’s team to keep them that way, and gives the clinic a dental ads plan, taught to its staff or run by us.';
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL, CLIENT_VIDEOS, visibleClientVideos, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };

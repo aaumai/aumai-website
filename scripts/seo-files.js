@@ -188,7 +188,7 @@ ${HO.HOW.steps.map((st, i) => `${i + 1}. ${st.title} ${st.body}`).join('\n')}
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages
-- ${ORIGIN}/ — Run your clinic without the stress: Aumy for dental clinics in three steps (your clinic runs itself; patients find you for your expertise; ads without an agency), a film from Dr Priyanka of The Sterling Dental Clinic, and the call with Jayesh
+- ${ORIGIN}/ — Run your clinic without the stress: Aumy for dental clinics in three steps (your clinic runs itself; patients find you for your expertise; ads without an agency), "See what our clients say about us" (films from dental clinics on Aumy, starting with Dr Priyanka of The Sterling Dental Clinic), and the call with Jayesh
 - ${ORIGIN}/ai-dental-software-india — AI dental software in India: what it is, what Aumy's AI does in a dental clinic, how it compares with traditional dental software, how to choose, and FAQs
 - ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks in a stretched clinic: missed enquiries, no-shows and lapsed patients
 - ${ORIGIN}/switch — moving from your current dental software: Aumy syncs with any PMS from day one and migrates the full history (patients, appointments, treatments, notes, images), no downtime

@@ -228,23 +228,9 @@
 .site-lux .op .op-handled-sub { max-width: 640px; margin: 14px auto 0; font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; color: var(--lux-navy-2, var(--c-ink)); }
 .op .op-handled-note.op-center { max-width: 640px; margin: 40px auto 0; padding-top: 22px; border-top: 1px solid var(--lux-line, var(--c-line)); }
 
-/* "Hear it from Dr Priyanka" (owner 2026-11-28): the section under the hero. Mobile first: heading, language
-   switch, the upright film, caption, button, all centred. From 900px the film sits on the left and the words beside
-   it. Only the poster loads with the page (src/components/DrPriyankaFilm.js). */
-.op .op-film-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "media" "caption" "cta";
-  justify-items: center;
-  text-align: center;
-  row-gap: 22px;
-}
-.op .op-film-head { grid-area: head; }
-.op .op-film-head .ch-h2 { margin: 10px 0 0; }
-.op .op-film-media { grid-area: media; width: 100%; max-width: 340px; }
-.op .op-film-caption { grid-area: caption; max-width: 520px; }
-.op .op-film-cta { grid-area: cta; }
-
+/* Shared film pieces (language switch, upright stage, Play pill, caption label) used by "See what our clients say
+   about us" (src/components/ClientVideos.js). The 28 Nov "Hear it from Dr Priyanka" layout rules left with that
+   section on 2026-11-29. */
 .op .op-film-switch {
   display: inline-flex; margin: 0 auto 14px; padding: 3px;
   border: 1px solid var(--c-line); background: var(--c-surface, #fff);
@@ -295,26 +281,54 @@
   font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--c-accent-dark, #8a6a36);
 }
-.op .op-film-line {
+/* "See what our clients say about us" (owner 2026-11-29): directly under the hero. Mobile first: heading, then one
+   film per row (max 340px, centred), then the button. From 700px two films a row; from 1100px three or four,
+   depending on how many films are filled in (cv-grid--N). Each card: the film, the language switch under it (only
+   for a film with two languages, so the films stay level), then name · clinic, city and the caption. */
+.op .cv-head { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+.op .cv-head .ch-h2 { margin: 10px 0 0; }
+.op .cv-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 340px); justify-content: center;
+  gap: 44px 28px; align-items: start;
+}
+.op .cv-card { display: flex; flex-direction: column; min-width: 0; }
+.op .cv-stage { width: 100%; }
+.op .cv .cv-stage--wide,
+.op .cv .ytf:not(.ytf--vertical) { aspect-ratio: 16 / 9; }
+.op .cv-switch { display: flex; width: max-content; max-width: 100%; margin: 18px auto 0; }
+.op .cv-caption { margin-top: 18px; text-align: center; }
+.op .cv-caption .op-film-who { margin-bottom: 8px; }
+.op .cv-line,
+.op .cv-quote {
   margin: 0;
   font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-weight: 400;
-  font-size: 25px; line-height: 1.35; color: var(--c-ink);
+  font-size: 20px; line-height: 1.4; color: var(--c-ink);
+}
+.op .cv-quote { margin-bottom: 8px; font-style: normal; }
+.op .cv-cta { margin-top: 44px; text-align: center; }
+@media (min-width: 700px) {
+  .op .cv-grid--2, .op .cv-grid--3, .op .cv-grid--4 { grid-template-columns: repeat(2, minmax(0, 320px)); }
+}
+@media (min-width: 1100px) {
+  .op .cv-grid--3 { grid-template-columns: repeat(3, minmax(0, 320px)); }
+  .op .cv-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .op .cv-grid--4 .cv-line, .op .cv-grid--4 .cv-quote { font-size: 18px; }
+}
+@media (max-width: 600px) {
+  .op .cv-head { margin-bottom: 30px; }
+  .op .cv-line, .op .cv-quote { font-size: 19px; }
+  .op .cv-cta .ch-btn { width: 100%; justify-content: center; }
 }
 
-@media (min-width: 900px) {
-  .op .op-film-grid {
-    grid-template-columns: 360px minmax(0, 520px);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas: "media head" "media caption" "media cta";
-    justify-content: center; justify-items: start; align-items: start;
-    column-gap: 72px; row-gap: 26px;
-    text-align: left;
-  }
-  .op .op-film-head { align-self: end; padding-top: 64px; }
-  .op .op-film-media { max-width: 360px; }
-  .op .op-film-switch { display: flex; width: max-content; margin: 0 auto 14px; }
-  .op .op-film-line { font-size: 30px; }
+/* The VSL in the hero's video slot (owner 2026-11-29), once VSL_YOUTUBE_ID is set: a landscape film filling the
+   right-hand column on wide screens, full width under the button on phones (same order as before). */
+.op .hero3-vsl .vsl {
+  width: 100%;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.6);
+  outline: 1px solid rgba(220, 197, 148, 0.45); outline-offset: 6px;
 }
+.op .hero3-vsl .vsl.ytf--vertical { max-width: 340px; }
 
 /* ── Hero, "Run your clinic without the stress." (owner 2026-11-28) ─────────────────────────────────
    Phone (owner 28 Nov): words, the button, the animation, the three outcomes. From 921px: words, outcomes and button on the left,

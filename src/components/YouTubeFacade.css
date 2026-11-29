@@ -1,0 +1,37 @@
+/* Click-to-play YouTube facade (src/components/YouTubeFacade.js, owner 2026-11-29). The box keeps its shape before
+   and after the tap (16:9, or 9:16 for an upright film), so nothing on the page moves when the player loads.
+   Same Play look as the site's own films: a gold round button and a navy label pill. */
+.ytf { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--lux-navy, #0a0f22); }
+.ytf--vertical { aspect-ratio: 9 / 16; }
+.ytf-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.ytf-start { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.ytf-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ytf-play {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(10, 15, 34, 0.05) 45%, rgba(10, 15, 34, 0.5) 100%);
+  color: #fff;
+}
+/* Upright films: the pill sits low, so it never covers a title on the poster (as on the site's own films). */
+.ytf--vertical .ytf-play { align-items: flex-end; padding-bottom: 20px; }
+.ytf-play-icon {
+  position: relative; z-index: 1; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; padding-left: 4px; border-radius: 50%;
+  background: var(--lux-gold, #b8975a); color: var(--lux-navy, #0a0f22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.ytf--vertical .ytf-play-icon { width: 52px; height: 52px; padding-left: 3px; }
+.ytf-play-icon svg { width: 26px; height: 26px; }
+.ytf-play-label {
+  display: inline-flex; align-items: center; height: 42px; margin-left: -14px; padding: 0 18px 0 26px;
+  background: rgba(10, 15, 34, 0.88);
+  font-family: var(--lux-sans, inherit); font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ytf-start:hover .ytf-play-icon,
+.ytf-start:focus-visible .ytf-play-icon { background: var(--lux-gold-2, #dcc594); }
+.ytf-start:focus-visible { outline: 3px solid var(--lux-gold-2, #dcc594); outline-offset: -3px; }
+@media (max-width: 600px) {
+  .ytf-play-icon { width: 56px; height: 56px; }
+  .ytf-play-label { height: 38px; font-size: 13px; }
+}
