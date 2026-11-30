@@ -407,6 +407,10 @@ function homeContent() {
   // "Hear it from Dr Priyanka" (owner 2026-11-28): the section under the hero, here as words + a link to each
   // film (no poster <img>, so the crawler HTML adds no download before the app mounts).
   const DRP = HOME.DR_PRIYANKA_FILM;
+  // Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL) and Dr Priyanka's Sterling film is the first
+  // section under the hero (src/pages/Home.js 1a).
+  const VSL = HOME.VSL_FILM;
+  const DRS = HOME.DR_PRIYANKA_STERLING_FILM;
   return `
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
@@ -416,7 +420,15 @@ function homeContent() {
         <ol>${HERO.outcomes.map((o) => '<li><h2>' + esc(o.title) + '</h2><p>' + esc(o.line) + '</p></li>').join('')}</ol>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
-        <p><a href="${EXPL.HERO_VIDEO.src}"><strong>Watch: ${esc(EXPL.HERO_VIDEO.name)} on Aumy</strong></a> — ${esc(EXPL.HERO_VIDEO.line)}</p>
+        <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>
+      </div></section>
+      <section id="${DRS.id}"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(DRS.eyebrow)}</p>
+        <h2>${esc(DRS.title)}</h2>
+        <p>${DRS.versions.map((v) => '<a href="' + v.src + '"><strong>Watch: ' + esc(DRS.title) + '</strong></a>').join(' · ')}</p>
+        <p><strong>${esc(DRS.who)}</strong></p>
+        <p>${esc(DRS.line)}</p>
+        <p><a href="${DRS.cta.to}">${esc(DRS.cta.label)}</a></p>
       </div></section>
       <section id="${DRP.id}"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(DRP.eyebrow)}</p>
