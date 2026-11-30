@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { isMasterclassPath } from '../data/masterclass';
+import { isMasterclassPath } from '../data/masterclassPath';
 import { OFFICES, ICON } from '../config/contact';
 import AppDownload from './AppDownload';
 import { FOOTER_OUTCOMES, FOOTER_TAGLINE } from '../data/homeOutcomes';

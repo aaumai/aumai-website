@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DR_PRIYANKA_FILM } from '../data/homeOneProduct';
 import { markVideoTouched } from '../utils/videoFocus';
+import useNearViewport from '../utils/useNearViewport';
 
 /**
  * "Hear it from Dr Priyanka" (owner 2026-11-28): the section directly under the home hero.
@@ -16,6 +17,9 @@ import { markVideoTouched } from '../utils/videoFocus';
 // film: any testimonial film object of the same shape (default Dr Priyanka); Dr Rajesh uses it since 2026-11-29.
 const DrPriyankaFilm = ({ film: F = DR_PRIYANKA_FILM }) => {
   const ref = useRef(null);
+  // The poster loads only when the film is near the screen (site speed, 1 Dec 2026): src/utils/useNearViewport.js.
+  const stageRef = useRef(null);
+  const near = useNearViewport(stageRef);
   const [langKey, setLangKey] = useState(F.versions[0].key);
   const [started, setStarted] = useState(false);
   const version = F.versions.find((v) => v.key === langKey) || F.versions[0];
@@ -64,13 +68,13 @@ const DrPriyankaFilm = ({ film: F = DR_PRIYANKA_FILM }) => {
               </button>
             ))}
           </div>)}
-          <div className="op-film-stage">
+          <div className="op-film-stage" ref={stageRef}>
             {/* key: a fresh <video> per language, so the old film is dropped and the new one stays unloaded. */}
             <video
               key={version.key}
               ref={ref}
               src={version.src}
-              poster={version.poster}
+              poster={near ? version.poster : undefined}
               preload="none"
               playsInline
               controls={started}
