@@ -5,7 +5,7 @@ import ClinicsServed from '../components/ClinicsServed';
 import HeroVideo from '../components/HeroVideo';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -78,6 +78,10 @@ const Home = () => {
 
       {/* 1e. HEAR IT FROM DR JUGAL PATEL (owner 2026-11-30). Words: homeOneProduct.js (DR_JUGAL_FILM). */}
       <DrPriyankaFilm film={DR_JUGAL_FILM} />
+
+      {/* 1f. DR ARUNACHALAM + 1g. DR RONAK OSWAL (owner 2026-11-30). Words: homeOneProduct.js. */}
+      <DrPriyankaFilm film={DR_ARUNACHALAM_FILM} />
+      <DrPriyankaFilm film={DR_RONAK_FILM} />
 
       {/* "How it works" (the HeroStory animation) was removed on 2026-11-29 (owner). It is in git history. */}
 
