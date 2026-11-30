@@ -443,4 +443,44 @@ const DR_JUGAL_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+const DR_ARUNACHALAM_FILM = {
+  id: 'dr-arunachalam',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Hear it from Dr Arunachalam',
+  who: 'Dr Arunachalam · Smiles India Family Dentistry, Chennai',
+  line: 'Every follow-up, every reminder, every recall now happens on time, without my team having to chase it.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch his story',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'en',
+      label: 'English',
+      lang: 'en',
+      src: '/videos/testimonials/dr-arunachalam-smiles-india.mp4',
+      poster: '/videos/testimonials/dr-arunachalam-smiles-india-poster.jpg',
+    },
+  ],
+};
+
+const DR_RONAK_FILM = {
+  id: 'dr-ronak-oswal',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Hear it from Dr Ronak Oswal',
+  who: 'Dr Ronak Oswal · Vinaykia Dental Care',
+  line: 'Aaj mere paas itne patients aa rahe hain ki main ek extra chair lagane ka soch raha hoon.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch his story',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'hi',
+      label: 'हिंदी',
+      lang: 'hi',
+      src: '/videos/testimonials/dr-ronak-oswal-vinaykia.mp4',
+      poster: '/videos/testimonials/dr-ronak-oswal-vinaykia-poster.jpg',
+    },
+  ],
+};
+
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
