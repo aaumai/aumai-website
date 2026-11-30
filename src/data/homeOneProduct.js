@@ -423,4 +423,24 @@ const DR_TARUN_INDU_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+const DR_JUGAL_FILM = {
+  id: 'dr-jugal-patel',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Hear it from Dr Jugal Patel',
+  who: 'Dr Jugal Patel · The Dental & Physiotherapy Studio, Hubballi',
+  line: 'We chose Aumy to stay on top of patient follow-ups and provide an exceptional experience at every step.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch his story',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'en',
+      label: 'English',
+      lang: 'en',
+      src: '/videos/testimonials/dr-jugal-patel-dps.mp4',
+      poster: '/videos/testimonials/dr-jugal-patel-dps-poster.jpg',
+    },
+  ],
+};
+
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
