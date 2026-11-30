@@ -364,6 +364,46 @@ const DR_PRIYANKA_FILM = {
   ],
 };
 
+// The Aumy sales video (VSL, 11:54) is the home hero film since 2026-12-01 (owner: "this becomes hero and dr priyankas
+// testimonial shifts 1 row down"). Files are NOT in git or the build: nginx serves them from /home/ubuntu/media/vsl/ on
+// the prod box (https://aumai.co.in/media/vsl/). Hinglish is the default. 720p below 900px wide, 1080p from 900px.
+// The same player is on bm.aumyai.com/call (Aumy-BM-Web), which loads the same files from aumai.co.in.
+const VSL_BASE = '/media/vsl';
+const VSL_FILM = {
+  id: 'aumy-video',
+  name: 'Aumy: the video',
+  switchLabel: 'Video language',
+  playLabel: 'Watch the video',
+  duration: 'PT11M54S',
+  poster: `${VSL_BASE}/aumy-vsl-poster.jpg`,
+  versions: [
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-english-1080.mp4` },
+  ],
+};
+
+// Dr Priyanka's Sterling film (1 min, upright) left the hero on 2026-12-01 for the VSL and is now the first section
+// under it (owner: "dr priyankas testimonial shifts 1 row down"). Same file and caption line as before
+// (src/data/explainers.js HERO_VIDEO). id 'sterling-video' keeps the anchor her Google review links to.
+const DR_PRIYANKA_STERLING_FILM = {
+  id: 'sterling-video',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Hear it from Dr Priyanka',
+  who: 'Dr Priyanka · The Sterling Dental Clinic, Delhi',
+  line: '26 years in Delhi. Dr Priyanka on what changed with Aumy.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch her story',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'sterling',
+      label: 'The Sterling Dental Clinic',
+      src: '/videos/testimonials/sterling-dr-priyanka-hero.mp4',
+      poster: '/videos/testimonials/sterling-dr-priyanka-hero.jpg',
+    },
+  ],
+};
+
 // SEO (same strings in scripts/prerender.js slug '' and public/index.html). Owner 2026-11-13: the title targets
 // "AI Dental Clinic Software" (kept). Description rewritten 2026-11-28 for the new hero (owner approved the
 // positioning change): the three outcomes, keyword first.
@@ -485,4 +525,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
