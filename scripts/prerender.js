@@ -216,6 +216,11 @@ function apply(html, r) {
     + (faqExtra.length ? `<section><div class="ch-container ch-narrow"><h2>Questions, answered</h2>${faqExtra.map((q) => `<h3>${esc(q.name)}</h3><p>${esc(q.acceptedAnswer && q.acceptedAnswer.text)}</p>`).join('')}</div></section>` : '')
     + (MARKET === 'us' ? '' : SITE_LINKS) };
   if (r.refresh) out = out.replace('</head>', `<meta http-equiv="refresh" content="0; url=${r.refresh}"></head>`);
+  // Above-the-fold pictures the app draws (r.preloadImages): fetched early, high priority, right after the charset.
+  if (r.preloadImages && r.preloadImages.length) {
+    const links = r.preloadImages.map((src) => `<link rel="preload" as="image" href="${src}" fetchpriority="high">`).join('');
+    out = out.replace(/(<meta charset="utf-8"\s*\/?>)/i, `$1${links}`);
+  }
   if (ld.length) {
     const blocks = ld
       .map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`)
@@ -857,6 +862,9 @@ const routes = [
     // The Sterling film is back in the hero (owner 28 Nov), so its VideoObject is back too.
     // FAQPage (owner 2026-11-13): the same questions the page shows (HOME.FAQ).
     jsonld: [orgLd, dentalSoftwareLd, explainerVideoLd[0], faqPageLd(HOME.FAQ.items)],
+    // Site speed (1 Dec 2026): the hero film's poster is the largest thing on the first screen (Lighthouse LCP), so
+    // the browser fetches it straight away instead of after the app's JS runs. The film itself never preloads.
+    preloadImages: [EXPL.HERO_VIDEO.poster],
     content: homeContent(),
   },
   {

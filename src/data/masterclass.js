@@ -40,7 +40,7 @@ const UPGRADE_LABEL = '₹700'; // the kit for someone who paid ENTRY_LABEL
 const ACCESS = 'Lifetime access';
 
 // Every masterclass page (owner 2026-10-29: no "free" anywhere on them, including the shared header bar).
-const isMasterclassPath = (p) => p === '/masterclass' || String(p || '').startsWith('/masterclass/');
+const { isMasterclassPath } = require('./masterclassPath');
 
 const PATHS = { info: '/masterclass', register: '/masterclass/register', signIn: '/masterclass/sign-in', create: '/masterclass/sign-in#create', my: '/masterclass/my' };
 

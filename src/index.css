@@ -2,8 +2,7 @@
    AUM AI - Ultra Professional Design System
    ================================ */
 
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Google Fonts: loaded by the one font link in public/index.html (Inter, Space Grotesk and the rest; 1 Dec 2026). */
 
 /* CSS Variables - Design Tokens */
 :root {

@@ -1,57 +1,51 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+// Every page stylesheet, up front and in the same order as when the site was one bundle (site speed, 1 Dec 2026).
+// The pages load on demand (src/lazyPages.js) but their CSS stays in the main stylesheet: the cascade is unchanged.
+import './components/Header.css';
+import './components/AppDownload.css';
+import './components/Footer.css';
+import './components/ClinicsServed.css';
+import './pages/HomeClinic.css';
+import './pages/HomeOneProduct.css';
+import './pages/HomeOutcomes.css';
+import './components/Contact.css';
+import './pages/Page.css';
+import './pages/DabbewaalaApp.css';
+import './pages/ScorecardPage.css';
+import './pages/MasterclassPage.css';
+import './pages/MasterclassInfo.css';
+import './pages/ClinicWebsitesPage.css';
+import './pages/ServicePage.css';
+import './pages/ServicesPage.css';
+import './components/StartInApp.css';
+import './pages/ModulesPage.css';
+import './pages/GrowthHub.css';
+import './pages/DemosPage.css';
+import './pages/RunYourClinic.css';
+import './pages/SwitchPage.css';
+import './pages/AumyProduct.css';
+import './pages/AumyRevenueGenerator.css';
+import './components/DemoPlaylist.css';
+import './pages/HomeUS.css';
+import './pages/BusinessManagerUS.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import ShippingPolicy from './pages/ShippingPolicy';
-import TermsConditions from './pages/TermsConditions';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import DataDeletion from './pages/DataDeletion';
-import NotFoundPage from './pages/NotFoundPage';
-import CancellationRefund from './pages/CancellationRefund';
-import DabbewaalaApp from './pages/DabbewaalaApp';
-import AumaiAnalytics from './pages/AumaiAnalytics';
-import AumyRevenueGenerator from './pages/AumyRevenueGenerator';
-import GrowthAudit from './pages/GrowthAudit';
-import ApplyPage from './pages/ApplyPage';
-import ScorecardPage from './pages/ScorecardPage';
-import ScorecardAdmin from './pages/ScorecardAdmin';
-import MasterclassPage from './pages/MasterclassPage';
-import MasterclassAdmin from './pages/MasterclassAdmin';
-import MasterclassRegister from './pages/MasterclassRegister';
-import MasterclassInfo from './pages/MasterclassInfo';
-import ClinicWebsitesPage from './pages/ClinicWebsitesPage';
-import ServicePage from './pages/ServicePage';
-import ServicesPage from './pages/ServicesPage';
-import DENTAL_SEO from './data/dentalSeo';
-import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
-import MANAGED_FOLLOW_UPS from './data/managedFollowUps';
-import ModulesPage from './pages/ModulesPage';
-import ModuleDetailPage from './pages/ModuleDetailPage';
-import AIReceptionistPage from './pages/AIReceptionistPage';
-import WhatsAppAutomationPage from './pages/WhatsAppAutomationPage';
-import NabhPage from './pages/NabhPage';
-import AIDentalSoftwareIndiaPage from './pages/AIDentalSoftwareIndiaPage';
-import GrowthHub from './pages/GrowthHub';
-import DemosPage from './pages/DemosPage';
-import PodcastPage from './pages/PodcastPage';
-import GrowthArticle from './pages/GrowthArticle';
-import RunYourClinicHub from './pages/RunYourClinicHub';
-import RunYourClinicEpisode from './pages/RunYourClinicEpisode';
-import LeakCalculator from './pages/LeakCalculator';
-import SwitchPage from './pages/SwitchPage';
-import MissedCallCalculator from './pages/MissedCallCalculator';
-import CalculatorPage from './pages/CalculatorPage';
 import { CALCULATORS } from './data/calculators';
-import PlatformPartner from './pages/PlatformPartner';
-import SocialMessaging from './pages/SocialMessaging';
-import Compliance from './pages/Compliance';
 import Analytics from './components/Analytics';
-import HomeUS from './pages/HomeUS';
-import BusinessManagerUS from './pages/BusinessManagerUS';
+// Every page but the home page is its own file, loaded when opened (src/lazyPages.js).
+import {
+  AboutPage, ContactPage, ShippingPolicy, TermsConditions, PrivacyPolicy, DataDeletion, NotFoundPage,
+  CancellationRefund, DabbewaalaApp, AumaiAnalytics, AumyRevenueGenerator, GrowthAudit, ApplyPage,
+  ScorecardPage, ScorecardAdmin, MasterclassPage, MasterclassAdmin, MasterclassRegister, MasterclassInfo,
+  ClinicWebsitesPage, DentalSeoPage, DentalAdsPage, ManagedFollowUpsPage, ServicesPage, ModulesPage,
+  ModuleDetailPage, AIReceptionistPage, WhatsAppAutomationPage, NabhPage, AIDentalSoftwareIndiaPage, GrowthHub,
+  DemosPage, PodcastPage, GrowthArticle, RunYourClinicHub, RunYourClinicEpisode, LeakCalculator, SwitchPage,
+  MissedCallCalculator, CalculatorPage, PlatformPartner, SocialMessaging, Compliance, HomeUS,
+  BusinessManagerUS,
+} from './lazyPages';
 import './App.css';
 import LuxReveal from './components/LuxReveal';
 
@@ -64,6 +58,7 @@ function App() {
   if (IS_US) {
     return (
       <Router>
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/privacy" element={<div className="App"><PrivacyPolicy /></div>} />
           <Route path="/terms" element={<div className="App"><TermsConditions /></div>} />
@@ -75,11 +70,13 @@ function App() {
           <Route path="/leak-calculator" element={<LeakCalculator />} />
           <Route path="*" element={<HomeUS />} />
         </Routes>
+        </Suspense>
       </Router>
     );
   }
   return (
     <Router>
+      <Suspense fallback={null}>
       <Routes>
         {/* Standalone pages without header/footer */}
         <Route path="/dabbewaala" element={<DabbewaalaApp />} />
@@ -95,6 +92,8 @@ function App() {
               <LuxReveal />
               <Analytics />
               <Header />
+              {/* While another page's file loads (a click in the menu): keep the footer below the fold. */}
+              <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 {/* The old US healthcare-IT engineering pages (projects, case studies,
@@ -126,10 +125,10 @@ function App() {
                 <Route path="/websites" element={<Navigate to="/clinic-websites" replace />} />
                 {/* Services (owner 2026-10-23): Dental SEO and Dental ads, under "Product & services".
                     Words: src/data/dentalSeo.js and src/data/dentalAds.js (shared with scripts/prerender.js). */}
-                <Route path="/dental-seo" element={<ServicePage data={DENTAL_SEO} />} />
+                <Route path="/dental-seo" element={<DentalSeoPage />} />
                 {/* /dental-ads hidden for now (owner 2026-11-06, src/data/visibility.js): lands on /services. */}
-                <Route path="/dental-ads" element={VIS.HIDE_DENTAL_ADS_PAGE ? <Navigate to="/services" replace /> : <ServicePage data={DENTAL_ADS} />} />
-                <Route path="/managed-follow-ups" element={<ServicePage data={MANAGED_FOLLOW_UPS} />} />
+                <Route path="/dental-ads" element={VIS.HIDE_DENTAL_ADS_PAGE ? <Navigate to="/services" replace /> : <DentalAdsPage />} />
+                <Route path="/managed-follow-ups" element={<ManagedFollowUpsPage />} />
                 {/* No pricing on the website (owner 2026-11-02). The old URL lands on the free clinic audit,
                     the site's one lead route; crawlers get a canonical + refresh page (scripts/prerender.js),
                     and nginx should 301 it (see the PR). */}
@@ -181,11 +180,13 @@ function App() {
                 {/* Unknown URL: a real "not found" page, never the home page (13 Nov 2026; nginx also returns 404). */}
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
+              </Suspense>
               <Footer />
             </div>
           }
         />
       </Routes>
+      </Suspense>
     </Router>
   );
 }
