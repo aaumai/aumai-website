@@ -43,6 +43,7 @@ const Home = () => {
           <div className="ch-hero-text hero3-top">
             <span className="ch-eyebrow">{HERO.eyebrow}</span>
             <h1 className="ch-hero-title">{HERO.title}</h1>
+            <p className="hero3-framework">{HERO.framework}</p>
             <p className="ch-hero-sub">{HERO.sub}</p>
           </div>
           <div className="hero3-anim">

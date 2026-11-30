@@ -411,6 +411,7 @@ function homeContent() {
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
         <h1 class="ch-hero-title">${esc(HERO.title)}</h1>
+        <p class="hero3-framework">${esc(HERO.framework)}</p>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
         <ol>${HERO.outcomes.map((o) => '<li><h2>' + esc(o.title) + '</h2><p>' + esc(o.line) + '</p></li>').join('')}</ol>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>

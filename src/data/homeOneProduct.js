@@ -126,6 +126,8 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 const HERO = {
   eyebrow: 'For owners of established dental practices',
   title: 'Run your clinic without the stress.',
+  // Owner 30 Nov 2026: the line under the title names the three numbered outcomes below.
+  framework: 'Our 3 Step Proven Framework',
   sub: 'You do the dentistry. We make sure every patient is looked after, found and followed up.',
   outcomes: [
     {
