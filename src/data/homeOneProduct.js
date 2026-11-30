@@ -339,7 +339,7 @@ const FAQ = {
 const DR_PRIYANKA_FILM = {
   id: 'dr-priyanka',
   eyebrow: 'From a dental clinic on Aumy',
-  title: 'Hear it from Dr Priyanka',
+  title: 'Dr Priyanka, on holiday in Miami',
   who: 'Dr Priyanka · The Sterling Dental Clinic, Delhi',
   line: 'She and Dr Tarun flew to Miami for Thanksgiving. Their clinic didn’t stop.',
   switchLabel: 'Video language',

@@ -404,7 +404,7 @@ function howWeWorkHtml(eyebrow = HO.HOW.eyebrow, titleA = HO.HOW.titleA, titleB 
 // product. It does four things." left the page on 2026-11-28 (the hero tells the three steps now).
 function homeContent() {
   const { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL } = HOME;
-  // "Hear it from Dr Priyanka" (owner 2026-11-28): the section under the hero, here as words + a link to each
+  // "Dr Priyanka, on holiday in Miami" (owner 2026-11-28; heading renamed 2026-12-01): the section under the hero, here as words + a link to each
   // film (no poster <img>, so the crawler HTML adds no download before the app mounts).
   const DRP = HOME.DR_PRIYANKA_FILM;
   // Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL) and Dr Priyanka's Sterling film is the first
