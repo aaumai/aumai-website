@@ -1,0 +1,115 @@
+/**
+ * Watch beacons for the Aumy sales video (VSL) in the home hero (owner, 2026-12-01: "Can i get a notification when
+ * somebody watches our vsl and for how many minutes they watches"). They go to Aumy Business Manager
+ * (bm.aumyai.com, POST /api/v1/public/vsl/progress, BM mig 609), which counts the plays; website visitors are anonymous
+ * there and show only in the owner's 09:00 daily summary.
+ *
+ * The same tracker runs on bm.aumyai.com/call (aumy-bm-web src/lib/vsl-watch.ts): keep the two in step.
+ *
+ *   - A random session id per browser tab, in sessionStorage. No cookies, nothing else stored, no third parties.
+ *   - One bit per second of the video really played (normal playback; seeking marks nothing). The server ORs the bits
+ *     in, so a repeated beacon, a re-watch or a second tab never counts a second twice.
+ *   - A beacon on play, every 15 s while playing, and on pause, end and leaving the page (navigator.sendBeacon).
+ *   - Only on the live sites (aumai.co.in, aumyai.com): local builds and previews send nothing.
+ *   - Never throws and never blocks the player: a failed beacon is simply lost.
+ */
+
+const ENDPOINT = 'https://bm.aumyai.com/api/v1/public/vsl/progress';
+const LIVE_HOSTS = ['aumai.co.in', 'www.aumai.co.in', 'aumyai.com', 'www.aumyai.com'];
+const SESSION_KEY = 'aumy_vsl_session';
+const SECONDS = 714; // 11:54, one bit per started second
+const BYTES = 90;
+const EVERY_MS = 15000;
+const VALID_ID = /^[A-Za-z0-9_-]{16,64}$/;
+
+function toBase64(a) {
+  let s = '';
+  for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
+  return window.btoa(s);
+}
+
+function sessionId() {
+  try {
+    const have = window.sessionStorage.getItem(SESSION_KEY);
+    if (have && VALID_ID.test(have)) return have;
+    const a = new Uint8Array(16);
+    window.crypto.getRandomValues(a);
+    const id = toBase64(a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    window.sessionStorage.setItem(SESSION_KEY, id);
+    return id;
+  } catch (e) {
+    return null; // sessionStorage blocked (some private modes): no beacons
+  }
+}
+
+/** Start counting one <video>. lang: 'hinglish' | 'english'. Returns the stop function. */
+export function trackVsl(video, lang) {
+  if (typeof window === 'undefined' || !video || !window.fetch || !LIVE_HOSTS.includes(window.location.hostname)) return () => undefined;
+  const bits = new Uint8Array(BYTES);
+  let last = null; // the last position counted from; null while seeking
+  let played = false;
+  let timer = null;
+
+  const count = (to) => {
+    if (last === null || video.seeking) { last = to; return; }
+    const from = last;
+    last = to;
+    // Normal playback moves forward by a fraction of a second per timeupdate (a little more in a busy tab, or at 2x).
+    if (to < from || to - from > 3 * Math.max(1, video.playbackRate || 1)) return;
+    for (let s = Math.floor(from); s <= Math.min(SECONDS - 1, Math.floor(to)); s++) bits[s >> 3] |= 1 << (s & 7);
+  };
+
+  const send = (viaBeacon) => {
+    const id = sessionId();
+    if (!id) return;
+    let watched = 0;
+    for (let i = 0; i < bits.length; i++) { let v = bits[i]; while (v) { v &= v - 1; watched++; } }
+    const body = JSON.stringify({
+      session_id: id, ref: null, page: 'website', lang,
+      position_s: Math.min(SECONDS, Math.max(0, Math.round((video.currentTime || 0) * 10) / 10)),
+      watched_s: watched, bits: toBase64(bits),
+    });
+    try {
+      // A string goes as text/plain: no CORS preflight, and it survives the page closing.
+      if (viaBeacon && navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return;
+      window.fetch(ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(() => undefined);
+    } catch (e) { /* a lost beacon is fine */ }
+  };
+
+  const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
+  const onPlay = () => {
+    played = true;
+    last = video.currentTime || 0;
+    send(false);
+    stopTimer();
+    timer = setInterval(() => { if (!video.paused) { count(video.currentTime || 0); send(false); } }, EVERY_MS);
+  };
+  const onTime = () => { if (!video.paused) count(video.currentTime || 0); };
+  const onSeeking = () => { last = null; };
+  const onSeeked = () => { last = video.currentTime || 0; };
+  const onStop = () => { count(video.currentTime || 0); stopTimer(); if (played) send(false); };
+  const onLeave = () => { if (played) { count(video.currentTime || 0); send(true); } };
+  const onHidden = () => { if (document.visibilityState === 'hidden') onLeave(); };
+
+  video.addEventListener('play', onPlay);
+  video.addEventListener('timeupdate', onTime);
+  video.addEventListener('seeking', onSeeking);
+  video.addEventListener('seeked', onSeeked);
+  video.addEventListener('pause', onStop);
+  video.addEventListener('ended', onStop);
+  window.addEventListener('pagehide', onLeave);
+  document.addEventListener('visibilitychange', onHidden);
+
+  return () => {
+    video.removeEventListener('play', onPlay);
+    video.removeEventListener('timeupdate', onTime);
+    video.removeEventListener('seeking', onSeeking);
+    video.removeEventListener('seeked', onSeeked);
+    video.removeEventListener('pause', onStop);
+    video.removeEventListener('ended', onStop);
+    window.removeEventListener('pagehide', onLeave);
+    document.removeEventListener('visibilitychange', onHidden);
+    stopTimer();
+    if (played) { count(video.currentTime || 0); send(true); }
+  };
+}
