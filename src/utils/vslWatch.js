@@ -9,7 +9,10 @@
  *   - A random session id per browser tab, in sessionStorage. No cookies, nothing else stored, no third parties.
  *   - One bit per second of the video really played (normal playback; seeking marks nothing). The server ORs the bits
  *     in, so a repeated beacon, a re-watch or a second tab never counts a second twice.
- *   - A beacon on play, every 15 s while playing, and on pause, end and leaving the page (navigator.sendBeacon).
+ *   - A beacon on play, every 15 s while playing, and on pause, end and leaving the page (fetch keepalive without
+ *     credentials; navigator.sendBeacon only where fetch keepalive is refused).
+ *   - withVslSession(url): the booking link carries this tab's session id as ?vs=<id>, so a visitor who watched here
+ *     and then books on bm.aumyai.com/call is known to have watched (only when the video was played here).
  *   - Only on the live sites (aumai.co.in, aumyai.com): local builds and previews send nothing.
  *   - Never throws and never blocks the player: a failed beacon is simply lost.
  */
@@ -28,10 +31,11 @@ function toBase64(a) {
   return window.btoa(s);
 }
 
-function sessionId() {
+function sessionId(create = true) {
   try {
     const have = window.sessionStorage.getItem(SESSION_KEY);
     if (have && VALID_ID.test(have)) return have;
+    if (!create) return null;
     const a = new Uint8Array(16);
     window.crypto.getRandomValues(a);
     const id = toBase64(a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -69,11 +73,13 @@ export function trackVsl(video, lang) {
       position_s: Math.min(SECONDS, Math.max(0, Math.round((video.currentTime || 0) * 10) / 10)),
       watched_s: watched, bits: toBase64(bits),
     });
+    // text/plain: no CORS preflight. keepalive survives the page closing; credentials 'omit' sends no cookies.
+    // sendBeacon (which always sends cookies) only when leaving the page and fetch keepalive is refused.
     try {
-      // A string goes as text/plain: no CORS preflight, and it survives the page closing.
-      if (viaBeacon && navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return;
       window.fetch(ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(() => undefined);
-    } catch (e) { /* a lost beacon is fine */ }
+    } catch (e) {
+      try { if (viaBeacon && navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, body); } catch (e2) { /* a lost beacon is fine */ }
+    }
   };
 
   const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
@@ -112,4 +118,21 @@ export function trackVsl(video, lang) {
     stopTimer();
     if (played) { count(video.currentTime || 0); send(true); }
   };
+}
+
+/**
+ * A link to the booking page (https://bm.aumyai.com/call…) with this tab's watch session as ?vs=<id>, when the video was
+ * played here; any other URL, or no play, comes back unchanged.
+ */
+export function withVslSession(url) {
+  try {
+    if (typeof window === 'undefined' || typeof url !== 'string' || !/^https:\/\/bm\.aumyai\.com\/call(\/|$|\?)/.test(url)) return url;
+    const id = sessionId(false);
+    if (!id) return url;
+    const u = new URL(url);
+    u.searchParams.set('vs', id);
+    return u.toString();
+  } catch (e) {
+    return url;
+  }
 }
