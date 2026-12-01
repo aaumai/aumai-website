@@ -10,7 +10,7 @@
  *   - One bit per second of the video really played (normal playback; seeking marks nothing). The server ORs the bits
  *     in, so a repeated beacon, a re-watch or a second tab never counts a second twice.
  *   - A beacon on play, every 15 s while playing, and on pause, end and leaving the page (fetch keepalive without
- *     credentials; navigator.sendBeacon only where fetch keepalive is refused).
+ *     credentials; when leaving the page in a browser without fetch keepalive, navigator.sendBeacon).
  *   - withVslSession(url): the booking link carries this tab's session id as ?vs=<id>, so a visitor who watched here
  *     and then books on bm.aumyai.com/call is known to have watched (only when the video was played here).
  *   - Only on the live sites (aumai.co.in, aumyai.com): local builds and previews send nothing.
@@ -74,12 +74,11 @@ export function trackVsl(video, lang) {
       watched_s: watched, bits: toBase64(bits),
     });
     // text/plain: no CORS preflight. keepalive survives the page closing; credentials 'omit' sends no cookies.
-    // sendBeacon (which always sends cookies) only when leaving the page and fetch keepalive is refused.
+    // Leaving the page in a browser without fetch keepalive (older Firefox): sendBeacon, which survives the unload.
     try {
+      if (viaBeacon && navigator.sendBeacon && !('keepalive' in window.Request.prototype)) { navigator.sendBeacon(ENDPOINT, body); return; }
       window.fetch(ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(() => undefined);
-    } catch (e) {
-      try { if (viaBeacon && navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, body); } catch (e2) { /* a lost beacon is fine */ }
-    }
+    } catch (e) { /* a lost beacon is fine */ }
   };
 
   const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
