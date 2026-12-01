@@ -365,10 +365,11 @@ const DR_PRIYANKA_FILM = {
 };
 
 // The Aumy sales video (VSL, 11:54) is the home hero film since 2026-12-01 (owner: "this becomes hero and dr priyankas
-// testimonial shifts 1 row down"). Files are NOT in git or the build: nginx serves them from /home/ubuntu/media/vsl/ on
-// the prod box (https://aumai.co.in/media/vsl/). Hinglish is the default. 720p below 900px wide, 1080p from 900px.
-// The same player is on bm.aumyai.com/call (Aumy-BM-Web), which loads the same files from aumai.co.in.
-const VSL_BASE = '/media/vsl';
+// testimonial shifts 1 row down"). Files are NOT in git or the build: since 2026-12-01 CloudFront (E2XM9NO4VTKQRI)
+// serves them from the private S3 bucket aumai-marketing-media (prefix vsl/), so viewers never load the prod box.
+// Hinglish is the default. 720p below 900px wide, 1080p from 900px. bm.aumyai.com/call (Aumy-BM-Web) loads the same
+// files from the same CloudFront domain. Rollback: VSL_BASE = '/media/vsl' (nginx keeps a copy until 8 Dec 2026).
+const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 const VSL_FILM = {
   id: 'aumy-video',
   name: 'Aumy: the video',

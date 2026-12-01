@@ -10,7 +10,7 @@ import { markVideoTouched } from '../utils/videoFocus';
  * autoplay); the video starts with sound only when the visitor taps Play (a tap is a user gesture). Narrow screens
  * (under 900px) get the 720p file, wider ones the 1080p file, decided when the component mounts. Switching language
  * stops the playing video and goes back to the Play button; it never starts the other one by itself.
- * Files: src/data/homeOneProduct.js (VSL_FILM), served by nginx from /media/vsl/ (not in git or the build).
+ * Files: src/data/homeOneProduct.js (VSL_FILM), served by CloudFront from S3 aumai-marketing-media/vsl/ (not in git or the build).
  */
 const pickSize = () => (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? 'src1080' : 'src720');
 
