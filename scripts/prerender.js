@@ -90,6 +90,9 @@ const pooledProofHtml = (P) => `<section id="proof"><div class="ch-container ch-
 // src/components/StartInApp.js reads. The React app shows only this phone's store;
 // the crawler / no-JS HTML always lists both.
 const STORES = require('../src/data/appStores');
+// Skin and Hair Clinics waitlist (owner 2026-12-01): the same words as the banner and the footer line
+// (src/components/SpecialtyWaitlist.js), on every India page.
+const WAITLIST = require('../src/data/waitlist');
 const storeLinksHtml = (name) =>
   `<a href="${STORES.APP_STORE_URL}" aria-label="Start ${esc(name)}: download Aumy on the App Store">Download on the App Store</a> · ` +
   `<a href="${STORES.PLAY_STORE_URL}" aria-label="Start ${esc(name)}: get Aumy on Google Play">Get it on Google Play</a>`;
@@ -212,8 +215,12 @@ function apply(html, r) {
   const faqExtra = ld.filter((o) => o && o['@type'] === 'FAQPage')
     .flatMap((o) => o.mainEntity || [])
     .filter((q) => !String(r.content || '').includes(esc(q.name)) && !String(r.content || '').includes(q.name));
-  r = { ...r, content: (r.content || '')
+  // The waitlist banner (top) and footer line (bottom), as the React header and footer show them (owner 2026-12-01).
+  const wlTop = MARKET === 'us' ? '' : `<p class="wl-banner-static">${esc(WAITLIST.BANNER.text)} ${esc(WAITLIST.BANNER.link)}</p>`;
+  const wlFoot = MARKET === 'us' ? '' : `<p class="wl-line-static">${esc(WAITLIST.FOOTER_LINE.text)} ${esc(WAITLIST.FOOTER_LINE.link)}${esc(WAITLIST.FOOTER_LINE.end)}</p>`;
+  r = { ...r, content: wlTop + (r.content || '')
     + (faqExtra.length ? `<section><div class="ch-container ch-narrow"><h2>Questions, answered</h2>${faqExtra.map((q) => `<h3>${esc(q.name)}</h3><p>${esc(q.acceptedAnswer && q.acceptedAnswer.text)}</p>`).join('')}</div></section>` : '')
+    + wlFoot
     + (MARKET === 'us' ? '' : SITE_LINKS) };
   if (r.refresh) out = out.replace('</head>', `<meta http-equiv="refresh" content="0; url=${r.refresh}"></head>`);
   if (ld.length) {
