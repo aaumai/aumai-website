@@ -4,8 +4,6 @@ import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
 import { WaitlistBanner } from './SpecialtyWaitlist';
 import './Header.css';
 
-const LAUNCH_BAR_KEY = 'aumai_dubai_launch_bar';
-
 // The menu (owner 2026-11-02: Aumy is ONE product; "the website is very noisy … keep it clean simple").
 // Five plain links (Services added 2026-11-05) plus the one call to action; Home (Aumy) is the logo. No module names, no services
 // dropdown and no pricing (owner 2026-11-02: "no pricing on website at all"). The module pages, the
@@ -42,14 +40,11 @@ const Header = () => {
   const location = useLocation();
   const navRef = useRef(null);
   const hoverTimer = useRef(null);
-  // "Launching in Dubai soon!" bar on every page (owner 2026-11-15, an exception to the 9 Nov strategy lock).
-  // Closeable; stays closed for that visitor. Plain text: no link, no dates, no prices.
-  const [showLaunchBar, setShowLaunchBar] = useState(() => {
-    try { return window.localStorage.getItem(LAUNCH_BAR_KEY) !== 'closed'; } catch { return true; }
-  });
+  // The "Launching in Dubai soon!" bar (owner 2026-11-15) was removed on every page (owner 2026-12-01). The Dubai
+  // pages stay; the bar is in git history.
   const noticesRef = useRef(null);
 
-  // The fixed header grows by its notice bars' height (the Skin and Hair Clinics waitlist banner and the Dubai bar);
+  // The fixed header grows by its notice bar's height (the Skin and Hair Clinics waitlist banner);
   // .App pads by --notice-h so nothing hides under it. Measured on every size change, so closing a bar or a bar
   // wrapping on a phone moves the page with it.
   useEffect(() => {
@@ -66,11 +61,6 @@ const Header = () => {
     window.addEventListener('resize', apply);
     return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', apply); root.style.removeProperty('--notice-h'); };
   }, []);
-
-  const closeLaunchBar = () => {
-    setShowLaunchBar(false);
-    try { window.localStorage.setItem(LAUNCH_BAR_KEY, 'closed'); } catch { /* private window: closes for this visit only */ }
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -272,14 +262,6 @@ const Header = () => {
       <div className="header-notices" ref={noticesRef}>
         {/* Skin and Hair Clinics waitlist (owner 2026-12-01): thin, closeable, opens the small form. */}
         <WaitlistBanner />
-        {showLaunchBar && (
-          <div className="launch-notice" role="note">
-            <span className="launch-notice-text">Launching in Dubai soon! Being built for DHA and NABIDH requirements.</span>
-            <button type="button" className="launch-notice-close" onClick={closeLaunchBar} aria-label="Close this notice">
-              <span aria-hidden="true">×</span>
-            </button>
-          </div>
-        )}
       </div>
       <div className="container header-container">
         <div className="header-content">

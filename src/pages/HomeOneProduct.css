@@ -317,12 +317,14 @@
 }
 
 /* ── Hero, "Run your clinic without the stress." (owner 2026-11-28) ─────────────────────────────────
-   Phone (owner 28 Nov): words, the button, the animation, the three outcomes. From 921px: words, outcomes and button on the left,
-   the animation (src/components/HeroStory.js) on the right. Site tokens only. */
+   Owner 2026-12-01: "the vsl video ... make it big ... cover entire right side ... move this part to left".
+   Phone and tablet (under 1024px): eyebrow + headline, the VSL full width, the three steps, the button.
+   From 1024px: the words, steps and button in a left column (~40%, at most 560px), the VSL filling the right ~60%,
+   on a container as wide as the nav's. Site tokens only. */
 .op .hero3-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "top" "cta" "anim" "cards";
+  grid-template-areas: "top" "anim" "cards" "cta";
   gap: 34px;
 }
 .op .hero3-top { grid-area: top; }
@@ -349,16 +351,6 @@
 }
 .op .hero3-card p { grid-column: 2; margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.76); }
 
-@media (min-width: 921px) {
-  .op .hero3-grid {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    grid-template-areas: "top anim" "cards anim" "cta anim";
-    column-gap: 56px;
-    row-gap: 26px;
-    align-items: start;
-  }
-  .op .hero3-anim { align-self: center; }
-}
 @media (max-width: 600px) {
   .op .hero3-grid { gap: 30px; }
   .op .hero3-card { grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; padding: 14px 14px 15px 12px; }
@@ -367,16 +359,41 @@
   .op .hero3-card p { font-size: 15px; }
   .op .hero3-cta .ch-btn { width: 100%; justify-content: center; }
 }
-/* Wide screens: tighter hero so "Book a call" sits inside a 1440 x 900 first screen. */
-@media (min-width: 921px) {
-  .site-lux .op .ch-hero.lux-hero.hero3 { padding: 52px 0 96px; }
-  .site-lux .op .lux-hero.hero3 .ch-hero-title { margin-bottom: 16px; }
-  .op .hero3-grid { row-gap: 22px; }
-  .op .hero3-cards { gap: 10px; }
-  .op .hero3-card { padding: 12px 18px 13px 16px; }
-  .site-lux .op .lux-hero .hero3-card h2 { font-size: 22px; }
-  .op .hero3-card p { font-size: 15px; line-height: 1.5; }
-  .op .hero3-anim .hx { max-width: 440px; }
+/* Phone: less room above the headline, so the film starts inside the first screen. */
+@media (max-width: 760px) {
+  .site-lux .op .ch-hero.lux-hero.hero3 { padding-top: 24px; }
+  .op .hero3-grid { gap: 24px; }
+}
+/* From 1024px: two columns. The left column keeps the steps compact so "Book a call" sits inside a 1440 x 900
+   first screen (under the notice bar); the film is centred against it. */
+@media (min-width: 1024px) {
+  .site-lux .op .hero3 .ch-container.hero3-grid { max-width: 1600px; padding: 0 clamp(20px, 3vw, 48px); }
+  .op .hero3-grid {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    grid-template-areas: "top anim" "cards anim" "cta anim";
+    column-gap: 48px;
+    row-gap: 16px;
+    align-items: start;
+  }
+  .op .hero3-top, .op .hero3-cards, .op .hero3-cta { max-width: 560px; }
+  .op .hero3-anim { align-self: center; padding: 0 6px; } /* room for the film's 6px outline */
+  .site-lux .op .ch-hero.lux-hero.hero3 { padding: 24px 0 88px; }
+  .site-lux .op .lux-hero.hero3 .ch-hero-title { font-size: clamp(42px, 4vw, 60px); margin-bottom: 12px; }
+  .op .hero3-top .hero3-framework { margin: 6px 0 10px; }
+  .site-lux .op .lux-hero.hero3 .ch-hero-sub { font-size: 17px; line-height: 1.6; }
+  .op .hero3-cards { gap: 6px; }
+  .op .hero3-card { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 10px 16px 11px 14px; }
+  .op .hero3-num { font-size: 30px; }
+  .site-lux .op .lux-hero .hero3-card h2 { font-size: 20px; }
+  .op .hero3-card p { font-size: 14.5px; line-height: 1.45; }
+}
+@media (min-width: 1200px) {
+  .op .hero3-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 72px; }
+}
+/* 1024-1399px: a 410-510px text column; keep the eyebrow on one line. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .site-lux .op .hero3-top .ch-eyebrow { white-space: nowrap; letter-spacing: 0.2em; gap: 10px; }
+  .site-lux .op .hero3-top .ch-eyebrow::before { width: 24px; }
 }
 
 /* How it works (/revenue-generator), the three steps (owner-approved consistency pass 2026-11-28). */
@@ -394,8 +411,8 @@
 @media (max-width: 640px) { .op .hero3-framework { font-size: 18px; margin: 8px 0 12px; } }
 
 /* Owner 2026-12-01: the Aumy sales video (VSL) is the hero film (src/components/VslFilm.js). A 16:9 player with a
-   Hinglish | English switch above it, on the hero's dark background. Phone: under the button, full width.
-   From 921px: the right-hand column. Only the poster loads with the page. */
+   Hinglish | English switch above it, on the hero's dark background. Under 1024px: under the headline, full width.
+   From 1024px: the right-hand column (~60%). Only the poster loads with the page. */
 .op .hero3-vsl { display: block; width: 100%; }
 .op .vsl { margin: 0; width: 100%; }
 .op .vsl-switch {
