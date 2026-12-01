@@ -5,7 +5,7 @@ import ClinicsServed from '../components/ClinicsServed';
 import VslFilm from '../components/VslFilm';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { DR_PRIYANKA_STERLING_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -63,6 +63,25 @@ const Home = () => {
               <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>
             </div>
             <p className="ch-hero-trust">{HERO.ctaNote}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* UNDER THE HERO: SEE WHAT OUR CLIENTS SAY ABOUT AUMY (owner 2026-12-01): the 54-s client montage, 16:9, in the VSL's player.
+          The overview first; the single "Hear it from ..." films follow. Words: homeOneProduct.js (CLIENT_MONTAGE_FILM). */}
+      <section className="ch-section op-clients" id="clients" aria-labelledby="op-clients-title">
+        <div className="ch-container op-clients-inner">
+          <span className="ch-eyebrow">{CLIENT_MONTAGE_FILM.eyebrow}</span>
+          <h2 id="op-clients-title" className="ch-h2">{CLIENT_MONTAGE_FILM.title}</h2>
+          <div className="op-clients-film">
+            <VslFilm film={CLIENT_MONTAGE_FILM} />
+          </div>
+          <p className="op-clients-lead">{CLIENT_MONTAGE_FILM.clinicsLead}</p>
+          <ul className="op-clients-list">
+            {CLIENT_MONTAGE_FILM.clinics.map((c) => <li key={c}>{c}</li>)}
+          </ul>
+          <div className="op-film-cta">
+            <Link to={CLIENT_MONTAGE_FILM.cta.to} className="ch-btn ch-btn-primary">{CLIENT_MONTAGE_FILM.cta.label}</Link>
           </div>
         </div>
       </section>

@@ -13,11 +13,15 @@ import { trackVsl } from '../utils/vslWatch';
  * stops the playing video and goes back to the Play button; it never starts the other one by itself.
  * Files: src/data/homeOneProduct.js (VSL_FILM), served by CloudFront from S3 aumai-marketing-media/vsl/ (not in git or the build).
  * How much is watched goes to Aumy Business Manager for the owner's daily summary (src/utils/vslWatch.js; no cookies).
+ *
+ * film: any film of the same shape (default the VSL). Since 2026-12-01 the client montage (CLIENT_MONTAGE_FILM) uses
+ * it too: one version, so no language switch. Watch beacons only for the VSL (the tracker counts its 11:54 seconds).
  */
 const pickSize = () => (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? 'src1080' : 'src720');
 
-const VslFilm = () => {
-  const F = VSL_FILM;
+const VslFilm = ({ film: F = VSL_FILM }) => {
+  const track = F === VSL_FILM;
+  const several = F.versions.length > 1;
   const ref = useRef(null);
   const [size] = useState(pickSize);
   const [langKey, setLangKey] = useState(F.versions[0].key);
@@ -25,7 +29,7 @@ const VslFilm = () => {
   const version = F.versions.find((v) => v.key === langKey) || F.versions[0];
 
   // A fresh tracker per language (the <video> is keyed by it); it only counts, never plays or pauses anything.
-  useEffect(() => trackVsl(ref.current, version.key), [version.key]);
+  useEffect(() => (track ? trackVsl(ref.current, version.key) : undefined), [track, version.key]);
 
   const pick = (key) => {
     if (key === langKey) return;
@@ -50,7 +54,7 @@ const VslFilm = () => {
 
   return (
     <figure className="vsl" id={F.id}>
-      <div className="vsl-switch" role="group" aria-label={F.switchLabel}>
+      {several && (<div className="vsl-switch" role="group" aria-label={F.switchLabel}>
         {F.versions.map((v) => (
           <button
             key={v.key}
@@ -63,7 +67,7 @@ const VslFilm = () => {
             {v.label}
           </button>
         ))}
-      </div>
+      </div>)}
       <div className="vsl-stage">
         {/* key: a fresh <video> per language, so the old file is dropped and the new one stays unloaded. */}
         <video
@@ -75,10 +79,10 @@ const VslFilm = () => {
           playsInline
           controls={started}
           lang={version.lang}
-          aria-label={`${F.name} (video, ${version.label})`}
+          aria-label={several ? `${F.name} (video, ${version.label})` : `${F.name} (video)`}
         />
         {!started && (
-          <button type="button" className="vsl-start" onClick={start} aria-label={`Play the video: ${F.name} (${version.label})`}>
+          <button type="button" className="vsl-start" onClick={start} aria-label={several ? `Play the video: ${F.name} (${version.label})` : `Play the video: ${F.name}`}>
             <span className="vsl-start-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
             </span>
