@@ -411,6 +411,8 @@ function homeContent() {
   // section under the hero (src/pages/Home.js 1a).
   const VSL = HOME.VSL_FILM;
   const DRS = HOME.DR_PRIYANKA_STERLING_FILM;
+  // "See what our clients say about Aumy" (owner 2026-12-01): the client montage, the first section under the hero.
+  const CM = HOME.CLIENT_MONTAGE_FILM;
   return `
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
@@ -421,6 +423,14 @@ function homeContent() {
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>
+      </div></section>
+      <section id="clients"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(CM.eyebrow)}</p>
+        <h2>${esc(CM.title)}</h2>
+        <p>${CM.versions.map((v) => '<a href="' + v.src1080 + '"><strong>' + esc(CM.playLabel) + ': ' + esc(CM.title) + '</strong></a>').join(' · ')}</p>
+        <p>${esc(CM.clinicsLead)}</p>
+        <ul>${CM.clinics.map((c) => '<li>' + esc(c) + '</li>').join('')}</ul>
+        <p><a href="${CM.cta.to}">${esc(CM.cta.label)}</a></p>
       </div></section>
       <section id="${DRS.id}"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(DRS.eyebrow)}</p>

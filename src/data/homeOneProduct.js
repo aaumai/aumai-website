@@ -383,6 +383,35 @@ const VSL_FILM = {
   ],
 };
 
+// "See what our clients say about Aumy" (owner 2026-12-01: "I want the all client montage on our website also"): the
+// 54-s testimonial montage (quote cards: Dr Rajesh, Dr Priyanka, Dr Tarun, Indu, Dr Arunachalam, Dr Jugal, Dr Ronak,
+// Dr Priyanka in Miami), without the ads' "How did they do it?" end card. The first section under the hero; the single
+// "Hear it from ..." films follow it. Same player as the VSL (src/components/VslFilm.js, one version so no switch, no
+// watch beacons). Files NOT in git or the build: CloudFront serves them from S3 aumai-marketing-media (prefix site/).
+// The clinic line names clinics and cities only: never a count of clinics on Aumy (owner rule).
+const SITE_MEDIA_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/site';
+const CLIENT_MONTAGE_FILM = {
+  id: 'clients-video',
+  eyebrow: 'From dental clinics on Aumy',
+  title: 'See what our clients say about Aumy',
+  name: 'See what our clients say about Aumy',
+  playLabel: 'Watch the video',
+  duration: 'PT54S',
+  poster: `${SITE_MEDIA_BASE}/aumy-client-montage-poster.jpg`,
+  versions: [
+    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-1080.mp4` },
+  ],
+  clinicsLead: 'Doctors and teams, in their own words, from',
+  clinics: [
+    'The Sterling Dental Clinic, Delhi',
+    'Dental Planet, Hyderabad',
+    'Smiles India Family Dentistry, Chennai',
+    'Vinaykia Dental Care, Pune',
+    'The Dental & Physiotherapy Studio, Hubballi',
+  ],
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+};
+
 // Dr Priyanka's Sterling film (1 min, upright) left the hero on 2026-12-01 for the VSL and is now the first section
 // under it (owner: "dr priyankas testimonial shifts 1 row down"). Same file and caption line as before
 // (src/data/explainers.js HERO_VIDEO). id 'sterling-video' keeps the anchor her Google review links to.
@@ -526,4 +555,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL_FILM, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };

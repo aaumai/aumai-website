@@ -443,3 +443,37 @@
   .op .vsl-start-icon { width: 60px; height: 60px; }
   .op .vsl-start-icon svg { width: 28px; height: 28px; }
 }
+
+/* "See what our clients say about Aumy" (owner 2026-12-01): the client montage under the hero, in the VSL's 16:9
+   player (src/components/VslFilm.js), on white. Heading, film, the clinics and cities, the button, all centred. */
+.op .op-clients-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.op .op-clients-inner .ch-h2 { margin: 10px 0 0; }
+.op .op-clients-film { width: 100%; max-width: 920px; margin: 34px 0 0; }
+.op .op-clients-lead { margin: 30px 0 0; font-size: 15px; color: var(--c-ink-soft); }
+.op .op-clients-list {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px;
+  max-width: 820px; margin: 10px 0 0; padding: 0; list-style: none;
+}
+.op .op-clients-list li {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.6;
+  color: var(--c-accent-dark, #8a6a36);
+}
+.op .op-clients-inner .op-film-cta { margin-top: 30px; }
+/* The poster is a quote card (the doctor's frame on the left, the quote from 53% across): the Play pill sits low,
+   under the quote column, so it covers neither the doctor nor the words. */
+.op .op-clients-film .vsl-start {
+  flex-direction: row; justify-content: flex-start; align-items: flex-end; gap: 0; padding: 0 0 4% 53%;
+  background: linear-gradient(180deg, rgba(10, 15, 34, 0) 75%, rgba(10, 15, 34, 0.45) 100%);
+}
+.op .op-clients-film .vsl-start-icon { width: 58px; height: 58px; position: relative; z-index: 1; }
+.op .op-clients-film .vsl-start-icon svg { width: 26px; height: 26px; }
+.op .op-clients-film .vsl-start-label { height: 40px; margin: 0 0 9px -14px; padding: 0 18px 0 26px; }
+@media (max-width: 600px) {
+  .op .op-clients-film { margin-top: 26px; }
+  .op .op-clients-list { flex-direction: column; gap: 4px; }
+  /* Phone: the player is ~340px wide, so the button alone (the label would run off the card). */
+  .op .op-clients-film .vsl-start { padding-bottom: 4%; }
+  .op .op-clients-film .vsl-start-icon { width: 38px; height: 38px; padding-left: 3px; }
+  .op .op-clients-film .vsl-start-icon svg { width: 18px; height: 18px; }
+  .op .op-clients-film .vsl-start-label { display: none; }
+}
