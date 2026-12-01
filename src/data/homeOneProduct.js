@@ -410,6 +410,8 @@ const vslFilmFor = (depositRequired) => (depositRequired === true ? VSL_FILM : V
 // "one screen" card moved to just before Dr Ronak's so the Sterling cards don't bunch up at the start.
 // v4 (same day): the same cut with continuous sound. v1-v3 had gaps in the audio timeline (~0.5 s in all) that
 // browsers skip, so the voice ran ahead of the lips, most of all in the thank-you part.
+// v5 (owner, same day: "move Indu after Ronak"): Indu's card now sits between Dr Ronak's and Dr Jugal's, so no
+// Sterling cards run three in a row. Same continuous sound.
 // The first section under the hero; the single "Hear it from ..." films follow it. Same player as the VSL (src/components/VslFilm.js, one version so no switch, no
 // watch beacons). Files NOT in git or the build: CloudFront serves them from S3 aumai-marketing-media (prefix site/).
 // The clinic line names clinics and cities only: never a count of clinics on Aumy (owner rule).
@@ -423,7 +425,7 @@ const CLIENT_MONTAGE_FILM = {
   duration: 'PT1M10S',
   poster: `${SITE_MEDIA_BASE}/aumy-client-montage-poster.jpg`,
   versions: [
-    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-v4-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-v4-1080.mp4` },
+    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-v5-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-v5-1080.mp4` },
   ],
   clinicsLead: 'Doctors and teams, in their own words, from',
   clinics: [
