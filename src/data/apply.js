@@ -45,6 +45,38 @@ const TIMELINES = [
   { value: 'exploring', label: 'Just exploring' },
 ];
 
+// The clinic website box (owner 2026-12-01: "we want clinic website to be compulsory", as a switch). BM Settings → Call
+// booking page → "Clinic website required" (src/data/bookingConfig.js, website_required; on by default and when BM
+// cannot be reached): on → required, off → optional. Same rule and words as BM's booking page (aumy-bm-api
+// booking-guard.logic.ts checkWebsite): "clinic.com" / "www.clinic.in" are fine and go out as https://….
+const WEBSITE = {
+  label: 'Clinic website',
+  optional: '(optional)',
+  placeholder: 'yourclinic.com',
+  required: "Please add your clinic's website so we can look at it before the call.",
+  wrong: 'That website does not look right. Please type it like yourclinic.com.',
+  wrongOptional: 'That website does not look right. Leave it empty if you prefer.',
+};
+
+/** "clinic.com" / "www.clinic.com" / "https://…" → { value: 'https://…' }; empty → { value: '' }; else { error }. */
+function checkWebsite(raw, required) {
+  const s = typeof raw === 'string' ? raw.trim() : '';
+  if (!s) return required ? { error: WEBSITE.required } : { value: '' };
+  try {
+    const u = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`);
+    if (/\s/.test(s) || !/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(u.hostname)) throw new Error('host');
+    u.protocol = 'https:';
+    return { value: u.toString().replace(/\/$/, '').slice(0, 200) };
+  } catch (e) {
+    return { error: required ? WEBSITE.wrong : WEBSITE.wrongOptional };
+  }
+}
+
+/** The crawler HTML's line under the three questions (scripts/prerender.js). */
+const alsoAsked = (websiteRequired) => (websiteRequired
+  ? 'Plus your name, clinic, city, WhatsApp number and clinic website (email optional).'
+  : 'Plus your name, clinic, city and WhatsApp number (email and clinic website optional).');
+
 const SUBMIT = 'Continue';
 const ERROR = 'Something went wrong. Please try again, or WhatsApp us on 80071 89868.';
 const PRIVACY = 'Your answers stay with us and are used only to prepare for your call.';
@@ -71,7 +103,7 @@ const MASTERCLASS_URL = 'https://aumai.co.in/masterclass';
 const CTA_LABEL = 'Book a call with Jayesh';
 
 module.exports = {
-  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, TIMELINES, SUBMIT, ERROR, PRIVACY,
+  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, TIMELINES, WEBSITE, checkWebsite, alsoAsked, SUBMIT, ERROR, PRIVACY,
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL, CTA_LABEL,
 };
 module.exports.default = module.exports;

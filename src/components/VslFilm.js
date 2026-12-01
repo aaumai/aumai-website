@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { VSL_FILM } from '../data/homeOneProduct';
+import { vslFilmFor } from '../data/homeOneProduct';
+import { useBookingConfig } from '../utils/bookingConfig';
 import { markVideoTouched } from '../utils/videoFocus';
 import { trackVsl } from '../utils/vslWatch';
 
 /**
- * The Aumy sales video (VSL, 11:54) in the home hero (owner 2026-12-01).
+ * The Aumy sales video (VSL: 11:54 with the ₹999 call commitment, 11:41 without) in the home hero (owner 2026-12-01).
  *
  * A Hinglish | English switch above one 16:9 player; Hinglish is the default and the choice lives only in this
  * component's state. Like every film on the site, only the poster loads with the page (`preload="none"`, no
@@ -15,12 +16,21 @@ import { trackVsl } from '../utils/vslWatch';
  * How much is watched goes to Aumy Business Manager for the owner's daily summary (src/utils/vslWatch.js; no cookies).
  *
  * film: any film of the same shape (default the VSL). Since 2026-12-01 the client montage (CLIENT_MONTAGE_FILM) uses
- * it too: one version, so no language switch. Watch beacons only for the VSL (the tracker counts its 11:54 seconds).
+ * it too: one version, so no language switch. Watch beacons only for the VSL (the tracker counts up to 11:54 seconds).
+ *
+ * Which VSL (owner 2026-12-01): BM's "Charge ₹999 to book a call" switch (src/utils/bookingConfig.js). On → VSL_FILM, the
+ * cut that mentions the ₹999; off → VSL_FILM_NOFEE (11:41). The first render uses what the build saw (the prerender
+ * rendered the same cut), so normally nothing changes on load; if BM's live answer differs, the cut changes only while
+ * the video has not been started (a playing video is never swapped; the next language switch picks the live cut).
  */
 const pickSize = () => (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? 'src1080' : 'src720');
 
-const VslFilm = ({ film: F = VSL_FILM }) => {
-  const track = F === VSL_FILM;
+const VslFilm = ({ film }) => {
+  const track = !film; // the VSL
+  const { deposit_required: depositLive } = useBookingConfig();
+  const [withFee, setWithFee] = useState(depositLive);
+  const F = film || vslFilmFor(withFee);
+  const cut = film ? 'film' : (withFee ? 'fee' : 'nofee');
   const several = F.versions.length > 1;
   const ref = useRef(null);
   const [size] = useState(pickSize);
@@ -28,8 +38,11 @@ const VslFilm = ({ film: F = VSL_FILM }) => {
   const [started, setStarted] = useState(false);
   const version = F.versions.find((v) => v.key === langKey) || F.versions[0];
 
-  // A fresh tracker per language (the <video> is keyed by it); it only counts, never plays or pauses anything.
-  useEffect(() => (track ? trackVsl(ref.current, version.key) : undefined), [track, version.key]);
+  // BM's live answer, applied only while nothing is playing.
+  useEffect(() => { if (!started) setWithFee(depositLive); }, [depositLive, started]);
+
+  // A fresh tracker per cut and language (the <video> is keyed by both); it only counts, never plays or pauses anything.
+  useEffect(() => (track ? trackVsl(ref.current, version.key) : undefined), [track, version.key, cut]);
 
   const pick = (key) => {
     if (key === langKey) return;
@@ -69,9 +82,9 @@ const VslFilm = ({ film: F = VSL_FILM }) => {
         ))}
       </div>)}
       <div className="vsl-stage">
-        {/* key: a fresh <video> per language, so the old file is dropped and the new one stays unloaded. */}
+        {/* key: a fresh <video> per cut and language, so the old file is dropped and the new one stays unloaded. */}
         <video
-          key={version.key}
+          key={`${cut}-${version.key}`}
           ref={ref}
           src={version[size]}
           poster={F.poster}
