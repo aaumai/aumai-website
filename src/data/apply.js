@@ -62,6 +62,8 @@ const THANKS_MASTERCLASS = {
 };
 
 // Used only when the server's answer has no `next` (the server decides first, with the same rule).
+// Any link to the booking page goes through withVslSession() (src/utils/vslWatch.js): it carries the VSL watch session
+// as ?vs=, so watching here counts for the person who books (ApplyPage does this; a new direct link must too).
 const BOOK_URL = 'https://bm.aumyai.com/call';
 const MASTERCLASS_URL = 'https://aumai.co.in/masterclass';
 

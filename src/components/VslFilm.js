@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { VSL_FILM } from '../data/homeOneProduct';
 import { markVideoTouched } from '../utils/videoFocus';
+import { trackVsl } from '../utils/vslWatch';
 
 /**
  * The Aumy sales video (VSL, 11:54) in the home hero (owner 2026-12-01).
@@ -11,6 +12,7 @@ import { markVideoTouched } from '../utils/videoFocus';
  * (under 900px) get the 720p file, wider ones the 1080p file, decided when the component mounts. Switching language
  * stops the playing video and goes back to the Play button; it never starts the other one by itself.
  * Files: src/data/homeOneProduct.js (VSL_FILM), served by CloudFront from S3 aumai-marketing-media/vsl/ (not in git or the build).
+ * How much is watched goes to Aumy Business Manager for the owner's daily summary (src/utils/vslWatch.js; no cookies).
  */
 const pickSize = () => (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? 'src1080' : 'src720');
 
@@ -21,6 +23,9 @@ const VslFilm = () => {
   const [langKey, setLangKey] = useState(F.versions[0].key);
   const [started, setStarted] = useState(false);
   const version = F.versions.find((v) => v.key === langKey) || F.versions[0];
+
+  // A fresh tracker per language (the <video> is keyed by it); it only counts, never plays or pauses anything.
+  useEffect(() => trackVsl(ref.current, version.key), [version.key]);
 
   const pick = (key) => {
     if (key === langKey) return;

@@ -5,6 +5,7 @@ import {
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL,
 } from '../data/apply';
 import './HomeClinic.css';
+import { withVslSession } from '../utils/vslWatch';
 
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24). Every word lives in src/data/apply.js,
@@ -112,7 +113,7 @@ const ApplyPage = () => {
                 {next.kind === 'book' ? (
                   <>
                     <p className="ch-next-title">{THANKS_BOOK.title}</p>
-                    <a className="ch-btn ch-btn-primary ch-next-btn" href={next.url}>{THANKS_BOOK.button}</a>
+                    <a className="ch-btn ch-btn-primary ch-next-btn" href={withVslSession(next.url)}>{THANKS_BOOK.button}</a>
                     <p className="ch-fineprint">{THANKS_BOOK.small}</p>
                   </>
                 ) : (
