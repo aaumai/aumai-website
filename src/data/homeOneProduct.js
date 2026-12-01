@@ -369,20 +369,19 @@ const DR_PRIYANKA_FILM = {
 // serves them from the private S3 bucket aumai-marketing-media (prefix vsl/), so viewers never load the prod box.
 // Hinglish is the default. 720p below 900px wide, 1080p from 900px. bm.aumyai.com/call (Aumy-BM-Web) loads the same
 // files from the same CloudFront domain. Rollback: VSL_BASE = '/media/vsl' (nginx keeps a copy until 8 Dec 2026).
-// Since 2026-12-01 ~18:00 (owner: "make the booking page such that 999 toggle is off so customers can start booking") the
-// files are the 11:41 cut WITHOUT the ₹999 commitment-fee lines (aumy-vsl-nofee-*). The 11:54 cut with the fee stays on
-// the CDN under its old names (aumy-vsl-hinglish-*, aumy-vsl-english-*) for when the ₹999 is switched on again.
+// VSL_FILM is the 11:54 cut WITH the ₹999 commitment-fee lines (played only while BM's ₹999 switch is on);
+// VSL_FILM_NOFEE below is the 11:41 cut without them (live since 2026-12-01 ~18:00, website PR #101).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 const VSL_FILM = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
-  duration: 'PT11M41S',
+  duration: 'PT11M54S',
   poster: `${VSL_BASE}/aumy-vsl-poster.jpg`,
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-nofee-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-nofee-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-english-1080.mp4` },
   ],
 };
 
