@@ -402,8 +402,11 @@ const vslFilmFor = (depositRequired) => (depositRequired === true ? VSL_FILM : V
 
 // "See what our clients say about Aumy" (owner 2026-12-01: "I want the all client montage on our website also"): the
 // 54-s testimonial montage (quote cards: Dr Rajesh, Dr Priyanka, Dr Tarun, Indu, Dr Arunachalam, Dr Jugal, Dr Ronak,
-// Dr Priyanka in Miami), without the ads' "How did they do it?" end card. The first section under the hero; the single
-// "Hear it from ..." films follow it. Same player as the VSL (src/components/VslFilm.js, one version so no switch, no
+// Dr Priyanka in Miami), without the ads' "How did they do it?" end card. v2 (owner 2026-12-01: "we should also join the
+// thank you and love aumy montage that we have attached to end of our vsl"): + a navy dip + the VSL's thank-you reel
+// (Dr Jugal, Indu, Dr Arunachalam, Dr Rajesh, Dr Priyanka in Miami, Dr Ronak), 1:10 in all, join at 53.8 s. Poster
+// unchanged (the film still opens on the same first card). The first section under the hero; the single "Hear it
+// from ..." films follow it. Same player as the VSL (src/components/VslFilm.js, one version so no switch, no
 // watch beacons). Files NOT in git or the build: CloudFront serves them from S3 aumai-marketing-media (prefix site/).
 // The clinic line names clinics and cities only: never a count of clinics on Aumy (owner rule).
 const SITE_MEDIA_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/site';
@@ -413,10 +416,10 @@ const CLIENT_MONTAGE_FILM = {
   title: 'See what our clients say about Aumy',
   name: 'See what our clients say about Aumy',
   playLabel: 'Watch the video',
-  duration: 'PT54S',
+  duration: 'PT1M10S',
   poster: `${SITE_MEDIA_BASE}/aumy-client-montage-poster.jpg`,
   versions: [
-    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-1080.mp4` },
+    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-v2-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-v2-1080.mp4` },
   ],
   clinicsLead: 'Doctors and teams, in their own words, from',
   clinics: [
