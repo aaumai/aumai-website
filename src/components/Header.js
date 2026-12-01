@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
+import { WaitlistBanner } from './SpecialtyWaitlist';
 import './Header.css';
 
 const LAUNCH_BAR_KEY = 'aumai_dubai_launch_bar';
@@ -46,18 +47,25 @@ const Header = () => {
   const [showLaunchBar, setShowLaunchBar] = useState(() => {
     try { return window.localStorage.getItem(LAUNCH_BAR_KEY) !== 'closed'; } catch { return true; }
   });
-  const launchBarRef = useRef(null);
+  const noticesRef = useRef(null);
 
-  // The fixed header grows by the bar's height; .App pads by --notice-h so nothing hides under it.
+  // The fixed header grows by its notice bars' height (the Skin and Hair Clinics waitlist banner and the Dubai bar);
+  // .App pads by --notice-h so nothing hides under it. Measured on every size change, so closing a bar or a bar
+  // wrapping on a phone moves the page with it.
   useEffect(() => {
     const root = document.documentElement;
-    const el = launchBarRef.current;
-    if (!showLaunchBar || !el) { root.style.removeProperty('--notice-h'); return undefined; }
-    const apply = () => root.style.setProperty('--notice-h', `${el.offsetHeight}px`);
+    const el = noticesRef.current;
+    if (!el) return undefined;
+    const apply = () => {
+      const h = el.offsetHeight;
+      if (h) root.style.setProperty('--notice-h', `${h}px`); else root.style.removeProperty('--notice-h');
+    };
     apply();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(apply) : null;
+    if (ro) ro.observe(el);
     window.addEventListener('resize', apply);
-    return () => { window.removeEventListener('resize', apply); root.style.removeProperty('--notice-h'); };
-  }, [showLaunchBar]);
+    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', apply); root.style.removeProperty('--notice-h'); };
+  }, []);
 
   const closeLaunchBar = () => {
     setShowLaunchBar(false);
@@ -261,14 +269,18 @@ const Header = () => {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       {/* The "1,000 Aumy credits" bar was removed on every page (owner 2026-11-03: no pricing, trial or credits). */}
-      {showLaunchBar && (
-        <div className="launch-notice" ref={launchBarRef} role="note">
-          <span className="launch-notice-text">Launching in Dubai soon! Being built for DHA and NABIDH requirements.</span>
-          <button type="button" className="launch-notice-close" onClick={closeLaunchBar} aria-label="Close this notice">
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
-      )}
+      <div className="header-notices" ref={noticesRef}>
+        {/* Skin and Hair Clinics waitlist (owner 2026-12-01): thin, closeable, opens the small form. */}
+        <WaitlistBanner />
+        {showLaunchBar && (
+          <div className="launch-notice" role="note">
+            <span className="launch-notice-text">Launching in Dubai soon! Being built for DHA and NABIDH requirements.</span>
+            <button type="button" className="launch-notice-close" onClick={closeLaunchBar} aria-label="Close this notice">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        )}
+      </div>
       <div className="container header-container">
         <div className="header-content">
           <div className="logo">

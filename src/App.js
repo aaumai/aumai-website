@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import { WaitlistProvider, WaitlistFooterLine } from './components/SpecialtyWaitlist';
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -92,6 +93,9 @@ function App() {
           path="*"
           element={
             <div className="App site-lux">
+              {/* Skin and Hair Clinics waitlist (owner 2026-12-01): the banner in the header and the line above the
+                  footer open one small form. */}
+              <WaitlistProvider>
               <LuxReveal />
               <Analytics />
               <Header />
@@ -181,7 +185,9 @@ function App() {
                 {/* Unknown URL: a real "not found" page, never the home page (13 Nov 2026; nginx also returns 404). */}
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
+              <WaitlistFooterLine />
               <Footer />
+              </WaitlistProvider>
             </div>
           }
         />
