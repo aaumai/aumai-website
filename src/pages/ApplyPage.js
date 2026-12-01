@@ -1,21 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import {
-  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, TIMELINES, SUBMIT, ERROR, PRIVACY,
+  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, TIMELINES, WEBSITE, checkWebsite, SUBMIT, ERROR, PRIVACY,
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL,
 } from '../data/apply';
 import './HomeClinic.css';
 import { withVslSession } from '../utils/vslWatch';
+import { useBookingConfig } from '../utils/bookingConfig';
 
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24). Every word lives in src/data/apply.js,
  * shared with scripts/prerender.js. The form posts to the site backend (POST /api/aumai/apply), which answers
  * next: { kind: 'book' | 'masterclass', url }; the form is then replaced by the matching thank-you and its button.
+ * The clinic website box is required or optional by BM's "Clinic website required" switch (src/utils/bookingConfig.js);
+ * it is checked here (no browser "required", so the person sees our words) and sent as `website`, https://… or ''.
  */
 
 const API = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/apply`;
 
-const EMPTY = { decision_maker: '', chairs: '', timeline: '', name: '', clinic: '', city: '', whatsapp: '', email: '' };
+const EMPTY = { decision_maker: '', chairs: '', timeline: '', name: '', clinic: '', city: '', whatsapp: '', email: '', website: '' };
 
 const utmFromUrl = () => {
   if (typeof window === 'undefined') return null;
@@ -61,6 +64,9 @@ const ApplyPage = () => {
   const [error, setError] = useState('');
   const [next, setNext] = useState(null);
   const nextRef = useRef(null);
+  const { website_required: websiteRequired } = useBookingConfig();
+  const [websiteError, setWebsiteError] = useState('');
+  const websiteRef = useRef(null);
 
   useEffect(() => {
     if (next && nextRef.current) nextRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -69,18 +75,26 @@ const ApplyPage = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
+    if (name === 'website') setWebsiteError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const sent = form;
+    const site = checkWebsite(sent.website, websiteRequired);
+    if (site.error) {
+      setWebsiteError(site.error);
+      if (websiteRef.current) websiteRef.current.focus();
+      return;
+    }
+    setWebsiteError('');
     setIsSubmitting(true);
     setError('');
     try {
       const response = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...sent, whatsapp_country: 'IN', utm: utmFromUrl() }),
+        body: JSON.stringify({ ...sent, website: site.value, whatsapp_country: 'IN', utm: utmFromUrl() }),
       });
       const data = await response.json().catch(() => ({}));
       if (response.ok && data.success) {
@@ -149,9 +163,22 @@ const ApplyPage = () => {
                     <input id="ap-whatsapp" name="whatsapp" type="tel" value={form.whatsapp} onChange={handleChange} required placeholder="+91 98XXXXXXXX" autoComplete="tel" />
                   </div>
                 </div>
-                <div className="ch-field">
-                  <label htmlFor="ap-email">Email (optional)</label>
-                  <input id="ap-email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@yourclinic.com" autoComplete="email" />
+                <div className="ch-field-row">
+                  <div className="ch-field">
+                    <label htmlFor="ap-website">{WEBSITE.label} {websiteRequired ? '*' : WEBSITE.optional}</label>
+                    {/* type="text": type="url" would refuse "yourclinic.com"; checkWebsite() adds https://. */}
+                    <input
+                      id="ap-website" name="website" type="text" inputMode="url" ref={websiteRef}
+                      value={form.website} onChange={handleChange} placeholder={WEBSITE.placeholder} autoComplete="url"
+                      aria-required={websiteRequired} aria-invalid={websiteError ? true : undefined}
+                      aria-describedby={websiteError ? 'ap-website-error' : undefined}
+                    />
+                    {websiteError && <div id="ap-website-error" className="ch-form-note ch-form-error" role="alert">{websiteError}</div>}
+                  </div>
+                  <div className="ch-field">
+                    <label htmlFor="ap-email">Email (optional)</label>
+                    <input id="ap-email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@yourclinic.com" autoComplete="email" />
+                  </div>
                 </div>
                 <button type="submit" className="ch-btn ch-btn-primary ch-audit-submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending…' : SUBMIT}

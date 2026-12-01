@@ -369,22 +369,36 @@ const DR_PRIYANKA_FILM = {
 // serves them from the private S3 bucket aumai-marketing-media (prefix vsl/), so viewers never load the prod box.
 // Hinglish is the default. 720p below 900px wide, 1080p from 900px. bm.aumyai.com/call (Aumy-BM-Web) loads the same
 // files from the same CloudFront domain. Rollback: VSL_BASE = '/media/vsl' (nginx keeps a copy until 8 Dec 2026).
-// Since 2026-12-01 ~18:00 (owner: "make the booking page such that 999 toggle is off so customers can start booking") the
-// files are the 11:41 cut WITHOUT the ₹999 commitment-fee lines (aumy-vsl-nofee-*). The 11:54 cut with the fee stays on
-// the CDN under its old names (aumy-vsl-hinglish-*, aumy-vsl-english-*) for when the ₹999 is switched on again.
+// VSL_FILM is the 11:54 cut WITH the ₹999 commitment-fee lines (played only while BM's ₹999 switch is on);
+// VSL_FILM_NOFEE below is the 11:41 cut without them (live since 2026-12-01 ~18:00, website PR #101).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 const VSL_FILM = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
-  duration: 'PT11M41S',
+  duration: 'PT11M54S',
   poster: `${VSL_BASE}/aumy-vsl-poster.jpg`,
+  versions: [
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-english-1080.mp4` },
+  ],
+};
+
+// Two cuts of the VSL since 2026-12-01 (owner: "make 999 as a on off setting ... when on ... one version of video with
+// 999 gets rendered on the website ... when off then other video"). VSL_FILM above (11:54) mentions the ₹999 call
+// commitment fee; VSL_FILM_NOFEE (11:41) is the same film without it. Which one plays follows BM's "Charge ₹999 to book
+// a call" switch (src/data/bookingConfig.js): vslFilmFor(deposit_required). Same player, same poster, same languages.
+// Object.assign, not {...VSL_FILM}: Babel turns object spread into an imported helper, which makes this CommonJS file an
+// ES module and empties its module.exports in the React build ("X is not exported").
+const VSL_FILM_NOFEE = Object.assign({}, VSL_FILM, {
+  duration: 'PT11M41S',
   versions: [
     { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-nofee-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-hinglish-1080.mp4` },
     { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-nofee-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-english-1080.mp4` },
   ],
-};
+});
+const vslFilmFor = (depositRequired) => (depositRequired === true ? VSL_FILM : VSL_FILM_NOFEE);
 
 // "See what our clients say about Aumy" (owner 2026-12-01: "I want the all client montage on our website also"): the
 // 54-s testimonial montage (quote cards: Dr Rajesh, Dr Priyanka, Dr Tarun, Indu, Dr Arunachalam, Dr Jugal, Dr Ronak,
@@ -558,4 +572,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL_FILM, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };

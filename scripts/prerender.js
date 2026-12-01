@@ -102,6 +102,31 @@ const startInAppHtml = (name) => `<p><strong>${esc(STORES.START_LINE)}</strong>:
 const GR = require('../src/data/googleReviews');
 // Calls with Jayesh by application (owner 2026-11-22): same words as src/pages/ApplyPage.js.
 const APPLY = require('../src/data/apply');
+// BM's call-booking switches (owner 2026-12-01): which VSL cut the home renders (₹999 on → the cut that mentions it, off
+// → the no-fee cut) and whether /apply requires the clinic website. Asked ONCE here, at build time, and written into
+// every page as <meta name="aumy-booking-config"> so the browser starts from the same answer (src/utils/bookingConfig.js
+// then asks BM again at run time). BM down, slow or odd → DEFAULTS (no ₹999, website required) with a warning; the
+// build never fails on it. A child process because this script is synchronous from top to bottom.
+const BOOKING_CFG = require('../src/data/bookingConfig');
+// BOOKING_CONFIG_URL in the environment points the build elsewhere (a local stub, to check both cuts render).
+const BOOKING_URL = process.env.BOOKING_CONFIG_URL || BOOKING_CFG.BOOKING_CONFIG_URL;
+function fetchBookingConfigSync() {
+  const code = `fetch(${JSON.stringify(BOOKING_URL)}, { signal: AbortSignal.timeout(8000), headers: { accept: 'application/json' } })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then((t) => process.stdout.write(t), (e) => { process.stderr.write(String(e && e.message || e)); process.exit(1); });`;
+  try {
+    const out = require('child_process').execFileSync(process.execPath, ['-e', code], { encoding: 'utf8', timeout: 12000, stdio: ['ignore', 'pipe', 'pipe'] });
+    const cfg = BOOKING_CFG.parseBookingConfig(JSON.parse(out));
+    if (!cfg) throw new Error(`unexpected answer: ${String(out).slice(0, 120)}`);
+    console.log(`prerender: booking config from BM: deposit_required=${cfg.deposit_required}, website_required=${cfg.website_required}`);
+    return cfg;
+  } catch (e) {
+    const why = String((e && e.stderr) || (e && e.message) || e).trim().slice(0, 200);
+    console.warn(`prerender: WARNING could not read ${BOOKING_URL} (${why}); using the defaults: deposit_required=${BOOKING_CFG.DEFAULTS.deposit_required} (no-fee VSL), website_required=${BOOKING_CFG.DEFAULTS.website_required}`);
+    return { ...BOOKING_CFG.DEFAULTS };
+  }
+}
+const BOOKING = fetchBookingConfigSync();
 // Module cards as links to /modules/<id> (home section + "works even better with").
 // `stores`: the home cards also carry the app-store links for the self-serve modules.
 const moduleCardsHtml = (pages, { stores = false } = {}) => pages.map((p) => `<li><a href="/modules/${p.id}"><strong>${esc(p.short)}</strong>: ${esc(p.title)}</a> — ${esc(p.card)}${p.addonOf ? ` (add-on to ${esc(p.addonOf)})` : ''}${stores && STORES.isSelfServe(p.id) ? ` ${esc(STORES.START_LINE)}: ${storeLinksHtml(p.short)}` : ''}</li>`).join('\n          ');
@@ -223,6 +248,9 @@ function apply(html, r) {
     + wlFoot
     + (MARKET === 'us' ? '' : SITE_LINKS) };
   if (r.refresh) out = out.replace('</head>', `<meta http-equiv="refresh" content="0; url=${r.refresh}"></head>`);
+  // BM's booking switches as the build saw them (src/utils/bookingConfig.js reads this first): outside #root, so React's
+  // mount keeps it; on every page, because the app can open on any route and move to / or /apply without a reload.
+  out = out.replace('</head>', `<meta name="${BOOKING_CFG.BOOKING_CONFIG_META}" content="${esc(JSON.stringify(BOOKING))}"></head>`);
   if (ld.length) {
     const blocks = ld
       .map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`)
@@ -416,7 +444,8 @@ function homeContent() {
   const DRP = HOME.DR_PRIYANKA_FILM;
   // Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL) and Dr Priyanka's Sterling film is the first
   // section under the hero (src/pages/Home.js 1a).
-  const VSL = HOME.VSL_FILM;
+  // The cut follows BM's ₹999 switch as read at build time (BOOKING above), the same one VslFilm.js starts from.
+  const VSL = HOME.vslFilmFor(BOOKING.deposit_required);
   const DRS = HOME.DR_PRIYANKA_STERLING_FILM;
   // "See what our clients say about Aumy" (owner 2026-12-01): the client montage, the first section under the hero.
   const CM = HOME.CLIENT_MONTAGE_FILM;
@@ -965,7 +994,7 @@ const routes = [
           <li>${esc(APPLY.QUESTIONS.chairs)} ${APPLY.CHAIR_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
           <li>${esc(APPLY.QUESTIONS.timeline)} ${APPLY.TIMELINES.map((o) => esc(o.label)).join(' / ')}</li>
         </ol>
-        <p>Plus your name, clinic, city and WhatsApp number (email optional). ${esc(APPLY.PRIVACY)}</p>
+        <p>${esc(APPLY.alsoAsked(BOOKING.website_required))} ${esc(APPLY.PRIVACY)}</p>
         <p>${esc(APPLY.THANKS_BOOK.title.replace(/^Thank you[.] */, ''))}</p>
         <p>${esc(APPLY.THANKS_BOOK.small)}</p>
       </div></section>`,

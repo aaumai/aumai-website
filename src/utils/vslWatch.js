@@ -20,7 +20,7 @@
 const ENDPOINT = 'https://bm.aumyai.com/api/v1/public/vsl/progress';
 const LIVE_HOSTS = ['aumai.co.in', 'www.aumai.co.in', 'aumyai.com', 'www.aumyai.com'];
 const SESSION_KEY = 'aumy_vsl_session';
-const SECONDS = 714; // 11:54, one bit per started second
+const SECONDS = 714; // 11:54 (the longer cut; the no-fee cut, 11:41 = 701 s, fits), one bit per started second
 const BYTES = 90;
 const EVERY_MS = 15000;
 const VALID_ID = /^[A-Za-z0-9_-]{16,64}$/;
