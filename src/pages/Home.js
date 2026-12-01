@@ -35,7 +35,7 @@ const Home = () => {
     <div className="ch-home ho op">
       {/* 1. HERO (owner 2026-11-28, copy + storyboard approved): "Run your clinic without the stress.", three numbered
           outcomes, one call to action (the call with Jayesh).
-          Phone order (owner 28 Nov): words, button, animation, outcomes. Wide screens: words, outcomes, button left; animation right.
+          Under 1024px (owner 1 Dec): words, film, outcomes, button. From 1024px: words, outcomes, button left (~40%); the film fills the right (~60%).
           Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL, Hinglish | English, src/components/VslFilm.js);
           Dr Priyanka's Sterling film moved one section down (1a below). */}
       <section className="ch-hero lux-hero hero3">
