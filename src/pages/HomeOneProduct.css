@@ -365,7 +365,7 @@
   .op .hero3-grid { gap: 24px; }
 }
 /* From 1024px: two columns. The left column keeps the steps compact so "Book a call" sits inside a 1440 x 900
-   first screen (under the two notice bars); the film is centred against it. */
+   first screen (under the notice bar); the film is centred against it. */
 @media (min-width: 1024px) {
   .site-lux .op .hero3 .ch-container.hero3-grid { max-width: 1600px; padding: 0 clamp(20px, 3vw, 48px); }
   .op .hero3-grid {
