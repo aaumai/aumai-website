@@ -5,7 +5,7 @@ import { markVideoTouched } from '../utils/videoFocus';
 import { trackVsl } from '../utils/vslWatch';
 
 /**
- * The Aumy sales video (VSL: 11:54 with the ₹999 call commitment, 11:41 without) in the home hero (owner 2026-12-01).
+ * The Aumy sales video (VSL, 11:41: the Remotion film since 2026-12-02) in the home hero (owner 2026-12-01).
  *
  * A Hinglish | English switch above one 16:9 player; Hinglish is the default and the choice lives only in this
  * component's state. Like every film on the site, only the poster loads with the page (`preload="none"`, no
