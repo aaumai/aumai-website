@@ -373,7 +373,7 @@ const DR_PRIYANKA_FILM = {
 // and "I want that also to be new version, it's ok if 999 is not mentioned in the video, we will have it mentioned on
 // screen") ONE film plays whatever BM's "Charge ₹999 to book a call" switch says: the Remotion re-edit (11:40.8, the
 // no-fee timeline and voice, new graphics and captions; own file names vsl/aumy-vsl-remotion-*, own poster per version).
-// English stays on the no-fee 11:41 file until its Remotion render is ready. The old 11:54 cut that mentioned the ₹999
+// English is its Remotion twin (English captions and graphics, same voice) since 2026-12-02. The old 11:54 cut that mentioned the ₹999
 // (aumy-vsl-{hinglish,english}-*) and the 11:41 aumy-vsl-nofee-* files stay in S3, unreferenced (rollback).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 const VSL_FILM_NOFEE = {
@@ -385,7 +385,7 @@ const VSL_FILM_NOFEE = {
   poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`,
   versions: [
     { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', poster: `${VSL_BASE}/aumy-vsl-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-nofee-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-english-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', poster: `${VSL_BASE}/aumy-vsl-remotion-english-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-english-1080.mp4` },
   ],
 };
 
