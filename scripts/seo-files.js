@@ -165,12 +165,13 @@ fs.writeFileSync(path.join(BUILD, 'robots.txt'), robots);
 // an assistant summarising us should get the same facts a human would.
 const LLMS = {
   in: `# AUM AI — Aumy for dental clinics (India)
-Last updated: 2026-11-28
+Last updated: 2026-12-02
 
 > ${HOME.PRODUCT_DESCRIPTION} Made by AUM AI, Pune, for owners of established dental practices. ${POS.LD_SUFFIX}
 
-## What Aumy does for a dental clinic, in three steps
-${HOME.HERO.outcomes.map((o, i) => `${i + 1}. ${o.title} ${o.line}`).join('\n')}
+## ${HOME.HERO.title} ${HOME.HERO.sub}
+${HOME.HERO.does.map((t) => `- ${t}`).join('\n')}
+- For clinics on Aumy, our team also sets up the clinic's Google profile and website and gives it a dental ads plan; never sold on their own.
 
 ## How AUM AI works with a clinic
 ${HO.HOW.steps.map((st, i) => `${i + 1}. ${st.title} ${st.body}`).join('\n')}
@@ -188,7 +189,7 @@ ${HO.HOW.steps.map((st, i) => `${i + 1}. ${st.title} ${st.body}`).join('\n')}
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages
-- ${ORIGIN}/ — Run your clinic without the stress: Aumy for dental clinics in three steps (your clinic runs itself; patients find you for your expertise; ads without an agency), a film from Dr Priyanka of The Sterling Dental Clinic, and the call with Jayesh
+- ${ORIGIN}/ — Automate your clinic operations: Aumy for dental clinics (calls, WhatsApp, reminders and follow-ups handled, so the team can focus on patients), the Aumy video, films from dental clinics on Aumy, and the 40-minute call with Jayesh
 - ${ORIGIN}/ai-dental-software-india — AI dental software in India: what it is, what Aumy's AI does in a dental clinic, how it compares with traditional dental software, how to choose, and FAQs
 - ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks in a stretched clinic: missed enquiries, no-shows and lapsed patients
 - ${ORIGIN}/switch — moving from your current dental software: Aumy syncs with any PMS from day one and migrates the full history (patients, appointments, treatments, notes, images), no downtime
