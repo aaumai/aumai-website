@@ -364,43 +364,37 @@ const DR_PRIYANKA_FILM = {
   ],
 };
 
-// The Aumy sales video (VSL, 11:54) is the home hero film since 2026-12-01 (owner: "this becomes hero and dr priyankas
+// The Aumy sales video (VSL) is the home hero film since 2026-12-01 (owner: "this becomes hero and dr priyankas
 // testimonial shifts 1 row down"). Files are NOT in git or the build: since 2026-12-01 CloudFront (E2XM9NO4VTKQRI)
 // serves them from the private S3 bucket aumai-marketing-media (prefix vsl/), so viewers never load the prod box.
 // Hinglish is the default. 720p below 900px wide, 1080p from 900px. bm.aumyai.com/call (Aumy-BM-Web) loads the same
-// files from the same CloudFront domain. Rollback: VSL_BASE = '/media/vsl' (nginx keeps a copy until 8 Dec 2026).
-// VSL_FILM is the 11:54 cut WITH the ₹999 commitment-fee lines (played only while BM's ₹999 switch is on);
-// VSL_FILM_NOFEE below is the 11:41 cut without them (live since 2026-12-01 ~18:00, website PR #101).
+// files from the same CloudFront domain.
+// Since 2026-12-02 (owner, after the Remotion review: "its fantastic lets put it on our website and call booking page"
+// and "I want that also to be new version, it's ok if 999 is not mentioned in the video, we will have it mentioned on
+// screen") ONE film plays whatever BM's "Charge ₹999 to book a call" switch says: the Remotion re-edit (11:40.8, the
+// no-fee timeline and voice, new graphics and captions; own file names vsl/aumy-vsl-remotion-*, own poster per version).
+// English stays on the no-fee 11:41 file until its Remotion render is ready. The old 11:54 cut that mentioned the ₹999
+// (aumy-vsl-{hinglish,english}-*) and the 11:41 aumy-vsl-nofee-* files stay in S3, unreferenced (rollback).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
-const VSL_FILM = {
+const VSL_FILM_NOFEE = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
-  duration: 'PT11M54S',
-  poster: `${VSL_BASE}/aumy-vsl-poster.jpg`,
+  duration: 'PT11M41S',
+  poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`,
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', poster: `${VSL_BASE}/aumy-vsl-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-nofee-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-english-1080.mp4` },
   ],
 };
 
-// Two cuts of the VSL since 2026-12-01 (owner: "make 999 as a on off setting ... when on ... one version of video with
-// 999 gets rendered on the website ... when off then other video"). VSL_FILM above (11:54) mentions the ₹999 call
-// commitment fee; VSL_FILM_NOFEE (11:41) is the same film without it. Which one plays follows BM's "Charge ₹999 to book
-// a call" switch (src/data/bookingConfig.js): vslFilmFor(deposit_required). Same player, same poster, same languages.
-// Object.assign, not {...VSL_FILM}: Babel turns object spread into an imported helper, which makes this CommonJS file an
-// ES module and empties its module.exports in the React build ("X is not exported").
-// Since 2026-12-02 (owner, after the Remotion review: "its fantastic lets put it on our website and call booking page")
-// the no-fee Hinglish version is the Remotion re-edit (same 11:40.8 timeline and voice, new graphics and captions),
-// under its own file names (vsl/aumy-vsl-remotion-*); a version's own poster wins over the film's. The ₹999 cut
-// (VSL_FILM) keeps the 11:54 files: there is no Remotion cut with the fee. Rollback: the aumy-vsl-nofee-* names, still in S3.
-const VSL_FILM_NOFEE = Object.assign({}, VSL_FILM, {
-  duration: 'PT11M41S',
-  versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-nofee-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-english-1080.mp4` },
-  ],
+// BM's ₹999 switch on (src/data/bookingConfig.js deposit_required): the same film, and the fee is said on screen in a
+// small note under the player instead of in the video (owner 2026-12-02). Off: no note.
+// Object.assign, not {...VSL_FILM_NOFEE}: Babel turns object spread into an imported helper, which makes this CommonJS
+// file an ES module and empties its module.exports in the React build ("X is not exported").
+const VSL_FILM = Object.assign({}, VSL_FILM_NOFEE, {
+  feeNote: 'Booking a call needs a ₹999 commitment, refunded in full after the call.',
 });
 const vslFilmFor = (depositRequired) => (depositRequired === true ? VSL_FILM : VSL_FILM_NOFEE);
 

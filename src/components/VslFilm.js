@@ -18,10 +18,11 @@ import { trackVsl } from '../utils/vslWatch';
  * film: any film of the same shape (default the VSL). Since 2026-12-01 the client montage (CLIENT_MONTAGE_FILM) uses
  * it too: one version, so no language switch. Watch beacons only for the VSL (the tracker counts up to 11:54 seconds).
  *
- * Which VSL (owner 2026-12-01): BM's "Charge ₹999 to book a call" switch (src/utils/bookingConfig.js). On → VSL_FILM, the
- * cut that mentions the ₹999; off → VSL_FILM_NOFEE (11:41). The first render uses what the build saw (the prerender
- * rendered the same cut), so normally nothing changes on load; if BM's live answer differs, the cut changes only while
- * the video has not been started (a playing video is never swapped; the next language switch picks the live cut).
+ * BM's "Charge ₹999 to book a call" switch (src/utils/bookingConfig.js). Since 2026-12-02 (owner: "it's ok if 999 is not
+ * mentioned in the video, we will have it mentioned on screen") both states play the same Remotion film (11:41); on →
+ * VSL_FILM adds its feeNote under the player, off → VSL_FILM_NOFEE, no note. The first render uses what the build saw
+ * (the prerender rendered the same state); if BM's live answer differs, it changes only while the video has not been
+ * started (a playing video is never swapped).
  */
 const pickSize = () => (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? 'src1080' : 'src720');
 
@@ -103,6 +104,7 @@ const VslFilm = ({ film }) => {
           </button>
         )}
       </div>
+      {F.feeNote && <figcaption className="vsl-fee-note">{F.feeNote}</figcaption>}
     </figure>
   );
 };

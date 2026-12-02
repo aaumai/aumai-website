@@ -435,6 +435,8 @@
   outline: 1px solid rgba(220, 197, 148, 0.45); outline-offset: 6px;
 }
 .op .vsl-stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+/* BM's ₹999 switch on: the fee said on screen under the player (owner 2026-12-02); never shown while it is off. */
+.op .vsl-fee-note { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; text-align: center; color: var(--lux-gold-2, #dcc594); }
 .op .vsl-start {
   position: absolute; inset: 0; width: 100%; padding: 0; border: 0; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
