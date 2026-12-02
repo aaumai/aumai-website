@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HERO } from '../data/homeOneProduct';
+import { STEPS } from '../data/homeOneProduct';
 import './HeroStory.css';
 
 /**
@@ -16,10 +16,10 @@ import './HeroStory.css';
  * Every element of scenes 1-4 is hidden by default and scene 5 is shown, so with prefers-reduced-motion (where no
  * animation is declared at all) the visitor sees the final frame, still. It pauses when scrolled out of view, and the
  * button pauses it for good (WCAG 2.2.2). Fixed aspect ratio: no layout shift. Words: src/data/homeOneProduct.js
- * (HERO.story). Timings: src/components/HeroStory.css.
+ * (STEPS.story). Timings: src/components/HeroStory.css.
  */
 
-const S = HERO.story;
+const S = STEPS.story;
 const [STEP1, STEP2, STEP3] = S.steps;
 
 const NAVY = '#0a0f22';

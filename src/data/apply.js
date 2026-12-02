@@ -1,6 +1,6 @@
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24, replaces the 22 Nov "by application, we reply
- * within 48 hours" page). Three questions, then a booking button for a 30-minute call with Jayesh, or the
+ * within 48 hours" page). Three questions, then a booking button for a 40-minute call with Jayesh, or the
  * masterclass for people who are not the decision-maker or are just exploring.
  * ONE copy of the words: the React page (src/pages/ApplyPage.js) and the crawler HTML (scripts/prerender.js).
  * The form posts to aumai-site-backend POST /api/aumai/apply, which stores it, emails the owner, forwards it to BM
@@ -13,7 +13,7 @@ const PATH = '/apply';
 
 const SEO = {
   title: 'Book a Call with Jayesh | AUM AI',
-  description: 'Aumy is for dental clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Three short questions, then pick a time for a 30-minute call with Jayesh.',
+  description: 'Aumy is for dental clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Three short questions, then pick a time for a 40-minute call with Jayesh.',
 };
 
 const HERO = {
@@ -83,7 +83,7 @@ const PRIVACY = 'Your answers stay with us and are used only to prepare for your
 
 // What the page shows after the form. Book: owner-approved wording (24 Nov 2026), keep exactly.
 const THANKS_BOOK = {
-  title: 'Thank you. Pick a time for a 30-minute call with Jayesh.',
+  title: 'Thank you. Pick a time for a 40-minute call with Jayesh.',
   button: 'Book a call',
   small: 'Please book only a time you can keep. If you miss the call without letting us know, we won’t be able to offer another slot.',
 };

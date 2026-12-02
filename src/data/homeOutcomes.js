@@ -101,18 +101,18 @@ const FOOTER_OUTCOMES = [
   { to: '/modules', label: 'All of it, run together' },
 ];
 // One product (owner 2026-11-02).
-// Owner-approved consistency pass (2026-11-28): the home hero's headline and sub.
-const FOOTER_TAGLINE = 'Run your clinic without the stress. You do the dentistry. We make sure every patient is looked after, found and followed up.';
+// The home hero's headline and sub (owner 2026-12-02: "Automate your clinic operations.").
+const FOOTER_TAGLINE = 'Automate your clinic operations. Calls, WhatsApp, reminders and follow-ups handled by Aumy, so your team can focus on patients.';
 
 // The share image (used by /about, /revenue-generator and others). The HOME's title and description are in
 // src/data/homeOneProduct.js (SEO) since 2026-11-02.
 const SEO = {
   title: 'Aumy | AI Dental Software & AI Receptionist, Run For Your Dental Clinic in India',
   description: 'For dental clinics in India: AI dental software plus a team that runs it with your staff. Every call answered, visits confirmed, treatment finished, patients back.',
-  // Social share card (1200×630) with the home headline (2026-11-28; the earlier "Stop losing patients" card stays
-  // in public/og for old shares).
-  shareImage: '/og/aumy-run-your-clinic-1200x630.png',
-  shareTitle: 'Run your clinic without the stress. | Aumy for dental clinics',
+  // Social share card (1200×630) with the home headline (2026-12-02; the earlier "Run your clinic without the stress"
+  // and "Stop losing patients" cards stay in public/og for old shares).
+  shareImage: '/og/aumy-automate-clinic-operations-1200x630.png',
+  shareTitle: 'Automate your clinic operations. | Aumy for dental clinics',
 };
 
 // Hidden search data (JSON-LD, llms.txt): one product, no price (owner 2026-11-02), from the home's own file.

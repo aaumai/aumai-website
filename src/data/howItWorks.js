@@ -20,10 +20,10 @@ const VIS = require('./visibility');
 const video = (moduleId) => EXPL.VIDEOS.find((v) => v.moduleId === moduleId);
 
 // Owner-approved consistency pass (2026-11-28): this page tells the home hero's three steps, in the same words
-// (src/data/homeOneProduct.js HERO.outcomes), in order: Aumy first, then being found, then ads. The previous version
+// (src/data/homeOneProduct.js STEPS.outcomes; off the home hero since 2026-12-02), in order: Aumy first, then being found, then ads. The previous version
 // ("The three parts, at work.") is in git history.
 const HOW_SEO = {
-  title: 'How Aumy Works in Your Dental Clinic | Run Your Clinic Without the Stress',
+  title: 'How Aumy Works in Your Dental Clinic | Automate Your Clinic Operations',
   description:
     'How Aumy works in a dental clinic in India, in three steps: every enquiry answered and every follow-up done, patients finding you on Google, and dental ads without an agency.',
 };
@@ -56,7 +56,7 @@ const HOW_PARTS = {
   title: 'Three steps,',
   titleB: 'in this order.',
   filmNote: 'Step 1 at work: about 90 seconds each, sound on.',
-  items: HOME.HERO.outcomes.map((o, i) => Object.assign({}, o, { kicker: HOME.HERO.story.steps[i].kicker }, STEP_EXTRAS[i])),
+  items: HOME.STEPS.outcomes.map((o, i) => Object.assign({}, o, { kicker: HOME.STEPS.story.steps[i].kicker }, STEP_EXTRAS[i])),
 };
 
 // An example day. Names and times are made up; every step is something Aumy does at live clinics today.

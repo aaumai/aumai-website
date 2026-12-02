@@ -132,7 +132,7 @@ const FIT = {
 
 const WITH_AUMY = {
   title: 'Ads bring the enquiry. Aumy makes sure it becomes a visit.',
-  text: 'With Aumy, every implant enquiry is answered straight away, day or night and in any time zone, and followed up until the patient books, and each booked visit is counted against the ad that brought it. That is why we run ads only for clinics on Aumy: Aumy goes in first, then the ads.',
+  text: 'Aumy automates your clinic operations: every implant enquiry is answered straight away, day or night and in any time zone, and followed up until the patient books, and each booked visit is counted against the ad that brought it. That is why we run ads only for clinics on Aumy: Aumy goes in first, then the ads.',
   link: { to: '/revenue-generator', label: 'How Aumy works' },
 };
 

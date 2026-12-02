@@ -33,9 +33,9 @@ const Home = () => {
 
   return (
     <div className="ch-home ho op">
-      {/* 1. HERO (owner 2026-11-28, copy + storyboard approved): "Run your clinic without the stress.", three numbered
-          outcomes, one call to action (the call with Jayesh).
-          Under 1024px (owner 1 Dec): words, film, outcomes, button. From 1024px: words, outcomes, button left (~40%); the film fills the right (~60%).
+      {/* 1. HERO (owner 2026-12-02): "Automate your clinic operations.", the sub-line, ONE "What Aumy does" block in four
+          short lines, one call to action (the 40-minute call with Jayesh). The 28 Nov three-step hero is in git history.
+          Under 1024px (owner 1 Dec): words, film, the four lines, button. From 1024px: words, lines, button left (~40%); the film fills the right (~60%).
           Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL, Hinglish | English, src/components/VslFilm.js);
           Dr Priyanka's Sterling film moved one section down (1a below). */}
       <section className="ch-hero lux-hero hero3">
@@ -43,21 +43,19 @@ const Home = () => {
           <div className="ch-hero-text hero3-top">
             <span className="ch-eyebrow">{HERO.eyebrow}</span>
             <h1 className="ch-hero-title">{HERO.title}</h1>
-            <p className="hero3-framework">{HERO.framework}</p>
             <p className="ch-hero-sub">{HERO.sub}</p>
           </div>
           <div className="hero3-anim hero3-vsl">
             <VslFilm />
           </div>
-          <ol className="hero3-cards">
-            {HERO.outcomes.map((o, i) => (
-              <li key={o.key} className="hero3-card">
-                <span className="hero3-num" aria-hidden="true">{i + 1}</span>
-                <h2>{o.title}</h2>
-                <p>{o.line}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="hero3-cards hero3-does">
+            <h2 className="hero3-does-title">{HERO.doesTitle}</h2>
+            <ul>
+              {HERO.does.map((t) => (
+                <li key={t}><Check /><span>{t}</span></li>
+              ))}
+            </ul>
+          </div>
           <div className="hero3-cta">
             <div className="ch-hero-cta">
               <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>
@@ -113,7 +111,7 @@ const Home = () => {
       <ClinicsServed />
 
       {/* "Your clinic, handled." (scroll story) and "Aumy is one product. It does four things." were removed on
-          2026-11-28 (owner-approved consistency pass): the hero now tells the three steps. Both are in git history. */}
+          2026-11-28 (owner-approved consistency pass): the hero told the three steps until 2026-12-02. Both are in git history. */}
 
       {/* 3. EVERY FOLLOW-UP, DONE FOR YOU (mirrors the ad) */}
       <section className="ch-section ch-tint" id="follow-ups" aria-labelledby="op-fu-title">

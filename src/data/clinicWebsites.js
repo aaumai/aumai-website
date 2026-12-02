@@ -31,7 +31,7 @@ const HERO = {
   eyebrow: 'Clinic websites · built for search',
   titleA: 'Clinic websites built to bring patients from search,',
   titleB: 'including international patients',
-  sub: 'For dental clinics that run on Aumy. Every treatment, every area you serve and every country your patients fly in from gets its own page, written for the way people search, and launched without losing the Google rankings you already have.',
+  sub: 'For dental clinics that run on Aumy, which automates your clinic operations, so every enquiry the site brings is answered. Every treatment, every area you serve and every country your patients fly in from gets its own page, written for the way people search, and launched without losing the Google rankings you already have.',
   cta: 'Get a website audit',
   trust: 'Free audit. We look at your current site and Search Console, and tell you what is costing you patients.',
   caption: 'sterlingdentalclinic.com · built by AUM AI',

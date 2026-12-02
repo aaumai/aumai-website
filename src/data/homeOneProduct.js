@@ -118,17 +118,34 @@ const HANDLED = {
 // The line under every free-clinic-audit button (used by /revenue-generator; the home hero books a call instead).
 const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24 hours.';
 
-// Hero: "Run your clinic without the stress." (owner 2026-11-28: copy and storyboard approved, strategy lock reopened
-// for this positioning change). Three outcomes, numbered, no feature lists. Words EXACT as approved; change one only
-// to fix grammar. The eyebrow is the existing "who it is for" line (strategy lock rule 1), kept from the old hero.
-// The previous hero ("One system that plugs every leak in your dental clinic.", four parts, the loss question, the
-// Sterling film) is in git history before this commit.
+// Hero: "Automate your clinic operations." (owner 2026-12-02, picked; he reopened the 9 Nov strategy-lock freeze for
+// it: "We need to make our product offering very simple on our website, like Automate Clinic operations").
+// ONE offer above the fold: headline, sub-line, four plain "what Aumy does" lines, one button. Title, sub and button
+// are the owner's EXACT words; change one only to fix grammar. No module names, no steps and no services here: the
+// Google/website and ads services live on /services, for clinics on Aumy (strategy lock rule 3).
+// The previous hero ("Run your clinic without the stress.", "Our 3 Step Proven Framework", three numbered outcomes) is
+// in git history before this commit; its three steps live on in STEPS below for "How it works" (/revenue-generator).
 const HERO = {
-  eyebrow: 'For owners of established dental practices',
-  title: 'Run your clinic without the stress.',
-  // Owner 30 Nov 2026: the line under the title names the three numbered outcomes below.
-  framework: 'Our 3 Step Proven Framework',
-  sub: 'You do the dentistry. We make sure every patient is looked after, found and followed up.',
+  eyebrow: 'For dental clinic owners',
+  title: 'Automate your clinic operations.',
+  sub: 'Calls, WhatsApp, reminders and follow-ups handled by Aumy, so your team can focus on patients.',
+  // What Aumy does, four short lines (owner 2026-12-02). Each is switched on at live clinics today.
+  doesTitle: 'What Aumy does',
+  does: [
+    'Every enquiry answered on calls and WhatsApp, 24/7.',
+    'Every appointment confirmed.',
+    'Every missed patient followed up.',
+    'Your team approves what goes out.',
+  ],
+  // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH: three questions, then
+  // bm.aumyai.com/call). Booked calls are 40 minutes.
+  cta: { label: 'Book a 40-minute call with Jayesh', to: '/apply' },
+  ctaNote: 'We onboard only 5 clinics a month.',
+};
+
+// The three steps of the 28 Nov positioning (Aumy first, then being found, then ads). Off the home page since
+// 2026-12-02; "How it works" (/revenue-generator) and src/components/HeroStory.js (not mounted) still read them.
+const STEPS = {
   outcomes: [
     {
       key: 'runs',
@@ -146,9 +163,6 @@ const HERO = {
       line: 'Our proven dental ads plan, taught to your staff or run by us. A small spend, not a retainer.',
     },
   ],
-  // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH).
-  cta: { label: 'Book a call with Jayesh', to: '/apply' },
-  ctaNote: 'We onboard only 5 clinics a month.',
   // The hero animation (src/components/HeroStory.js), ~13 s, silent. Storyboard approved by the owner 2026-11-28.
   // The words drawn inside it; `alt` is what a screen reader hears (the drawing itself is hidden from it).
   story: {
@@ -458,23 +472,24 @@ const DR_PRIYANKA_STERLING_FILM = {
   ],
 };
 
-// SEO (same strings in scripts/prerender.js slug '' and public/index.html). Owner 2026-11-13: the title targets
-// "AI Dental Clinic Software" (kept). Description rewritten 2026-11-28 for the new hero (owner approved the
-// positioning change): the three outcomes, keyword first.
+// SEO (same strings in scripts/prerender.js slug '', public/index.html and the share card). Rewritten 2026-12-02 for
+// the new hero ("Automate your clinic operations."): the owner's line, with "dental clinic" for search (rule M11) and
+// "AI dental clinic software" kept in the description (the 13 Nov search target).
 const SEO = {
-  title: 'AI Dental Clinic Software in India · Aumy',
+  title: 'Automate Your Dental Clinic Operations · Aumy',
   description:
-    'AI dental clinic software that runs your clinic: every enquiry answered, every follow-up done, and patients finding you on Google and through dental ads.',
-  shareImage: '/og/aumy-run-your-clinic-1200x630.png',
+    'Automate your dental clinic operations. Calls, WhatsApp, reminders and follow-ups handled by Aumy, so your team can focus on patients. AI dental clinic software.',
+  shareImage: '/og/aumy-automate-clinic-operations-1200x630.png',
+  shareAlt: 'Automate your clinic operations. Aumy for dental clinics',
 };
 
 // Hidden search data (JSON-LD, llms.txt). public/index.html carries a typed copy of ORG_DESCRIPTION.
-// Rewritten 2026-11-28 (owner-approved consistency pass): Aumy first, then the Google profile and website with the
-// team taught, then ads taught to the staff or run by us. No prices.
+// Rewritten 2026-12-02 (owner: "Automate your clinic operations."): the one offer first, then the services, which our
+// team runs only for clinics on Aumy. No prices.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India. Aumy runs the clinic first: every enquiry answered, every appointment confirmed and every follow-up done, day and night. Then our team sets up the clinic’s Google profile and website and teaches its team to keep them that way, and gives it a dental ads plan, taught to its staff or run by us.';
+  'AUM AI makes Aumy for dental clinics in India. Aumy automates a dental clinic’s operations: calls, WhatsApp, reminders and follow-ups handled, so the clinic’s team can focus on patients. Every enquiry is answered on calls and WhatsApp, 24/7, every appointment confirmed and every missed patient followed up, and the clinic’s team approves what goes out. For clinics on Aumy, our team also sets up the Google profile and website and gives the clinic a dental ads plan.';
 const PRODUCT_DESCRIPTION =
-  'Aumy is AI dental clinic software for dental clinics in India that runs the clinic: an AI receptionist on WhatsApp and calls answers every enquiry and books it, every appointment is confirmed, and every patient follow-up is done (new enquiries, missed appointments, advised and unfinished treatment, check-ups, patients not seen in a year, after-treatment check-ins, payment reminders, Google reviews), in a 100% digital, paperless clinic: appointments, patient records with tooth charting, X-rays, treatment plans, prescriptions, consent forms, invoices and reports. For dental clinics on Aumy, our team also sets up the Google Business Profile and website and teaches the clinic’s team to keep them that way, and gives the clinic a dental ads plan, taught to its staff or run by us.';
+  'Aumy is AI dental clinic software for dental clinics in India that automates the clinic’s operations: an AI receptionist on WhatsApp and calls answers every enquiry and books it, every appointment is confirmed, and every patient follow-up is done (new enquiries, missed appointments, advised and unfinished treatment, check-ups, patients not seen in a year, after-treatment check-ins, payment reminders, Google reviews), in a 100% digital, paperless clinic: appointments, patient records with tooth charting, X-rays, treatment plans, prescriptions, consent forms, invoices and reports. For dental clinics on Aumy, our team also sets up the Google Business Profile and website and teaches the clinic’s team to keep them that way, and gives the clinic a dental ads plan, taught to its staff or run by us.';
 
 // Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'; hook approved:
 // 'Dr Rajesh thought it was a scam till he saw it in action in his clinic'). Same section as Dr Priyanka's film.
@@ -579,4 +594,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, STEPS, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };

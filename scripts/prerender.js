@@ -436,7 +436,8 @@ function howWeWorkHtml(eyebrow = HO.HOW.eyebrow, titleA = HO.HOW.titleA, titleB 
 }
 // ---- home (Aumy as ONE product, owner 2026-11-02) ---------------------------
 // Word for word what src/pages/Home.js renders, from src/data/homeOneProduct.js. "Your clinic, handled." and "Aumy is one
-// product. It does four things." left the page on 2026-11-28 (the hero tells the three steps now).
+// product. It does four things." left the page on 2026-11-28. Since 2026-12-02 the hero is "Automate your clinic
+// operations." with the four "What Aumy does" lines (the three steps left the home hero).
 function homeContent() {
   const { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL } = HOME;
   // "Dr Priyanka, on holiday in Miami" (owner 2026-11-28; heading renamed 2026-12-01): the section under the hero, here as words + a link to each
@@ -453,9 +454,9 @@ function homeContent() {
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
         <h1 class="ch-hero-title">${esc(HERO.title)}</h1>
-        <p class="hero3-framework">${esc(HERO.framework)}</p>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
-        <ol>${HERO.outcomes.map((o) => '<li><h2>' + esc(o.title) + '</h2><p>' + esc(o.line) + '</p></li>').join('')}</ol>
+        <h2>${esc(HERO.doesTitle)}</h2>
+        <ul>${HERO.does.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
@@ -912,6 +913,7 @@ const routes = [
     description: HOME.SEO.description,
     canonical: `${ORIGIN}/`,
     ogImage: `${ORIGIN}${HOME.SEO.shareImage}`,
+    ogImageAlt: HOME.SEO.shareAlt,
     // The Sterling film is back in the hero (owner 28 Nov), so its VideoObject is back too.
     // FAQPage (owner 2026-11-13): the same questions the page shows (HOME.FAQ).
     jsonld: [orgLd, dentalSoftwareLd, explainerVideoLd[0], faqPageLd(HOME.FAQ.items)],
