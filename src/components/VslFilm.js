@@ -87,7 +87,7 @@ const VslFilm = ({ film }) => {
           key={`${cut}-${version.key}`}
           ref={ref}
           src={version[size]}
-          poster={F.poster}
+          poster={version.poster || F.poster}
           preload="none"
           playsInline
           controls={started}

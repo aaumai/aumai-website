@@ -391,10 +391,14 @@ const VSL_FILM = {
 // a call" switch (src/data/bookingConfig.js): vslFilmFor(deposit_required). Same player, same poster, same languages.
 // Object.assign, not {...VSL_FILM}: Babel turns object spread into an imported helper, which makes this CommonJS file an
 // ES module and empties its module.exports in the React build ("X is not exported").
+// Since 2026-12-02 (owner, after the Remotion review: "its fantastic lets put it on our website and call booking page")
+// the no-fee Hinglish version is the Remotion re-edit (same 11:40.8 timeline and voice, new graphics and captions),
+// under its own file names (vsl/aumy-vsl-remotion-*); a version's own poster wins over the film's. The ₹999 cut
+// (VSL_FILM) keeps the 11:54 files: there is no Remotion cut with the fee. Rollback: the aumy-vsl-nofee-* names, still in S3.
 const VSL_FILM_NOFEE = Object.assign({}, VSL_FILM, {
   duration: 'PT11M41S',
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', src720: `${VSL_BASE}/aumy-vsl-nofee-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-hinglish-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
     { key: 'english', label: 'English', lang: 'en', src720: `${VSL_BASE}/aumy-vsl-nofee-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-nofee-english-1080.mp4` },
   ],
 });
