@@ -458,7 +458,7 @@ function homeContent() {
         <ol>${HERO.outcomes.map((o) => '<li><h2>' + esc(o.title) + '</h2><p>' + esc(o.line) + '</p></li>').join('')}</ol>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
-        <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>
+        <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
       </div></section>
       <section id="clients"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(CM.eyebrow)}</p>

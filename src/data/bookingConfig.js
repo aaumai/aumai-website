@@ -5,8 +5,8 @@
  *   GET https://bm.aumyai.com/api/v1/public/vsl/config → { success: true, data: { deposit_required, website_required } }
  * (CORS for aumai.co.in and www, Cache-Control public max-age=60, no cookies).
  *
- *   deposit_required  true  → the home hero plays the VSL that mentions the ₹999 call commitment (VSL_FILM)
- *                     false → the no-fee cut (VSL_FILM_NOFEE)
+ *   deposit_required  true  → the home hero VSL (one film since 2 Dec 2026) shows a ₹999 note under the player (VSL_FILM)
+ *                     false → the same film, no note (VSL_FILM_NOFEE)
  *   website_required  true  → the clinic website box on /apply is required; false → optional
  *
  * Read twice, the same way:
