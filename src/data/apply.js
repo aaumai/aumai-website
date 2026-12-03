@@ -1,6 +1,6 @@
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24, replaces the 22 Nov "by application, we reply
- * within 48 hours" page). Three questions, then a booking button for a 40-minute call with Jayesh, or the
+ * within 48 hours" page). Four questions (the problem question added 3 Dec 2026), then a booking button for a 40-minute call with Jayesh, or the
  * masterclass for people who are not the decision-maker or are just exploring.
  * ONE copy of the words: the React page (src/pages/ApplyPage.js) and the crawler HTML (scripts/prerender.js).
  * The form posts to aumai-site-backend POST /api/aumai/apply, which stores it, emails the owner, forwards it to BM
@@ -13,7 +13,7 @@ const PATH = '/apply';
 
 const SEO = {
   title: 'Book a Call with Jayesh | AUM AI',
-  description: 'Aumy is for dental clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Three short questions, then pick a time for a 40-minute call with Jayesh.',
+  description: 'Aumy is for dental clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Four short questions, then pick a time for a 40-minute call with Jayesh.',
 };
 
 const HERO = {
@@ -23,12 +23,20 @@ const HERO = {
   intro: 'Aumy is for clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Please fill this only if you’re serious about putting this in place in your clinic.',
 };
 
-// The three questions. Values are what the backend stores (aumai-site-backend routes/apply.js uses the same keys).
+// The four questions. Values are what the backend stores (aumai-site-backend routes/apply.js uses the same keys).
 const QUESTIONS = {
   decision_maker: 'Are you the clinic owner or a decision-maker?',
   chairs: 'How many dental chairs do you have?',
+  problem: 'Which problem do you most want solved soon?',
   timeline: 'When would you like to start?',
 };
+// The problem question (owner, 3 Dec 2026): the SAME question and options as the Meta lead form (v3), so a website lead
+// qualifies for Meta by the same rule (aumy-bm-api capi-lead-rule.logic META_FORM_PROBLEM_OPTIONS). The value is the
+// option text: the backend and BM accept only these.
+const PROBLEM_OPTIONS = [
+  'Missed calls after clinic hours', 'Slow WhatsApp replies', 'Recalls not sent on time', 'Unfinished treatments',
+  'No-shows and cancellations', 'Not enough new patients', 'Not found on Google or ChatGPT', 'Something else',
+].map((label) => ({ value: label, label }));
 const DECISION_OPTIONS = [
   { value: 'yes', label: 'Yes' },
   { value: 'no', label: 'No' },
@@ -72,7 +80,7 @@ function checkWebsite(raw, required) {
   }
 }
 
-/** The crawler HTML's line under the three questions (scripts/prerender.js). */
+/** The crawler HTML's line under the four questions (scripts/prerender.js). */
 const alsoAsked = (websiteRequired) => (websiteRequired
   ? 'Plus your name, clinic, city, WhatsApp number and clinic website (email optional).'
   : 'Plus your name, clinic, city and WhatsApp number (email and clinic website optional).');
@@ -103,7 +111,7 @@ const MASTERCLASS_URL = 'https://aumai.co.in/masterclass';
 const CTA_LABEL = 'Book a call with Jayesh';
 
 module.exports = {
-  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, TIMELINES, WEBSITE, checkWebsite, alsoAsked, SUBMIT, ERROR, PRIVACY,
+  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, WEBSITE, checkWebsite, alsoAsked, SUBMIT, ERROR, PRIVACY,
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL, CTA_LABEL,
 };
 module.exports.default = module.exports;

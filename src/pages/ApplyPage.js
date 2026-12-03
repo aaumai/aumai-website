@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import {
-  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, TIMELINES, WEBSITE, checkWebsite, SUBMIT, ERROR, PRIVACY,
+  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, WEBSITE, checkWebsite, SUBMIT, ERROR, PRIVACY,
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL,
 } from '../data/apply';
 import './HomeClinic.css';
@@ -19,7 +19,7 @@ import { metaBrowserIds } from '../lib/metaBrowserIds';
 
 const API = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/apply`;
 
-const EMPTY = { decision_maker: '', chairs: '', timeline: '', name: '', clinic: '', city: '', whatsapp: '', email: '', website: '' };
+const EMPTY = { decision_maker: '', chairs: '', problem: '', timeline: '', name: '', clinic: '', city: '', whatsapp: '', email: '', website: '' };
 
 const utmFromUrl = () => {
   if (typeof window === 'undefined') return null;
@@ -144,6 +144,7 @@ const ApplyPage = () => {
               <form className="ch-audit-form" onSubmit={handleSubmit}>
                 <Choices name="decision_maker" legend={QUESTIONS.decision_maker} options={DECISION_OPTIONS} value={form.decision_maker} onChange={handleChange} />
                 <Choices name="chairs" legend={QUESTIONS.chairs} options={CHAIR_OPTIONS} value={form.chairs} onChange={handleChange} />
+                <Choices name="problem" legend={QUESTIONS.problem} options={PROBLEM_OPTIONS} value={form.problem} onChange={handleChange} />
                 <Choices name="timeline" legend={QUESTIONS.timeline} options={TIMELINES} value={form.timeline} onChange={handleChange} />
                 <div className="ch-field-row">
                   <div className="ch-field">
