@@ -174,7 +174,7 @@ const SITE_LINKS = `<nav aria-label="Aumy"><ul>${[
   ['/switch', 'Switching dental software'],
   ['/demos', 'Demo videos'],
   ['/growth', 'Growth Hub'],
-  ['/masterclass', 'The Full Chair Method masterclass'],
+  // /masterclass left the crawler links (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Product & services (owner 2026-10-23, managed follow-ups 2026-10-26): the services, as in the header.
   ['/services', VIS.adsText('Services: dental implant ads, dental websites and dental SEO', 'Services: dental websites and dental SEO')],
   ['/managed-follow-ups', 'Managed patient follow-ups'],

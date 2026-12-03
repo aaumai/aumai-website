@@ -65,8 +65,7 @@ const SITEMAPS = {
     ['/growth-audit', 0.9, 'weekly'],
     ['/apply', 0.8, 'monthly'],
     ['/4c-scorecard', 0.9, 'monthly'],
-    // The Full Chair Method information page (owner 2026-10-19). /masterclass/register stays out for now.
-    ['/masterclass', 0.9, 'monthly'],
+    // /masterclass left the sitemap (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
     // Clinic websites built for search (owner 2026-10-19). /websites only redirects here.
     ['/clinic-websites', 0.9, 'monthly'],
     // Services (owner 2026-10-23), under "Product & services" in the header.

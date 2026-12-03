@@ -48,7 +48,7 @@ const Footer = () => {
     { label: 'Facebook & Instagram Receptionist', path: '/facebook-instagram' },
     // No "free" on the masterclass pages (owner 2026-10-29).
     { label: isMasterclassPath(pathname) ? 'Clinic Audit' : 'Free Clinic Audit', path: '/growth-audit' },
-    { label: 'Masterclass — The Full Chair Method', path: '/masterclass' },
+    // The masterclass link left the footer (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
     { label: 'What Slips Through the Cracks — 60-second Check', path: '/leak-calculator' },
     { label: 'Missed Call Calculator', path: '/missed-call-calculator' },
     { label: 'Platform Partners', path: '/platform-partner' },

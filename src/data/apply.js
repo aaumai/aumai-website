@@ -1,7 +1,9 @@
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24, replaces the 22 Nov "by application, we reply
- * within 48 hours" page). Four questions (the problem question added 3 Dec 2026), then a booking button for a 40-minute call with Jayesh, or the
- * masterclass for people who are not the decision-maker or are just exploring.
+ * within 48 hours" page). Four questions (the problem question added 3 Dec 2026), then a booking button for a 40-minute
+ * call with Jayesh, or (not the decision-maker, or just exploring) a polite open door to WhatsApp, where they are
+ * qualified. Since 3 Dec 2026 never the masterclass (owner: "Stop the masterclass … we focus only on Aumy"; the page stays
+ * live for members, unlinked); the backend's answer kind is still called 'masterclass'.
  * ONE copy of the words: the React page (src/pages/ApplyPage.js) and the crawler HTML (scripts/prerender.js).
  * The form posts to aumai-site-backend POST /api/aumai/apply, which stores it, emails the owner, forwards it to BM
  * and answers next: { kind: 'book' | 'masterclass', url }. No price anywhere.
@@ -95,17 +97,20 @@ const THANKS_BOOK = {
   button: 'Book a call',
   small: 'Please book only a time you can keep. If you miss the call without letting us know, we won’t be able to offer another slot.',
 };
-// Masterclass (not the decision-maker, or just exploring): drafted 24 Nov, needs the owner's OK.
+// Not the decision-maker, or just exploring (the backend's kind 'masterclass'): since 3 Dec 2026 a polite open door to
+// WhatsApp, nothing pushed (owner: even a 1-chair clinic may book "only after qualification on WhatsApp or the setter call").
 const THANKS_MASTERCLASS = {
-  title: 'Thank you. The best place to start is our masterclass: how to stop losing patients, step by step.',
-  button: 'Watch the masterclass',
+  title: 'Thank you. Let’s talk on WhatsApp first.',
+  body: 'Aumy works best for clinics with a team at the front desk. If you’re looking to start this month, message us on WhatsApp and we’ll take it from there.',
+  button: 'WhatsApp us',
 };
 
 // Used only when the server's answer has no `next` (the server decides first, with the same rule).
 // Any link to the booking page goes through withVslSession() (src/utils/vslWatch.js): it carries the VSL watch session
 // as ?vs=, so watching here counts for the person who books (ApplyPage does this; a new direct link must too).
 const BOOK_URL = 'https://bm.aumyai.com/call';
-const MASTERCLASS_URL = 'https://aumai.co.in/masterclass';
+// Kept under its old name (the backend's kind): the open door goes to WhatsApp, never to the masterclass.
+const MASTERCLASS_URL = 'https://wa.me/918007189868';
 
 // The words on every "call with Jayesh" button (they all link to /apply): services.js and ScorecardPage.js read it.
 const CTA_LABEL = 'Book a call with Jayesh';
