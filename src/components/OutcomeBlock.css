@@ -1,0 +1,12 @@
+/* The outcome block (owner 2026-12-03): one bold line and one quiet line, centred. */
+.outcome-block { text-align: center; }
+.outcome-block .outcome-line {
+  margin: 0 auto; max-width: 760px; text-wrap: balance;
+  font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em;
+  color: var(--c-ink, #0a0f22);
+}
+.outcome-block .outcome-sub {
+  margin: 16px auto 0; max-width: 640px; text-wrap: balance;
+  font-size: clamp(17px, 1.8vw, 20px); line-height: 1.5;
+  color: var(--c-ink-soft, #4a5068);
+}

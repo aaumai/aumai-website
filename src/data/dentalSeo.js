@@ -145,7 +145,7 @@ const FIT = {
 const WITH_AUMY = {
   title: 'SEO brings the enquiry. Aumy makes sure it becomes a visit.',
   text: 'Aumy automates your clinic operations: every call, WhatsApp and website enquiry is answered straight away, day or night, and followed up until the patient books. That is why we take on SEO only for clinics on Aumy: Aumy goes in first, then the SEO.',
-  link: { to: '/revenue-generator', label: 'How Aumy works' },
+  link: { to: '/revenue-generator', label: 'Aumy for dental clinics' },
 };
 
 const FAQS = [

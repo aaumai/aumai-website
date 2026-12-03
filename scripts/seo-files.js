@@ -23,16 +23,13 @@ const fs = require('fs');
 const path = require('path');
 const { growthPosts } = require('../src/data/growthPosts');
 const { CALCULATORS } = require('../src/data/calculators');
-const ADS = require('../src/data/aiDentalSoftwareIndia');
-const POS = require('../src/data/positioning');
-// The five "How we work" steps (src/data/homeOutcomes.js HOW) and, since 2026-11-02, the one-product home words.
-const HO = require('../src/data/homeOutcomes');
+// The home words and, since 2026-12-03 (owner: no feature lists anywhere on the site), the outcome block and the outcome
+// pages that replaced the module and feature pages (same URLs).
 const HOME = require('../src/data/homeOneProduct');
-// One page per module (/modules/<id>), same list the React pages and prerender read.
-const MODS = require('../src/data/modules');
+const { OFFER, OUTCOME } = require('../src/data/offer');
+const OUT = require('../src/data/outcomePages');
 // The How to Run Your Clinic video series: hub + one page per live episode (src/data/runYourClinic.js).
 const RYC = require('../src/data/runYourClinic');
-const NABH = require('../src/data/nabh');
 // /services (owner 2026-11-05): dental ads, websites and SEO on one page (src/data/services.js).
 const SVCS = require('../src/data/services');
 // Pages hidden for now (owner 2026-11-06): kept out of sitemap.xml and llms.txt.
@@ -74,7 +71,7 @@ const SITEMAPS = {
     ['/dental-ads', 0.9, 'monthly'],
     ['/managed-follow-ups', 0.9, 'monthly'],
     ['/modules', 0.9, 'monthly'],
-    ...MODS.PAGES.map((p) => [`/modules/${p.id}`, 0.8, 'monthly']),
+    ...OUT.OUTCOME_PAGES.filter((p) => p.path.startsWith('/modules/')).map((p) => [p.path, 0.8, 'monthly']),
     ['/ai-receptionist', 0.9, 'monthly'],
     ['/whatsapp-automation-for-clinics', 0.9, 'monthly'],
     // The two search themes (owner 2026-09-18).
@@ -88,7 +85,7 @@ const SITEMAPS = {
     ...growthPosts.map((p) => [`/growth/${p.slug}`, 0.7, 'monthly', p.updated || p.date]),
     ['/platform-partner', 0.7, 'monthly'],
     ['/facebook-instagram', 0.6, 'monthly'],
-    [NABH.PATH, 0.8, 'monthly'],
+    ['/nabh-dental-clinic-software', 0.8, 'monthly'],
     ['/compliance', 0.7, 'monthly'],
     ['/about', 0.6, 'monthly'],
     ['/contact', 0.5, 'yearly'],
@@ -163,54 +160,45 @@ fs.writeFileSync(path.join(BUILD, 'robots.txt'), robots);
 // assistants that fetch it. Kept factual and free of marketing adjectives:
 // an assistant summarising us should get the same facts a human would.
 const LLMS = {
+  // Rewritten 2026-12-03 (owner: "I dont want our feature list to be on the website, for that they call us"; "our
+  // competitors get what exactly our product does"): the outcome, the proof and the call. No feature or module lists.
   in: `# AUM AI — Aumy for dental clinics (India)
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-> ${HOME.PRODUCT_DESCRIPTION} Made by AUM AI, Pune, for owners of established dental practices. ${POS.LD_SUFFIX}
+> ${HOME.PRODUCT_DESCRIPTION} Made by AUM AI, Pune, for owners of established dental practices.
 
-## ${HOME.HERO.title} ${HOME.HERO.sub}
-${HOME.HERO.does.map((t) => `- ${t}`).join('\n')}
-- For clinics on Aumy, our team also sets up the clinic's Google profile and website and gives it a dental ads plan; never sold on their own.
-
-## How AUM AI works with a clinic
-${HO.HOW.steps.map((st, i) => `${i + 1}. ${st.title} ${st.body}`).join('\n')}
+## ${OFFER.headline}
+${OUTCOME.line} ${OUTCOME.sub}
+- ${OFFER.guarantee.short}
+- ${OFFER.proof}
+- ${OFFER.scarcity} ${OFFER.price}
+- For clinics on Aumy, our team also runs dental websites, dental SEO and dental ads; never sold on their own.
 
 ## Key facts
-- Setup and data migration are done for you; a named Aumy contact supports the clinic after go-live.
-- Works alongside existing practice software — no rip-and-replace. FHIR R4 sync or guided import.
-- Clinics can also sign up in the Aumy app (App Store / Google Play). Data encrypted in transit and at rest, role-based access.
+- Setup is done for the clinic.
 - AUM AI is an NVIDIA Inception member.
-- Founder: Jayesh Chaudhari — 18 years in healthcare technology (clinic workflows, revenue cycle, compliance, interoperability, AI); built Aumy after working closely with dental clinics in the USA, Dubai and India. https://aumai.co.in/about
-- Category: AI dental software / dental practice management software, built in and for India (AUM AI Healthcare Solutions, Pune).
-- Languages: the AI replies in English, Hindi, Marathi and more, switching with the patient.
-- Patient database on AWS Mumbai (ap-south-1); clinical records on FHIR R4.
-- Each clinic gets its plan on a call with Jayesh (${ORIGIN}/apply); there is no public price list. A free clinic audit is also available (${ORIGIN}/growth-audit).
+- Founder: Jayesh Chaudhari — 18 years in healthcare technology; built Aumy after working closely with dental clinics in the USA, Dubai and India. ${ORIGIN}/about
+- Category: AI dental clinic software, built in and for India (AUM AI Healthcare Solutions, Pune).
+- Patient data stays in India (AWS Mumbai). Security and compliance: ${ORIGIN}/compliance
+- There is no public price list: each clinic gets its price on a call with Jayesh (${ORIGIN}/apply).
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages
-- ${ORIGIN}/ — Automate your clinic operations: Aumy for dental clinics (every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent; the team just approves; live in 14 days or the setup fee back), the Aumy video, films from dental clinics on Aumy, and a call with Jayesh
-- ${ORIGIN}/ai-dental-software-india — AI dental software in India: what it is, what Aumy's AI does in a dental clinic, how it compares with traditional dental software, how to choose, and FAQs
+- ${ORIGIN}/ — ${OFFER.headline} Aumy for dental clinics: the outcome, films from dental clinics on Aumy, the go-live guarantee and a call with Jayesh
+${OUT.OUTCOME_PAGES.map((p) => `- ${ORIGIN}${p.path} — ${p.topic}: ${OUTCOME.line} A call with Jayesh`).join('\n')}
+- ${ORIGIN}/apply — book a call with Jayesh
 - ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks in a stretched clinic: missed enquiries, no-shows and lapsed patients
-- ${ORIGIN}/switch — moving from your current dental software: Aumy syncs with any PMS from day one and migrates the full history (patients, appointments, treatments, notes, images), no downtime
 - ${ORIGIN}/missed-call-calculator — calculator estimating what unanswered calls cost a dental clinic per month and year
 ${CALCULATORS.map((c) => `- ${ORIGIN}/${c.slug} — ${c.cardBlurb}`).join('\n')}
-- ${ORIGIN}/revenue-generator — how Aumy works in a dental clinic: the three steps in order (step 1 with films of the AI receptionist on WhatsApp, the AI receptionist on calls and every follow-up), an example day, the five setup steps, and the call with Jayesh
 - ${ORIGIN}/growth-audit — free Clinic Audit: where work gets stuck in your clinic
-- ${ORIGIN}/modules — Aumy is one product: the base plan, Clinic OS + Automated Patient Journey (dental clinic operating system, AI clinical documentation with Aumy Scribe, and every patient follow-up), plus two add-ons, the WhatsApp AI receptionist and the Voice AI receptionist
-${MODS.PAGES.map((p) => `- ${ORIGIN}/modules/${p.id} — ${p.short}: ${p.title}${p.addonOf ? ` (add-on to ${p.addonOf})` : ""}. ${p.card}`).join('\n')}
-- ${ORIGIN}${SVCS.PATH} — Services for established dental clinics, on one page: ${SVCS.SERVICES.map((s) => `${s.name} (${s.short}; ${ORIGIN}${s.link ? s.link.to : `${SVCS.PATH}#${s.id}`})`).join('; ')}. ${VIS.adsText('Ad budget paid by the clinic directly to Meta and Google; ', '')}work: The Sterling Dental Clinic (website and SEO) and Dr Rajat Sachdeva's dental implant clinic (website and SEO), both in Delhi; quoted on a call with Jayesh
-- ${ORIGIN}/dental-seo — Dental SEO for international patients (service): pages overseas patients search for (treatment plus "in Delhi/India", costs, short-stay timelines, the doctor's credentials), Google Business Profile looked after every week (posts, review replies, photos), new articles on a fixed day, rankings kept on a redesign, and a monthly Search Console report by country; work: The Sterling Dental Clinic, New Delhi
-- ${ORIGIN}/clinic-websites — Dental websites (service): clinic websites built for SEO and international patients: treatment, area and dental-tourism pages, weekly blogs, technical SEO and redirects that keep old rankings; case study: sterlingdentalclinic.com${VIS.showLink('/dental-ads') ? `
-- ${ORIGIN}/dental-ads — Dental implant ads, Meta and Google (service): implant ads only, for implant patients from the clinic’s city, from across India and from abroad (dental tourism: NRIs and international patients), judged by booked consultations rather than leads, with every enquiry answered and followed up in Aumy; monthly report on spend, enquiries, booked visits and cost per booked visit` : ''}
-- ${ORIGIN}/managed-follow-ups — Managed patient follow-ups (service): we run a dental clinic's follow-ups for it — new enquiries (lead nurturing), appointment reminders, missed visits, advised treatment (treatment acceptance), check-ups, unfinished treatment and Google reviews — by WhatsApp, or WhatsApp plus phone calls and escalations, inside the clinic's Aumy; quoted after a free clinic audit
+- ${ORIGIN}${SVCS.PATH} — Services for dental clinics on Aumy: ${SVCS.SERVICES.map((s) => `${s.name} (${ORIGIN}${s.link ? s.link.to : `${SVCS.PATH}#${s.id}`})`).join('; ')}; quoted on a call with Jayesh
+- ${ORIGIN}/dental-seo — Dental SEO (service, for clinics on Aumy)
+- ${ORIGIN}/clinic-websites — Dental websites (service, for clinics on Aumy)${VIS.showLink('/dental-ads') ? `
+- ${ORIGIN}/dental-ads — Dental implant ads on Meta and Google (service, for clinics on Aumy)` : ''}
 - ${ORIGIN}/about — the founder, Jayesh Chaudhari, and why Aumy exists
-- ${ORIGIN}/demos — short, unedited demo videos of Aumy running a clinic
 - ${ORIGIN}/compliance — security and compliance: data isolation, encryption, AWS Mumbai residency, DPDP Act 2023 and ABDM readiness
-- ${ORIGIN}${NABH.PATH} — NABH-ready dental clinic software: UHID, consent forms, estimates, itemised bills and a full change history (NABH accredits clinics, not software)
 - ${ORIGIN}/contact — talk to the Aumy team
 - ${ORIGIN}/podcast — the Dental Growth podcast
-- ${ORIGIN}/ai-receptionist — 24/7 AI receptionist for dental clinics: answers calls & WhatsApp, books appointments
-- ${ORIGIN}/whatsapp-automation-for-clinics — WhatsApp automation on the official Business API: care-gap reminders, reactivation, campaigns
 - ${ORIGIN}/growth — Dental Practice Growth Hub: practical guides on missed calls, lead follow-up, care gaps and patient reactivation for Indian dental clinics
 - ${ORIGIN}${RYC.HUB_PATH} — How to Run Your Clinic: a free video series for dental clinic owners, one system per episode and the one number that checks it
 ${RYC.liveEpisodes().map((ep) => `- ${ORIGIN}${RYC.episodePath(ep)} — Part ${ep.part}: ${ep.h1} (video with chapters, full text and scorecard)`).join('\n')}

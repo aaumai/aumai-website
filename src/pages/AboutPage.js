@@ -4,7 +4,7 @@ import { setPageSeo } from '../utils/seo';
 import { NAME, ROLE, YEARS, COUNTRIES, SUMMARY, STORY, EXPERTISE, CAREER, QUOTE } from '../data/founder';
 import { WHY_DENTAL_ONLY } from '../data/positioning';
 import { SEO } from '../data/homeOutcomes';
-import HowWeWork from '../components/HowWeWork';
+import OutcomeBlock from '../components/OutcomeBlock';
 import './HomeClinic.css';
 
 /**
@@ -40,8 +40,8 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* How we work with your clinic: the five steps (owner 2026-10-22), same component as home */}
-      <HowWeWork />
+      {/* The outcome (owner 2026-12-03: no feature lists or how-it-works steps on the site; the five "How we work" steps are in git history) */}
+      <OutcomeBlock id="outcome" />
 
       <section className="ch-section">
         <div className="ch-container lux-about-story">

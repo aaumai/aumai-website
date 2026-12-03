@@ -3,77 +3,26 @@
  * handcrafted only for dentists and Aumy is trained for dentistry." Owner
  * chose the words "trained for dentistry" (not "speaks dentistry").
  *
- * ONE copy of the words: the React pages (Home, Modules, AI receptionist,
- * WhatsApp automation, About) and the crawler HTML + JSON-LD
- * (scripts/prerender.js) and llms.txt (scripts/seo-files.js) all read this file.
+ * ONE copy of the words: the About page and the crawler HTML + JSON-LD (scripts/prerender.js) read this file.
  *
  * Honesty rule: never add detail about HOW it is trained — no "our own model",
- * "fine-tuned", dataset sizes. Every specific below is checked against the
- * product (aum-ehr-api, 2026-10-08): FDI tooth-numbered charting, the dental
- * treatment master, recalls / care gaps, perio charting and lab work all exist.
+ * "fine-tuned", dataset sizes.
+ *
+ * 3 Dec 2026 (owner: no feature lists anywhere on the site, "for that they call us"): the module names, the
+ * module-by-module outcome lists and the hero leak list left this file (git history). What is left says WHY dental
+ * only, never what the product does screen by screen.
  */
 
-// Product names (owner 2026-11-22): Clinic OS + Automated Patient Journey, WhatsApp AI receptionist, Voice AI receptionist.
-
-const DENTISTS_ONLY = 'Handcrafted only for dentists.';
-
-// Home hero supporting line.
-const TRAINED_FOR_DENTISTRY =
-  'Aumy is trained for dentistry — it knows dental treatments, tooth numbers, recalls and how a dental clinic’s day runs.';
-
-// /modules intro.
-const MODULES_LINE = 'Aumy is handcrafted only for dentists and trained for dentistry.';
-
-// /ai-receptionist and /whatsapp-automation-for-clinics.
-const AI_TRAINED_FOR_DENTISTRY = 'Handcrafted only for dentists. Aumy’s AI is trained for dentistry.';
-
-// /about — why dental-only.
 const WHY_DENTAL_ONLY = {
   eyebrow: 'Why only dentists',
   title: 'Handcrafted only for dentists.',
   body:
-    'A dental clinic does not run like any other clinic. Charting is tooth by tooth, treatment plans run over several visits, crowns wait on the lab, and patients are due back for recalls. ' +
-    'Generic clinic software files all of that away as notes. Aumy is built around it — and Aumy is trained for dentistry: it knows dental treatments, tooth numbers, recalls and how a dental clinic’s day runs.',
+    'A dental clinic does not run like any other clinic. Treatment runs over several visits, crowns wait on the lab, and patients are due back for recalls. ' +
+    'Generic clinic software files all of that away as notes. Aumy is built for how a dental clinic’s day really runs, and Aumy is trained for dentistry.',
 };
 
-// Appended to the product / organisation descriptions (JSON-LD, llms.txt).
-const LD_SUFFIX = 'Handcrafted only for dentists and trained for dentistry: Aumy knows dental treatments, tooth numbers, recalls and how a dental clinic’s day runs.';
+// JSON-LD (the Aumy product entity) suffix.
+const LD_SUFFIX = 'Handcrafted only for dentists and trained for dentistry.';
 
-// Home hero (owner-approved 2026-10-08): lead line + "What changes in your clinic" outcomes.
-// Read by src/pages/Home.js AND scripts/prerender.js — change here, both follow.
-const HERO_MODULES = [
-  { id: 'whatsapp-ai-receptionist-for-dentists', name: 'WhatsApp AI receptionist', outcome: 'every WhatsApp answered in seconds, day or night, and the appointment booked into your diary — and all your clinic WhatsApp numbers in one screen that looks just like WhatsApp.' },
-  { id: 'ai-voice-receptionist-for-dentists', name: 'Voice AI receptionist', outcome: 'every call picked up, even when the desk is busy or the clinic is closed. No patient lost to a missed call.' },
-  { id: 'dental-patient-follow-up', name: 'Clinic OS + Automated Patient Journey', outcome: 'fewer no-shows, missed visits rebooked, advised treatments followed up, recalls coming back on time.' },
-  { id: 'dental-clinic-management-software', name: 'Clinic OS', outcome: 'appointments, records, charting, treatment plans and billing in one place; add Aumy Scribe: speak the note, the chart fills itself.' },
-];
-const HERO_OUTCOMES_HEADING = 'What changes in your clinic:';
-
-// Home hero, loss framing (owner 2026-10-08: "Stop losing patients … lets sell loss"). Each leak links to the one module that stops it.
-const HERO_LEAKS_INTRO = 'Every dental clinic loses patients somewhere:';
-const HERO_LEAKS = [
-  { leak: 'Missed calls', id: 'ai-voice-receptionist-for-dentists', name: 'Voice AI receptionist' },
-  { leak: 'Slow WhatsApp replies — patients book elsewhere', id: 'whatsapp-ai-receptionist-for-dentists', name: 'WhatsApp AI receptionist' },
-  { leak: 'Last-minute cancellations', id: 'dental-patient-follow-up', name: 'Clinic OS + Automated Patient Journey' },
-  { leak: 'No-shows', id: 'dental-patient-follow-up', name: 'Clinic OS + Automated Patient Journey' },
-  { leak: 'Treatments left incomplete', id: 'dental-patient-follow-up', name: 'Clinic OS + Automated Patient Journey' },
-  { leak: 'Treatment advised — and never followed up', id: 'dental-patient-follow-up', name: 'Clinic OS + Automated Patient Journey' },
-];
-const HERO_LEAKS_CLOSE = 'Aumy stops every one of these leaks. Start with Clinic OS + Automated Patient Journey, then add the AI receptionists you need.';
-
-// Owner 2026-10-08: the whole-system path, shown after the leaks.
-const HERO_ONE_LINE = 'One product: Clinic OS + Automated Patient Journey, plus the WhatsApp and Voice AI receptionists.';
-
-// Home hero, owner 2026-10-12: "too congested … 1 line outcome after one product title … keep it damn simple".
-// One product, one outcome, one line each. Replaces the leaks list + paragraphs in the hero.
-const HERO_PRODUCTS = [
-  { id: 'whatsapp-ai-receptionist-for-dentists', name: 'WhatsApp AI receptionist', outcome: 'Every WhatsApp answered in seconds.' },
-  { id: 'ai-voice-receptionist-for-dentists', name: 'Voice AI receptionist', outcome: 'Every call answered, day and night.' },
-  { id: 'dental-patient-follow-up', name: 'Clinic OS + Automated Patient Journey', outcome: 'No-shows rebooked. Treatments finished.' },
-  { id: 'dental-clinic-management-software', name: 'Clinic OS', outcome: 'Appointments, records and billing in one place.' },
-];
-
-// The home "explore" link row (HOME_EXPLORE) was removed 2026-11-02 (one-product home, no pricing): every one
-// of those pages is linked from the footer and from scripts/prerender.js SITE_LINKS on every page.
-
-module.exports = { HERO_PRODUCTS, HERO_LEAKS_INTRO, HERO_LEAKS, HERO_LEAKS_CLOSE, HERO_ONE_LINE, HERO_MODULES, HERO_OUTCOMES_HEADING, DENTISTS_ONLY, TRAINED_FOR_DENTISTRY, MODULES_LINE, AI_TRAINED_FOR_DENTISTRY, WHY_DENTAL_ONLY, LD_SUFFIX };
+module.exports = { WHY_DENTAL_ONLY, LD_SUFFIX };
+module.exports.default = module.exports;

@@ -25,6 +25,7 @@
 // HIDE_ADS is on this page shows two services (websites and SEO) with no ads wording.
 const { showLink, adsText, HIDE_ADS } = require('./visibility');
 const { CTA_LABEL } = require('./apply');
+const { OUTCOME } = require('./offer');
 
 const PATH = '/services';
 // Every call button goes to /apply (owner 2026-11-22; the form there leads to a booking button since 24 Nov).
@@ -50,7 +51,8 @@ const HERO = {
   sub: adsText('Patients look for a dentist on Instagram, on Google and on Maps before they ever call.', 'Patients look for a dentist on Google and on Maps before they ever call.') + ' We make sure they find your clinic, like what they see, and get in touch. Each service is run by our team, checked every week, and reported every month against where your clinic started.',
   // Services are for clinics on Aumy only (owner 2026-11-09, strategy lock: Aumy first, services second).
   // 3 Dec 2026: Aumy's line and its go-live guarantee (src/data/offer.js), the guarantee scoped to Aumy, never to a service.
-  note: 'For clinics that run on Aumy. Aumy goes in first and automates your clinic operations: every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent, and your team just approves. So every enquiry these services bring is answered and followed up until it books. Aumy goes live in 14 days, or your setup fee back.',
+  // 3 Dec 2026 (owner: no feature lists on the site): Aumy is said as the outcome block (src/data/offer.js OUTCOME).
+  note: `For clinics that run on Aumy. Aumy goes in first: ${OUTCOME.line} ${OUTCOME.sub} So every enquiry these services bring is answered and followed up until it books. Aumy goes live in 14 days, or your setup fee back.`,
   indexTitle: adsText('Our three services', 'Our two services'),
 };
 
@@ -63,19 +65,6 @@ const ALL_SERVICES = [
     short: 'Meta and Google ads for dental implants, for patients from across India and abroad',
     problem:
       'Most clinics that run ads get plenty of leads and very few patients. The money is lost after the click: enquiries answered the next morning, never followed up, and ads judged by cheap leads instead of booked visits.',
-    does: [
-      'Facebook, Instagram and Google ads for one treatment only: dental implants. Implant ads are all we run.',
-      'Implant patients from near your clinic, from across India, and from abroad: NRIs and international patients coming for dental treatment.',
-      'A landing page for each ad, about implants, with call and WhatsApp one tap away.',
-      'Every enquiry answered and followed up on WhatsApp, in any time zone, until the patient books or says no (with Aumy).',
-      'Ads made from your own clinic’s photos and videos, in plain words and in your clinic’s name.',
-      'A review every week: the budget moves to the ads that bring booked visits, the rest are stopped, and new ones are tried.',
-    ],
-    gets: [
-      'A report every month: money spent, enquiries, visits booked and the cost of each booked visit.',
-      'Every enquiry in one list, with who answered it and what happened next.',
-      'Your clinic pays Meta and Google directly for the ads. The ad budget is never mixed with our fee.',
-    ],
     measured: 'Judged by one number: implant consultations booked from the ads.',
     // No link while the /dental-ads page is hidden (owner 2026-11-06, src/data/visibility.js).
     link: showLink('/dental-ads') ? { to: '/dental-ads', label: 'More on implant ads' } : null,
@@ -89,18 +78,6 @@ const ALL_SERVICES = [
     short: 'Fast, modern websites that keep the rankings you already have',
     problem:
       'Most dental clinic websites are a slow brochure: one page of treatments, nothing for Google to rank, and a patient on a phone who gives up before it loads. A redesign often makes it worse, because the old pages stop working and the rankings go with them.',
-    does: [
-      'A fast, modern website that opens quickly on a phone, with call and WhatsApp buttons always in reach.',
-      'A page for each treatment and each area you serve, written the way patients search.',
-      'Built for Google from day one: your clinic, doctors and answers set out so Google can read them, and a clean sitemap.',
-      'Moving from an old site? Every old page address is kept or pointed to its new page and checked on launch day, so the rankings your old site earned are not lost.',
-      'Google Analytics set up, so you see which pages patients read and which ones bring calls and messages.',
-    ],
-    gets: [
-      'A website your patients can use in seconds, on any phone.',
-      'A careful launch, watched for weeks after, so nothing that worked before is lost.',
-      'A small “Website by AUM AI” credit in the footer.',
-    ],
     measured: 'Measured by calls, WhatsApp messages and enquiries from the website, against the months before launch.',
     link: { to: '/clinic-websites', label: 'More on dental websites' },
     schema: { name: 'Dental websites built for SEO', serviceType: 'Website design and development for dental clinics' },
@@ -113,18 +90,6 @@ const ALL_SERVICES = [
     short: 'Google rankings and your Google Business Profile, looked after every week',
     problem:
       'Patients search “dentist near me” or “dental implants in” their area and choose from the first few clinics they see. A Google profile nobody looks after and a website with nothing to rank send them to the clinic down the road.',
-    does: [
-      'Google rankings for the treatments and areas you want, with one improvement to your site every week.',
-      'Your Google Business Profile looked after: a post every week, sent to you for a yes first, and a reply to every review.',
-      'Found on Google Maps beyond your own street: your name, address, phone and hours the same everywhere, fresh photos every month.',
-      'New articles on a fixed day, answering what patients search before they decide. We write them and check every fact; your main doctor is named as the medical reviewer.',
-      'Pages for patients from abroad, if you want them: the cost, the number of days and trips, and who the doctor is.',
-    ],
-    gets: [
-      'A report every month in plain words: searches, Maps views, calls, direction requests and website enquiries.',
-      'A starting point measured before we begin, so every month is compared with it.',
-      'One named person on WhatsApp who knows your clinic.',
-    ],
     measured: 'Measured every month against the baseline we take before we start. SEO builds over months, not days.',
     link: { to: '/dental-seo', label: 'More on dental SEO' },
     schema: { name: 'Dental SEO and Google Business Profile management', serviceType: 'Search engine optimisation for dental clinics' },
@@ -170,16 +135,8 @@ const WORK = {
   ].filter((c) => !(HIDE_ADS && c.tag === 'Dental ads')),
 };
 
-const STEPS = {
-  eyebrow: 'How it starts',
-  title: 'From a call to a report every month',
-  items: [
-    { h: 'A call with Jayesh', t: 'A short call on where your clinic loses patients today. Every clinic starts with Aumy; the call covers which service to add, and when. Or start with a free clinic audit.' },
-    { h: 'A plan for your clinic', t: 'The treatments you want more of, the areas they come from, and what we do first. You approve it.' },
-    { h: 'We run it, every week', t: adsText('Ads checked, pages improved, Google posts sent to you for a yes, reviews answered.', 'Pages improved, Google posts sent to you for a yes, reviews answered.') },
-    { h: 'A report every month', t: 'What changed, against where you started, and what we do next.' },
-  ],
-};
+// "How it starts" (STEPS) and each service's "What we do" / "What your clinic gets" lists left on 2026-12-03
+// (owner: no feature lists on the site, "for that they call us"); in git history.
 
 const FAQS = [
   { q: 'Can we take just one service?', a: adsText('Yes, one or all three, once your clinic runs on Aumy.', 'Yes, one or both, once your clinic runs on Aumy.') + ' Start with the one closest to where your clinic loses patients today; the call with Jayesh helps you choose.' },
@@ -187,14 +144,14 @@ const FAQS = [
   { q: 'Will a new website lose our Google rankings?', a: 'Not when the move is done carefully. Before launch we list every address your old site has, keep it or point it to its new page, and check each one on launch day and in the weeks after.' },
   { q: 'Do we need Aumy to use these services?', a: adsText('Yes. We run ads, websites and SEO only for clinics on Aumy.', 'Yes. We take on websites and SEO only for clinics on Aumy.') + ' These services bring enquiries, and an enquiry answered late or never followed up is money lost. So Aumy goes in first: every enquiry is answered straight away and followed up until the patient books. The services follow.' },
   { q: 'Can you promise the first position on Google?', a: 'Nobody honestly can: Google decides. What we promise is the work, every week, and a monthly report that shows what it brought.' },
-  { q: 'How much does it cost?', a: 'It depends on your clinic and which services you take, so Jayesh gives you the exact figure on a short call.' },
+  { q: 'How much does it cost?', a: 'It depends on your clinic and which services you take, so Jayesh gives you the exact figure on a call.' },
 ].filter((f) => !(HIDE_ADS && f.ads)).map(({ q, a }) => ({ q, a })); // `ads: true` = left out while ads are hidden
 
 const FINAL = {
   eyebrow: adsText('Dental implant ads, websites and SEO by AUM AI', 'Dental websites and SEO by AUM AI'),
   title: 'Tell us where your clinic loses patients today.',
-  text: 'A short call with Jayesh: which service fits your clinic, what it involves and what it costs.',
+  text: 'A call with Jayesh: which service fits your clinic, what it involves and what it costs.',
 };
 
-module.exports = { PATH, CALL_LINK, AUDIT_PATH, CTA, SEO, HERO, SERVICES, WORK, STEPS, FAQS, FINAL };
+module.exports = { PATH, CALL_LINK, AUDIT_PATH, CTA, SEO, HERO, SERVICES, WORK, FAQS, FINAL };
 module.exports.default = module.exports;

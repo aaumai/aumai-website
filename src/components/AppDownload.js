@@ -49,80 +49,13 @@ export const StoreBadge = ({ store, label }) => {
   );
 };
 
-const points = [
-  { title: 'Today at a glance', body: 'Every doctor’s appointments, who has arrived and who is in the chair — on your phone, wherever you are.' },
-  { title: 'The patient in your hand', body: 'Open any patient’s workspace: history, alerts, notes, X-rays, what was done and what it cost.' },
-  { title: 'Speak the visit, done', body: 'Dictate or type the visit; Aumy writes the note, charts the treatment and drafts the prescription for your review.' },
-];
-
-const AppDownload = ({ variant = 'section' }) => {
-  if (variant === 'compact') {
-    return (
-      <div className="app-badges app-badges-compact">
-        <StoreBadge store="ios" />
-        <StoreBadge store="android" />
-      </div>
-    );
-  }
-  return (
-    <section className="app-dl" id="get-the-app" aria-labelledby="app-dl-title">
-      <div className="ch-container app-dl-grid">
-        <div className="app-dl-copy">
-          <div className="app-dl-eyebrow">
-            <img src="/aumy-mark-64.png" alt="" width="28" height="28" />
-            <span>Aumy for iOS &amp; Android</span>
-          </div>
-          <h2 id="app-dl-title" className="app-dl-title">Your clinic, in your pocket.</h2>
-          <p className="app-dl-sub">
-            The Aumy app puts the day, every patient and Aumy&rsquo;s help on your phone &mdash; for doctors
-            between chairs and the front desk on the move. Same login as the web.
-          </p>
-          <ul className="app-dl-points">
-            {points.map((p) => (
-              <li key={p.title}>
-                <span className="app-dl-check" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
-                </span>
-                <span><strong>{p.title}.</strong> {p.body}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="app-badges">
-            <StoreBadge store="ios" />
-            <StoreBadge store="android" />
-          </div>
-          <p className="app-dl-fine">Free with your Aumy subscription. Available in India on the App Store and Google Play.</p>
-        </div>
-
-        <div className="app-dl-phone" aria-hidden="true">
-          <div className="app-phone">
-            <div className="app-phone-notch" />
-            <div className="app-phone-screen">
-              <div className="app-phone-top">
-                <img src="/aumy-mark-64.png" alt="" width="26" height="26" />
-                <div>
-                  <div className="app-phone-brand">Aumy</div>
-                  <div className="app-phone-sub">Tuesday, 8 Sep</div>
-                </div>
-              </div>
-              <div className="app-phone-tallies">
-                <span><b>58</b>today</span>
-                <span><b>5</b>engaged</span>
-                <span><b>16</b>done</span>
-              </div>
-              <div className="app-phone-card c1"><i /><div><b>Rukmani C.</b><small>9:00 am &middot; 30 min &middot; Crown 36</small></div></div>
-              <div className="app-phone-card c2"><i /><div><b>Amit P.</b><small>10:00 am &middot; 45 min &middot; RCT sitting 2</small></div></div>
-              <div className="app-phone-card c3"><i /><div><b>Sheila K.</b><small>11:00 am &middot; 30 min &middot; Scaling</small></div></div>
-              <div className="app-phone-ai">
-                <span className="app-phone-ai-dot" />
-                Aumy drafted the note, 2 treatments and the prescription &mdash; review &amp; sign
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+// Only the two store badges (the footer). The "Your clinic, in your pocket" section with its feature points and the
+// phone mock-up left on 2026-12-03 (owner: no feature lists on the site); in git history.
+const AppDownload = () => (
+  <div className="app-badges app-badges-compact">
+    <StoreBadge store="ios" />
+    <StoreBadge store="android" />
+  </div>
+);
 
 export default AppDownload;

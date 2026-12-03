@@ -8,6 +8,10 @@
  * ONE copy of the words: src/pages/Home.js renders them and scripts/prerender.js writes the same words into
  * the crawler HTML (slug ''). Edit here, never there.
  *
+ * 3 Dec 2026 (owner): NO feature lists, module lists or how-it-works walkthroughs on this page or anywhere on the site
+ *   ("for that they call us"; "our competitors get what exactly our product does"). Say the outcome (OUTCOME_BLOCK),
+ *   show the proof, offer the call with Jayesh.
+ *
  * Rules for these words:
  *   - no module names, no prices, no plans (owner 2026-11-02: "no pricing on website at all");
  *   - claims only what is switched on for at least one live clinic on prod (checked read-only 2026-11-02:
@@ -24,98 +28,15 @@
  * `module.exports` on purpose: prerender.js is plain Node and require()s it.
  */
 
-// The ads line of HANDLED follows the one ads switch (src/data/visibility.js).
-const { HIDE_ADS, adsText } = require('./visibility');
 // Approved proof, one copy (owner 2026-11-13).
 const { POOLED, STERLING_ANSWERED } = require('./proof');
 // The 3 Dec 2026 offer, one copy of its words (src/data/offer.js).
-const { OFFER } = require('./offer');
+const { OFFER, OUTCOME } = require('./offer');
 
 // The one next step: the free clinic audit form. First-person, outcome-led label (reviewer, 2026-11-02).
 const AUDIT = { label: 'Show me where my clinic loses patients', to: '/growth-audit' };
 
-// "Your clinic, handled." (owner 2026-11-09: his checklist, on the home page "so clinic sees it and they know
-// we do end to end"). Strategy lock the same day ("Aumy first, services second").
-//
-// Owner 2026-11-24 (picked): keep the headline, add the line "You treat patients. We handle everything else." and
-// tell the whole story as a scroll animation, in THIS order ("first we start with setting up systems and that is
-// aumy"): 1 set up your systems (Aumy, always first) · 2 get found · 3 fill the chairs · 4 the proof. Stages 2 and 3
-// are our team's services, ONLY for clinics on Aumy (strategy lock rule 3): the copy never sells them on their own.
-// Rules: say what we run, never what we guarantee (no patient numbers, no ranking, no "more patients / revenue");
-// the closing line is the owner's own, word for word; the ads line is left out while ads are hidden
-// (src/data/visibility.js). src/components/HandledStory.js draws it; scripts/prerender.js writes the same words.
-
-// The clinic in the stage-4 story: ONE constant, so the name can be changed or removed in one place.
-// Owner 2026-11-24 ~21:00: Dr Priyanka agreed (verbally, to the owner) to be named. Facts only: never "because of
-// Aumy", never words in her mouth. Set to null to go back to the anonymous line ("One of the dental clinics we
-// work with").
-const STORY_CLINIC = {
-  name: 'The Sterling Dental Clinic',
-  city: 'Delhi',
-  doctors: 'Dr Priyanka and Dr Tarun',
-};
-
-const storyProof = (c) => (c
-  ? { who: `${c.name}, ${c.city}`, line: `3 months with Aumy. Now ${c.doctors} are opening their second clinic.` }
-  : { who: 'One of the dental clinics we work with', line: '3 months with Aumy. Now they’re opening their second clinic.' });
-
-const HANDLED = {
-  eyebrow: 'Aumy first, then the growth',
-  title: 'Your clinic, handled.',
-  sub: 'You treat patients. We handle everything else.',
-  stages: [
-    {
-      key: 'systems',
-      kicker: 'Step 1 · Aumy',
-      label: 'Set up your systems',
-      line: 'Every clinic starts here, so every patient who reaches you is answered and followed up.',
-      items: [
-        'AI receptionist on WhatsApp and calls: every enquiry answered, even after hours, and booked into your calendar',
-        'Reminders: appointments confirmed, moved or cancelled when patients ask',
-        'Follow-ups: missed visits rebooked, advised treatment followed up until it’s started, recalls booked',
-        'The clinic software: records, charts, consent forms and bills, 100% digital',
-      ],
-    },
-    {
-      key: 'found',
-      kicker: 'Step 2 · Our team',
-      label: 'Get found',
-      line: 'Once every enquiry is answered, our team helps patients searching for a dentist find you.',
-      items: [
-        'Your clinic website, built and looked after',
-        'Your Google Business Profile and reviews, kept up to date',
-        'SEO for Google and for AI search answers, worked on every week',
-      ],
-    },
-    {
-      key: 'chairs',
-      kicker: 'Step 3 · Our team',
-      label: 'Fill the chairs',
-      line: adsText(
-        'Then we bring new enquiries in, and help your front desk turn them into booked visits.',
-        'Then we help your front desk turn every enquiry into a booked visit.',
-      ),
-      items: [
-        { ads: true, t: 'Meta ads on Facebook and Instagram, with campaigns run and measured for you' },
-        { t: 'Sales training for your front desk, so enquiries become bookings' },
-      ].filter((it) => !(HIDE_ADS && it.ads)).map((it) => it.t),
-    },
-    {
-      key: 'proof',
-      kicker: 'The story so far',
-      label: storyProof(STORY_CLINIC).line,
-      who: storyProof(STORY_CLINIC).who,
-      items: [],
-    },
-  ],
-  note: 'Our team runs steps 2 and 3 only for clinics on Aumy, so every new enquiry is answered and followed up.',
-  // closing line dropped 24 Nov (owner): the line under the headline says it once.
-  more: {
-    text: adsText('How our team runs ads, websites and Google:', 'How our team runs websites and Google:'),
-    label: 'See our services',
-    to: '/services',
-  },
-};
+// "Your clinic, handled." (HANDLED, STORY_CLINIC) left on 2026-12-03 (owner: no feature lists); in git history.
 
 // The line under every free-clinic-audit button (used by /revenue-generator; the home hero books a call instead).
 const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24 hours.';
@@ -126,7 +47,7 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 // are the owner's EXACT words; change one only to fix grammar. No module names, no steps and no services here: the
 // Google/website and ads services live on /services, for clinics on Aumy (strategy lock rule 3).
 // The previous hero ("Run your clinic without the stress.", "Our 3 Step Proven Framework", three numbered outcomes) is
-// in git history before this commit; its three steps live on in STEPS below for "How it works" (/revenue-generator).
+// in git history before this commit; its three steps left the site on 2026-12-03 (owner: no feature lists or how-it-works pages).
 // 3 Dec 2026 (owner, the Grand Slam offer): the sub-line is the offer's, and the four lines are what the clinic gets
 // (src/data/offer.js). The guarantee sits under the button, next to the 5-a-month line.
 const HERO = {
@@ -142,114 +63,10 @@ const HERO = {
   ctaNote: OFFER.scarcity,
 };
 
-// The three steps of the 28 Nov positioning (Aumy first, then being found, then ads). Off the home page since
-// 2026-12-02; "How it works" (/revenue-generator) and src/components/HeroStory.js (not mounted) still read them.
-const STEPS = {
-  outcomes: [
-    {
-      key: 'runs',
-      title: 'Your clinic runs itself.',
-      line: 'Every enquiry answered, every appointment confirmed, every follow-up done, day and night.',
-    },
-    {
-      key: 'found',
-      title: 'Patients find you for your expertise.',
-      line: 'Your Google profile and website set up to bring patients on their own, and your team taught to keep it that way, with no monthly SEO bills.',
-    },
-    {
-      key: 'ads',
-      title: 'Ads without an agency.',
-      line: 'Our proven dental ads plan, taught to your staff or run by us. A small spend, not a retainer.',
-    },
-  ],
-  // The hero animation (src/components/HeroStory.js), ~13 s, silent. Storyboard approved by the owner 2026-11-28.
-  // The words drawn inside it; `alt` is what a screen reader hears (the drawing itself is hidden from it).
-  story: {
-    alt: 'A short animation. A dentist treats a patient while a phone answers a new enquiry at 10:47 pm and books it for Tuesday 11:00. Step 1, Aumy set up: reminder sent, missed visit rebooked, crown follow-up done. Step 2: the clinic shows first for “dentist near me”, rated 4.9, and a patient taps Directions. Step 3: an implants enquiry from an ad comes into the clinic. Last: you do the dentistry; Aumy does everything else.',
-    enquiry: { k: 'New enquiry', t: '10:47 pm', done: 'Answered', booked: 'Booked Tue 11:00' },
-    steps: [
-      { kicker: 'Step 1 · Aumy set up', label: 'Operations streamlined', cards: ['Reminder sent', 'Missed visit rebooked', 'Crown follow-up done'] },
-      { kicker: 'Step 2', label: 'Found for your expertise', search: 'dentist near me', clinic: 'Your clinic', rating: '4.9', directions: 'Directions' },
-      { kicker: 'Step 3', label: 'Ads, taught to your team', ad: 'Implants · enquiry' },
-    ],
-    final: {
-      you: 'You: the dentistry.',
-      aumy: 'Aumy: everything else.',
-      call: '2:00 am', callDone: 'Answered',
-      calendar: 'Bookings',
-      ticks: ['Follow-up done', 'Recall booked'],
-    },
-    pause: 'Pause animation',
-    play: 'Play animation',
-  },
-};
-
-const THREE = {
-  title: 'Aumy is one product.',
-  titleB: 'It does four things.',
-  items: [
-    {
-      key: 'whatsapp',
-      name: 'AI receptionist on WhatsApp',
-      line: 'Answers every WhatsApp in seconds, day or night, and books the patient.',
-      bullets: [
-        'Answers questions on treatments, timings and directions, in your clinic’s own words',
-        'Books, moves and cancels appointments into real free slots',
-        'Hands the chat to your team the moment a person is needed',
-      ],
-    },
-    {
-      key: 'voice',
-      name: 'AI receptionist on calls',
-      line: 'Picks up the calls your desk can’t: when they’re busy, or the clinic is closed.',
-      bullets: [
-        'Books, moves and checks appointments on the call',
-        'Puts the call through to your staff when they are needed',
-        'Every call written down, so your team knows what was said',
-      ],
-    },
-    {
-      key: 'paperless',
-      name: '100% digital, paperless clinic',
-      line: 'Everything your clinic writes on paper today, on one screen.',
-      bullets: [
-        'Appointments and every doctor’s calendar',
-        'Patient records with tooth charting, X-rays and photos',
-        'Treatment plans, visit notes and prescriptions',
-        'Consent forms signed on screen, and forms filled on the patient’s phone before the visit',
-        'Invoices, payments, accounts and reports',
-        'A login for each staff member, with only the access they need',
-      ],
-    },
-  ],
-};
-
-// Each row is switched on for at least one live clinic (prod, 2026-11-02). The first rows mirror the ad.
-const FOLLOW_UPS = {
-  title: 'And every follow-up,',
-  titleB: 'done for you.',
-  lead: 'Most patients aren’t lost to another clinic’s ad. They’re lost after they found you, between one busy person and the next. Aumy follows up every one on WhatsApp, in your clinic’s name.',
-  rows: [
-    ['New enquiry?', 'Followed up & booked.'],
-    ['Enquiry went quiet?', 'Followed up & booked.'],
-    ['Appointment tomorrow?', 'Confirmed on WhatsApp.'],
-    ['Missed appointment?', 'Followed up & booked.'],
-    ['Implant or aligners advised, never booked?', 'Followed up & booked.'],
-    ['RCT done, crown never placed?', 'Followed up & booked.'],
-    ['Check-up due?', 'Invited back & booked.'],
-    ['Not seen in over a year?', 'Invited back & booked.'],
-    ['Day after a treatment?', 'Checked on by the clinic.'],
-    ['Asked to be reminded later?', 'Reminded when they asked.'],
-    ['Payment still due?', 'Reminded, politely.'],
-    ['Happy with the visit?', 'Asked for a Google review.'],
-    ['Birthday?', 'Wished, in your doctor’s name.'],
-  ],
-  closer: ['Clinic closed for the night?', 'Aumy still books.'],
-  note: 'You decide which messages your team approves before they go. A patient who says stop never hears from you again.',
-  // Owner 2026-11-11: the section's last line, big, bold, gold. His words, lightly polished: "Any campaign you want set
-  // up in minutes to do your marketing activities and win patients through camps, events etc".
-  campaigns: 'Any campaign you want, set up in minutes: camps, events and offers that win you patients.',
-};
+// The outcome block (owner 2026-12-03: "I dont want our feature list to be on the website, for that they call us"; it
+// replaces "And every follow-up, done for you." and its 14-row follow-up list, the "Aumy is one product. It does four
+// things." list and the three-step STEPS data, all in git history before this commit). Words: src/data/offer.js OUTCOME.
+const OUTCOME_BLOCK = OUTCOME;
 
 const PROOF = {
   eyebrow: 'From a clinic that runs on Aumy',
@@ -299,21 +116,22 @@ const POOLED_PROOF = POOLED;
 
 // Search questions (owner 2026-11-13: the home page targets "AI dental clinic software"; the Aumy Clinic page targets
 // "AI dental practice management"). Shown on the page AND in the FAQPage JSON-LD (prerender reads the same list).
-// Answers repeat only what this page already says. No price: the free audit gives the figure.
+// Answers repeat only what this page already says. No price: the call with Jayesh gives the figure. Since 3 Dec 2026
+// (owner) the answers say the outcome only, never how Aumy does it (no feature lists anywhere on the site).
 const FAQ = {
   title: 'AI dental clinic software: questions, answered',
   items: [
     {
       q: 'What is AI dental clinic software?',
-      a: 'AI dental clinic software runs a dental clinic’s day (appointments, patient records with tooth charting, treatment plans and billing) and adds AI that does the work the front desk can’t get to: an AI receptionist that answers WhatsApp and calls and books appointments, and follow-ups that go out on their own. Aumy is AI dental clinic software built for dental clinics in India.',
+      a: 'Software that takes the chasing off your team. Aumy is AI dental clinic software built for dental clinics in India: every patient followed up, every appointment confirmed, every call answered, even at night. You approve what goes out.',
     },
     {
       q: 'What is dental practice management software?',
-      a: 'Dental practice management software, also called dental clinic management software, is the system a dental clinic runs on: the appointment diary, patient records, tooth charting, treatment plans, prescriptions, consent forms, invoices and reports. Aumy includes AI dental practice management, so the same system also answers patients and follows them up.',
+      a: 'It is the system a dental clinic runs its day on. Aumy includes AI dental practice management, so the same system also answers your patients and follows them up. A call with Jayesh shows you what it would do for your clinic.',
     },
     {
       q: 'Does Aumy have an AI receptionist for dental clinics?',
-      a: 'Yes. Aumy’s AI receptionist answers WhatsApp in seconds and picks up the calls your desk can’t get to, day or night. It books, moves and cancels appointments into real free slots, and hands the chat to your team the moment a person is needed.',
+      a: 'Yes. Every call and WhatsApp is answered, even at night, and the patient is booked. Your team stays in control.',
     },
     {
       q: 'Does Aumy replace my front desk?',
@@ -321,11 +139,11 @@ const FAQ = {
     },
     {
       q: 'Can I keep my current practice software?',
-      a: 'Yes. Keep your practice software, or move fully to Aumy. Whatever system you use today, we move your patients, visits, treatments, bills, X-rays and images into Aumy within the week.',
+      a: 'Yes. Keep your practice software, or move fully to Aumy. If you move, we move your data over for you.',
     },
     {
       q: 'How much does Aumy cost?',
-      a: 'It depends on your clinic: how many chairs and doctors, and what you switch on. A short call with Jayesh gives you the exact figure, before anything starts.',
+      a: 'It depends on your clinic: how many chairs and doctors, and what you switch on. A call with Jayesh gives you the exact figure, before anything starts.',
     },
   ],
   // Internal links (owner 2026-11-13): home, the Aumy Clinic page and /ai-receptionist link to each other.
@@ -474,12 +292,11 @@ const SEO = {
 };
 
 // Hidden search data (JSON-LD, llms.txt). public/index.html carries a typed copy of ORG_DESCRIPTION.
-// Rewritten 2026-12-02 (owner: "Automate your clinic operations."): the one offer first, then the services, which our
-// team runs only for clinics on Aumy. No prices.
+// Rewritten 2026-12-03 (owner: no feature lists anywhere, "for that they call us"): the outcome only. No prices.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India. Aumy automates a dental clinic’s operations: every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent, and the clinic’s team just approves. Setup is done for the clinic: WhatsApp, message templates, data moved over and front-desk training. For clinics on Aumy, our team also sets up the Google profile and website and gives the clinic a dental ads plan.';
+  'AUM AI makes Aumy for dental clinics in India. Aumy automates a dental clinic’s operations: every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
 const PRODUCT_DESCRIPTION =
-  'Aumy is AI dental clinic software for dental clinics in India that automates the clinic’s operations: an AI receptionist on WhatsApp and calls answers every enquiry and books it, every appointment is confirmed, and every patient follow-up is done (new enquiries, missed appointments, advised and unfinished treatment, check-ups, patients not seen in a year, after-treatment check-ins, payment reminders, Google reviews), in a 100% digital, paperless clinic: appointments, patient records with tooth charting, X-rays, treatment plans, prescriptions, consent forms, invoices and reports. For dental clinics on Aumy, our team also sets up the Google Business Profile and website and teaches the clinic’s team to keep them that way, and gives the clinic a dental ads plan, taught to its staff or run by us.';
+  'Aumy is AI dental clinic software for dental clinics in India that automates the clinic’s operations: every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
 
 // Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'; hook approved:
 // 'Dr Rajesh thought it was a scam till he saw it in action in his clinic'). Same section as Dr Priyanka's film.
@@ -584,4 +401,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, STEPS, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, HERO, OUTCOME_BLOCK, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };

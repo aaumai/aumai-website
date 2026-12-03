@@ -14,9 +14,8 @@ import './ServicesPage.css';
 
 const ORIGIN = 'https://aumai.co.in';
 
-// The call with Jayesh is by application (/apply, owner 2026-11-22); the audit is a page on this site too.
+// The call with Jayesh is by application (/apply, owner 2026-11-22). One button only (owner 2026-12-03).
 const CallLink = ({ className }) => <Link className={className} to={S.CTA.primary.href}>{S.CTA.primary.label}</Link>;
-const AuditLink = ({ className }) => <Link className={className} to={S.CTA.secondary.href}>{S.CTA.secondary.label}</Link>;
 
 export default function ServicesPage() {
   useEffect(() => {
@@ -36,7 +35,6 @@ export default function ServicesPage() {
               <p className="ch-hero-sub">{S.HERO.sub}</p>
               <div className="ch-hero-cta">
                 <CallLink className="ch-btn ch-btn-primary" />
-                <AuditLink className="ch-btn ch-btn-ghost" />
               </div>
               <p className="ch-hero-trust">{S.HERO.note}</p>
             </div>
@@ -74,18 +72,9 @@ export default function ServicesPage() {
                 <p className="so-problem"><strong>The problem. </strong>{s.problem}</p>
               </div>
             </div>
-            <div className="cw-case-grid so-service-grid">
-              <div>
-                <h3 className="so-subhead">What we do</h3>
-                <ul className="cw-did">{s.does.map((d) => <li key={d}>{d}</li>)}</ul>
-              </div>
-              <aside className="cw-goal so-gets">
-                <h3 className="so-subhead">What your clinic gets</h3>
-                <ul className="sv-fit">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>
-                <p className="so-measured">{s.measured}</p>
-                {s.link && <Link className="ch-btn ch-btn-ghost so-more" to={s.link.to}>{s.link.label}</Link>}
-              </aside>
-            </div>
+            {/* "What we do" and "What your clinic gets" lists left on 2026-12-03 (owner: no feature lists; "for that they call us"). */}
+            <p className="so-measured">{s.measured}</p>
+            {s.link && <Link className="ch-btn ch-btn-ghost so-more" to={s.link.to}>{s.link.label}</Link>}
           </div>
         </section>
       ))}
@@ -109,25 +98,6 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* How it starts */}
-      <section className="ch-section" aria-labelledby="so-how">
-        <div className="ch-container">
-          <div className="ch-head">
-            <span className="ch-eyebrow">{S.STEPS.eyebrow}</span>
-            <h2 id="so-how" className="ch-h2">{S.STEPS.title}</h2>
-          </div>
-          <ol className="cw-steps so-steps">
-            {S.STEPS.items.map((st, i) => (
-              <li key={st.h}>
-                <span className="cw-step-n">Step {i + 1}</span>
-                <h3>{st.h}</h3>
-                <p>{st.t}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -157,7 +127,6 @@ export default function ServicesPage() {
           <p className="ch-offer-sub">{S.FINAL.text}</p>
           <div className="ch-hero-cta ch-center-cta">
             <CallLink className="ch-btn ch-btn-primary" />
-            <AuditLink className="ch-btn ch-btn-ghost" />
           </div>
           <nav className="sv-siblings" aria-label="Services">
             {S.SERVICES.filter((s) => s.link).map((s) => <Link key={s.id} to={s.link.to}>{s.name}</Link>)}

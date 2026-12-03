@@ -28,11 +28,8 @@ const { CALCULATORS } = require('../src/data/calculators');
 const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
 // No prices anywhere on the site (owner 2026-11-02: "no pricing on website at all"): /pricing redirects to
 // the free clinic audit (route 'pricing' below), and src/data/pricing.js is gone.
-const ADS = require('../src/data/aiDentalSoftwareIndia');
 // The founder: same words as the About page (src/data/founder.js).
 const FOUNDER = require('../src/data/founder');
-const AIR = require('../src/data/aiReceptionist');
-const WA = require('../src/data/whatsappAutomation');
 const COMP = require('../src/data/compliance');
 // Privacy policy + data deletion (rewritten 2026-11-08 after the Meta Platform Terms audit): same files as
 // src/pages/PrivacyPolicy.js and src/pages/DataDeletion.js, so Meta's checker reads the full text.
@@ -46,20 +43,15 @@ const CW = require('../src/data/clinicWebsites');
 // Services (owner 2026-10-23): same files as src/pages/ServicePage.js on /dental-seo and /dental-ads.
 const DSEO = require('../src/data/dentalSeo');
 const DADS = require('../src/data/dentalAds');
-const DMANAGED = require('../src/data/managedFollowUps');
 // /services (owner 2026-11-05): dental ads, websites and SEO on one page; same file as src/pages/ServicesPage.js.
 const SVCS = require('../src/data/services');
 // Pages hidden for now (owner 2026-11-06): /dental-ads becomes a noindex stub pointing at /services.
 const VIS = require('../src/data/visibility');
-const NABH = require('../src/data/nabh');
-// /modules: same words as src/pages/ModulesPage.js.
-const MODS = require('../src/data/modules');
-// Home explainer videos (owner 2026-10-12): same file as src/components/HomeExplainers.js.
-const EXPL = require('../src/data/explainers');
+// Outcome pages (owner 2026-12-03: no feature lists anywhere on the site): same words as src/pages/OutcomePage.js.
+const OUT = require('../src/data/outcomePages');
+const { OFFER, OUTCOME } = require('../src/data/offer');
 // "How to Run Your Clinic" video series (owner 2026-10-13): same file as src/pages/RunYourClinic*.js.
 const RYC = require('../src/data/runYourClinic');
-// How Aumy works (/revenue-generator, lean 2026-10-12): same file as src/pages/AumyRevenueGenerator.js.
-const HOW = require('../src/data/howItWorks');
 // Home, Aumy as ONE product (owner 2026-11-02): same file as src/pages/Home.js.
 const HOME = require('../src/data/homeOneProduct');
 // Approved public proof (owner 2026-11-13): one copy, also read by Home.js and ModuleDetailPage.js.
@@ -86,6 +78,43 @@ const pooledProofHtml = (P) => `<section id="proof"><div class="ch-container ch-
         <ul>${P.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <p>${esc(P.window)}</p>
       </div></section>`;
+// The outcome block (owner 2026-12-03: "I dont want our feature list to be on the website, for that they call us"):
+// the two lines that replace every feature list, word for word what src/components/OutcomeBlock.js renders.
+const outcomeBlockHtml = (id) => `<section${id ? ` id="${id}"` : ''}><div class="ch-container ch-narrow">
+        <h2>${esc(OUTCOME.line)}</h2>
+        <p>${esc(OUTCOME.sub)}</p>
+      </div></section>`;
+// An outcome page (src/pages/OutcomePage.js): the page's search phrase, the outcome, the proof and the call. Nothing
+// about how Aumy does it.
+const outcomeRoute = (p) => ({
+  slug: p.path.slice(1),
+  title: p.seoTitle,
+  description: p.description,
+  canonical: `${ORIGIN}${p.path}`,
+  ogImage: `${ORIGIN}${HOME.SEO.shareImage}`,
+  jsonld: [orgLd],
+  content: `
+      <section class="ch-hero"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(p.topic)}</p>
+        <h1 class="ch-hero-title">${esc(OFFER.headline)}</h1>
+        <p class="ch-hero-sub"><strong>${esc(OUTCOME.line)}</strong> ${esc(OUTCOME.sub)}</p>${p.extra ? `
+        <p>${esc(p.extra)}</p>` : ''}
+        <p><a href="${HOME.HERO.cta.to}">${esc(HOME.HERO.cta.label)}</a></p>
+        <p><strong>${esc(OFFER.guarantee.short)}</strong> ${esc(OFFER.scarcity)}</p>
+      </div></section>
+      <section><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(HOME.PROOF.eyebrow)}</p>
+        <blockquote>“${esc(HOME.PROOF.quote)}” — ${esc(HOME.PROOF.who)}, ${esc(HOME.PROOF.where)}</blockquote>
+        <p><strong>${esc(HOME.PROOF.statN)}</strong> ${esc(HOME.PROOF.statT)} ${esc(HOME.PROOF.statS)}</p>
+        <p>${esc(OFFER.proof)}</p>
+      </div></section>
+      ${pooledProofHtml(HOME.POOLED_PROOF)}
+      <section id="book-a-call"><div class="ch-container ch-narrow">
+        <h2>${esc(HOME.FINAL.title)}</h2>
+        <p>${esc(HOME.FINAL.sub)}</p>
+        <p><a href="${HOME.FINAL.cta.to}">${esc(HOME.FINAL.cta.label)}</a></p>
+      </div></section>`,
+});
 // The Aumy app in the stores + the self-serve modules (owner 2026-10-09): same file
 // src/components/StartInApp.js reads. The React app shows only this phone's store;
 // the crawler / no-JS HTML always lists both.
@@ -127,9 +156,6 @@ function fetchBookingConfigSync() {
   }
 }
 const BOOKING = fetchBookingConfigSync();
-// Module cards as links to /modules/<id> (home section + "works even better with").
-// `stores`: the home cards also carry the app-store links for the self-serve modules.
-const moduleCardsHtml = (pages, { stores = false } = {}) => pages.map((p) => `<li><a href="/modules/${p.id}"><strong>${esc(p.short)}</strong>: ${esc(p.title)}</a> — ${esc(p.card)}${p.addonOf ? ` (add-on to ${esc(p.addonOf)})` : ''}${stores && STORES.isSelfServe(p.id) ? ` ${esc(STORES.START_LINE)}: ${storeLinksHtml(p.short)}` : ''}</li>`).join('\n          ');
 // Crawler twin of src/components/PolicyBody.js: { p, lead? } / { ul } blocks; [label](href) → link; {CONTACT} → email.
 // A function, not a const: MARKET is declared further down this file.
 const policyContact = () => (MARKET === 'us' ? 'jayesh@aumyai.com' : 'jayesh.chaudhari@aumai.co.in');
@@ -169,8 +195,8 @@ const SITE_LINKS = `<nav aria-label="Aumy"><ul>${[
   ['/ai-dental-software-india', 'AI dental software in India'],
   ['/ai-receptionist', 'AI receptionist for dental clinics'],
   ['/whatsapp-automation-for-clinics', 'WhatsApp automation for clinics'],
-  ['/modules', 'Dental clinic software modules'],
-  ['/revenue-generator', 'How Aumy works'],
+  ['/modules', 'AI dental clinic software'],
+  ['/revenue-generator', 'Aumy for dental clinics'],
   ['/switch', 'Switching dental software'],
   ['/demos', 'Demo videos'],
   ['/growth', 'Growth Hub'],
@@ -319,7 +345,6 @@ const dentalSoftwareLd = {
   description: `${HO.PRODUCT_DESCRIPTION} ${POS.LD_SUFFIX}`,
   areaServed: { '@type': 'Country', name: 'India' },
   inLanguage: ['en-IN', 'hi-IN', 'mr-IN'],
-  featureList: ADS.CAPABILITIES.map(([t]) => t),
   publisher: { '@id': `${ORIGIN}/#organization` },
 };
 
@@ -410,36 +435,12 @@ const shortFilmVideoLd = {
   },
 };
 
-// Module explainer videos on the home page (owner 2026-10-12) — src/data/explainers.js.
-const explainerVideoLd = [EXPL.HERO_VIDEO, ...EXPL.VIDEOS].map((v) => ({
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: `${v.name} explainer video`,
-  description: v.description,
-  thumbnailUrl: `${ORIGIN}${v.poster}`,
-  contentUrl: `${ORIGIN}${v.src}`,
-  uploadDate: isoDateTime(EXPL.UPLOAD_DATE),
-  duration: v.duration,
-  publisher: { '@type': 'Organization', name: 'AUM AI', logo: { '@type': 'ImageObject', url: `${ORIGIN}${HO.LOGO_URL}` } },
-}));
-
-// The five "How we work" steps (owner 2026-10-22): word for word what src/components/HowWeWork.js renders on
-// /revenue-generator and /about (src/data/homeOutcomes.js, HOW).
-function howWeWorkHtml(eyebrow = HO.HOW.eyebrow, titleA = HO.HOW.titleA, titleB = HO.HOW.titleB) {
-  return `<section id="how-we-work"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(eyebrow)}</p>
-        <h2>${esc(titleA)} ${esc(titleB)}</h2>
-        <ol>
-          ${HO.HOW.steps.map((st) => '<li><h3>' + esc(st.title) + '</h3><p>' + esc(st.body) + '</p>' + (st.pull ? '<p>“' + esc(st.pull.q) + '” — ' + esc(st.pull.who) + '</p>' : '') + '<p>' + esc(st.exTag) + ': ' + esc(st.ex) + '</p></li>').join('\n          ')}
-        </ol>
-      </div></section>`;
-}
 // ---- home (Aumy as ONE product, owner 2026-11-02) ---------------------------
 // Word for word what src/pages/Home.js renders, from src/data/homeOneProduct.js. "Your clinic, handled." and "Aumy is one
 // product. It does four things." left the page on 2026-11-28. Since 2026-12-02 the hero is "Automate your clinic
 // operations." with the four "What Aumy does" lines (the three steps left the home hero).
 function homeContent() {
-  const { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL } = HOME;
+  const { HERO, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL } = HOME;
   // "Dr Priyanka, on holiday in Miami" (owner 2026-11-28; heading renamed 2026-12-01): the section under the hero, here as words + a link to each
   // film (no poster <img>, so the crawler HTML adds no download before the app mounts).
   const DRP = HOME.DR_PRIYANKA_FILM;
@@ -496,15 +497,7 @@ function homeContent() {
         <p class="ch-eyebrow">Across India</p>
         ${clinicsStripHtml()}
       </div></section>
-      <section id="follow-ups"><div class="ch-container ch-narrow">
-        <h2>${esc(FOLLOW_UPS.title)} ${esc(FOLLOW_UPS.titleB)}</h2>
-        <p>${esc(FOLLOW_UPS.lead)}</p>
-        <ul>
-          ${[...FOLLOW_UPS.rows, FOLLOW_UPS.closer].map(([when, done]) => '<li>' + esc(when) + ' <strong>' + esc(done) + '</strong></li>').join('\n          ')}
-        </ul>
-        <p>${esc(FOLLOW_UPS.note)}</p>
-        <p><strong>${esc(FOLLOW_UPS.campaigns)}</strong></p>
-      </div></section>
+      ${outcomeBlockHtml('follow-ups')}
       <section id="google-reviews"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(PROOF.eyebrow)}</p>
         <blockquote>“${esc(PROOF.quote)}” — ${esc(PROOF.who)}, ${esc(PROOF.where)}</blockquote>
@@ -634,7 +627,8 @@ function serviceRoute(D) {
 // as on the React page. One Service entry per service (url = its deeper page) + FAQPage. No price.
 function servicesRoute() {
   const url = `${ORIGIN}${SVCS.PATH}`;
-  const call = `<a href="${SVCS.CTA.primary.href}">${esc(SVCS.CTA.primary.label)}</a> · <a href="${SVCS.CTA.secondary.href}">${esc(SVCS.CTA.secondary.label)}</a>`;
+  // One button (owner 2026-12-03): the call with Jayesh.
+  const call = `<a href="${SVCS.CTA.primary.href}">${esc(SVCS.CTA.primary.label)}</a>`;
   return {
     slug: SVCS.PATH.slice(1),
     title: SVCS.SEO.title,
@@ -659,11 +653,6 @@ function servicesRoute() {
             provider: { '@id': `${ORIGIN}/#organization` },
             areaServed: { '@type': 'Country', name: 'India' },
             audience: { '@type': 'BusinessAudience', audienceType: 'Dental clinics' },
-            hasOfferCatalog: {
-              '@type': 'OfferCatalog',
-              name: `${s.name}: what we do`,
-              itemListElement: s.does.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d } })),
-            },
           },
         })),
       },
@@ -683,10 +672,6 @@ function servicesRoute() {
         <p class="ch-eyebrow">${esc(s.n)} · ${esc(s.name)}</p>
         <h2>${esc(s.title)}</h2>
         <p><strong>The problem.</strong> ${esc(s.problem)}</p>
-        <h3>What we do</h3>
-        <ul>${s.does.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
-        <h3>What your clinic gets</h3>
-        <ul>${s.gets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
         <p>${esc(s.measured)}</p>
         ${s.link ? `<p><a href="${s.link.to}">${esc(s.link.label)}</a></p>` : ''}
       </div></section>`).join('\n      ')}
@@ -695,10 +680,6 @@ function servicesRoute() {
         <h2>${esc(SVCS.WORK.title)}</h2>
         <p>${esc(SVCS.WORK.intro)}</p>
         ${SVCS.WORK.cases.map((c) => `<h3>${esc(c.name)}${c.place ? `, ${esc(c.place)}` : ''}</h3><p><em>${esc(c.tag)}.</em> ${esc(c.text)}${c.link ? ` <a href="${c.link.href}">${esc(c.link.label)}</a>` : ''}</p>`).join('')}
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(SVCS.STEPS.title)}</h2>
-        <ol>${SVCS.STEPS.items.map((st) => `<li><strong>${esc(st.h)}.</strong> ${esc(st.t)}</li>`).join('')}</ol>
       </div></section>
       <section><div class="ch-container ch-narrow">
         ${faqHtml(SVCS.FAQS, 'Questions, answered')}
@@ -722,193 +703,8 @@ const routes = [
     refresh: '/growth-audit',
     content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="/growth-audit">get a free clinic audit</a>.</p></div></section>`,
   },
-  {
-    // /modules — words from src/data/modules.js (same file the React page renders).
-    slug: 'modules',
-    title: MODS.TITLE,
-    description: MODS.DESCRIPTION,
-    canonical: `${ORIGIN}/modules`,
-    jsonld: [orgLd, faqPageLd(MODS.FAQS), {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Aumy: the base plan and its AI receptionist add-ons',
-      numberOfItems: MODS.MODULES.length + 1,
-      itemListElement: [
-        ...MODS.MODULES.map((m, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          url: `${ORIGIN}/modules#${m.id}`,
-          name: `${m.short}: ${m.title}`,
-          description: m.promise,
-        })),
-        {
-          '@type': 'ListItem',
-          position: MODS.MODULES.length + 1,
-          url: `${ORIGIN}/modules#one-system`,
-          name: MODS.CONNECTED.title,
-          description: MODS.CONNECTED.sub,
-        },
-      ],
-    }, {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${ORIGIN}/modules`,
-      name: MODS.TITLE,
-      description: MODS.DESCRIPTION,
-      about: { '@id': `${ORIGIN}/#aumy-dental` },
-    }, {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Aumy', item: `${ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Modules', item: `${ORIGIN}/modules` },
-      ],
-    }],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(MODS.HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(MODS.HERO.title)}</h1>
-        <p class="ch-hero-sub">${esc(MODS.HERO.sub)}</p>
-        <p>${esc(POS.MODULES_LINE)}</p>
-      </div></section>
-      <section><div class="ch-container">
-        ${MODS.MODULES.map((m, i) => `
-        <article id="${m.id}">
-          <p>${i === 0 ? 'The base' : 'Add-on'}</p>
-          <h2>${esc(m.short)}: ${esc(m.title)}</h2>
-          <p><strong>${esc(m.promise)}</strong></p>
-          <p>${esc(m.forWho)}</p>
-          <ul>${m.does.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
-          ${m.scribe ? `<h3>Included: ${esc(m.scribe.short)}: ${esc(m.scribe.title)}</h3><p>${esc(m.scribe.promise)}</p>` : ""}
-          <p>Add if you want: ${m.addons.map((a) => `+ ${esc(a)}`).join(" · ")}</p>
-          ${STORES.isSelfServe(m.id) ? startInAppHtml(m.short) : ''}
-          <p><a href="/modules/${m.id}">Everything about ${esc(m.short)}</a>${m.scribe ? ` · <a href="/modules/ai-clinical-notes-for-dentists">Everything about ${esc(m.scribe.short)}</a>` : ''} · <a href="/contact">Book a demo</a> · <a href="${m.more.path}">${esc(m.more.label)}</a></p>
-        </article>`).join('')}
-      </div></section>
-      <section id="one-system"><div class="ch-container">
-        <p>${esc(MODS.CONNECTED.eyebrow)}</p>
-        <h2>${esc(MODS.CONNECTED.title)}</h2>
-        <p>${esc(MODS.CONNECTED.sub)}</p>
-        <ol>${MODS.CONNECTED.steps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol>
-        ${MODS.CONNECTED.why.map(([t, b]) => `<h3>${esc(t)}</h3><p>${esc(b)}</p>`).join('')}
-        <p><a href="/modules/dental-patient-follow-up">See the base plan</a> · <a href="/contact">Book a demo of ${esc(MODS.CONNECTED.short)}</a></p>
-      </div></section>
-      <section><div class="ch-container">
-        <h2>${esc(MODS.TABLE.title)}</h2>
-        <p>${esc(MODS.TABLE.sub)}</p>
-        <table>
-          <caption>${esc(MODS.TABLE.caption)}</caption>
-          <thead><tr><th>What it covers</th>${MODS.TABLE.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
-          <tbody>${MODS.TABLE.rows.map(([label, cells]) => `<tr><th>${esc(label)}</th>${cells.map((v) => `<td>${{ yes: 'Included', opt: 'Add-on', no: '—' }[v]}</td>`).join('')}</tr>`).join('')}</tbody>
-        </table>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        ${faqHtml(MODS.FAQS, 'Questions clinics ask about Aumy')}
-        <p><a href="/contact">Book a demo</a> · <a href="/demos">Watch the demo videos</a></p>
-      </div></section>`,
-  },
-  {
-    slug: 'ai-receptionist',
-    title: AIR.TITLE,
-    description: AIR.DESCRIPTION,
-    canonical: `${ORIGIN}/ai-receptionist`,
-    jsonld: [orgLd, faqPageLd(AIR.FAQS)],
-    content: `
-      <section><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">AI receptionist for dental clinics</p>
-        <h1 class="ch-hero-title">${esc(AIR.HERO.title)}</h1>
-        <p>${esc(AIR.HERO.sub)}</p>
-        <p>${esc(POS.AI_TRAINED_FOR_DENTISTRY)}</p>
-        <h2>${esc(AIR.MATHS.title)}</h2><p>${esc(AIR.MATHS.body)}</p>
-        <h2>What the AI receptionist does</h2>${pairsHtml(AIR.CAPABILITIES)}
-        <h2>${esc(AIR.STAGE.title)}</h2><p>${esc(AIR.STAGE.body)}</p>
-        ${faqHtml(AIR.FAQS, 'AI receptionist questions, answered')}
-        <p><a href="/whatsapp-automation-for-clinics">WhatsApp automation for clinics</a> · <a href="/growth-audit">Free clinic audit</a> · <a href="/demos">Watch the demos</a> · <a href="/modules">The WhatsApp and Voice AI receptionists, add-ons to the base plan</a></p>
-        <p>${AIR.RELATED.map((l) => `<a href="${l.to}">${esc(l.label)}</a>`).join(' · ')}</p>
-      </div></section>`,
-  },
-  {
-    slug: 'whatsapp-automation-for-clinics',
-    title: WA.TITLE,
-    description: WA.DESCRIPTION,
-    canonical: `${ORIGIN}/whatsapp-automation-for-clinics`,
-    jsonld: [orgLd, faqPageLd(WA.FAQS)],
-    content: `
-      <section><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">WhatsApp automation for dental clinics</p>
-        <h1 class="ch-hero-title">${esc(WA.HERO.title)}</h1>
-        <p>${esc(WA.HERO.sub)}</p>
-        <p>${esc(POS.AI_TRAINED_FOR_DENTISTRY)}</p>
-        <h2>${esc(WA.JOURNEY.title)}</h2><p>${esc(WA.JOURNEY.body)}</p>
-        ${pairsHtml(WA.STAGES)}
-        <h2>Not another broadcast tool</h2>${pairsHtml(WA.DIFFERENCE)}
-        ${faqHtml(WA.FAQS, 'WhatsApp automation questions, answered')}
-        <p><a href="/ai-receptionist">The AI receptionist</a> · <a href="/growth-audit">Free clinic audit</a> · <a href="/demos">Watch the demos</a> · <a href="/modules">The WhatsApp AI receptionist, an add-on to the base plan</a></p>
-      </div></section>`,
-  },
-  {
-    slug: 'ai-dental-software-india',
-    title: ADS.TITLE,
-    description: ADS.DESCRIPTION,
-    canonical: `${ORIGIN}/ai-dental-software-india`,
-    jsonld: [orgLd, dentalSoftwareLd, {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: ADS.FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    }, {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${ORIGIN}/ai-dental-software-india`,
-      name: ADS.TITLE,
-      dateModified: ADS.UPDATED_ISO,
-      about: { '@id': `${ORIGIN}/#aumy-dental` },
-    }, {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Aumy', item: `${ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'AI dental software India', item: `${ORIGIN}/ai-dental-software-india` },
-      ],
-    }],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(ADS.HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(ADS.HERO.h1)}</h1>
-        <p class="ch-hero-sub">${esc(ADS.HERO.sub)}</p>
-        <p><a href="/demos">Watch it work, live</a> · <a href="/growth-audit">Get a free clinic audit</a></p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>What is AI dental software?</h2>
-        ${ADS.DEFINITION.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
-        <h2>What Aumy’s AI does in your clinic</h2>
-        <ul>
-          ${ADS.CAPABILITIES.map(([t, b]) => `<li><strong>${esc(t)}</strong> — ${esc(b)}</li>`).join('\n          ')}
-        </ul>
-        <h2>Built for dental clinics in India</h2>
-        <ul>
-          ${ADS.INDIA.map(([t, b]) => `<li><strong>${esc(t)}</strong> — ${esc(b)}</li>`).join('\n          ')}
-        </ul>
-        <h2>AI dental software vs traditional dental software</h2>
-        <table>
-          <thead><tr>${ADS.COMPARE.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-          <tbody>
-            ${ADS.COMPARE.rows.map(([k, a, b]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('\n            ')}
-          </tbody>
-        </table>
-        ${clinicsStripHtml()}
-        <h2>How to choose AI dental software in India: six questions to ask</h2>
-        <ol>
-          ${ADS.CHOOSE.map(([t, b]) => `<li><strong>${esc(t)}</strong> ${esc(b)}</li>`).join('\n          ')}
-        </ol>
-        <h2>AI dental software questions, answered</h2>
-        ${ADS.FAQS.map((f) => `<h3>${esc(f.q)}</h3>\n        <p>${esc(f.a)}</p>`).join('\n        ')}
-        <p>Last updated ${esc(ADS.UPDATED)}. Not sure which kind of software you need? <a href="/growth/best-dental-software-india">Best dental software in India (2026): how to choose</a>. See also <a href="/modules/dental-patient-follow-up">Clinic OS + Automated Patient Journey</a>, <a href="/switch">switching dental software</a> and <a href="/modules">how Aumy’s parts fit together</a>.</p>
-        <p><a href="/contact">Talk to us</a></p>
-      </div></section>`,
-  },
-  // The two search themes the site targets (owner 2026-09-18). Each has a
-  // React page (src/pages/AIDentalClinicOperationsPage.js,
-  // AIPatientEngagementPage.js) — keep this crawler copy in step with them.
+  // /modules, /ai-receptionist, /whatsapp-automation-for-clinics, /ai-dental-software-india and the other feature-only
+  // pages are outcome pages since 2026-12-03 (owner): OUT.OUTCOME_PAGES, pushed below.
   {
     slug: '',
     // Aumy as ONE product (owner 2026-11-02). Words: src/data/homeOneProduct.js, the same file src/pages/Home.js
@@ -920,50 +716,8 @@ const routes = [
     ogImageAlt: HOME.SEO.shareAlt,
     // The Sterling film is back in the hero (owner 28 Nov), so its VideoObject is back too.
     // FAQPage (owner 2026-11-13): the same questions the page shows (HOME.FAQ).
-    jsonld: [orgLd, dentalSoftwareLd, explainerVideoLd[0], faqPageLd(HOME.FAQ.items)],
+    jsonld: [orgLd, dentalSoftwareLd, faqPageLd(HOME.FAQ.items)],
     content: homeContent(),
-  },
-  {
-    slug: 'revenue-generator',
-    // "How it works": the three steps since 2026-11-28 (owner-approved). Words: src/data/howItWorks.js (same file as the
-    // React page). VideoObjects only for the films this page plays.
-    title: HOW.HOW_SEO.title,
-    description: HOW.HOW_SEO.description,
-    canonical: `${ORIGIN}/revenue-generator`,
-    ogImage: `${ORIGIN}${HO.SEO.shareImage}`,
-    jsonld: [orgLd, ...explainerVideoLd.filter((v) => HOW.HOW_PARTS.items.some((it) => it.films.some((f) => v.contentUrl === `${ORIGIN}${f.film.src}`)))],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(HOW.HOW_HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(HOW.HOW_HERO.title)}</h1>
-        <p class="ch-hero-sub">${esc(HOW.HOW_HERO.sub)}</p>
-        <p><a href="${HOW.HOW_HERO.cta.to}">${esc(HOW.HOW_HERO.cta.label)}</a></p>
-        <p>${esc(HOW.HOW_HERO.ctaNote)}</p>
-      </div></section>
-      <section id="steps"><div class="ch-container ch-narrow">
-        <h2>${esc(HOW.HOW_PARTS.title)} ${esc(HOW.HOW_PARTS.titleB)}</h2>
-        <ol>${HOW.HOW_PARTS.items.map((it) => '<li><p>' + esc(it.kicker) + '</p><h3>' + esc(it.title) + '</h3><p>' + esc(it.line) + '</p>' + (it.films.length ? '<p>' + it.films.map((f) => '<a href="' + f.film.src + '">Watch: ' + esc(f.name) + '</a>').join(' · ') + ' (' + esc(HOW.HOW_PARTS.filmNote) + ')</p>' : '') + (it.links.length ? '<p>' + it.links.map((l) => '<a href="' + l.to + '">' + esc(l.label) + '</a>').join(' · ') + '</p>' : '') + '</li>').join('')}</ol>
-      </div></section>
-      <section id="a-day"><div class="ch-container ch-narrow">
-        <h2>${esc(HOW.HOW_DAY.title)} ${esc(HOW.HOW_DAY.titleB)}</h2>
-        <p>${esc(HOW.HOW_DAY.lead)}</p>
-        <ol>${HOW.HOW_DAY.steps.map(([w, t]) => '<li><strong>' + esc(w) + '</strong>: ' + esc(t) + '</li>').join('')}</ol>
-      </div></section>
-      ${howWeWorkHtml(HOW.HOW_STEPS.eyebrow, HOW.HOW_STEPS.titleA, HOW.HOW_STEPS.titleB)}
-      <section><div class="ch-container ch-narrow">
-        <h2>We work for your team, not around it.</h2>
-        <ul>
-          ${HOW.HOW_CONTROL.map((c) => `<li><strong>${esc(c.title)}</strong> — ${esc(c.body)}</li>`).join('')}
-        </ul>
-        <h2>Busy clinics already run on Aumy.</h2>
-        <blockquote>“${esc(HOW.HOW_PROOF.quote)}” — ${esc(HOW.HOW_PROOF.who)}</blockquote>
-        <p><strong>${esc(HOW.HOW_PROOF.number)}</strong> ${esc(HOW.HOW_PROOF.numberText)} <a href="/#google-reviews">Read what clinic owners say</a></p>
-      </div></section>
-      <section id="book-a-call"><div class="ch-container ch-narrow">
-        <h2>${esc(HOW.HOW_FINAL.title)}</h2>
-        <p>${esc(HOW.HOW_FINAL.sub)}</p>
-        <p><a href="${HOW.HOW_FINAL.cta.to}">${esc(HOW.HOW_FINAL.cta.label)}</a></p>
-      </div></section>`,
   },
   {
     slug: 'growth-audit',
@@ -1253,7 +1007,6 @@ const routes = [
       content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="${SVCS.PATH}">our services</a>.</p></div></section>`,
     }
     : serviceRoute(DADS),
-  serviceRoute(DMANAGED),
   // Public and indexable, but out of the sitemap for now (owner 2026-10-18). The
   // price comes from the backend at run time; the default label is written here.
   {
@@ -1301,34 +1054,7 @@ const routes = [
         <p class="ch-eyebrow">See it, don't take our word for it</p>
         <h1 class="ch-hero-title">Watch Aumy run a clinic — live, unscripted</h1>
         <p class="ch-hero-sub">Short, unedited demos of the live product: answering a real clinic's WhatsApp, booking, rescheduling, after-care and follow-ups. Start with the full demo: <a href="https://www.youtube.com/watch?v=ILwh4-h5YAM">how an established dental clinic stops losing patients</a> (58 min), or <a href="https://www.youtube.com/watch?v=0LE0iwNvcZQ">a shorter look in 9 minutes</a>.</p>
-        <p><a href="/modules/dental-patient-follow-up">Clinic OS + Automated Patient Journey</a> · <a href="/modules">How Aumy’s parts fit together</a></p>
-      </div></section>`,
-  },
-  {
-    slug: 'nabh-dental-clinic-software',
-    title: NABH.TITLE,
-    description: NABH.DESCRIPTION,
-    canonical: `${ORIGIN}${NABH.PATH}`,
-    jsonld: [orgLd, faqPageLd(NABH.FAQS), {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'NABH-ready dental clinic software', item: `${ORIGIN}${NABH.PATH}` },
-      ],
-    }],
-    content: `
-      <section><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">NABH documentation for dental clinics</p>
-        <h1 class="ch-hero-title">${esc(NABH.H1)}</h1>
-        <p class="ch-hero-sub">${esc(NABH.SUB)}</p>
-        <p><a href="/contact">Book a demo</a> · <a href="/demos">Watch the demo videos</a></p>
-        <h2>${esc(NABH.HEADING)}</h2><p>${esc(NABH.LEAD)}</p>
-        <ul>${NABH.BULLETS.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-        <p>${esc(NABH.FOOTNOTE)}</p>
-        ${NABH.SECTIONS.map((s) => `<h2>${esc(s.h2)}</h2><p>${esc(s.body)}</p>`).join('')}
-        ${faqHtml(NABH.FAQS, 'NABH and dental clinic software: questions answered')}
-        <p><a href="${NABH.MODULE_PATH}">Aumy Clinic OS: dental clinic management software</a> · <a href="/demos">Watch the demos</a> · <a href="/contact">Book a demo</a> · <a href="/compliance">Security &amp; compliance</a></p>
+        <p><a href="/apply">Book a call with Jayesh</a></p>
       </div></section>`,
   },
   {
@@ -1344,7 +1070,6 @@ const routes = [
         <p class="ch-hero-sub">${esc(COMP.SUBTITLE)}</p>
         <p>${esc(COMP.INTRO)}</p>
         ${COMP.SECTIONS.map((sec) => `<h2>${esc(sec.title)}</h2>${sec.lead ? `<p>${esc(sec.lead)}</p>` : ''}<ul>${sec.items.map(([k, v]) => `<li>${k ? `<strong>${esc(k)}</strong> ` : ''}${esc(v)}</li>`).join('')}</ul>`).join('')}
-        <h2>${esc(NABH.COMPLIANCE_BLOCK.title)}</h2><p>${esc(NABH.COMPLIANCE_BLOCK.body)} <a href="${NABH.PATH}">${esc(NABH.COMPLIANCE_BLOCK.linkLabel)}</a>.</p>
         <p>${esc(COMP.DISCLAIMER)}</p>
         <p>Questions from your IT or compliance team? Email <a href="mailto:${COMP.CONTACT_EMAIL}">${COMP.CONTACT_EMAIL}</a>.</p>
       </div></section>`,
@@ -1447,26 +1172,6 @@ const routes = [
       </div></section>`,
   },
   {
-    slug: 'switch',
-    title: 'Switch Dental Software Without Losing a Single Record — Move to Aumy | AUM AI',
-    description:
-      'Whatever dental software your clinic uses today, Aumy keeps your data in sync from day one. Ready for one connected platform? We migrate patients, appointments, treatment history, notes and images into Aumy. No downtime.',
-    canonical: `${ORIGIN}/switch`,
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">Moving from your current dental software</p>
-        <h1 class="ch-hero-title">Switch without losing a single patient record.</h1>
-        <p class="ch-hero-sub">Your data is not locked in. Whatever software your clinic runs today, Aumy keeps your data in sync with it from day one. When you are ready for one connected platform, we migrate patients, appointment history, treatment history, clinical notes, X-rays and images into Aumy — with no downtime and nothing re-typed.</p>
-        <h2>How the move works</h2>
-        <ol>
-          <li><b>Sync</b> — Aumy keeps your current software and Aumy in step from day one.</li>
-          <li><b>Run on top</b> — the Aumy modules you pick start working on the synced data.</li>
-          <li><b>Migrate when you are ready</b> — full history moved, counts verified with you, sync kept running until you switch the old system off.</li>
-        </ol>
-        <p><a href="/contact">Book a migration call</a> · <a href="/revenue-generator">How Aumy works</a></p>
-      </div></section>`,
-  },
-  {
     slug: 'missed-call-calculator',
     title: 'Missed Call Calculator for Dental Clinics — What Unanswered Calls Cost | Aumy',
     description:
@@ -1518,7 +1223,7 @@ const routes = [
         <h1 class="ch-hero-title">${FOUNDER.YEARS} years inside healthcare. One problem, seen in clinic after clinic.</h1>
         <p class="ch-hero-sub">${esc(FOUNDER.NAME)} &middot; ${esc(FOUNDER.ROLE)}. ${esc(FOUNDER.SUMMARY)}</p>
       </div></section>
-      ${howWeWorkHtml()}
+      ${outcomeBlockHtml('outcome')}
       <section><div class="ch-container ch-narrow">
         ${FOUNDER.STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
         <h2>${esc(POS.WHY_DENTAL_ONLY.title)}</h2>
@@ -1764,84 +1469,10 @@ for (const ep of RYC.liveEpisodes()) {
   });
 }
 
-// ---- One page per Aumy module: /modules/<id> (owner 2026-10-08) ------------
-// Same words as src/pages/ModuleDetailPage.js (PAGES in src/data/modules.js).
-for (const p of MODS.PAGES) {
-  const url = `${ORIGIN}/modules/${p.id}`;
-  const pairs = p.pairs.map(MODS.pageById).filter(Boolean);
-  routes.push({
-    slug: `modules/${p.id}`,
-    title: p.seoTitle,
-    description: p.seoDescription,
-    canonical: url,
-    jsonld: [
-      orgLd,
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Modules', item: `${ORIGIN}/modules` },
-          { '@type': 'ListItem', position: 3, name: p.short, item: url },
-        ],
-      },
-      {
-        // No offers and no prices (owner 2026-11-02: no pricing on the website).
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        '@id': `${url}#software`,
-        name: `${p.short}: ${p.title}`,
-        url,
-        applicationCategory: 'BusinessApplication',
-        applicationSubCategory: p.ldSubCategory || p.keyword,
-        operatingSystem: 'Web, Android, iOS',
-        description: `${p.ldDescription || p.intro} ${POS.LD_SUFFIX}`,
-        featureList: p.does,
-        audience: { '@type': 'BusinessAudience', audienceType: 'Dental clinics' },
-        isPartOf: { '@id': `${ORIGIN}/#aumy-dental` },
-        provider: { '@type': 'Organization', name: 'AUM AI Healthcare Solutions', url: `${ORIGIN}/` },
-      },
-      // FAQPage only where the page shows the questions (owner 2026-11-13: the Clinic OS page first).
-      ...(p.faqs && p.faqs.length ? [faqPageLd(p.faqs)] : []),
-    ],
-    content: `
-      <nav aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li>${esc(p.short)}</li></ol></nav>
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        ${p.addonOf ? `<p>Add-on to ${esc(p.addonOf)}</p>` : ''}
-        <p class="ch-eyebrow">${esc(p.short.toUpperCase())}</p>
-        <h1 class="ch-hero-title">${esc(p.h1)}</h1>
-        <p><strong>${esc(p.sub)}</strong></p>
-        <p class="ch-hero-sub">${esc(p.intro)}</p>
-        <p>${esc(POS.MODULES_LINE)}</p>
-        ${STORES.isSelfServe(p.id) ? startInAppHtml(p.short) : ''}
-        <p><a href="/contact">Book a demo</a></p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${p.featured ? 'How it works, from enquiry to recall' : 'What it does'}</h2>
-        <ul>${p.does.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
-        ${p.addons.length ? `<p>Add if you want: ${p.addons.map((a) => `+ ${esc(a)}`).join(' · ')}</p>` : ''}
-        <h2>Who it's for</h2>
-        <ul>${p.whoFor.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
-        <h2>What you get</h2>
-        <ul>${p.outcomes.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
-        ${p.id === 'dental-clinic-management-software' ? `<h2>${esc(NABH.HEADING)}</h2><p>${esc(NABH.LEAD)}</p><ul>${NABH.BULLETS.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p>${esc(NABH.FOOTNOTE)}</p><p><a href="${NABH.PATH}">NABH-ready dental clinic software in India</a></p>` : ''}
-      </div></section>
-      ${p.proof ? pooledProofHtml(PUBLIC_PROOF.POOLED) : ''}
-      ${p.faqs && p.faqs.length ? `<section id="questions"><div class="ch-container ch-narrow">${faqHtml(p.faqs, p.faqTitle)}</div></section>` : ''}
-      <section><div class="ch-container ch-narrow">
-        <h2>${p.featured ? 'The parts of Aumy' : 'Works even better with'}</h2>
-        <ul>
-          ${moduleCardsHtml(pairs)}
-        </ul>
-        ${p.deep.length ? `<p>Go deeper: ${p.deep.map((d) => `<a href="${d.path}">${esc(d.label)}</a>`).join(' · ')}</p>` : ''}
-        ${p.featured || p.base ? '' : `<h2>${esc(MODS.CONNECTED.title)}</h2>
-        <p>${esc(MODS.CONNECTED.sub)} <a href="/modules/dental-patient-follow-up">See the base plan</a> · <a href="/modules">See how the parts fit</a></p>`}
-        <h2>See ${esc(p.short)} working in a dental clinic</h2>
-        <p><a href="/contact">Book a demo</a></p>
-        <p>Other parts of Aumy: ${MODS.PAGES.filter((o) => o.id !== p.id).map((o) => `<a href="/modules/${o.id}">${esc(o.short)}</a>`).join(' · ')}</p>
-      </div></section>`,
-  });
-}
+// ---- Outcome pages (owner 2026-12-03: no feature lists anywhere on the site) ------
+// The module pages, /modules and the other feature-only pages keep their URLs and now say the outcome, the proof and
+// the call with Jayesh (src/data/outcomePages.js, same words as src/pages/OutcomePage.js).
+for (const p of OUT.OUTCOME_PAGES) routes.push(outcomeRoute(p));
 // The "page not found" page (13 Nov 2026): nginx serves build/404.html with a real 404 status for unknown URLs
 // (error_page 404 /404.html). Same words as src/pages/NotFoundPage.js. noindex, and never in the sitemap.
 routes.push({
@@ -1858,18 +1489,17 @@ routes.push({
         <ul>${NF.NOT_FOUND.links.map((l) => `<li><a href="${l.to}">${esc(l.label)}</a></li>`).join('')}</ul>
       </div></section>`,
 });
-// Old module URLs → keyword URLs (owner 2026-10-08; src/data/modules.js OLD_SLUGS). Not in the sitemap;
+// Old module URLs → their outcome page (src/data/outcomePages.js OLD_MODULE_SLUGS). Not in the sitemap;
 // canonical + meta refresh point crawlers and no-JS visitors at the new page.
-const MODULE_REDIRECTS = MODS.OLD_SLUGS;
-for (const [oldId, newId] of Object.entries(MODULE_REDIRECTS)) {
-  const p = MODS.pageById(newId);
+for (const [oldId, newId] of Object.entries(OUT.OLD_MODULE_SLUGS)) {
+  const p = OUT.outcomePageFor(`/modules/${newId}`);
   routes.push({
     slug: `modules/${oldId}`,
     title: p.seoTitle,
-    description: p.seoDescription,
+    description: p.description,
     canonical: `${ORIGIN}/modules/${newId}`,
     refresh: `/modules/${newId}`,
-    content: `<section><div class="ch-container ch-narrow"><p>${esc(p.short)} has moved: <a href="/modules/${newId}">${esc(p.short)} — ${esc(p.title)}</a>.</p></div></section>`,
+    content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="/modules/${newId}">${esc(p.topic)}</a>.</p></div></section>`,
   });
 }
 

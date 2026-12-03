@@ -63,7 +63,7 @@ const MONDAY_NUMBERS_VIDEO = {
 const MONDAY_NUMBERS_FAQS = [
   {
     q: 'Do I need software to track these numbers?',
-    a: 'No. A simple spreadsheet works. Put the 9 numbers in rows and one column for each week. The hard part is not the sheet. It is getting the numbers out of your appointment book and your bills every single week. That is why most owners stop after a month. Aumy puts all 9 on one screen automatically, from the appointments and bills your team already enters.',
+    a: 'No. A simple spreadsheet works. Put the 9 numbers in rows and one column for each week. The hard part is not the sheet. It is getting the numbers out of your appointment book and your bills every single week. That is why most owners stop after a month. If you would rather not do it by hand, Aumy puts the 9 numbers in front of you every Monday.',
   },
   {
     q: 'Which number should I look at first?',
@@ -88,19 +88,15 @@ const AI_RECEPTIONIST_FAQS = [
   },
   {
     q: 'Does the AI book appointments by itself?',
-    a: `Yes. Aumy offers free slots from the doctor's real calendar and books the one the patient picks. A returning patient is booked with their own doctor. If you prefer, your team can confirm each booking the AI makes before it is final, or let the AI answer only while the clinic is closed.`,
-  },
-  {
-    q: "Which languages does Aumy's AI receptionist reply in?",
-    a: `English, Hindi and Marathi. It also listens to the voice notes and looks at the photos patients send.`,
+    a: `A good one should: the patient ends the chat with a visit booked, not a promise of a call back. With Aumy, the visit gets booked and you stay in control of what goes out.`,
   },
   {
     q: "Can it work on my clinic's existing WhatsApp number?",
-    a: `Yes. Aumy runs on the official WhatsApp Business API on your clinic's own number, so patients keep messaging the number they already know.`,
+    a: `Yes. Patients keep messaging the number they already know.`,
   },
   {
     q: 'How much does an AI receptionist cost for a dental clinic?',
-    a: `It depends on your clinic's size and what you switch on. Aumy is priced per clinic; a short call with Jayesh gives you the exact figure before anything starts.`,
+    a: `It depends on your clinic's size. Aumy is priced per clinic; a call with Jayesh gives you the exact figure before anything starts.`,
   },
 ];
 const WHATSAPP_REMINDER_FAQS = [
@@ -110,11 +106,11 @@ const WHATSAPP_REMINDER_FAQS = [
   },
   {
     q: 'When should a dental appointment reminder be sent?',
-    a: `The day before, at one fixed time for everyone (for example 1 pm), then a short reminder about 2 hours before the visit. Patients who have not confirmed by the evening get one more nudge. Each clinic sets its own times in Aumy.`,
+    a: `The day before, at one fixed time for everyone (for example 1 pm), then a short reminder about 2 hours before the visit. Patients who have not confirmed by the evening get one more nudge.`,
   },
   {
-    q: 'What happens when a patient taps Reschedule?',
-    a: `Aumy's AI offers free slots with the same doctor and moves the appointment when the patient picks one. Anything it can't settle goes to your team, with the chat in front of them.`,
+    q: 'What should happen when a patient wants to reschedule?',
+    a: `They should be able to pick a new time in the same chat, without a phone call. Anything that can't be settled there should reach your team, with the chat in front of them.`,
   },
   {
     q: 'Will a patient who cancelled still get reminders?',
@@ -122,7 +118,7 @@ const WHATSAPP_REMINDER_FAQS = [
   },
   {
     q: 'How much does WhatsApp reminder software cost for a dental clinic?',
-    a: `It depends on your clinic's size and what you switch on. Aumy is priced per clinic; a short call with Jayesh gives you the exact figure before anything starts.`,
+    a: `It depends on your clinic's size. Aumy is priced per clinic; a call with Jayesh gives you the exact figure before anything starts.`,
   },
 ];
 
@@ -271,7 +267,7 @@ const growthPosts = [
   <li><strong>Written touches.</strong> The day 1/3/5/7/10 messages drafted once, per treatment type, so each follow-up is a 30-second personalisation, not a composition exercise.</li>
   <li><strong>Count one number weekly:</strong> enquiries → booked. That conversion rate is the single most improvable number in your clinic, and watching it move is what keeps the system alive. (What the gap is worth today: <a href="/lead-followup-calculator">the lead follow-up calculator</a>.)</li>
 </ol>
-<p>Or automate exactly this: instant first response on every channel, the right sequence per treatment, every conversation tracked — which is, candidly, the job we built Aumy to do. But the system matters more than the tool. A clinic running this manually will beat a clinic running nothing, every month.</p>`,
+<p>If you would rather not run this by hand, Aumy does it for you: every enquiry answered and followed up until it books or says no, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>. But the system matters more than the tool. A clinic running this manually will beat a clinic running nothing, every month.</p>`,
   },
 
   // ------------------------------------------------------------------
@@ -335,7 +331,7 @@ const growthPosts = [
 <ol>
   <li><strong>This week:</strong> pull one list — every patient whose last visit was 6–12 months ago. Send twenty messages a day for a week, like the overdue example above, and book the replies. This one batch usually pays for the time tenfold and proves the list is alive.</li>
   <li><strong>Ongoing:</strong> a standing weekly 30-minute recall block, owned by a named person, working the due and overdue lists.</li>
-  <li><strong>Automatic:</strong> this is among the first things clinics automate with Aumy — every patient enters the right sequence at the right time, replies get answered instantly and booked, and the dormant list is worked steadily in the background without anyone at the desk lifting a finger.</li>
+  <li><strong>Automatic:</strong> or let Aumy do it for you, so every due patient is contacted and booked without anyone at the desk having to remember. <a href="/apply">Book a call with Jayesh</a>.</li>
 </ol>
 <p>Before spending another rupee acquiring strangers, find out what the patients you already have are worth. It is usually the easiest revenue you will recover this year.</p>`,
   },
@@ -534,7 +530,7 @@ const growthPosts = [
 <h2>What to expect, and how to count it</h2>
 <p>Set expectations soberly: this is a patience game, and single-digit percentage response is normal on a genuinely cold list. But run the numbers — as always, illustrative assumptions, use your own: message 300 dormant patients over a quarter, get even 5% booking a visit, and that is 15 returning patients. At a conservative ₹3,000 per returning visit that's ₹45,000 — from a list you'd written off, at the cost of some front-desk time. And every one of those 15 re-enters your recall cycle for next year. (Your own database's number: <a href="/dormant-patient-calculator">the dormant patient calculator</a>.)</p>
 <p>Track three numbers per campaign: messages sent, replies, appointments kept. If replies are healthy but bookings aren't, your reply-handling is the leak. If replies are near zero, your message reads like a promotion — rewrite it warmer and more specific.</p>
-<p>Then make it a rhythm, not an event: a standing quarterly campaign, working the log from last time. Or automate the rhythm entirely — this is precisely the "important but never urgent" work that <a href="/growth/dental-recall-list-hidden-revenue">clinics never sustain manually</a>, and one of the first things Aumy takes over for a clinic: the right patients contacted at the right time, replies answered instantly, bookings made, log kept — every quarter, without anyone remembering.</p>`,
+<p>Then make it a rhythm, not an event: a standing quarterly campaign, working the log from last time. Or automate the rhythm entirely — this is precisely the "important but never urgent" work that <a href="/growth/dental-recall-list-hidden-revenue">clinics never sustain manually</a>. If you would rather not run it by hand, Aumy brings these patients back for you, every quarter, without anyone remembering. <a href="/apply">Book a call with Jayesh</a>.</p>`,
   },
 
   // ------------------------------------------------------------------
@@ -602,7 +598,7 @@ const growthPosts = [
   <li><strong>What gets escalated</strong> — pain, complaints, and anything clinical goes to the doctor; the owner shouldn't discover a complaint three days later in a scroll-back.</li>
   <li><strong>Volume matched to capacity</strong> — send prompts in batches sized to what the inbox owner can answer well, as in <a href="/growth/reactivate-dormant-dental-patients">the reactivation campaign rules</a>.</li>
 </ul>
-<p>Run honestly, this workflow is a part-time job — which is why at most clinics it is nobody's job. That, candidly, is the gap Aumy fills: every one of the messages above sent at the right moment, every reply answered in seconds around the clock, bookings made directly into the calendar, and the clinical escalations routed to a human. But whether a person or a system runs it, the playbook is the same — and a clinic running even half of it manually will feel the difference in a month.</p>`,
+<p>Run honestly, this workflow is a part-time job — which is why at most clinics it is nobody's job. If you would rather not run it by hand, Aumy does it for you: every patient followed up, every reply answered, even at night, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>. But whether a person or a system runs it, the playbook is the same — and a clinic running even half of it manually will feel the difference in a month.</p>`,
   },
 
   // ------------------------------------------------------------------
@@ -674,7 +670,7 @@ const growthPosts = [
   <li><strong>Reminders and follow-up that never lapse.</strong> Confirmations, no-show follow-up, treatment the patient has not booked yet, recalls — sent on time for every patient.</li>
   <li><strong>Notes, faster.</strong> The doctor speaks the visit notes and the software drafts them into the record for the doctor to check and sign.</li>
 </ul>
-<p>For how the dental software options in India compare, see <a href="/ai-dental-software-india">dental software in India</a>, and for the work AI takes off the front desk, <a href="/modules">AI for clinic operations</a>.</p>
+<p>For how the dental software options in India compare, see <a href="/ai-dental-software-india">dental software in India</a>.</p>
 
 <h2>Evaluating any AI for your clinic: five questions</h2>
 <p>Whether you look at Aumy or anything else, the same test applies:</p>
@@ -824,7 +820,7 @@ const growthPosts = [
   <li>Real bookings are tied to campaigns in your own attribution — Meta gets only compliant lead signals, never health data.</li>
   <li>The report you read weekly says <strong>cost per booked patient</strong> at the top.</li>
 </ol>
-<p>Get those five right and the same budget behaves like a different product — which is why, candidly, wiring exactly this (instant response, sequences, outcome tracking, conversion feedback) is a core part of what Aumy does for clinics that advertise. But the principle stands with or without us: <strong>ads buy attention. Systems turn attention into patients. Meta can only find you more of what you prove you can keep.</strong></p>`,
+<p>Get those five right and the same budget behaves like a different product. If you would rather not wire this up by hand, Aumy makes sure every lead your ads bring is answered and followed up until it books. <a href="/apply">Book a call with Jayesh</a>. But the principle stands with or without us: <strong>ads buy attention. Systems turn attention into patients. Meta can only find you more of what you prove you can keep.</strong></p>`,
   },
 
   // ------------------------------------------------------------------
@@ -957,7 +953,7 @@ const growthPosts = [
 <h2>Start this week, with one treatment</h2>
 <p>Don't design protocols for your whole treatment menu. Pick the one high-value treatment you do most — implants for many clinics, RCTs for others — and write its plan in 30 minutes: five messages, day 0 to day 30, in the doctor's words. Send them manually for the next ten patients if you must; a WhatsApp reminder to the front desk each morning is enough to prove it.</p>
 <p>What you'll notice first isn't revenue. It's the replies — patients answering a day-1 check-in with a relieved question they would never have called about, and thank-you messages your clinic has done nothing to earn before. The revenue effects — completed treatment plans, kept recalls, reviews, referrals — follow from there.</p>
-<p>And when you're ready to run it for every treatment and every patient without the morning reminders: this is exactly what Treatment Care Plans in Aumy do — your doctors define the protocol per treatment, the system delivers it consistently and flags the replies that need a human. The protocol stays yours. The consistency becomes automatic.</p>`,
+<p>And when you're ready to run it for every patient without the morning reminders, Aumy does it for you: every patient looked after through recovery, and you approve what goes out. The protocol stays yours. <a href="/apply">Book a call with Jayesh</a>.</p>`,
   },
   {
     // 13 Nov 2026 (owner): re-angled as "a day in the life" so it stops competing with /ai-receptionist, the ONE page
@@ -973,7 +969,7 @@ const growthPosts = [
     excerpt: "A day in the life of an Indian dental clinic's front desk: the 9 PM WhatsApp from a patient in pain, the same five questions all day, the follow-ups nobody can track, and the three jobs that should always stay human.",
     description: "A day in the life of an Indian dental clinic's front desk: the after-hours WhatsApp enquiry, the questions that eat the day, the follow-ups nobody tracks, and the three jobs that always stay human.",
     body: `
-<p><strong>This is a day-in-the-life story.</strong> For what Aumy’s AI receptionist does, the languages it speaks and how setup works, see the main page: <a href="/ai-receptionist">AI receptionist for dental clinics</a>.</p>
+<p><strong>This is a day-in-the-life story.</strong> For the main page, see <a href="/ai-receptionist">AI receptionist for dental clinics</a>.</p>
 <p>Every dental clinic owner has heard the phrase "AI receptionist" by now. Most imagine one of two wrong things: a robotic phone voice that infuriates patients, or a website bot that answers three canned questions. Neither is what happens at a well-run front desk, so here is an honest picture of one day in a real Indian dental practice.</p>
 
 <h2>8:47 PM on a Tuesday: the moment that matters</h2>
@@ -996,9 +992,7 @@ const growthPosts = [
 <h2>What changes for the clinic</h2>
 <p>Clinics see the difference in three places: enquiry-to-booking conversion (because speed-to-reply decides who wins the patient), front-desk hours recovered (the repetitive questions leave their day), and after-hours bookings that previously did not exist at all. If you run ads, there's a fourth: every ad rupee finally gets a same-minute response, which is the single biggest determinant of ad ROI for clinics.</p>
 
-<p>This is exactly what Aumy's AI receptionist does across WhatsApp, calls and Instagram — trained on your clinic's own treatments, prices and tone, with a human-handover built into its manners. It's where the patient journey starts — Convert, before Care, Retain and Reactivate — and it works its first night on the job.</p>
-
-<p>See what it does, end to end: <a href="/ai-receptionist">AI receptionist for dental clinics</a>. And how it fits the rest of the clinic: <a href="/">AI dental clinic software</a>.</p>`,
+<p>If you want every enquiry answered like this, even at night, Aumy does it for you, and your team stays in charge of what goes out. <a href="/apply">Book a call with Jayesh</a>.</p>`,
   },
   {
     slug: "patient-follow-up-automation-dental",
@@ -1030,7 +1024,7 @@ const growthPosts = [
 <h2>The guardrails that keep it welcome</h2>
 <p>Frequency caps, quiet hours, instant opt-out honoured forever, and messages written in the doctor's voice rather than a marketer's. The test for every automated message: would the front desk be comfortable saying this sentence aloud to the patient's face? If yes, send. If no, rewrite.</p>
 
-<p>Inside Aumy, these four streams run as configured journeys — per treatment, per patient, with rate limits and human-handover built in, and every booking traced back to the exact follow-up that produced it. Clinics rarely believe the "pending treatment plan" number until they see their own: it is usually the biggest pile of work that quietly slips through the cracks.</p>`,
+<p>If you would rather not run these four streams by hand, Aumy does it for you: every patient followed up, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>. Clinics rarely believe the "pending treatment plan" number until they see their own: it is usually the biggest pile of work that quietly slips through the cracks.</p>`,
   },
   {
     slug: "dental-practice-management-software-vs-growth",
@@ -1060,7 +1054,7 @@ const growthPosts = [
 <p>Most clinics that go shopping for a "better PMS" are feeling the second list. They migrate everything, endure three months of pain, and discover the gaps are exactly where they were — because the gaps were never in the records.</p>
 
 <h2>The both/and answer</h2>
-<p>The architecture that works: your PMS stays the system of record; Aumy sits alongside it as the operating system for the patient journey — Convert, Care, Retain, Reactivate — over WhatsApp, calls and your Google profile. No migration, no retraining the front desk on new billing screens, live in days. Your software keeps the records. Aumy coordinates everything that happens between them, so you can grow your clinic without growing the chaos.</p>`,
+<p>The architecture that works: your PMS stays the system of record, and something alongside it does the acting. Your software keeps the records. If you would rather not do the acting by hand, Aumy does it for you: every enquiry answered, every patient followed up, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>.</p>`,
   },
   {
     slug: "digital-marketing-for-dental-clinics",
@@ -1094,7 +1088,7 @@ const growthPosts = [
 </ul>
 
 <h2>The honest summary</h2>
-<p>Digital marketing for a dental clinic is not a channel problem. It is a sequence: <strong>be findable → be trusted → be instant → be helpful → then amplify.</strong> Aumy automates the machinery under all five — Google profile posting, review generation, instant AI-receptionist responses, follow-up, and ad attribution down to cost per paying patient — so the sequence runs whether or not anyone at the clinic remembers it. It runs on the same connected platform as Convert, Care, Retain and Reactivate — so the patients your marketing brings in don't get lost in the chaos that follows.</p>`,
+<p>Digital marketing for a dental clinic is not a channel problem. It is a sequence: <strong>be findable → be trusted → be instant → be helpful → then amplify.</strong> If you would rather not run this sequence by hand, Aumy makes sure the patients your marketing brings in are answered, followed up and booked, even at night. <a href="/apply">Book a call with Jayesh</a>.</p>`,
   },
   {
     // 13 Nov 2026 (owner): no competitor names and no competitor prices in our copy (rule M16). The URL stays;
@@ -1137,9 +1131,9 @@ const growthPosts = [
   <li>Can it <strong>show you what happened to every enquiry</strong>, bookings and all, or just call logs?</li>
 </ol>
 
-<p>For context on where Aumy sits: it is not a receptionist-only tool but AI dental clinic software for a growing dental clinic: an AI receptionist on WhatsApp and calls, appointments and reminders, treatment-plan follow-ups, after-treatment care, care gaps and reactivation, all working from one patient record.</p>
+<p>If you would rather have all five handled for you, Aumy does it: every patient answered, followed up and brought back, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>.</p>
 
-<p>Wondering about separate Indian point tools instead (a WhatsApp platform, a voice agent and a review tool)? <a href="/growth/dental-clinic-software-stack-india-comparison">Why a stitched-together stack leaks patients</a>. For the full picture, see <a href="/ai-dental-software-india">AI dental software for Indian clinics</a>, or <a href="/ai-receptionist">the AI receptionist for dental clinics</a>.</p>`,
+<p>Wondering about separate Indian point tools instead? <a href="/growth/dental-clinic-software-stack-india-comparison">Why a stitched-together stack leaks patients</a>. For the full picture, see <a href="/ai-dental-software-india">AI dental software for Indian clinics</a>.</p>`,
   },
   {
     // 13 Nov 2026 (owner): no competitor names and no competitor prices (rule M16). URL kept.
@@ -1196,9 +1190,9 @@ const growthPosts = [
 <p>A stitched stack fails at least three of these five. Not because the tools are bad, but because they were never designed to know about each other.</p>
 
 <h2>The integrated alternative</h2>
-<p>This is the reason Aumy is built as <strong>one system rather than a bundle</strong>: AI dental clinic software where the same platform answers the WhatsApp message and the phone call with one shared memory, books into one calendar, sends after-treatment care from the actual visit, asks the happy patient for a review, follows up care gaps and lapsed patients from real records, and shows what happened to every enquiry in one place. So a clinic runs one system instead of paying five vendors for overlapping pieces.</p>
+<p>The answer is one system that knows the whole patient, not five that each know a piece. If you would rather not stitch it together yourself, Aumy makes sure no patient falls through, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>.</p>
 
-<p>Looking at AI tools built for US practices instead? <a href="/growth/ai-software-for-dentists-india-cost-comparison">What to look for in AI software for dentists</a>. New to the category? Start with <a href="/ai-dental-software-india">what AI dental software does in an Indian clinic</a>, or see <a href="/modules/dental-clinic-management-software">AI dental practice management software</a>.</p>`,
+<p>Looking at AI tools built for US practices instead? <a href="/growth/ai-software-for-dentists-india-cost-comparison">What to look for in AI software for dentists</a>. New to the category? Start with <a href="/ai-dental-software-india">what AI dental software does in an Indian clinic</a>.</p>`,
   },
   {
     // 13 Nov 2026 (owner): no competitor names and no competitor prices (rule M16). URL kept; the post is now a
@@ -1268,10 +1262,10 @@ const growthPosts = [
 </div>
 
 <h2>Where Aumy fits, honestly</h2>
-<p>Aumy is our product, so weigh this section accordingly. Aumy is AI dental clinic software, dental-only, and it starts from the patient journey rather than the record. It has an AI receptionist that answers patients on WhatsApp (the official WhatsApp Business API, on the clinic's own number) and on phone calls. It books and reschedules against the doctor's real availability, and it handles reminders, after-care messages and follow-ups. It hands anything clinical or sensitive to your team. Underneath is AI dental practice management: appointments and doctor calendars, patient records, X-rays and prescriptions, dental charting and treatment plans, billing, digital registration and consent, and staff logins. Or it can run alongside the dental software you already use.</p>
+<p>Aumy is our product, so weigh this section accordingly. Aumy starts from the patient journey rather than the record: every patient answered, followed up and brought back, even at night, with anything clinical or sensitive left to your team. You approve what goes out.</p>
 <p>On price, Aumy is not the cheapest kind of software here. It is priced per clinic, after a <a href="/growth-audit">free clinic audit</a>.</p>
 <p><strong>Which clinics are better served by something simpler:</strong> if you are a solo dentist or a small clinic, your receptionist keeps up with the calls and messages, and what you need is a clean calendar, charting, billing and WhatsApp reminders, a simpler practice management system with a published price will probably serve you well. If AI help reading X-rays or writing notes in the chair is what you want, look for software built around that. If you need to work offline, look for an on-premise edition.</p>
-<p>Aumy is worth a conversation when the problem is not the records but the coordination. We wrote more about that difference in <a href="/growth/dental-practice-management-software-vs-growth">PMS vs the patient journey</a>, <a href="/modules/dental-clinic-management-software">AI dental practice management software</a> and <a href="/ai-dental-software-india">AI dental software for Indian clinics</a>.</p>`,
+<p>Aumy is worth a conversation when the problem is not the records but the coordination. <a href="/apply">Book a call with Jayesh</a>. We wrote more about that difference in <a href="/growth/dental-practice-management-software-vs-growth">PMS vs the patient journey</a> and <a href="/ai-dental-software-india">AI dental software for Indian clinics</a>.</p>`,
   },
   {
     // 16 Nov 2026 (owner): educational post for dental clinic owners in India and Dubai, with the
@@ -1365,8 +1359,8 @@ ${articleVideoHtml(MONDAY_NUMBERS_VIDEO)}
 
 ${articleFaqHtml(MONDAY_NUMBERS_FAQS, 'Questions dental clinic owners ask')}
 
-<h2>See all 9 on one screen</h2>
-<p>In the video above, the 9 numbers come from Aumy, on one screen, updated from the dental clinic's own appointments and bills. Want to see how the rest of Aumy works? <a href="https://youtu.be/ILwh4-h5YAM" target="_blank" rel="noopener noreferrer">Watch the full Aumy demo on YouTube</a>.</p>`,
+<h2>Rather not build the sheet yourself?</h2>
+<p>Aumy puts these 9 numbers in front of you every Monday, without a spreadsheet. <a href="/apply">Book a call with Jayesh</a>.</p>`,
   },
   {
     // 17 Nov 2026, answer-first (week 47). Target question checked by Growganic on 17 Nov: aumai.co.in not cited.
@@ -1379,12 +1373,12 @@ ${articleFaqHtml(MONDAY_NUMBERS_FAQS, 'Questions dental clinic owners ask')}
     readingTime: '6 min read',
     author: 'Jayesh Chaudhari',
     excerpt:
-      'Aumy is dental clinic software made in India whose AI receptionist answers WhatsApp day or night and books into the doctor’s real calendar. The 8 checks to make in any software, what we measured, and who doesn’t need one.',
+      'What to check in any dental software that says its AI answers WhatsApp: does it actually book the visit, or only promise a call back? The 8 checks to make, what we measured, and who doesn’t need one.',
     description:
       'Which dental software in India has an AI receptionist that answers WhatsApp and books real appointments? The short answer, 8 checks, and who it is not for.',
     faqs: AI_RECEPTIONIST_FAQS,
     body: `
-<div class="gh-box"><p><strong>Short answer:</strong> Aumy, by AUM AI, is dental clinic software made in India with an AI receptionist that answers patients on WhatsApp, day or night, in English, Hindi or Marathi, and books them into a free slot in the doctor's real calendar. Whichever software you look at, check one thing first: does the AI book the visit itself, or does it only take a name and say "our team will call you back"?</p></div>
+<div class="gh-box"><p><strong>Short answer:</strong> Aumy, by AUM AI, is made in India and makes sure every patient who messages your clinic on WhatsApp is answered and booked, day or night. Whichever software you look at, check one thing first: does the AI book the visit itself, or does it only take a name and say "our team will call you back"?</p></div>
 
 <p><strong>Disclosure:</strong> we make Aumy, so weigh this guide with that in mind. We don't name or rank other products here. Instead, here is what to check in any dental software that says it has an AI receptionist on WhatsApp, and which dental clinics actually need one.</p>
 
@@ -1413,7 +1407,7 @@ ${articleFaqHtml(MONDAY_NUMBERS_FAQS, 'Questions dental clinic owners ask')}
   <li><strong>You stay in control while you start.</strong> Can your team confirm each booking the AI makes before it is final? Can the AI answer only while the clinic is closed, if that is all you want?</li>
   <li><strong>It shows you what happened.</strong> How many enquiries came in, how many were answered after hours, how many booked, and which bookings still stood a week later. If a tool shows only "messages sent", you can't tell whether it helped.</li>
 </ol>
-<p>One more, if your phone rings as much as your WhatsApp: does the same system answer calls, from the same calendar and patient record? In Aumy, that is the <a href="/modules/ai-voice-receptionist-for-dentists">Voice AI receptionist</a>.</p>
+<p>One more, if your phone rings as much as your WhatsApp: does the same system answer calls, from the same calendar and patient record?</p>
 
 <h2>What we measured</h2>
 <div class="gh-box">
@@ -1427,7 +1421,7 @@ ${articleFaqHtml(MONDAY_NUMBERS_FAQS, 'Questions dental clinic owners ask')}
 <p>The replies sent after closing time are the enquiries that would otherwise have waited until morning.</p>
 
 <h2>Where Aumy fits, and who it is not for</h2>
-<p><strong>Aumy fits</strong> an established dental practice with a front desk, usually three chairs or more, where WhatsApp fills up faster than the desk can reply and enquiries arrive at night and on Sundays. The <a href="/modules/whatsapp-ai-receptionist-for-dentists">WhatsApp AI receptionist</a> answers and books; your team handles the chats that need a person. Bookings land in Aumy's appointment book, with the reminders and follow-ups on the same patient record. Using other dental software today? See <a href="/switch">moving from your current dental software</a>.</p>
+<p><strong>Aumy fits</strong> an established dental practice with a front desk, usually three chairs or more, where WhatsApp fills up faster than the desk can reply and enquiries arrive at night and on Sundays. Every patient gets answered and booked; your team handles the chats that need a person. <a href="/apply">Book a call with Jayesh</a>.</p>
 <p><strong>It is probably not for you if:</strong></p>
 <ul>
   <li>You run one or two chairs, answer the clinic's WhatsApp yourself, and keep up easily. A simpler practice management system with WhatsApp reminders will serve you well.</li>
@@ -1458,7 +1452,7 @@ ${articleFaqHtml(AI_RECEPTIONIST_FAQS, 'Questions dental clinic owners ask')}
       'Which dental software in India sends WhatsApp reminders that cut no-shows? The short answer, the reminder sequence that works, 7 checks, and who it is not for.',
     faqs: WHATSAPP_REMINDER_FAQS,
     body: `
-<div class="gh-box"><p><strong>Short answer:</strong> choose dental software that sends reminders on WhatsApp from your clinic's own number, lets the patient confirm or move the visit with one tap, nudges only the patients who stay silent, and follows up anyone who misses. Aumy, by AUM AI, is dental clinic software made in India that does all four, and its AI answers the patients' replies so your desk doesn't have to.</p></div>
+<div class="gh-box"><p><strong>Short answer:</strong> choose dental software that sends reminders on WhatsApp from your clinic's own number, lets the patient confirm or move the visit with one tap, nudges only the patients who stay silent, and follows up anyone who misses. Aumy, by AUM AI, is made in India and makes sure every appointment is confirmed and every missed visit followed up, so your desk doesn't have to.</p></div>
 
 <p><strong>Disclosure:</strong> we make Aumy, so weigh this guide with that in mind. We don't name or rank other products here. Instead, here is what to check in any dental software that sends WhatsApp reminders, and which dental clinics need more than a simple reminder.</p>
 
@@ -1505,7 +1499,7 @@ ${articleFaqHtml(AI_RECEPTIONIST_FAQS, 'Questions dental clinic owners ask')}
 <p>We don't publish a "no-shows cut by X%" figure. No-show rates swing with the season, the treatment mix and doctors' leave, and we haven't measured a before-and-after we would stand behind. We publish what we can count.</p>
 
 <h2>Where Aumy fits, and who it is not for</h2>
-<p><strong>Aumy fits</strong> an established dental practice with a front desk, usually three chairs or more, with a busy diary and nobody free to call every patient the day before or chase every missed visit. Reminders, confirmations and missed-visit follow-ups run from Aumy's appointment book (<a href="/modules/dental-patient-follow-up">Clinic OS + Automated Patient Journey</a>), and the <a href="/modules/whatsapp-ai-receptionist-for-dentists">WhatsApp AI receptionist</a> answers the replies, books and moves visits.</p>
+<p><strong>Aumy fits</strong> an established dental practice with a front desk, usually three chairs or more, with a busy diary and nobody free to call every patient the day before or chase every missed visit. Aumy makes sure every appointment is confirmed and every missed visit followed up, and you approve what goes out. <a href="/apply">Book a call with Jayesh</a>.</p>
 <p><strong>It is probably not for you if:</strong></p>
 <ul>
   <li>You see few no-shows and your desk already calls every patient the day before. A practice management system with simple WhatsApp reminders may be all you need.</li>

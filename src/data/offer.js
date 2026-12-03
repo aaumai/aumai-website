@@ -44,4 +44,15 @@ const OFFER = {
   price: 'Your price is given on a call with Jayesh.',
 };
 
-module.exports = { OFFER };
+/**
+ * The outcome block (owner, 3 Dec 2026: "I dont want our feature list to be on the website, for that they call us. We
+ * keep it simple and provide clarity from now onwards, not confuse them." and "it should be nowhere on our website, also
+ * our competitors get what exactly our product does and they can also copy it"). These two lines replace every feature
+ * list, module list and how-it-works walkthrough on the site: say the outcome, show the proof, offer the call.
+ */
+const OUTCOME = {
+  line: 'Every patient followed up, every appointment confirmed, every call answered, even at night.',
+  sub: 'You approve what goes out. Your team stops chasing.',
+};
+
+module.exports = { OFFER, OUTCOME };
