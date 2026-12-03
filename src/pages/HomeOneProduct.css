@@ -524,3 +524,13 @@
   .op .hero3-does ul { gap: 8px; }
 }
 @media (max-width: 600px) { .op .hero3-cta .ch-btn { text-align: center; } }
+
+/* "The offer" (owner 2026-12-03): what you get, included, the go-live guarantee, proof. */
+.op .op-offer-sub { max-width: 700px; margin: 36px auto 0; font-size: 19px; line-height: 1.35; color: var(--c-ink); text-align: center; }
+.op .op-offer-list { margin-top: 14px; }
+.op .op-offer-guarantee { max-width: 700px; margin: 40px auto 0; padding: 22px 20px; border: 1px solid var(--lux-gold, var(--c-accent-dark)); border-radius: 16px; background: var(--c-accent-tint); text-align: center; }
+.op .op-offer-guarantee-title { margin: 0; font-family: var(--lux-serif, Georgia, serif); font-size: clamp(24px, 3vw, 32px); line-height: 1.25; color: var(--c-ink); }
+.op .op-offer-guarantee-terms { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--c-ink-soft); }
+.op .op-offer-proof { max-width: 700px; margin: 28px auto 0; text-align: center; font-size: 17.5px; font-weight: 500; line-height: 1.5; color: var(--c-ink); }
+.op .op-offer-cta { margin-top: 24px; justify-content: center; }
+.op .op-hero-guarantee strong { color: var(--c-ink); }

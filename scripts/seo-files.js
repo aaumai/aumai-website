@@ -65,8 +65,7 @@ const SITEMAPS = {
     ['/growth-audit', 0.9, 'weekly'],
     ['/apply', 0.8, 'monthly'],
     ['/4c-scorecard', 0.9, 'monthly'],
-    // The Full Chair Method information page (owner 2026-10-19). /masterclass/register stays out for now.
-    ['/masterclass', 0.9, 'monthly'],
+    // /masterclass left the sitemap (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
     // Clinic websites built for search (owner 2026-10-19). /websites only redirects here.
     ['/clinic-websites', 0.9, 'monthly'],
     // Services (owner 2026-10-23), under "Product & services" in the header.
@@ -189,7 +188,7 @@ ${HO.HOW.steps.map((st, i) => `${i + 1}. ${st.title} ${st.body}`).join('\n')}
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages
-- ${ORIGIN}/ — Automate your clinic operations: Aumy for dental clinics (calls, WhatsApp, reminders and follow-ups handled, so the team can focus on patients), the Aumy video, films from dental clinics on Aumy, and the 40-minute call with Jayesh
+- ${ORIGIN}/ — Automate your clinic operations: Aumy for dental clinics (every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent; the team just approves; live in 14 days or the setup fee back), the Aumy video, films from dental clinics on Aumy, and the 40-minute call with Jayesh
 - ${ORIGIN}/ai-dental-software-india — AI dental software in India: what it is, what Aumy's AI does in a dental clinic, how it compares with traditional dental software, how to choose, and FAQs
 - ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks in a stretched clinic: missed enquiries, no-shows and lapsed patients
 - ${ORIGIN}/switch — moving from your current dental software: Aumy syncs with any PMS from day one and migrates the full history (patients, appointments, treatments, notes, images), no downtime

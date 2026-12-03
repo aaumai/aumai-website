@@ -12,8 +12,7 @@ import './Header.css';
 const NAV_ITEMS = [
   { path: '/revenue-generator', label: 'How it works' },
   { path: '/demos', label: 'Watch demos' },
-  // The Full Chair Method masterclass (owner 2026-10-19).
-  { path: '/masterclass', label: 'Masterclass' },
+  // The masterclass link left the header (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Dental ads, dental websites and dental SEO on one page (owner 2026-11-05).
   { path: '/services', label: 'Services' },
   { path: '/contact', label: 'Contact' },

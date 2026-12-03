@@ -1430,7 +1430,7 @@ ${articleFaqHtml(MONDAY_NUMBERS_FAQS, 'Questions dental clinic owners ask')}
 <p><strong>Aumy fits</strong> an established dental practice with a front desk, usually three chairs or more, where WhatsApp fills up faster than the desk can reply and enquiries arrive at night and on Sundays. The <a href="/modules/whatsapp-ai-receptionist-for-dentists">WhatsApp AI receptionist</a> answers and books; your team handles the chats that need a person. Bookings land in Aumy's appointment book, with the reminders and follow-ups on the same patient record. Using other dental software today? See <a href="/switch">moving from your current dental software</a>.</p>
 <p><strong>It is probably not for you if:</strong></p>
 <ul>
-  <li>You run one or two chairs, answer the clinic's WhatsApp yourself, and keep up easily. A simpler practice management system with WhatsApp reminders will serve you well, and our masterclass, <a href="/masterclass">The Full Chair Method</a>, shows how to run your follow-ups yourself.</li>
+  <li>You run one or two chairs, answer the clinic's WhatsApp yourself, and keep up easily. A simpler practice management system with WhatsApp reminders will serve you well.</li>
   <li>You want an AI that gives clinical advice or diagnoses from a photo. Aumy doesn't. It hands clinical questions to your team.</li>
   <li>Your desk already replies to every WhatsApp within minutes, evenings and Sundays included. Then the gap is somewhere else, usually follow-ups: see <a href="/growth/dental-lead-follow-up-system">the dental lead follow-up system</a>.</li>
 </ul>
@@ -1509,7 +1509,7 @@ ${articleFaqHtml(AI_RECEPTIONIST_FAQS, 'Questions dental clinic owners ask')}
 <p><strong>It is probably not for you if:</strong></p>
 <ul>
   <li>You see few no-shows and your desk already calls every patient the day before. A practice management system with simple WhatsApp reminders may be all you need.</li>
-  <li>You run one or two chairs and manage the diary yourself. Our masterclass, <a href="/masterclass">The Full Chair Method</a>, shows how to run reminders and follow-ups yourself.</li>
+  <li>You run one or two chairs and manage the diary yourself without trouble.</li>
 </ul>
 
 <h2>Work out what no-shows cost you</h2>

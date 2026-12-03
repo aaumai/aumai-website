@@ -29,10 +29,12 @@ const utmFromUrl = () => {
   return Object.keys(u).length ? u : null;
 };
 
-/** The server's answer, or the same rule decided here: not the decision-maker or just exploring → masterclass. */
+/** The server's answer, or the same rule decided here: not the decision-maker or just exploring → the open door
+ * (kind 'masterclass', which since 3 Dec 2026 always goes to WhatsApp, whatever link the server sends). */
 const nextFor = (data, form) => {
   const n = data && data.next;
-  if (n && (n.kind === 'book' || n.kind === 'masterclass') && typeof n.url === 'string' && /^https:\/\//.test(n.url)) return n;
+  if (n && n.kind === 'masterclass') return { kind: 'masterclass', url: MASTERCLASS_URL };
+  if (n && n.kind === 'book' && typeof n.url === 'string' && /^https:\/\//.test(n.url)) return n;
   return form.decision_maker === 'no' || form.timeline === 'exploring'
     ? { kind: 'masterclass', url: MASTERCLASS_URL }
     : { kind: 'book', url: BOOK_URL };
@@ -135,6 +137,7 @@ const ApplyPage = () => {
                 ) : (
                   <>
                     <p className="ch-next-title">{THANKS_MASTERCLASS.title}</p>
+                    <p className="ch-fineprint">{THANKS_MASTERCLASS.body}</p>
                     <a className="ch-btn ch-btn-primary ch-next-btn" href={next.url}>{THANKS_MASTERCLASS.button}</a>
                   </>
                 )}

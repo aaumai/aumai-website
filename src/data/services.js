@@ -49,7 +49,8 @@ const HERO = {
   title: adsText('Dental implant ads, dental websites and dental SEO', 'Dental websites and dental SEO'),
   sub: adsText('Patients look for a dentist on Instagram, on Google and on Maps before they ever call.', 'Patients look for a dentist on Google and on Maps before they ever call.') + ' We make sure they find your clinic, like what they see, and get in touch. Each service is run by our team, checked every week, and reported every month against where your clinic started.',
   // Services are for clinics on Aumy only (owner 2026-11-09, strategy lock: Aumy first, services second).
-  note: 'For clinics that run on Aumy. Aumy goes in first and automates your clinic operations (calls, WhatsApp, reminders and follow-ups), so every enquiry these services bring is answered and followed up until it books.',
+  // 3 Dec 2026: Aumy's line and its go-live guarantee (src/data/offer.js), the guarantee scoped to Aumy, never to a service.
+  note: 'For clinics that run on Aumy. Aumy goes in first and automates your clinic operations: every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent, and your team just approves. So every enquiry these services bring is answered and followed up until it books. Aumy goes live in 14 days, or your setup fee back.',
   indexTitle: adsText('Our three services', 'Our two services'),
 };
 
