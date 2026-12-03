@@ -136,8 +136,8 @@ const HERO = {
   doesTitle: OFFER.getTitle,
   does: OFFER.get,
   // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH: three questions, then
-  // bm.aumyai.com/call). Booked calls are 40 minutes.
-  cta: { label: 'Book a 40-minute call with Jayesh', to: '/apply' },
+  // bm.aumyai.com/call). No call length is said anywhere (owner 3 Dec 2026).
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
   guarantee: OFFER.guarantee.short,
   ctaNote: OFFER.scarcity,
 };

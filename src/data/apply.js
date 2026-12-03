@@ -1,7 +1,7 @@
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24, replaces the 22 Nov "by application, we reply
- * within 48 hours" page). Four questions (the problem question added 3 Dec 2026), then a booking button for a 40-minute
- * call with Jayesh, or (not the decision-maker, or just exploring) a polite open door to WhatsApp, where they are
+ * within 48 hours" page). Four questions (the problem question added 3 Dec 2026), then a booking button for a call with
+ * Jayesh (no call length anywhere, owner 3 Dec 2026), or (not the decision-maker, or just exploring) a polite open door to WhatsApp, where they are
  * qualified. Since 3 Dec 2026 never the masterclass (owner: "Stop the masterclass … we focus only on Aumy"; the page stays
  * live for members, unlinked); the backend's answer kind is still called 'masterclass'.
  * ONE copy of the words: the React page (src/pages/ApplyPage.js) and the crawler HTML (scripts/prerender.js).
@@ -15,7 +15,7 @@ const PATH = '/apply';
 
 const SEO = {
   title: 'Book a Call with Jayesh | AUM AI',
-  description: 'Aumy is for dental clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Four short questions, then pick a time for a 40-minute call with Jayesh.',
+  description: 'Aumy is for dental clinic owners who want to run their clinic on a proper system: every enquiry answered, every patient followed up. Four short questions, then pick a time for a call with Jayesh.',
 };
 
 const HERO = {
@@ -91,9 +91,9 @@ const SUBMIT = 'Continue';
 const ERROR = 'Something went wrong. Please try again, or WhatsApp us on 80071 89868.';
 const PRIVACY = 'Your answers stay with us and are used only to prepare for your call.';
 
-// What the page shows after the form. Book: owner-approved wording (24 Nov 2026), keep exactly.
+// What the page shows after the form. Book: owner-approved wording (24 Nov 2026; call length dropped 3 Dec 2026).
 const THANKS_BOOK = {
-  title: 'Thank you. Pick a time for a 40-minute call with Jayesh.',
+  title: 'Thank you. Pick a time for a call with Jayesh.',
   button: 'Book a call',
   small: 'Please book only a time you can keep. If you miss the call without letting us know, we won’t be able to offer another slot.',
 };
