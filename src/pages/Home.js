@@ -34,7 +34,7 @@ const Home = () => {
   return (
     <div className="ch-home ho op">
       {/* 1. HERO (owner 2026-12-02): "Automate your clinic operations.", the sub-line, ONE "What Aumy does" block in four
-          short lines, one call to action (the 40-minute call with Jayesh). The 28 Nov three-step hero is in git history.
+          short lines, one call to action (the call with Jayesh, no length). The 28 Nov three-step hero is in git history.
           Under 1024px (owner 1 Dec): words, film, the four lines, button. From 1024px: words, lines, button left (~40%); the film fills the right (~60%).
           Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL, Hinglish | English, src/components/VslFilm.js);
           Dr Priyanka's Sterling film moved one section down (1a below). */}
