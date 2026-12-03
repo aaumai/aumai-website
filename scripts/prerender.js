@@ -49,7 +49,7 @@ const SVCS = require('../src/data/services');
 const VIS = require('../src/data/visibility');
 // Outcome pages (owner 2026-12-03: no feature lists anywhere on the site): same words as src/pages/OutcomePage.js.
 const OUT = require('../src/data/outcomePages');
-const { OFFER, OUTCOME } = require('../src/data/offer');
+const { OFFER, OUTCOME, SWITCH } = require('../src/data/offer');
 // "How to Run Your Clinic" video series (owner 2026-10-13): same file as src/pages/RunYourClinic*.js.
 const RYC = require('../src/data/runYourClinic');
 // Home, Aumy as ONE product (owner 2026-11-02): same file as src/pages/Home.js.
@@ -375,6 +375,11 @@ function homeContent() {
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
+      </div></section>
+      <section id="switch"><div class="ch-container ch-narrow">
+        <h2>${esc(SWITCH.title)}</h2>
+        <p>${esc(SWITCH.sub)}</p>
+        <p><a href="${SWITCH.cta.to}">${esc(SWITCH.cta.label)}</a></p>
       </div></section>
       <section id="clients"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(CM.eyebrow)}</p>

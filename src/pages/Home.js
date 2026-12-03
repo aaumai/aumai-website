@@ -5,6 +5,7 @@ import ClinicsServed from '../components/ClinicsServed';
 import VslFilm from '../components/VslFilm';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import OutcomeBlock from '../components/OutcomeBlock';
+import SwitchBand from '../components/SwitchBand';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
 import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
@@ -67,6 +68,9 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* SWITCH BAND (owner 2026-12-03): stuck with your old clinic software? We move all your data. Big and bold, right under the hero. */}
+      <SwitchBand />
 
       {/* UNDER THE HERO: SEE WHAT OUR CLIENTS SAY ABOUT AUMY (owner 2026-12-01): the 54-s client montage, 16:9, in the VSL's player.
           The overview first; the single "Hear it from ..." films follow. Words: homeOneProduct.js (CLIENT_MONTAGE_FILM). */}
