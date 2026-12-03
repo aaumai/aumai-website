@@ -54,4 +54,13 @@ const OUTCOME = {
   sub: 'You approve what goes out. Your team stops chasing.',
 };
 
-module.exports = { OFFER, OUTCOME };
+// The switch band (owner, 3 Dec 2026): a big pain point, shown big and bold under the home hero.
+// "if you are stuck with your old practice management vendor we will help you to get out of it and migrate all your data".
+// Outcome words only (no vendor names, no price, no 'free').
+const SWITCH = {
+  title: 'Stuck with your old clinic software?',
+  sub: 'We get you out of it. Our team moves all your data to Aumy for you: every patient, appointment, bill and record.',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+};
+
+module.exports = { OFFER, OUTCOME, SWITCH };
