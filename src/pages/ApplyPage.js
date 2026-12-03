@@ -7,6 +7,7 @@ import {
 import './HomeClinic.css';
 import { withVslSession } from '../utils/vslWatch';
 import { useBookingConfig } from '../utils/bookingConfig';
+import { metaBrowserIds } from '../lib/metaBrowserIds';
 
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24). Every word lives in src/data/apply.js,
@@ -94,7 +95,8 @@ const ApplyPage = () => {
       const response = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...sent, website: site.value, whatsapp_country: 'IN', utm: utmFromUrl() }),
+        // meta: this browser's Meta ids (owner, 3 Dec 2026), so BM's later Meta events for this person carry them.
+        body: JSON.stringify({ ...sent, website: site.value, whatsapp_country: 'IN', utm: utmFromUrl(), meta: metaBrowserIds() }),
       });
       const data = await response.json().catch(() => ({}));
       if (response.ok && data.success) {
