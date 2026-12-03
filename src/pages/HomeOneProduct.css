@@ -540,3 +540,17 @@
 .op .op-offer-proof { max-width: 700px; margin: 28px auto 0; text-align: center; font-size: 17.5px; font-weight: 500; line-height: 1.5; color: var(--c-ink); }
 .op .op-offer-cta { margin-top: 24px; justify-content: center; }
 .op .op-hero-guarantee strong { color: var(--c-ink); }
+
+/* 3 Dec 2026, afternoon (owner): "Stress-free dentistry." The search line sits inside the h1 as its own small line (SEO
+   rule 18), and may wrap: it is longer than the old eyebrow. Then outcome block, guarantee, proof, button. */
+.site-lux .op .hero3-top .hero3-h1-kicker { display: flex; white-space: normal; line-height: 1.6; margin: 0 0 18px; }
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .site-lux .op .hero3-top .hero3-h1-kicker { white-space: normal; letter-spacing: 0.16em; }
+}
+.op .hero3-cta .hero3-guarantee { margin: 0; font-size: 17px; line-height: 1.4; color: #fff; }
+.site-lux .op .hero3-cta .hero3-guarantee strong { color: #fff; font-weight: 500; }
+.op .hero3-cta .hero3-proof { margin: 8px 0 20px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+.op .op-offer-method { max-width: 700px; margin: 12px auto 0; }
+/* The outcome line is a <strong> and `.site-lux .ch-home strong` paints it navy, unreadable on the navy hero (live since
+   the 3 Dec morning deploy): keep it white. */
+.site-lux .op .lux-hero .hero3-does .hero3-outcome strong { color: #fff; font-weight: 500; }

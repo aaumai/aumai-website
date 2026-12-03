@@ -162,6 +162,7 @@ Last updated: 2026-12-03
 > ${HOME.PRODUCT_DESCRIPTION} Made by AUM AI, Pune, for owners of established dental practices.
 
 ## ${OFFER.headline}
+${OFFER.sub}
 ${OUTCOME.line} ${OUTCOME.sub}
 - ${OFFER.guarantee.short}
 - ${OFFER.proof}

@@ -367,12 +367,13 @@ function homeContent() {
   const CM = HOME.CLIENT_MONTAGE_FILM;
   return `
       <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(HERO.title)}</h1>
+        <h1 class="ch-hero-title"><span class="ch-eyebrow">${esc(HERO.eyebrow)}</span> ${esc(HERO.title)}</h1>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
         <p><strong>${esc(HERO.outcome.line)}</strong> ${esc(HERO.outcome.sub)}</p>
+        <p><strong>${esc(HERO.guarantee)}</strong></p>
+        <p>${esc(HERO.proof)}</p>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
-        <p><strong>${esc(HERO.guarantee)}</strong> ${esc(HERO.ctaNote)}</p>
+        <p>${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
       </div></section>
       <section id="clients"><div class="ch-container ch-narrow">
@@ -425,6 +426,7 @@ function homeContent() {
       <section id="offer"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(OFFER_STACK.eyebrow)}</p>
         <h2>${esc(OFFER_STACK.title)}</h2>
+        <p>${esc(OFFER_STACK.sub)}</p>
         <p><strong>${esc(OFFER_STACK.outcome.line)}</strong> ${esc(OFFER_STACK.outcome.sub)}</p>
         <h3>${esc(OFFER_STACK.includedTitle)}</h3>
         <ul>${OFFER_STACK.included.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
