@@ -5,7 +5,7 @@ import ClinicsServed from '../components/ClinicsServed';
 import VslFilm from '../components/VslFilm';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -60,7 +60,8 @@ const Home = () => {
             <div className="ch-hero-cta">
               <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>
             </div>
-            <p className="ch-hero-trust">{HERO.ctaNote}</p>
+            {/* 3 Dec 2026 (owner): the go-live guarantee, then the 5-a-month line. Its terms are in "The offer" below. */}
+            <p className="ch-hero-trust op-hero-guarantee"><strong>{HERO.guarantee}</strong> {HERO.ctaNote}</p>
           </div>
         </div>
       </section>
@@ -176,25 +177,30 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5b. SWITCHING TO AUMY (owner 2026-11-11): live in a week, keep or leave your practice software, easy screens.
-          Answers the last question before the call to action: "how hard is it to switch?" */}
-      <section className="ch-section" id="switching" aria-labelledby="op-start-title">
-        <div className="ch-container">
-          <p className="op-center"><span className="ch-eyebrow">{START.eyebrow}</span></p>
-          <h2 id="op-start-title" className="ch-h2 op-center">{START.title}</h2>
-          <div className="op-three op-start">
-            {START.items.map((it, i) => (
-              <article key={it.title} className="op-card">
-                <div className="op-card-top">
-                  <span className="op-num">{i + 1}</span>
-                </div>
-                <h3>{it.title}</h3>
-                <p className="op-card-line">{it.body}</p>
-              </article>
-            ))}
+      {/* 5b. THE OFFER (owner 2026-12-03, the Grand Slam offer; replaces "Switching to Aumy", in git history): what you
+          get, what is included, the go-live guarantee with its terms, the proof, why now, and where the price is given.
+          Words: src/data/offer.js via homeOneProduct.js (OFFER_STACK). */}
+      <section className="ch-section" id="offer" aria-labelledby="op-offer-title">
+        <div className="ch-container ch-narrow">
+          <p className="op-center"><span className="ch-eyebrow">{OFFER_STACK.eyebrow}</span></p>
+          <h2 id="op-offer-title" className="ch-h2 op-center">{OFFER_STACK.title}</h2>
+          <h3 className="op-offer-sub">{OFFER_STACK.getTitle}</h3>
+          <ul className="op-pooled op-offer-list">
+            {OFFER_STACK.get.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
+          </ul>
+          <h3 className="op-offer-sub">{OFFER_STACK.includedTitle}</h3>
+          <ul className="op-pooled op-offer-list">
+            {OFFER_STACK.included.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
+          </ul>
+          <div className="op-offer-guarantee">
+            <p className="op-offer-guarantee-title">{OFFER_STACK.guarantee.short}</p>
+            <p className="op-offer-guarantee-terms">{OFFER_STACK.guarantee.terms}</p>
           </div>
-          <p className="op-handled-closing op-start-closing">{START.closing.title}</p>
-          <p className="op-handled-more op-start-more">{START.closing.line}</p>
+          <p className="op-offer-proof">{OFFER_STACK.proof}</p>
+          <p className="op-handled-more">{OFFER_STACK.scarcity} {OFFER_STACK.price}</p>
+          <div className="ch-hero-cta ch-center-cta op-offer-cta">
+            <Link to={OFFER_STACK.cta.to} className="ch-btn ch-btn-primary">{OFFER_STACK.cta.label}</Link>
+          </div>
         </div>
       </section>
 

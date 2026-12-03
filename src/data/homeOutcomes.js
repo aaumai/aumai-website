@@ -102,7 +102,7 @@ const FOOTER_OUTCOMES = [
 ];
 // One product (owner 2026-11-02).
 // The home hero's headline and sub (owner 2026-12-02: "Automate your clinic operations.").
-const FOOTER_TAGLINE = 'Automate your clinic operations. Calls, WhatsApp, reminders and follow-ups handled by Aumy, so your team can focus on patients.';
+const FOOTER_TAGLINE = 'Automate your clinic operations. Every call and WhatsApp answered 24/7. Every appointment reminded and confirmed. Every follow-up sent. Your team just approves.';
 
 // The share image (used by /about, /revenue-generator and others). The HOME's title and description are in
 // src/data/homeOneProduct.js (SEO) since 2026-11-02.

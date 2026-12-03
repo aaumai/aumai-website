@@ -439,7 +439,7 @@ function howWeWorkHtml(eyebrow = HO.HOW.eyebrow, titleA = HO.HOW.titleA, titleB 
 // product. It does four things." left the page on 2026-11-28. Since 2026-12-02 the hero is "Automate your clinic
 // operations." with the four "What Aumy does" lines (the three steps left the home hero).
 function homeContent() {
-  const { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL } = HOME;
+  const { HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL } = HOME;
   // "Dr Priyanka, on holiday in Miami" (owner 2026-11-28; heading renamed 2026-12-01): the section under the hero, here as words + a link to each
   // film (no poster <img>, so the crawler HTML adds no download before the app mounts).
   const DRP = HOME.DR_PRIYANKA_FILM;
@@ -458,7 +458,7 @@ function homeContent() {
         <h2>${esc(HERO.doesTitle)}</h2>
         <ul>${HERO.does.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
-        <p>${esc(HERO.ctaNote)}</p>
+        <p><strong>${esc(HERO.guarantee)}</strong> ${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
       </div></section>
       <section id="clients"><div class="ch-container ch-narrow">
@@ -516,13 +516,17 @@ function homeContent() {
         <h2>${esc(FIT.title)}</h2>
         <p>${esc(FIT.body)}</p>
       </div></section>
-      <section id="switching"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(START.eyebrow)}</p>
-        <h2>${esc(START.title)}</h2>
-        <ol>
-          ${START.items.map((it) => '<li><h3>' + esc(it.title) + '</h3><p>' + esc(it.body) + '</p></li>').join('\n          ')}
-        </ol>
-        <p><strong>${esc(START.closing.title)}</strong> ${esc(START.closing.line)}</p>
+      <section id="offer"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(OFFER_STACK.eyebrow)}</p>
+        <h2>${esc(OFFER_STACK.title)}</h2>
+        <h3>${esc(OFFER_STACK.getTitle)}</h3>
+        <ul>${OFFER_STACK.get.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
+        <h3>${esc(OFFER_STACK.includedTitle)}</h3>
+        <ul>${OFFER_STACK.included.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
+        <p><strong>${esc(OFFER_STACK.guarantee.short)}</strong> ${esc(OFFER_STACK.guarantee.terms)}</p>
+        <p>${esc(OFFER_STACK.proof)}</p>
+        <p>${esc(OFFER_STACK.scarcity)} ${esc(OFFER_STACK.price)}</p>
+        <p><a href="${OFFER_STACK.cta.to}">${esc(OFFER_STACK.cta.label)}</a></p>
       </div></section>
       <section id="questions"><div class="ch-container ch-narrow">
         ${faqHtml(FAQ.items, FAQ.title)}

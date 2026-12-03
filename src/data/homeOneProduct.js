@@ -28,6 +28,8 @@
 const { HIDE_ADS, adsText } = require('./visibility');
 // Approved proof, one copy (owner 2026-11-13).
 const { POOLED, STERLING_ANSWERED } = require('./proof');
+// The 3 Dec 2026 offer, one copy of its words (src/data/offer.js).
+const { OFFER } = require('./offer');
 
 // The one next step: the free clinic audit form. First-person, outcome-led label (reviewer, 2026-11-02).
 const AUDIT = { label: 'Show me where my clinic loses patients', to: '/growth-audit' };
@@ -125,22 +127,19 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 // Google/website and ads services live on /services, for clinics on Aumy (strategy lock rule 3).
 // The previous hero ("Run your clinic without the stress.", "Our 3 Step Proven Framework", three numbered outcomes) is
 // in git history before this commit; its three steps live on in STEPS below for "How it works" (/revenue-generator).
+// 3 Dec 2026 (owner, the Grand Slam offer): the sub-line is the offer's, and the four lines are what the clinic gets
+// (src/data/offer.js). The guarantee sits under the button, next to the 5-a-month line.
 const HERO = {
   eyebrow: 'For dental clinic owners',
-  title: 'Automate your clinic operations.',
-  sub: 'Calls, WhatsApp, reminders and follow-ups handled by Aumy, so your team can focus on patients.',
-  // What Aumy does, four short lines (owner 2026-12-02). Each is switched on at live clinics today.
-  doesTitle: 'What Aumy does',
-  does: [
-    'Every enquiry answered on calls and WhatsApp, 24/7.',
-    'Every appointment confirmed.',
-    'Every missed patient followed up.',
-    'Your team approves what goes out.',
-  ],
+  title: OFFER.headline,
+  sub: OFFER.sub,
+  doesTitle: OFFER.getTitle,
+  does: OFFER.get,
   // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH: three questions, then
   // bm.aumyai.com/call). Booked calls are 40 minutes.
   cta: { label: 'Book a 40-minute call with Jayesh', to: '/apply' },
-  ctaNote: 'We onboard only 5 clinics a month.',
+  guarantee: OFFER.guarantee.short,
+  ctaNote: OFFER.scarcity,
 };
 
 // The three steps of the 28 Nov positioning (Aumy first, then being found, then ads). Off the home page since
@@ -269,38 +268,29 @@ const FIT = {
   body: 'Your front desk looks after the patients in the clinic. Aumy looks after everyone else: the enquiries, the calls, the reminders and the follow-ups that slip between busy people.',
 };
 
-// Switching to Aumy (owner 2026-11-11: "we get our clients live within a week; clients can keep their existing PMS or
-// migrate completely to Aumy within a week; easy-to-use screens for doctors and staff"). A supporting section, not a
-// new headline (strategy lock, 9 Nov). Point 2 is the owner's exact wording (11 Nov): ANY practice software, because
-// we migrate from any system through its exports; no system named.
-const START = {
-  eyebrow: 'Switching to Aumy',
-  title: 'Easy to start.',
-  items: [
-    {
-      title: 'Live in a week.',
-      body: 'From signing to your first patient messages in about 7 days.',
-    },
-    {
-      title: 'Keep your practice software, or move fully to Aumy.',
-      body: 'Whatever system you use today, we move your patients, visits, treatments, bills, X-rays and images into Aumy within the week.',
-    },
-    {
-      title: 'Screens your doctors and front desk can use from day one.',
-      body: 'Simple and clear, at the desk and on the phone too.',
-    },
-  ],
-  // Owner 2026-11-11: "Experience the transformation in a month". An invitation, not a promised result.
-  closing: {
-    title: 'Experience the transformation in a month.',
-    line: 'Live in a week, and by the end of the first month your front desk runs on Aumy.',
-  },
+// "The offer" (owner 2026-12-03, the Grand Slam offer): what you get, what is included, the go-live guarantee, the proof,
+// why now, and where the price is given. Replaces "Switching to Aumy" (owner 2026-11-11: "Live in a week", "From signing
+// to your first patient messages in about 7 days"), which the measured onboarding times (3 Dec 2026) did not support;
+// that section is in git history. "Keep your practice software, or move fully to Aumy" lives on in the FAQ below.
+const OFFER_STACK = {
+  eyebrow: 'The offer',
+  title: 'Everything set up for you.',
+  getTitle: OFFER.getTitle,
+  get: OFFER.get,
+  includedTitle: OFFER.includedTitle,
+  included: OFFER.included,
+  guarantee: OFFER.guarantee,
+  proof: OFFER.proof,
+  scarcity: OFFER.scarcity,
+  price: OFFER.price,
+  cta: HERO.cta,
 };
 // The closing band (home and /revenue-generator), owner-approved consistency pass 2026-11-28: the hero's headline,
 // its scarcity line and the call with Jayesh. The free clinic audit (AUDIT) stays live at /growth-audit.
+// 3 Dec 2026: the guarantee joins the scarcity line.
 const FINAL = {
   title: HERO.title,
-  sub: HERO.ctaNote,
+  sub: `${OFFER.guarantee.short} ${OFFER.scarcity}`,
   cta: HERO.cta,
 };
 
@@ -478,7 +468,7 @@ const DR_PRIYANKA_STERLING_FILM = {
 const SEO = {
   title: 'Automate Your Dental Clinic Operations · Aumy',
   description:
-    'Automate your dental clinic operations. Calls, WhatsApp, reminders and follow-ups handled by Aumy, so your team can focus on patients. AI dental clinic software.',
+    'Automate your dental clinic operations. Every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent. Your team just approves. AI dental clinic software.',
   shareImage: '/og/aumy-automate-clinic-operations-1200x630.png',
   shareAlt: 'Automate your clinic operations. Aumy for dental clinics',
 };
@@ -487,7 +477,7 @@ const SEO = {
 // Rewritten 2026-12-02 (owner: "Automate your clinic operations."): the one offer first, then the services, which our
 // team runs only for clinics on Aumy. No prices.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India. Aumy automates a dental clinic’s operations: calls, WhatsApp, reminders and follow-ups handled, so the clinic’s team can focus on patients. Every enquiry is answered on calls and WhatsApp, 24/7, every appointment confirmed and every missed patient followed up, and the clinic’s team approves what goes out. For clinics on Aumy, our team also sets up the Google profile and website and gives the clinic a dental ads plan.';
+  'AUM AI makes Aumy for dental clinics in India. Aumy automates a dental clinic’s operations: every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent, and the clinic’s team just approves. Setup is done for the clinic: WhatsApp, message templates, data moved over and front-desk training. For clinics on Aumy, our team also sets up the Google profile and website and gives the clinic a dental ads plan.';
 const PRODUCT_DESCRIPTION =
   'Aumy is AI dental clinic software for dental clinics in India that automates the clinic’s operations: an AI receptionist on WhatsApp and calls answers every enquiry and books it, every appointment is confirmed, and every patient follow-up is done (new enquiries, missed appointments, advised and unfinished treatment, check-ups, patients not seen in a year, after-treatment check-ins, payment reminders, Google reviews), in a 100% digital, paperless clinic: appointments, patient records with tooth charting, X-rays, treatment plans, prescriptions, consent forms, invoices and reports. For dental clinics on Aumy, our team also sets up the Google Business Profile and website and teaches the clinic’s team to keep them that way, and gives the clinic a dental ads plan, taught to its staff or run by us.';
 
@@ -594,4 +584,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, STEPS, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, START, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, STORY_CLINIC, HERO, STEPS, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HANDLED, THREE, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
