@@ -10,7 +10,7 @@ import './Header.css';
 // services, the Growth Hub, the podcast and the calculators keep their URLs and are linked from the footer
 // and from scripts/prerender.js SITE_LINKS. The group code below stays for any future dropdown.
 const NAV_ITEMS = [
-  { path: '/revenue-generator', label: 'How it works' },
+  // "How it works" left the header on 2026-12-03 (owner: no how-it-works or feature pages on the site).
   { path: '/demos', label: 'Watch demos' },
   // The masterclass link left the header (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Dental ads, dental websites and dental SEO on one page (owner 2026-11-05).

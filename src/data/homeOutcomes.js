@@ -36,51 +36,8 @@ const HERO = {
 
 
 
-const HOW = {
-  eyebrow: 'How we work with your dental clinic',
-  titleA: 'Five steps.',
-  titleB: 'Your team, our framework, every week.',
-  steps: [
-    {
-      title: 'We look first: a call with Jayesh.',
-      body: 'Book a time that suits you. On the call we look at your clinic together: where enquiries go unanswered, where visits go empty, what’s waiting to be finished. You leave with a clear, step-by-step plan.',
-      exTag: 'Real example',
-      ex: 'At one clinic we work with, its own records showed 289 patients advised a treatment in just six weeks who still hadn’t started it. Nobody had counted them, because nobody had sent them an invoice.',
-    },
-    {
-      title: 'We build your clinic’s plan.',
-      body: 'We pick the systems your clinic needs first and write every message in your doctor’s name, in English, Hindi or Marathi, with your doctor’s own lines. We never use a scare line the doctor didn’t say.',
-      exTag: 'Example',
-      ex: 'Dr Shah approves one line for implant patients who are waiting: “Wait, and the bone shrinks and the teeth beside the gap start to tilt in.” It goes only to patients she says it fits.',
-    },
-    {
-      title: 'We set it up with your staff.',
-      body: 'We sit with your front desk, give every system one owner, and run the first days together. No front desk? We work with whoever answers the phone, often that’s you. Your team does less, not more.',
-      pull: { q: 'My team, who aren’t tech people, picked it up quickly.', who: 'Dr Priyanka Giroti' },
-      exTag: 'Example',
-      ex: 'Rekha at the desk owns confirmations and rebooking. Dr Shah owns advised treatment. Each name goes on the Monday page.',
-    },
-    {
-      title: 'We run it and tune it every week.',
-      body: 'We read the replies, watch what patients answer and what they ignore, and change the wording. At the start, nothing goes to a patient until your team has seen it.',
-      exTag: 'Example',
-      ex: 'If patients keep asking “where do I park?”, the map link and a parking line go into the two-hour reminder that same week.',
-    },
-    {
-      title: 'You read the numbers every Monday.',
-      body: 'One page, one score per system, in green, orange or red. Every red opens to the patient names behind it. Fifteen minutes.',
-      exTag: 'Example',
-      ex: '“Rebook was 60%” teaches you nothing. “Anjali missed Thursday, message two never went, and nobody called her” tells you exactly what to fix, in a minute.',
-    },
-  ],
-};
-
-
-
-
-
-
-
+// "How we work with your dental clinic" (HOW, five steps with examples) left on 2026-12-03 (owner: no how-it-works
+// walkthroughs on the site); in git history.
 
 const FINAL = {
   titleA: 'Find out where your clinic is losing patients.',
@@ -96,9 +53,9 @@ const FINAL = {
 const FOOTER_OUTCOMES = [
   { to: '/modules/whatsapp-ai-receptionist-for-dentists', label: 'Every WhatsApp answered' },
   { to: '/modules/ai-voice-receptionist-for-dentists', label: 'Every call answered' },
-  { to: '/modules/dental-patient-follow-up', label: 'No-shows rebooked, treatment finished' },
-  { to: '/modules/dental-clinic-management-software', label: 'Records and billing in one place' },
-  { to: '/modules', label: 'All of it, run together' },
+  { to: '/modules/dental-patient-follow-up', label: 'Every patient followed up' },
+  { to: '/modules/dental-clinic-management-software', label: 'AI dental practice management' },
+  { to: '/modules', label: 'AI dental clinic software' },
 ];
 // One product (owner 2026-11-02).
 // The home hero's headline and sub (owner 2026-12-02: "Automate your clinic operations.").
@@ -122,5 +79,5 @@ const { ORG_DESCRIPTION, PRODUCT_DESCRIPTION } = require('./homeOneProduct');
 const LOGO_URL = '/aumy-logo-512.png';
 
 module.exports = {
-  WHATSAPP_LINK, HERO, HOW, FINAL, FOOTER_OUTCOMES, FOOTER_TAGLINE, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION, LOGO_URL,
+  WHATSAPP_LINK, HERO, FINAL, FOOTER_OUTCOMES, FOOTER_TAGLINE, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION, LOGO_URL,
 };

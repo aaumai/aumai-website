@@ -4,8 +4,9 @@ import { setPageSeo } from '../utils/seo';
 import ClinicsServed from '../components/ClinicsServed';
 import VslFilm from '../components/VslFilm';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
+import OutcomeBlock from '../components/OutcomeBlock';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, FOLLOW_UPS, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -114,29 +115,9 @@ const Home = () => {
       {/* "Your clinic, handled." (scroll story) and "Aumy is one product. It does four things." were removed on
           2026-11-28 (owner-approved consistency pass): the hero told the three steps until 2026-12-02. Both are in git history. */}
 
-      {/* 3. EVERY FOLLOW-UP, DONE FOR YOU (mirrors the ad) */}
-      <section className="ch-section ch-tint" id="follow-ups" aria-labelledby="op-fu-title">
-        <div className="ch-container ch-narrow">
-          <h2 id="op-fu-title" className="ch-h2 op-center">
-            {FOLLOW_UPS.title} <em>{FOLLOW_UPS.titleB}</em>
-          </h2>
-          <p className="ch-lead op-center">{FOLLOW_UPS.lead}</p>
-          <ul className="op-fu">
-            {FOLLOW_UPS.rows.map(([when, done]) => (
-              <li key={when}>
-                <span className="op-fu-when">{when}</span>
-                <span className="op-fu-done"><Check />{done}</span>
-              </li>
-            ))}
-            <li className="op-fu-closer">
-              <span className="op-fu-when">{FOLLOW_UPS.closer[0]}</span>
-              <span className="op-fu-done"><Check />{FOLLOW_UPS.closer[1]}</span>
-            </li>
-          </ul>
-          <p className="op-fu-note">{FOLLOW_UPS.note}</p>
-          <p className="op-fu-campaigns">{FOLLOW_UPS.campaigns}</p>
-        </div>
-      </section>
+      {/* 3. THE OUTCOME (owner 2026-12-03: "I dont want our feature list to be on the website, for that they call us").
+          Replaces "And every follow-up, done for you." and its follow-up list (in git history). Words: src/data/offer.js OUTCOME. */}
+      <OutcomeBlock id="follow-ups" />
 
       {/* 4. PROOF: Dr Priyanka's words and Sterling's measured number. id kept: /revenue-generator links here. */}
       <section className="ch-section" id="google-reviews" aria-label={PROOF.eyebrow}>

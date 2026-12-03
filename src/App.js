@@ -14,7 +14,8 @@ import NotFoundPage from './pages/NotFoundPage';
 import CancellationRefund from './pages/CancellationRefund';
 import DabbewaalaApp from './pages/DabbewaalaApp';
 import AumaiAnalytics from './pages/AumaiAnalytics';
-import AumyRevenueGenerator from './pages/AumyRevenueGenerator';
+// Feature-only pages became outcome pages (owner 2026-12-03: no feature lists on the site): src/pages/OutcomePage.js.
+import OutcomePage from './pages/OutcomePage';
 import GrowthAudit from './pages/GrowthAudit';
 import ApplyPage from './pages/ApplyPage';
 import ScorecardPage from './pages/ScorecardPage';
@@ -29,13 +30,6 @@ import ServicesPage from './pages/ServicesPage';
 import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
-import MANAGED_FOLLOW_UPS from './data/managedFollowUps';
-import ModulesPage from './pages/ModulesPage';
-import ModuleDetailPage from './pages/ModuleDetailPage';
-import AIReceptionistPage from './pages/AIReceptionistPage';
-import WhatsAppAutomationPage from './pages/WhatsAppAutomationPage';
-import NabhPage from './pages/NabhPage';
-import AIDentalSoftwareIndiaPage from './pages/AIDentalSoftwareIndiaPage';
 import GrowthHub from './pages/GrowthHub';
 import DemosPage from './pages/DemosPage';
 import PodcastPage from './pages/PodcastPage';
@@ -43,7 +37,6 @@ import GrowthArticle from './pages/GrowthArticle';
 import RunYourClinicHub from './pages/RunYourClinicHub';
 import RunYourClinicEpisode from './pages/RunYourClinicEpisode';
 import LeakCalculator from './pages/LeakCalculator';
-import SwitchPage from './pages/SwitchPage';
 import MissedCallCalculator from './pages/MissedCallCalculator';
 import CalculatorPage from './pages/CalculatorPage';
 import { CALCULATORS } from './data/calculators';
@@ -113,7 +106,7 @@ function App() {
                     in code) — its story conflicts with the dental positioning,
                     so the URL lands on the dental product page instead. */}
                 <Route path="/aumy" element={<Navigate to="/revenue-generator" replace />} />
-                <Route path="/revenue-generator" element={<AumyRevenueGenerator />} />
+                <Route path="/revenue-generator" element={<OutcomePage />} />
                 <Route path="/growth-audit" element={<GrowthAudit />} />
                 {/* Calls with Jayesh are by application (owner 2026-11-22). */}
                 <Route path="/apply" element={<ApplyPage />} />
@@ -133,24 +126,24 @@ function App() {
                 <Route path="/dental-seo" element={<ServicePage data={DENTAL_SEO} />} />
                 {/* /dental-ads hidden for now (owner 2026-11-06, src/data/visibility.js): lands on /services. */}
                 <Route path="/dental-ads" element={VIS.HIDE_DENTAL_ADS_PAGE ? <Navigate to="/services" replace /> : <ServicePage data={DENTAL_ADS} />} />
-                <Route path="/managed-follow-ups" element={<ServicePage data={MANAGED_FOLLOW_UPS} />} />
+                <Route path="/managed-follow-ups" element={<OutcomePage />} />
                 {/* No pricing on the website (owner 2026-11-02). The old URL lands on the free clinic audit,
                     the site's one lead route; crawlers get a canonical + refresh page (scripts/prerender.js),
                     and nginx should 301 it (see the PR). */}
                 <Route path="/pricing" element={<Navigate to="/growth-audit" replace />} />
                 {/* Buy one module or the whole connected system (owner 2026-10-08).
-                    Words: src/data/modules.js (shared with scripts/prerender.js). */}
-                <Route path="/modules" element={<ModulesPage />} />
-                <Route path="/modules/:slug" element={<ModuleDetailPage />} />
-                <Route path="/ai-receptionist" element={<AIReceptionistPage />} />
-                <Route path="/whatsapp-automation-for-clinics" element={<WhatsAppAutomationPage />} />
-                <Route path="/nabh-dental-clinic-software" element={<NabhPage />} />
+                    Since 2026-12-03 these are outcome pages: src/data/outcomePages.js (shared with scripts/prerender.js). */}
+                <Route path="/modules" element={<OutcomePage />} />
+                <Route path="/modules/:slug" element={<OutcomePage />} />
+                <Route path="/ai-receptionist" element={<OutcomePage />} />
+                <Route path="/whatsapp-automation-for-clinics" element={<OutcomePage />} />
+                <Route path="/nabh-dental-clinic-software" element={<OutcomePage />} />
                 {/* The two search themes the site targets (owner 2026-09-18):
                     AI-powered dental clinic operations, and the AI-powered
                     patient journey & engagement. Crawler copy: scripts/prerender.js. */}
                 <Route path="/ai-dental-clinic-operations" element={<Navigate to="/modules/dental-patient-follow-up" replace />} />
                 <Route path="/ai-patient-engagement" element={<Navigate to="/modules/dental-patient-follow-up" replace />} />
-                <Route path="/ai-dental-software-india" element={<AIDentalSoftwareIndiaPage />} />
+                <Route path="/ai-dental-software-india" element={<OutcomePage />} />
                 <Route path="/growth" element={<GrowthHub />} />
                 <Route path="/demos" element={<DemosPage />} />
                 <Route path="/podcast" element={<PodcastPage />} />
@@ -160,7 +153,7 @@ function App() {
                 <Route path="/run-your-clinic" element={<RunYourClinicHub />} />
                 <Route path="/run-your-clinic/:slug" element={<RunYourClinicEpisode />} />
                 <Route path="/leak-calculator" element={<LeakCalculator />} />
-                <Route path="/switch" element={<SwitchPage />} />
+                <Route path="/switch" element={<OutcomePage />} />
                 <Route path="/missed-call-calculator" element={<MissedCallCalculator />} />
                 {CALCULATORS.map((c) => (
                   <Route key={c.slug} path={`/${c.slug}`} element={<CalculatorPage config={c} />} />

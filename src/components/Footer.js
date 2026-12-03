@@ -36,8 +36,8 @@ const Footer = () => {
   // Services, Case Studies, Insights, Engineering Partner) keep their routes
   // but are intentionally not linked anywhere on the Aumy site.
   const company = [
-    { label: 'Aumy — How It Works', path: '/revenue-generator' },
-    { label: 'Modules', path: '/modules' },
+    { label: 'Aumy for Dental Clinics', path: '/revenue-generator' },
+    { label: 'AI Dental Clinic Software', path: '/modules' },
     { label: 'AI Dental Software India', path: '/ai-dental-software-india' },
     { label: 'AI Receptionist', path: '/ai-receptionist' },
     { label: 'WhatsApp Automation', path: '/whatsapp-automation-for-clinics' },
