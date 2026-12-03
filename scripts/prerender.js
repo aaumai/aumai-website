@@ -198,7 +198,6 @@ const SITE_LINKS = `<nav aria-label="Aumy"><ul>${[
   ['/modules', 'AI dental clinic software'],
   ['/revenue-generator', 'Aumy for dental clinics'],
   ['/switch', 'Switching dental software'],
-  ['/demos', 'Demo videos'],
   ['/growth', 'Growth Hub'],
   // /masterclass left the crawler links (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Product & services (owner 2026-10-23, managed follow-ups 2026-10-26): the services, as in the header.
@@ -348,93 +347,8 @@ const dentalSoftwareLd = {
   publisher: { '@id': `${ORIGIN}/#organization` },
 };
 
-// SoftwareApplication with offers: this is what makes a product page eligible
-// for price/rating treatment in results, and what AI assistants quote when
-// asked "how much does X cost".
-const softwareLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Aumy Business Manager',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android',
-  url: `${ORIGIN}/business-manager`,
-  description:
-    'An AI Employee that answers customers on WhatsApp, Instagram, Facebook, web chat and phone, makes outbound sales calls, books meetings, recovers abandoned carts, and traces ad spend to real revenue.',
-  offers: [
-    { '@type': 'Offer', name: 'Basic', price: '77', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Growth', price: '237', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Pro', price: '397', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Scale', price: '549', priceCurrency: 'USD' },
-  ],
-};
-
-const bmFaqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    ['Does Aumy run my ads or replace my marketing agency?', 'No. Your team or agency keeps running your ads exactly as they do now. Aumy sends real revenue back to Meta and Google when a click becomes a sale, so the ad platforms learn who actually buys — which raises ROAS and lowers cost per purchase on the same budget.'],
-    ['What is an AI Employee?', 'A single AI that answers your customers on WhatsApp, Instagram, Facebook, web chat and phone — quoting from your product catalogue, handling objections and booking meetings — and also makes outbound sales calls in a human-sounding voice.'],
-    ['Does it work with Shopify or WooCommerce?', 'Yes. Orders flow in automatically, which turns on abandoned-cart recovery, delivery follow-ups and repeat-purchase campaigns.'],
-    ['How much does it cost?', 'Plans start at $77/month (Basic) and run to $549/month (Scale). Every plan includes the AI Employee, WhatsApp and in-plan voice minutes rather than selling them as add-ons. Yearly billing is two months free.'],
-    ['Is there a free trial?', 'Yes — 7 days, no card required. You can sign up, connect your channels, launch and pay entirely self-serve.'],
-    ['Can my team take over a conversation from the AI?', 'Yes. A shared inbox shows every conversation, and anyone on your team can step in mid-chat and hand it back to the AI afterwards.'],
-  ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-};
-
-const demoVideoLd = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: 'One Patient, Five Stages, Zero Typing \u2014 Aumy runs the whole dental patient journey on WhatsApp (live, unedited)',
-  description:
-    'A live, unedited demo on a real dental clinic\u2019s WhatsApp number: a lead from an ad who says \u201clet me think about it\u201d, the unprompted follow-up and booking, day-one aligner aftercare, the tracking recall, an eight-month-dormant patient won back with a \u20b9999 wellness package, and a review ask that listens before asking.',
-  thumbnailUrl: 'https://i.ytimg.com/vi/-qw1sp7Ub4k/maxresdefault.jpg',
-  embedUrl: 'https://www.youtube.com/embed/-qw1sp7Ub4k',
-  contentUrl: 'https://www.youtube.com/watch?v=-qw1sp7Ub4k',
-  uploadDate: isoDateTime('2026-08-23'),
-  publisher: {
-    '@type': 'Organization',
-    name: 'AUM AI',
-    logo: { '@type': 'ImageObject', url: `${ORIGIN}${HO.LOGO_URL}` },
-  },
-};
-
-// Main demo video since 2026-11-05: the full product walkthrough (owner: "full comprehensive demo"; leads the home page and /demos).
-const filmVideoLd = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: 'Aumy full demo: how an established dental clinic stops losing patients',
-  description:
-    'A full walkthrough of Aumy the way a dental clinic uses it every day: every enquiry answered on WhatsApp and followed up until the patient books, reminders that cut no-shows, missed visits and unfinished treatment brought back, the front desk’s day on one screen, notes, plans, bills and records shared in one tap, and simple reports.',
-  thumbnailUrl: 'https://i.ytimg.com/vi/ILwh4-h5YAM/maxresdefault.jpg',
-  embedUrl: 'https://www.youtube.com/embed/ILwh4-h5YAM',
-  contentUrl: 'https://www.youtube.com/watch?v=ILwh4-h5YAM',
-  duration: 'PT57M36S',
-  uploadDate: isoDateTime('2026-11-05'),
-  publisher: {
-    '@type': 'Organization',
-    name: 'AUM AI',
-    logo: { '@type': 'ImageObject', url: `${ORIGIN}${HO.LOGO_URL}` },
-  },
-};
-
-// The 9-minute demo film (2026-10-20), now "a shorter look" on /demos.
-const shortFilmVideoLd = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: 'Aumy in 9 minutes: watch Aumy run a dental clinic, start to finish',
-  description:
-    'A 9-minute walkthrough of Aumy on a demo dental clinic: every WhatsApp enquiry and call answered, bookings confirmed and reminded, missed visits rebooked, advised treatment moved to accepted, lab cases and unfinished treatment tracked, patients brought back, and a weekly report for the owner.',
-  thumbnailUrl: 'https://i.ytimg.com/vi/0LE0iwNvcZQ/maxresdefault.jpg',
-  embedUrl: 'https://www.youtube.com/embed/0LE0iwNvcZQ',
-  contentUrl: 'https://www.youtube.com/watch?v=0LE0iwNvcZQ',
-  uploadDate: isoDateTime('2026-10-20'),
-  publisher: {
-    '@type': 'Organization',
-    name: 'AUM AI',
-    logo: { '@type': 'ImageObject', url: `${ORIGIN}${HO.LOGO_URL}` },
-  },
-};
-
+// The US product, Business Manager and demo-video JSON-LD left on 2026-12-03 (owner: /demos, the US pages and
+// /business-manager taken down).
 // ---- home (Aumy as ONE product, owner 2026-11-02) ---------------------------
 // Word for word what src/pages/Home.js renders, from src/data/homeOneProduct.js. "Your clinic, handled." and "Aumy is one
 // product. It does four things." left the page on 2026-11-28. Since 2026-12-02 the hero is "Automate your clinic
@@ -456,8 +370,7 @@ function homeContent() {
         <p class="ch-eyebrow">${esc(HERO.eyebrow)}</p>
         <h1 class="ch-hero-title">${esc(HERO.title)}</h1>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
-        <h2>${esc(HERO.doesTitle)}</h2>
-        <ul>${HERO.does.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
+        <p><strong>${esc(HERO.outcome.line)}</strong> ${esc(HERO.outcome.sub)}</p>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p><strong>${esc(HERO.guarantee)}</strong> ${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
@@ -512,8 +425,7 @@ function homeContent() {
       <section id="offer"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(OFFER_STACK.eyebrow)}</p>
         <h2>${esc(OFFER_STACK.title)}</h2>
-        <h3>${esc(OFFER_STACK.getTitle)}</h3>
-        <ul>${OFFER_STACK.get.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
+        <p><strong>${esc(OFFER_STACK.outcome.line)}</strong> ${esc(OFFER_STACK.outcome.sub)}</p>
         <h3>${esc(OFFER_STACK.includedTitle)}</h3>
         <ul>${OFFER_STACK.included.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
         <p><strong>${esc(OFFER_STACK.guarantee.short)}</strong> ${esc(OFFER_STACK.guarantee.terms)}</p>
@@ -780,112 +692,7 @@ const routes = [
         <p>Always scores 2, sometimes 1, never or don’t know 0. 9 to 10: running tight. 5 to 8: can do better. Below 5: leaking patients.</p>
       </div></section>`,
   },
-  // The Full Chair Method information page (owner 2026-10-19): public and in the
-  // sitemap. Every word comes from src/data/masterclass.js, as on the React page.
-  {
-    slug: 'masterclass',
-    title: MC.SEO.title,
-    description: MC.SEO.description,
-    canonical: `${ORIGIN}${MC.PATHS.info}`,
-    keywords: MC.SEO.keywords,
-    ogImage: `${ORIGIN}${MC.SEO.shareImage}`,
-    ogImageAlt: MC.SEO.shareImageAlt,
-    jsonld: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Course',
-        name: `${MC.TITLE}: the 4C Framework`,
-        description: MC.SEO.description,
-        inLanguage: 'en-IN',
-        provider: { '@type': 'Organization', name: 'AUM AI', sameAs: ORIGIN },
-        // Free to watch after a short sign-up; the kit for the downloads (owner 2026-11-02).
-        // No VideoObject: the video plays after the sign-up only, and its id is never in public files.
-        offers: [
-          { '@type': 'Offer', price: '0', priceCurrency: 'INR', category: 'Free', url: `${ORIGIN}${MC.PATHS.info}#watch`, description: 'Watch the masterclass (about an hour) free, after a short sign-up, with lifetime access.' },
-          { '@type': 'Offer', price: MC.PRICE_LABEL.replace(/[^\d.]/g, ''), priceCurrency: 'INR', category: 'Paid', url: `${ORIGIN}${MC.PATHS.register}`, description: 'The kit, paid once: the Clinic Master Sheet, the Claude skill file, the Prompt Pack and the slides, with 24×7 Q&A on WhatsApp and lifetime access.' },
-        ],
-        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: MC.VIDEO.duration, instructor: { '@type': 'Person', name: MC.TRAINER.name } },
-      },
-      faqPageLd(MC.FAQS),
-    ],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p><a href="${MC.PATHS.signIn}">Already have an account? Sign in to your masterclass</a></p>
-        <p class="ch-eyebrow">${esc(MC.HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(MC.HERO.title)}</h1>
-        <div id="watch">
-          <h2>${esc(MC.VIDEO.title)}</h2>
-          <p>${esc(MC.VIDEO.intro)}</p>
-          <p>${esc(MC.GATE.step)}. ${esc(MC.GATE.blurb())} <a href="${MC.PATHS.create}">${esc(MC.CTA.watch)}</a></p>
-        </div>
-        <ul>${MC.HERO.facts.map((f) => `<li><strong>${esc(f.b)}</strong> ${esc(f.t)}</li>`).join('')}</ul>
-        <p>${esc(MC.VIDEO.kitNote)} <a href="${MC.PATHS.register}">${esc(MC.CTA.kit)}</a></p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <p class="ch-hero-sub">${esc(MC.HERO.promise)}</p>
-        <p>${esc(MC.HERO.who)}</p>
-        <p>${esc(MC.HERO.note)}</p>
-        <ul>${MC.STAGES.map((s) => `<li><strong>${esc(s.c)}.</strong> ${esc(s.line)}</li>`).join('')}</ul>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.PROBLEM.title)}</h2>
-        <p>${esc(MC.PROBLEM.intro)}</p>
-        <ul>${MC.PROBLEM.leaks.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-        <h3>${esc(MC.PROBLEM.numbersTitle)}</h3>
-        <ul>${MC.PROBLEM.numbers.map((x) => `<li><strong>${esc(x.n)}</strong> ${esc(x.t)}</li>`).join('')}</ul>
-        <p>${esc(MC.PROBLEM.numbersNote)}</p>
-        <p>${esc(MC.PROBLEM.closeA)} ${esc(MC.PROBLEM.closeB)} ${esc(MC.PROBLEM.closeC)}</p>
-        <h3>${esc(MC.BEFORE_AFTER.title)}</h3>
-        <p>${esc(MC.BEFORE_AFTER.intro)}</p>
-        <ul>${MC.BEFORE_AFTER.rows.map((x) => `<li><strong>${esc(x.sys)}.</strong> Before: ${esc(x.before)} After: ${esc(x.after)}</li>`).join("")}</ul>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.LEARN.title)}</h2>
-        <p>${esc(MC.LEARN.intro)}</p>
-        ${MC.STAGES.map((s) => `<h3>${esc(s.c)}: ${esc(s.line)}</h3><ul>${s.items.map((it) => `<li><strong>${it.foundation ? 'Foundation' : 'System'} ${esc(it.n)} · ${esc(it.name)}.</strong> ${esc(it.t)}</li>`).join('')}</ul>`).join('')}
-        ${MC.LEARN.extras.map((x) => `<h3>${esc(x.h)}</h3><p>${esc(x.t)}</p>`).join('')}
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.WAYS.title)}</h2>
-        <p>${esc(MC.WAYS.intro)}</p>
-        <ol>${MC.WAYS.items.map((w) => `<li><strong>${esc(w.h)}.</strong> ${esc(w.t)}</li>`).join('')}</ol>
-        <p>${esc(MC.WAYS.noSoftware)}</p>
-        <h3>${esc(MC.WAYS.buildTitle)}</h3>
-        <ol>${MC.WAYS.build.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>
-        <p>${esc(MC.WAYS.buildNote)}</p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.KIT.title)}</h2>
-        <p>${esc(MC.KIT.intro)}</p>
-        <ul>${MC.KIT.items.map((k) => `<li><strong>${esc(k.h)}.</strong> ${esc(k.t)}</li>`).join('')}</ul>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.EXPECT.title)}</h2>
-        ${MC.EXPECT.items.map((x) => `<h3>${esc(x.h)}</h3><p>${esc(x.t)}</p>`).join('')}
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.FOR_WHO.title)}</h2>
-        <h3>For you if</h3><ul>${MC.FOR_WHO.yes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <h3>Not for you if</h3><ul>${MC.FOR_WHO.no.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <p>${esc(MC.FOR_WHO.skinNote)}</p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.TRAINER.title)}</h2>
-        <h3>${esc(MC.TRAINER.name)}, ${esc(MC.TRAINER.role)}</h3>
-        ${MC.TRAINER.bio.map((b) => `<p>${esc(b)}</p>`).join('')}
-        <p><a href="/about">More about Jayesh</a></p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        ${faqHtml(MC.FAQS, 'Questions, answered')}
-        <p><a href="/refund#masterclass">The full refund policy</a></p>
-      </div></section>
-      <section><div class="ch-container ch-narrow">
-        <h2>${esc(MC.FINAL.title)}</h2>
-        <p>${esc(MC.FINAL.text)}</p>
-        <p><a href="#watch">${esc(MC.CTA.watch)}</a> · <a href="${MC.PATHS.register}">${esc(MC.CTA.kit)}</a></p>
-        <p>${esc(MC.MEMBER.licence)}</p>
-      </div></section>`,
-  },
+  // /masterclass and /masterclass/register taken down on 2026-12-03 (owner): nginx 301 to home. Members keep sign-in.
   // Masterclass members area (owner 2026-10-18; sign-in moved to /masterclass/sign-in
   // on 2026-10-19; free accounts, owner 2026-10-25). Private: noindex, nofollow, out of
   // seo-files.js's sitemap. Only the public sign-in words are here; the video, the
@@ -1007,24 +814,6 @@ const routes = [
       content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="${SVCS.PATH}">our services</a>.</p></div></section>`,
     }
     : serviceRoute(DADS),
-  // Public and indexable, but out of the sitemap for now (owner 2026-10-18). The
-  // price comes from the backend at run time; the default label is written here.
-  {
-    slug: 'masterclass/register',
-    title: 'Get The Full Chair Method kit | AUM AI',
-    description: MC.REGISTER_SEO_DESCRIPTION,
-    canonical: `${ORIGIN}${MC.PATHS.register}`,
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">The Full Chair Method · Masterclass</p>
-        <h1 class="ch-hero-title">${esc(MC.REGISTER.title)}</h1>
-        <p class="ch-hero-sub">${esc(MC.REGISTER.lead)}</p>
-        <ul>${MC.REGISTER.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
-        <p><a href="${MC.PATHS.info}">See everything the masterclass covers</a></p>
-        <p><a href="${MC.PATHS.info}#watch">${esc(MC.REGISTER.watchLink)}</a></p>
-        <p>Type your name, clinic, city, email and WhatsApp number, and pay ${esc(MC.PRICE_LABEL)} once, securely by Razorpay. Your account, the masterclass video and every download are ready the moment the payment is confirmed. Already have an account? <a href="${MC.PATHS.signIn}">Sign in</a>.</p>
-      </div></section>`,
-  },
   {
     slug: 'masterclass-admin',
     noindex: true,
@@ -1042,21 +831,7 @@ const routes = [
   // 2026-09-18): the SPA fallback served the HOME page's title, description
   // and H1 for all six, so crawlers saw six copies of the home page. Minimal
   // entries — the React pages carry the full content client-side.
-  {
-    slug: 'demos',
-    title: 'Watch Aumy in Action — Demo Videos | Aumy by AUM AI',
-    description:
-      'Short, unedited demos of Aumy running a dental clinic: answering WhatsApp, booking and rescheduling, after-care, care-gap follow-ups and campaigns — the AI-powered patient journey, live.',
-    canonical: `${ORIGIN}/demos`,
-    jsonld: [orgLd, filmVideoLd, shortFilmVideoLd],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">See it, don't take our word for it</p>
-        <h1 class="ch-hero-title">Watch Aumy run a clinic — live, unscripted</h1>
-        <p class="ch-hero-sub">Short, unedited demos of the live product: answering a real clinic's WhatsApp, booking, rescheduling, after-care and follow-ups. Start with the full demo: <a href="https://www.youtube.com/watch?v=ILwh4-h5YAM">how an established dental clinic stops losing patients</a> (58 min), or <a href="https://www.youtube.com/watch?v=0LE0iwNvcZQ">a shorter look in 9 minutes</a>.</p>
-        <p><a href="/apply">Book a call with Jayesh</a></p>
-      </div></section>`,
-  },
+  // /demos taken down on 2026-12-03 (owner): nginx 301 to home.
   {
     slug: 'compliance',
     title: COMP.TITLE,
@@ -1074,35 +849,7 @@ const routes = [
         <p>Questions from your IT or compliance team? Email <a href="mailto:${COMP.CONTACT_EMAIL}">${COMP.CONTACT_EMAIL}</a>.</p>
       </div></section>`,
   },
-  {
-    slug: 'platform-partner',
-    title: 'White-Label Platform Partner Program — Resell Aumy Under Your Own Brand | AUM AI',
-    description:
-      'Run Aumy as your own platform: white-labelled, exclusive in your territory, simple per-clinic rental. We carry the technology; you grow the clients.',
-    canonical: `${ORIGIN}/platform-partner`,
-    jsonld: [orgLd],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">Platform partner program</p>
-        <h1 class="ch-hero-title">Run Aumy as your own platform — and own your territory.</h1>
-        <p class="ch-hero-sub">Your brand, white-labelled. Exclusive in your territory. Simple per-clinic rental. Sell the whole system — AI-powered clinic operations and the patient journey — while we carry the technology.</p>
-      </div></section>`,
-  },
-  {
-    slug: 'facebook-instagram',
-    title: 'Facebook & Instagram AI Receptionist for Clinics | AUM AI',
-    description:
-      'Aumy answers Facebook and Instagram messages for dental clinics the way it answers WhatsApp — instantly, in the patient’s own language — and books the appointment. Part of AI-powered clinic operations.',
-    canonical: `${ORIGIN}/facebook-instagram`,
-    jsonld: [orgLd],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">Facebook &amp; Instagram</p>
-        <h1 class="ch-hero-title">AI receptionist for Facebook &amp; Instagram messages</h1>
-        <p class="ch-hero-sub">Enquiries that arrive as Facebook or Instagram messages get the same instant, in-context answer as WhatsApp — and the same booking, follow-up and one-tap human takeover.</p>
-        <p><a href="/ai-receptionist">The AI receptionist</a> · <a href="/modules/dental-patient-follow-up">Aumy’s base plan</a></p>
-      </div></section>`,
-  },
+  // /platform-partner and /facebook-instagram taken down on 2026-12-03 (owner): nginx 301 to home.
   {
     slug: 'privacy',
     title: PRIV.TITLE,
@@ -1508,111 +1255,9 @@ for (const [oldId, newId] of Object.entries(OUT.OLD_MODULE_SLUGS)) {
 //   - current `try_files $uri $uri/ /index.html`   -> serves <slug>/index.html (301 adds slash)
 //   - upgraded `try_files $uri $uri.html $uri/ ...` -> serves <slug>.html directly (no redirect,
 //     so the served URL matches the slashless canonical + internal links)
-// US build: single landing route with US metadata + crawler-visible US copy.
-const usRoutes = [
-  {
-    slug: '',
-    title: 'Aumy — The Operating System for a Growing Dental Practice',
-    description:
-      'Aumy manages the chaos that comes with growth — coordinating your patients, people and processes from the first call to ongoing care: AI voice agent, texts, appointments, follow-ups, intake, consent and care gaps on one connected platform. Grow your practice. Don’t grow the chaos.',
-    canonical: `${ORIGIN}/`,
-    ogImage: `${ORIGIN}/images/hero-dental.jpg`,
-    jsonld: [orgLd, demoVideoLd],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">The operating system for a growing dental practice</p>
-        <h1 class="ch-hero-title">Grow your practice. Don't grow the chaos.</h1>
-        <p class="ch-hero-sub">Aumy manages the chaos that comes with growth — coordinating your patients, people and processes from the first call to ongoing care. Calls answered, texts replied to, appointments confirmed, follow-ups sent and care gaps closed, on one connected platform.</p>
-        <p class="ch-hero-chain">CONVERT → CARE → RETAIN → REACTIVATE</p>
-        <h2>A successful dental practice doesn't necessarily have a patient-acquisition problem. It often has a coordination problem.</h2>
-        <p>When the schedule is full, growth creates chaos: calls, texts, enquiries, confirmations, rescheduling, cancellations, no-shows, follow-ups, paperwork, consents, X-rays, invoices and patient questions. Before Aumy: growth → more patients → more calls → more texts → more follow-ups → more front-desk workload → more things falling through the cracks. With Aumy: growth → Aumy coordinates the work → your team focuses on patients.</p>
-        <h2>Convert → Care → Retain → Reactivate. Aumy coordinates the work.</h2>
-        <ul>
-          <li><strong>Convert</strong> — every call, text and web enquiry answered, followed up and booked into a real slot.</li>
-          <li><strong>Care</strong> — registration and intake before the visit, digital consent, and after-care your doctors define.</li>
-          <li><strong>Retain</strong> — confirmations, rescheduling, no-shows and care gaps followed up on time.</li>
-          <li><strong>Reactivate</strong> — patients who drifted away invited back in your doctors' own words.</li>
-        </ul>
-        <h2>What Aumy manages</h2>
-        <ul>
-          <li><strong>Patient communication</strong> — AI voice agent, texts and web chat, reminders, follow-ups, one-tap human takeover.</li>
-          <li><strong>Appointment orchestration</strong> — confirmations, rescheduling, cancellations, no-shows, waitlists, care gaps.</li>
-          <li><strong>Digital practice</strong> — digital registration, intake with signature, consent, X-rays and documents, invoices.</li>
-          <li><strong>Patient journey</strong> — pre-treatment instructions, after-care, care gaps, doctor check-ins, reactivation.</li>
-          <li><strong>Growth</strong> — Google Business Profile, reviews, ad attribution, lead capture and conversion.</li>
-        </ul>
-        <h2>Think of Aumy as Jarvis for your dental practice.</h2>
-        <p>Not because it's a chatbot. Because everything knows what's happening. Your calls know your appointments. Your appointments know your patients. Your patients know their treatment. Your follow-ups know what happened. And Aumy knows all of it. One patient. One journey. One connected system.</p>
-        <p>Security &amp; HIPAA: we sign a BAA with your practice, log every access, and send no patient data to any AI or telecom subprocessor until its BAA is signed. Consent-first texting with automatic STOP/HELP handling.</p>
-        <p>Watch short, unedited demos of the live product - a new clip every day: <a href="https://www.youtube.com/watch?v=-qw1sp7Ub4k">Watch the whole patient journey, live and unedited</a>.</p>
-        <p>Book a 30-minute call: https://calendar.app.google/tecaeebTBEWSoJnV7 &middot; jayesh@aumyai.com &middot; +1 (307) 263-5098</p>
-        <p>AUM AI Healthcare Technology LLC &middot; 30 N Gould St, Ste N, Sheridan, WY 82801</p>
-      </div></section>`,
-  },
-];
-
-// Business Manager and the leak check were NOT prerendered, so crawlers
-// received an empty <div id="root"> for both — the BM page is the URL our own
-// ads point at, and it had no indexable content at all.
-usRoutes.push(
-  {
-    slug: 'business-manager',
-    title:
-      'AI Employee for Small Business & Ecommerce — WhatsApp, Sales Calls & True ROAS | Aumy Business Manager',
-    description:
-      'An AI Employee that answers every customer on WhatsApp, Instagram, Facebook and phone, makes human-sounding outbound sales calls, books meetings, recovers abandoned carts, and traces every ad dollar to real revenue. Shopify & WooCommerce ready. 7-day free trial, no card.',
-    canonical: `${ORIGIN}/business-manager`,
-    jsonld: [softwareLd, bmFaqLd, demoVideoLd],
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">Aumy Business Manager</p>
-        <h1 class="ch-hero-title">The AI that answers, calls, books - and proves what your ads really earn.</h1>
-        <p class="ch-hero-sub">One platform for any business: an AI Employee on WhatsApp, Instagram, Facebook, web chat and phone; an AI that makes outbound sales calls in a human voice; meetings booked straight onto your calendar; and ad reporting that shows the real revenue behind every dollar, not clicks. Seven-day free trial, no card.</p>
-      </div></section>
-      <section><div class="ch-container">
-        <h2>What it does</h2>
-        <ul>
-          <li><strong>An AI Employee on every channel</strong> - WhatsApp, Instagram, Facebook, web chat and phone. It answers as your business, quotes from your catalogue, handles objections and books, around the clock.</li>
-          <li><strong>Outbound calls that sound human</strong> - upload a prospect list or pick any audience; the AI calls, qualifies, works your objection playbook and puts demos on your calendar.</li>
-          <li><strong>Ad spend to real revenue</strong> - pixel and server-side tracking with an identity graph: the lifetime revenue every campaign, ad set and ad actually produced.</li>
-          <li><strong>Campaigns in plain words</strong> - "Call everyone who abandoned checkout this week." The AI builds the audience, the messages and the call script. You approve. It runs.</li>
-          <li><strong>Your store, wired in</strong> - Shopify and WooCommerce orders flow in automatically: abandoned-cart recovery, delivery follow-ups, repeat-purchase campaigns.</li>
-          <li><strong>Your catalogue, quoted correctly</strong> - products, prices and packages in one place, so the AI answers "how much?" from real data. Orders and invoices follow.</li>
-          <li><strong>Content Studio</strong> - turn one photo into a caption, a post and a story in your brand voice, published to Instagram, Facebook and Google.</li>
-          <li><strong>Get Found on Google</strong> - manage your Google Business Profile, publish posts automatically and earn a steady stream of real reviews, so you climb the local map pack.</li>
-          <li><strong>A sales pipeline that fills itself</strong> - every enquiry becomes a tracked lead with its source, conversation and value.</li>
-          <li><strong>Human takeover</strong> - a shared inbox where your team can step into any conversation mid-chat and hand it back.</li>
-          <li><strong>Ask your data anything</strong> - live dashboards for revenue, channels and campaigns, plus plain-English questions answered from your own numbers.</li>
-        </ul>
-        <h2>Keep your marketing team. Give them better data.</h2>
-        <p>We do not run your ads and we do not replace your agency. What changes is what Meta and Google learn: the moment a click turns into a real sale, we send that revenue back to the ad platform. It stops optimising for whoever clicks and starts finding more people like the customers who actually buy - higher ROAS on the same spend, lower cost per purchase, and every campaign traced to real revenue. Conversions are sent hashed and server-side with event de-duplication, so your existing pixel and ours run side by side without double-counting.</p>
-        <h2>Who it is for</h2>
-        <ul>
-          <li><strong>Ecommerce and D2C brands</strong> - Shopify and WooCommerce stores running Meta ads.</li>
-          <li><strong>Local and service businesses</strong> - salons, gyms and studios, clinics, restaurants, real estate and home services.</li>
-          <li><strong>B2B and high-ticket sales teams</strong> - coaches, consultants, education and SaaS.</li>
-          <li><strong>Marketing agencies</strong> - run every client from one workspace, priced per managed client.</li>
-        </ul>
-        <h2>See it working</h2>
-        <p>Short, unedited demos of the AI Employee answering on WhatsApp and social, quoting from a catalogue, making an outbound call and booking a meeting. New clip every day: <a href="https://www.youtube.com/watch?v=-qw1sp7Ub4k">Watch the demo</a>.</p>
-        <h2>Pricing</h2>
-        <p>Basic $77/mo - ads and pixel, AI Employee, campaigns, CRM and meetings (1,100 messages, 33 voice minutes). Growth $237/mo - adds AI voice campaigns with playbooks (3,300 messages, 132 voice minutes). Pro $397/mo (11,000 messages, 330 voice minutes). Scale $549/mo (unlimited messages under fair use, 1,100 voice minutes). Around 20% less than comparable platforms, with the AI Employee, WhatsApp and in-plan voice minutes included rather than sold as add-ons. Yearly billing is two months free. Every plan starts with a 7-day free trial, no card required.</p>
-      </div></section>`,
-  },
-  {
-    slug: 'leak-calculator',
-    title: 'What Slips Through the Cracks? A 60-Second Check for Dental Practices | AUM AI',
-    description:
-      'When a dental practice is stretched, calls go unanswered, no-shows go unrecovered and patients never reappoint. A 60-second, deliberately conservative estimate of what that is worth. Free, no sign-up.',
-    canonical: `${ORIGIN}/leak-calculator`,
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">60-second check</p>
-        <h1 class="ch-hero-title">What slips through the cracks when your practice is stretched?</h1>
-        <p class="ch-hero-sub">Answer six honest questions about your practice - new patient enquiries per week, how many never get a reply, appointments per week, no-show rate, patients who never reappoint, and average production per visit - and see an estimate of what slips through every year. Deliberately conservative: only 35% of missed enquiries are counted as lost bookings, only half of no-shows are counted, just three visits per lapsed patient, and 48 working weeks. Your real number is almost certainly higher.</p>
-      </div></section>`,
-  }
-);
+// US build (aumyai.com): its pages were taken down on 2026-12-03 (owner); only the legal pages stay, rendered by the
+// app. No prerendered US copy.
+const usRoutes = [];
 
 const activeRoutes = MARKET === 'us' ? usRoutes : routes;
 let written = 0;

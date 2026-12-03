@@ -21,13 +21,8 @@
 const OFFER = {
   headline: 'Automate your clinic operations.',
   sub: 'Every call and WhatsApp answered 24/7. Every appointment reminded and confirmed. Every follow-up sent. Your team just approves.',
-  getTitle: 'What you get',
-  get: [
-    'An AI receptionist on WhatsApp and calls, 24/7, that books, moves and cancels in your clinic’s calendar.',
-    'Reminders and confirmations for every appointment.',
-    'Follow-ups: advised treatment, recalls, missed visits and patients who stopped coming.',
-    'Setup done for you: your WhatsApp, your message templates, your data moved over, your front desk trained.',
-  ],
+  // The four "What you get" lines left on 2026-12-03 (owner: "trim them to outcomes"): the outcome block (OUTCOME below)
+  // says it on the home hero, the home offer section and BM /call.
   includedTitle: 'Included, at no extra charge',
   included: [
     'Your data moved over from your current software',

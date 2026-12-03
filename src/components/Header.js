@@ -11,7 +11,7 @@ import './Header.css';
 // and from scripts/prerender.js SITE_LINKS. The group code below stays for any future dropdown.
 const NAV_ITEMS = [
   // "How it works" left the header on 2026-12-03 (owner: no how-it-works or feature pages on the site).
-  { path: '/demos', label: 'Watch demos' },
+  // "Watch demos" left the header on 2026-12-03 (owner: /demos taken down, 301 to home).
   // The masterclass link left the header (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Dental ads, dental websites and dental SEO on one page (owner 2026-11-05).
   { path: '/services', label: 'Services' },

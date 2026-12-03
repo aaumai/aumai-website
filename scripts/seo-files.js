@@ -58,7 +58,6 @@ const SITEMAPS = {
     ['/missed-call-calculator', 0.8, 'monthly'],
     ...CALCULATORS.map((c) => [`/${c.slug}`, 0.8, 'monthly']),
     ['/revenue-generator', 0.9, 'weekly'],
-    ['/demos', 0.9, 'weekly'],
     ['/growth-audit', 0.9, 'weekly'],
     ['/apply', 0.8, 'monthly'],
     ['/4c-scorecard', 0.9, 'monthly'],
@@ -83,8 +82,6 @@ const SITEMAPS = {
     // update, `updated`) as lastmod — honest signals beat a blanket
     // "everything changed today".
     ...growthPosts.map((p) => [`/growth/${p.slug}`, 0.7, 'monthly', p.updated || p.date]),
-    ['/platform-partner', 0.7, 'monthly'],
-    ['/facebook-instagram', 0.6, 'monthly'],
     ['/nabh-dental-clinic-software', 0.8, 'monthly'],
     ['/compliance', 0.7, 'monthly'],
     ['/about', 0.6, 'monthly'],
@@ -93,10 +90,7 @@ const SITEMAPS = {
     ['/terms', 0.2, 'yearly'],
   ],
   us: [
-    ['/', 1.0, 'weekly'],
-    ['/business-manager', 0.9, 'weekly'],
-    ['/leak-calculator', 0.9, 'monthly'],
-    ['/switch', 0.9, 'monthly'],
+    // The US pages were taken down on 2026-12-03 (owner): only the legal pages stay on aumyai.com.
     ['/privacy', 0.2, 'yearly'],
     ['/terms', 0.2, 'yearly'],
   ],
@@ -209,34 +203,16 @@ ${growthPosts.map((p) => `- ${ORIGIN}/growth/${p.slug} — ${p.title.replace(/\s
 ## Contact
 AUM AI Healthcare Solutions, Sr. No. 78, Sasane Nagar, Lane 1, Hadapsar, Pune, Maharashtra 411028, India — jayesh.chaudhari@aumai.co.in
 `,
-  us: `# Aumy by AUM AI (United States)
+  us: `# AUM AI Healthcare Technology LLC (United States)
 
-> Two products on one platform.
-> 1. Aumy for Dental Practices — an AI receptionist that answers every call and
->    text 24/7, books patients, handles no-shows, follows up care gaps and
->    treatment plans — the operating system for a growing dental practice.
->    BAA signed with the practice, full audit logging.
-> 2. Aumy Business Manager — an "AI Employee" for any business: answers
->    customers on WhatsApp, Instagram, Facebook, web chat and phone; makes
->    human-sounding outbound sales calls; books meetings; runs Google Business
->    Profile; and ties ad spend to real outcomes.
-
-## Key facts
-- Aumy does NOT run your ads. It feeds real revenue back to Meta and Google so
-  the ads your own team or agency runs can learn from real outcomes.
-- Business Manager integrates with Shopify and WooCommerce. 7-day free trial, no card.
-- Dental: $450/month per location + $600 one-time setup. Business Manager: from $77/month.
-- Entity: AUM AI Healthcare Technology LLC, 30 N Gould St, Ste N, Sheridan, WY 82801.
+> This site holds AUM AI Healthcare Technology LLC's legal pages. Aumy for dental clinics: https://aumai.co.in/
 
 ## Pages
-- ${ORIGIN}/ — Aumy, the operating system for a growing US dental practice
-- ${ORIGIN}/business-manager — Aumy Business Manager for ecommerce, local and B2B businesses
-- ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks: unanswered calls, no-shows and patients who never reappoint
-- ${ORIGIN}/switch — moving from your current dental software: Aumy syncs with any PMS from day one and migrates the full history (patients, appointments, treatments, notes, images) for a one-time fee, no downtime
-- https://aumai.co.in/ — India market
+- ${ORIGIN}/privacy — privacy policy
+- ${ORIGIN}/terms — terms of service
 
 ## Contact
-jayesh@aumyai.com — +1 (307) 263-5098
+jayesh@aumyai.com
 `,
 };
 

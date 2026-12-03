@@ -54,8 +54,8 @@ const HERO = {
   eyebrow: 'For dental clinic owners',
   title: OFFER.headline,
   sub: OFFER.sub,
-  doesTitle: OFFER.getTitle,
-  does: OFFER.get,
+  // The four "What you get" lines became the outcome block (owner 2026-12-03, "trim them to outcomes").
+  outcome: OUTCOME,
   // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH: three questions, then
   // bm.aumyai.com/call). No call length is said anywhere (owner 3 Dec 2026).
   cta: { label: 'Book a call with Jayesh', to: '/apply' },
@@ -92,8 +92,7 @@ const FIT = {
 const OFFER_STACK = {
   eyebrow: 'The offer',
   title: 'Everything set up for you.',
-  getTitle: OFFER.getTitle,
-  get: OFFER.get,
+  outcome: OUTCOME,
   includedTitle: OFFER.includedTitle,
   included: OFFER.included,
   guarantee: OFFER.guarantee,
