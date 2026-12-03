@@ -990,10 +990,11 @@ const routes = [
         <p class="ch-eyebrow">${esc(APPLY.HERO.eyebrow)}</p>
         <h1 class="ch-hero-title">${esc(APPLY.HERO.title)}</h1>
         <p class="ch-hero-sub">${esc(APPLY.HERO.intro)}</p>
-        <h2>Three short questions</h2>
+        <h2>Four short questions</h2>
         <ol>
           <li>${esc(APPLY.QUESTIONS.decision_maker)} ${APPLY.DECISION_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
           <li>${esc(APPLY.QUESTIONS.chairs)} ${APPLY.CHAIR_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
+          <li>${esc(APPLY.QUESTIONS.problem)} ${APPLY.PROBLEM_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
           <li>${esc(APPLY.QUESTIONS.timeline)} ${APPLY.TIMELINES.map((o) => esc(o.label)).join(' / ')}</li>
         </ol>
         <p>${esc(APPLY.alsoAsked(BOOKING.website_required))} ${esc(APPLY.PRIVACY)}</p>
