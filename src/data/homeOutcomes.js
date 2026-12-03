@@ -58,8 +58,8 @@ const FOOTER_OUTCOMES = [
   { to: '/modules', label: 'AI dental clinic software' },
 ];
 // One product (owner 2026-11-02).
-// The home hero's headline and sub (owner 2026-12-02: "Automate your clinic operations.").
-const FOOTER_TAGLINE = 'Automate your clinic operations. Every call and WhatsApp answered 24/7. Every appointment reminded and confirmed. Every follow-up sent. Your team just approves.';
+// The home hero's headline and sub (owner 2026-12-03, afternoon: "Stress-free dentistry." + the 4C method line).
+const FOOTER_TAGLINE = 'Stress-free dentistry. We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.';
 
 // The share image (used by /about, /revenue-generator and others). The HOME's title and description are in
 // src/data/homeOneProduct.js (SEO) since 2026-11-02.
@@ -68,8 +68,8 @@ const SEO = {
   description: 'For dental clinics in India: AI dental software plus a team that runs it with your staff. Every call answered, visits confirmed, treatment finished, patients back.',
   // Social share card (1200×630) with the home headline (2026-12-02; the earlier "Run your clinic without the stress"
   // and "Stop losing patients" cards stay in public/og for old shares).
-  shareImage: '/og/aumy-automate-clinic-operations-1200x630.png',
-  shareTitle: 'Automate your clinic operations. | Aumy for dental clinics',
+  shareImage: '/og/aumy-stress-free-dentistry-1200x630.png',
+  shareTitle: 'Stress-free dentistry. | Aumy for dental clinics',
 };
 
 // Hidden search data (JSON-LD, llms.txt): one product, no price (owner 2026-11-02), from the home's own file.

@@ -18,9 +18,13 @@
  *
  * `module.exports` on purpose: prerender.js is plain Node and require()s it.
  */
+// 3 Dec 2026, afternoon (owner, picked): "Stress-free dentistry." is the OUTCOME headline and automating the clinic's
+// operations with our 4C framework (Convert, Confirm, Care, Come back) is the METHOD (owner: "Method is Automation with
+// our legacy 4C framework"). The morning's headline "Automate your clinic operations." became the sub-line. Never list
+// what each C does on a public page (no feature lists, owner 3 Dec); BM's AI explains a C only when asked, in one outcome line.
 const OFFER = {
-  headline: 'Automate your clinic operations.',
-  sub: 'Every call and WhatsApp answered 24/7. Every appointment reminded and confirmed. Every follow-up sent. Your team just approves.',
+  headline: 'Stress-free dentistry.',
+  sub: 'We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.',
   // The four "What you get" lines left on 2026-12-03 (owner: "trim them to outcomes"): the outcome block (OUTCOME below)
   // says it on the home hero, the home offer section and BM /call.
   includedTitle: 'Included, at no extra charge',

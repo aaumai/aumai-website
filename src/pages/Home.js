@@ -34,7 +34,7 @@ const Home = () => {
 
   return (
     <div className="ch-home ho op">
-      {/* 1. HERO (owner 2026-12-02): "Automate your clinic operations.", the sub-line, ONE "What Aumy does" block in four
+      {/* 1. HERO (owner 2026-12-03, afternoon): "Stress-free dentistry." + the 4C method sub-line (was 2026-12-02: "Automate your clinic operations."), the sub-line, ONE "What Aumy does" block in four
           short lines, one call to action (the call with Jayesh, no length). The 28 Nov three-step hero is in git history.
           Under 1024px (owner 1 Dec): words, film, the four lines, button. From 1024px: words, lines, button left (~40%); the film fills the right (~60%).
           Since 2026-12-01 (owner) the hero film is the Aumy sales video (VSL, Hinglish | English, src/components/VslFilm.js);
@@ -42,8 +42,9 @@ const Home = () => {
       <section className="ch-hero lux-hero hero3">
         <div className="ch-container hero3-grid">
           <div className="ch-hero-text hero3-top">
-            <span className="ch-eyebrow">{HERO.eyebrow}</span>
-            <h1 className="ch-hero-title">{HERO.title}</h1>
+            {/* 3 Dec 2026, afternoon (owner): "Stress-free dentistry." The small search line sits INSIDE the h1 (SEO rule 18:
+                the home H1 carries the money keyword, "AI dental clinic software"). */}
+            <h1 className="ch-hero-title"><span className="ch-eyebrow hero3-h1-kicker">{HERO.eyebrow}</span>{' '}{HERO.title}</h1>
             <p className="ch-hero-sub">{HERO.sub}</p>
           </div>
           <div className="hero3-anim hero3-vsl">
@@ -55,11 +56,14 @@ const Home = () => {
             <p className="hero3-outcome-sub">{HERO.outcome.sub}</p>
           </div>
           <div className="hero3-cta">
+            {/* 3 Dec 2026, afternoon (owner's order): the outcome block, the go-live guarantee, the proof, then the one
+                button. The 5-a-month line stays under the button. The guarantee's terms are in "The offer" below. */}
+            <p className="hero3-guarantee"><strong>{HERO.guarantee}</strong></p>
+            <p className="hero3-proof">{HERO.proof}</p>
             <div className="ch-hero-cta">
               <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>
             </div>
-            {/* 3 Dec 2026 (owner): the go-live guarantee, then the 5-a-month line. Its terms are in "The offer" below. */}
-            <p className="ch-hero-trust op-hero-guarantee"><strong>{HERO.guarantee}</strong> {HERO.ctaNote}</p>
+            <p className="ch-hero-trust op-hero-guarantee">{HERO.ctaNote}</p>
           </div>
         </div>
       </section>
@@ -162,6 +166,7 @@ const Home = () => {
         <div className="ch-container ch-narrow">
           <p className="op-center"><span className="ch-eyebrow">{OFFER_STACK.eyebrow}</span></p>
           <h2 id="op-offer-title" className="ch-h2 op-center">{OFFER_STACK.title}</h2>
+          <p className="ch-lead op-center op-offer-method">{OFFER_STACK.sub}</p>
           <div className="outcome-block op-offer-outcome">
             <p className="outcome-line">{OFFER_STACK.outcome.line}</p>
             <p className="outcome-sub">{OFFER_STACK.outcome.sub}</p>

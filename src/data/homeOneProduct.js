@@ -50,10 +50,16 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 // in git history before this commit; its three steps left the site on 2026-12-03 (owner: no feature lists or how-it-works pages).
 // 3 Dec 2026 (owner, the Grand Slam offer): the sub-line is the offer's, and the four lines are what the clinic gets
 // (src/data/offer.js). The guarantee sits under the button, next to the 5-a-month line.
+// 3 Dec 2026, afternoon (owner): headline "Stress-free dentistry." (the outcome), sub "We automate your clinic operations
+// with our 4C framework …" (the method), then the outcome block, the guarantee, the proof and the one button.
+// SEO (skill clinic-website-seo rule 18, the home H1 carries the money keyword): the small line above the headline is
+// INSIDE the <h1> (src/pages/Home.js, scripts/prerender.js), so the H1 reads "AI dental clinic software for dental clinic
+// owners. Stress-free dentistry." and the title tag leads with the outcome and carries the search phrase.
 const HERO = {
-  eyebrow: 'For dental clinic owners',
+  eyebrow: 'AI dental clinic software · for dental clinic owners',
   title: OFFER.headline,
   sub: OFFER.sub,
+  proof: OFFER.proof,
   // The four "What you get" lines became the outcome block (owner 2026-12-03, "trim them to outcomes").
   outcome: OUTCOME,
   // Same destination as every "call with Jayesh" button on the site (src/data/apply.js PATH: three questions, then
@@ -92,6 +98,8 @@ const FIT = {
 const OFFER_STACK = {
   eyebrow: 'The offer',
   title: 'Everything set up for you.',
+  // 3 Dec 2026, afternoon (owner): the method line under the section title.
+  sub: OFFER.sub,
   outcome: OUTCOME,
   includedTitle: OFFER.includedTitle,
   included: OFFER.included,
@@ -282,20 +290,22 @@ const DR_PRIYANKA_STERLING_FILM = {
 // SEO (same strings in scripts/prerender.js slug '', public/index.html and the share card). Rewritten 2026-12-02 for
 // the new hero ("Automate your clinic operations."): the owner's line, with "dental clinic" for search (rule M11) and
 // "AI dental clinic software" kept in the description (the 13 Nov search target).
+// 3 Dec 2026, afternoon: "Stress-free dentistry." leads; the search phrase "AI dental clinic software" stays in the title
+// and the description. The 2 Dec card (aumy-automate-clinic-operations) stays in public/og for old shares.
 const SEO = {
-  title: 'Automate Your Dental Clinic Operations · Aumy',
+  title: 'Stress-Free Dentistry · AI Dental Clinic Software | Aumy',
   description:
-    'Automate your dental clinic operations. Every call and WhatsApp answered 24/7, every appointment reminded and confirmed, every follow-up sent. Your team just approves. AI dental clinic software.',
-  shareImage: '/og/aumy-automate-clinic-operations-1200x630.png',
-  shareAlt: 'Automate your clinic operations. Aumy for dental clinics',
+    'Stress-free dentistry. We automate your dental clinic operations with our 4C framework: Convert, Confirm, Care, Come back. Every patient followed up, every appointment confirmed, every call answered, even at night. AI dental clinic software.',
+  shareImage: '/og/aumy-stress-free-dentistry-1200x630.png',
+  shareAlt: 'Stress-free dentistry. Aumy for dental clinics',
 };
 
 // Hidden search data (JSON-LD, llms.txt). public/index.html carries a typed copy of ORG_DESCRIPTION.
 // Rewritten 2026-12-03 (owner: no feature lists anywhere, "for that they call us"): the outcome only. No prices.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India. Aumy automates a dental clinic’s operations: every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
+  'AUM AI makes Aumy for dental clinics in India: stress-free dentistry. Aumy automates a dental clinic’s operations with the 4C framework (Convert, Confirm, Care, Come back): every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
 const PRODUCT_DESCRIPTION =
-  'Aumy is AI dental clinic software for dental clinics in India that automates the clinic’s operations: every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
+  'Aumy is AI dental clinic software for dental clinics in India, for stress-free dentistry: it automates the clinic’s operations with the 4C framework (Convert, Confirm, Care, Come back): every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
 
 // Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'; hook approved:
 // 'Dr Rajesh thought it was a scam till he saw it in action in his clinic'). Same section as Dr Priyanka's film.
