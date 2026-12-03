@@ -523,6 +523,12 @@
   .op .hero3-does { padding: 16px 20px 16px 18px; }
   .op .hero3-does ul { gap: 8px; }
 }
+/* Owner 2026-12-03: the four lines became the outcome block, one bold line and one quiet line, in the same panel. */
+.op .hero3-does .hero3-outcome { margin: 0; font-size: 19px; line-height: 1.4; color: #fff; }
+.op .hero3-does .hero3-outcome-sub { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--lux-gold-2, #dcc594); }
+@media (max-width: 600px) { .op .hero3-does .hero3-outcome { font-size: 17px; } }
+.op .op-offer-outcome { margin: 28px 0 8px; text-align: center; }
+.op .op-offer-outcome .outcome-line { font-size: clamp(20px, 2.4vw, 26px); }
 @media (max-width: 600px) { .op .hero3-cta .ch-btn { text-align: center; } }
 
 /* "The offer" (owner 2026-12-03): what you get, included, the go-live guarantee, proof. */

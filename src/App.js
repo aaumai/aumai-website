@@ -22,8 +22,6 @@ import ScorecardPage from './pages/ScorecardPage';
 import ScorecardAdmin from './pages/ScorecardAdmin';
 import MasterclassPage from './pages/MasterclassPage';
 import MasterclassAdmin from './pages/MasterclassAdmin';
-import MasterclassRegister from './pages/MasterclassRegister';
-import MasterclassInfo from './pages/MasterclassInfo';
 import ClinicWebsitesPage from './pages/ClinicWebsitesPage';
 import ServicePage from './pages/ServicePage';
 import ServicesPage from './pages/ServicesPage';
@@ -31,7 +29,6 @@ import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
 import GrowthHub from './pages/GrowthHub';
-import DemosPage from './pages/DemosPage';
 import PodcastPage from './pages/PodcastPage';
 import GrowthArticle from './pages/GrowthArticle';
 import RunYourClinicHub from './pages/RunYourClinicHub';
@@ -40,12 +37,8 @@ import LeakCalculator from './pages/LeakCalculator';
 import MissedCallCalculator from './pages/MissedCallCalculator';
 import CalculatorPage from './pages/CalculatorPage';
 import { CALCULATORS } from './data/calculators';
-import PlatformPartner from './pages/PlatformPartner';
-import SocialMessaging from './pages/SocialMessaging';
 import Compliance from './pages/Compliance';
 import Analytics from './components/Analytics';
-import HomeUS from './pages/HomeUS';
-import BusinessManagerUS from './pages/BusinessManagerUS';
 import './App.css';
 import LuxReveal from './components/LuxReveal';
 
@@ -53,6 +46,12 @@ import LuxReveal from './components/LuxReveal';
 // Serves the standalone US landing page for every route except legal pages.
 // The India build (aumai.co.in) is completely unaffected.
 const IS_US = process.env.REACT_APP_MARKET === 'us';
+
+// aumyai.com (US) keeps only its legal pages since 2026-12-03 (owner); every other address goes to aumai.co.in.
+function ToIndiaHome() {
+  React.useEffect(() => { window.location.replace('https://aumai.co.in/'); }, []);
+  return null;
+}
 
 function App() {
   if (IS_US) {
@@ -62,12 +61,11 @@ function App() {
           <Route path="/privacy" element={<div className="App"><PrivacyPolicy /></div>} />
           <Route path="/terms" element={<div className="App"><TermsConditions /></div>} />
           <Route path="/data-deletion" element={<div className="App"><DataDeletion /></div>} />
-          <Route path="/business-manager" element={<BusinessManagerUS />} />
-          {/* The leak check is a standalone, linkable, indexable page in both
-              markets — it is what ads and social posts point at. LeakCalculator
-              reads REACT_APP_MARKET and renders USD here. */}
-          <Route path="/leak-calculator" element={<LeakCalculator />} />
-          <Route path="*" element={<HomeUS />} />
+          <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+          {/* The US pages (home, /business-manager, /leak-calculator) were taken down on 2026-12-03 (owner): only the
+              legal pages stay (the US SMS registration points at /terms and /privacy-policy). Everything else goes to
+              aumai.co.in (nginx 301s on the box; this is the fallback). */}
+          <Route path="*" element={<ToIndiaHome />} />
         </Routes>
       </Router>
     );
@@ -111,12 +109,12 @@ function App() {
                 {/* Calls with Jayesh are by application (owner 2026-11-22). */}
                 <Route path="/apply" element={<ApplyPage />} />
                 <Route path="/4c-scorecard" element={<ScorecardPage />} />
-                {/* The Full Chair Method (owner 2026-10-19): /masterclass is the public information
-                    page; the members area (private, noindex) is /masterclass/sign-in and /masterclass/my. */}
-                <Route path="/masterclass" element={<MasterclassInfo />} />
+                {/* The masterclass is taken down (owner 2026-12-03): /masterclass and /masterclass/register go to the home
+                    page (nginx 301 on the box; Navigate here). Members keep the sign-in and their kit (paid lifetime access). */}
+                <Route path="/masterclass" element={<Navigate to="/" replace />} />
                 <Route path="/masterclass/sign-in" element={<MasterclassPage />} />
                 <Route path="/masterclass/my" element={<MasterclassPage />} />
-                <Route path="/masterclass/register" element={<MasterclassRegister />} />
+                <Route path="/masterclass/register" element={<Navigate to="/" replace />} />
                 {/* Clinic websites built for search (owner 2026-10-19). Words: src/data/clinicWebsites.js
                     (shared with scripts/prerender.js). /websites is the short address. */}
                 <Route path="/clinic-websites" element={<ClinicWebsitesPage />} />
@@ -145,7 +143,8 @@ function App() {
                 <Route path="/ai-patient-engagement" element={<Navigate to="/modules/dental-patient-follow-up" replace />} />
                 <Route path="/ai-dental-software-india" element={<OutcomePage />} />
                 <Route path="/growth" element={<GrowthHub />} />
-                <Route path="/demos" element={<DemosPage />} />
+                {/* /demos, /platform-partner and /facebook-instagram taken down 2026-12-03 (owner): nginx 301 to home. */}
+                <Route path="/demos" element={<Navigate to="/" replace />} />
                 <Route path="/podcast" element={<PodcastPage />} />
                 <Route path="/growth/:slug" element={<GrowthArticle />} />
                 {/* How to Run Your Clinic video series (owner 2026-10-13). Words: src/data/runYourClinic.js
@@ -158,9 +157,9 @@ function App() {
                 {CALCULATORS.map((c) => (
                   <Route key={c.slug} path={`/${c.slug}`} element={<CalculatorPage config={c} />} />
                 ))}
-                <Route path="/platform-partner" element={<PlatformPartner />} />
+                <Route path="/platform-partner" element={<Navigate to="/" replace />} />
                 <Route path="/engineering-partner" element={<Navigate to="/" replace />} />
-                <Route path="/facebook-instagram" element={<SocialMessaging />} />
+                <Route path="/facebook-instagram" element={<Navigate to="/" replace />} />
                 <Route path="/compliance" element={<Compliance />} />
                 <Route path="/projects" element={<Navigate to="/" replace />} />
                 <Route path="/case-studies" element={<Navigate to="/" replace />} />

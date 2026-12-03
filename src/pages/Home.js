@@ -50,12 +50,9 @@ const Home = () => {
             <VslFilm />
           </div>
           <div className="hero3-cards hero3-does">
-            <h2 className="hero3-does-title">{HERO.doesTitle}</h2>
-            <ul>
-              {HERO.does.map((t) => (
-                <li key={t}><Check /><span>{t}</span></li>
-              ))}
-            </ul>
+            {/* The outcome block (owner 2026-12-03: the four "What you get" lines trimmed to outcomes). */}
+            <p className="hero3-outcome"><strong>{HERO.outcome.line}</strong></p>
+            <p className="hero3-outcome-sub">{HERO.outcome.sub}</p>
           </div>
           <div className="hero3-cta">
             <div className="ch-hero-cta">
@@ -165,10 +162,10 @@ const Home = () => {
         <div className="ch-container ch-narrow">
           <p className="op-center"><span className="ch-eyebrow">{OFFER_STACK.eyebrow}</span></p>
           <h2 id="op-offer-title" className="ch-h2 op-center">{OFFER_STACK.title}</h2>
-          <h3 className="op-offer-sub">{OFFER_STACK.getTitle}</h3>
-          <ul className="op-pooled op-offer-list">
-            {OFFER_STACK.get.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
-          </ul>
+          <div className="outcome-block op-offer-outcome">
+            <p className="outcome-line">{OFFER_STACK.outcome.line}</p>
+            <p className="outcome-sub">{OFFER_STACK.outcome.sub}</p>
+          </div>
           <h3 className="op-offer-sub">{OFFER_STACK.includedTitle}</h3>
           <ul className="op-pooled op-offer-list">
             {OFFER_STACK.included.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
