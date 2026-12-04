@@ -108,7 +108,9 @@ const THANKS_MASTERCLASS = {
 // Used only when the server's answer has no `next` (the server decides first, with the same rule).
 // Any link to the booking page goes through withVslSession() (src/utils/vslWatch.js): it carries the VSL watch session
 // as ?vs=, so watching here counts for the person who books (ApplyPage does this; a new direct link must too).
-const BOOK_URL = 'https://bm.aumyai.com/call';
+// Since 4 Dec 2026 (owner picker) the booking page is served here, at aumai.co.in/call (nginx proxies it to BM web);
+// bm.aumyai.com/call 301s to it.
+const BOOK_URL = 'https://aumai.co.in/call';
 // Kept under its old name (the backend's kind): the open door goes to WhatsApp, never to the masterclass.
 const MASTERCLASS_URL = 'https://wa.me/918007189868';
 
