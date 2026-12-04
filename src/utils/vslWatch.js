@@ -120,12 +120,12 @@ export function trackVsl(video, lang) {
 }
 
 /**
- * A link to the booking page (https://bm.aumyai.com/call…) with this tab's watch session as ?vs=<id>, when the video was
+ * A link to the booking page (https://aumai.co.in/call…, since 4 Dec 2026; the older https://bm.aumyai.com/call… too) with this tab's watch session as ?vs=<id>, when the video was
  * played here; any other URL, or no play, comes back unchanged.
  */
 export function withVslSession(url) {
   try {
-    if (typeof window === 'undefined' || typeof url !== 'string' || !/^https:\/\/bm\.aumyai\.com\/call(\/|$|\?)/.test(url)) return url;
+    if (typeof window === 'undefined' || typeof url !== 'string' || !/^https:\/\/(aumai\.co\.in|bm\.aumyai\.com)\/call(\/|$|\?)/.test(url)) return url;
     const id = sessionId(false);
     if (!id) return url;
     const u = new URL(url);
