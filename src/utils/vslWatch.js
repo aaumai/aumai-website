@@ -46,6 +46,35 @@ function sessionId(create = true) {
   }
 }
 
+/** A Meta cookie (_fbp / _fbc) set by the Aumy tag's pixel, or null. */
+function metaCookie(name) {
+  try {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]+)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  } catch (e) { return null; }
+}
+
+/**
+ * VSL progress to Meta (owner, 4 Dec 2026: "Yes, add events + audience"): VslWatch25 / 50 / 90 through the Aumy pixel the
+ * page's tag loaded, once per tab session each, with the event id BM's API uses for its server copy (vsl<pct>_<session>),
+ * so Meta keeps one. Same code as BM's /call page (aumy-bm-web src/lib/vsl-watch.ts): keep the two in step. No pixel yet:
+ * nothing is marked, the next beacon tries again. Marks are shares of the film served (11:40.8 = 700.8 s).
+ */
+const SERVED_DURATION_S = 700.8;
+const MARKS = [25, 50, 90];
+function firePixelMarks(id, watchedS) {
+  try {
+    if (typeof window.fbq !== 'function') return;
+    for (const pct of MARKS) {
+      if (watchedS < (SERVED_DURATION_S * pct) / 100) continue;
+      const key = 'aumy_vsl_mark_' + pct;
+      if (window.sessionStorage.getItem(key) === id) continue;
+      window.fbq('trackCustom', 'VslWatch' + pct, { percent_watched: pct, content_name: 'Aumy sales video' }, { eventID: 'vsl' + pct + '_' + id });
+      window.sessionStorage.setItem(key, id);
+    }
+  } catch (e) { /* storage blocked or no pixel: BM's server copy (ad viewers) still counts */ }
+}
+
 /** Start counting one <video>. lang: 'hinglish' | 'english'. Returns the stop function. */
 export function trackVsl(video, lang) {
   if (typeof window === 'undefined' || !video || !window.fetch || !LIVE_HOSTS.includes(window.location.hostname)) return () => undefined;
@@ -68,10 +97,13 @@ export function trackVsl(video, lang) {
     if (!id) return;
     let watched = 0;
     for (let i = 0; i < bits.length; i++) { let v = bits[i]; while (v) { v &= v - 1; watched++; } }
+    firePixelMarks(id, watched);
     const body = JSON.stringify({
       session_id: id, ref: null, page: 'website', lang,
       position_s: Math.min(SECONDS, Math.max(0, Math.round((video.currentTime || 0) * 10) / 10)),
       watched_s: watched, bits: toBase64(bits),
+      // Meta's browser ids (owner, 4 Dec 2026): BM's server copy of a VSL mark carries the same ones as the pixel's.
+      fbp: metaCookie('_fbp'), fbc: metaCookie('_fbc'),
     });
     // text/plain: no CORS preflight. keepalive survives the page closing; credentials 'omit' sends no cookies.
     // Leaving the page in a browser without fetch keepalive (older Firefox): sendBeacon, which survives the unload.
