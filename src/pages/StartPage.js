@@ -6,7 +6,7 @@ import {
 } from '../data/start';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
 import { adFromUrl, firePixelEvents, newEventBase, qualifies } from '../utils/websiteFormEvents';
-import { withVslSession } from '../utils/vslWatch';
+import { personalRef, withVslSession } from '../utils/vslWatch';
 import { trackFormEvent } from '../components/Analytics';
 import VslFilm from '../components/VslFilm';
 import './HomeClinic.css';
@@ -144,7 +144,14 @@ const StartPage = () => {
 
   useEffect(() => { if (whatsappFirst && thanksRef.current) thanksRef.current.scrollIntoView({ block: 'center' }); }, [whatsappFirst]);
 
+  // A lead's own link from BM's "Send video" (owner, 6 Dec 2026): aumai.co.in/start?r=<ref>. The plays go on their name, and
+  // "Book a call with Jayesh" opens their own booking page (the times, no form: BM already knows them). Read after
+  // the first render, so the prerendered page and the browser agree.
+  const [mine, setMine] = useState(null);
+  useEffect(() => { setMine(personalRef()); }, []);
+
   const openForm = () => {
+    if (mine) { window.location.assign(toTimes(`https://aumai.co.in/call/${mine}`)); return; }
     if (!formOpen) trackFormEvent('form_open');
     setFormOpen(true);
   };

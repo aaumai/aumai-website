@@ -25,6 +25,21 @@ const BYTES = 90;
 const EVERY_MS = 15000;
 const VALID_ID = /^[A-Za-z0-9_-]{16,64}$/;
 
+/**
+ * The lead's own watch link (owner, 6 Dec 2026: "Send video" in BM): aumai.co.in/start?r=<ref>, where <ref> is their
+ * personal booking-page reference (the same one as aumai.co.in/call/<ref>). The beacons carry it, so BM puts the plays
+ * on that lead's name in Video watches instead of "Possibly". Only the shape is checked here; BM looks the reference up
+ * and drops one it does not know (the play still counts, anonymously).
+ */
+const PERSONAL_REF = /^[A-Za-z0-9_-]{16,32}$/;
+export function personalRef() {
+  try {
+    if (typeof window === 'undefined') return null;
+    const r = new URLSearchParams(window.location.search).get('r');
+    return r && PERSONAL_REF.test(r) ? r : null;
+  } catch (e) { return null; }
+}
+
 function toBase64(a) {
   let s = '';
   for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
@@ -99,7 +114,7 @@ export function trackVsl(video, lang) {
     for (let i = 0; i < bits.length; i++) { let v = bits[i]; while (v) { v &= v - 1; watched++; } }
     firePixelMarks(id, watched);
     const body = JSON.stringify({
-      session_id: id, ref: null, page: 'website', lang,
+      session_id: id, ref: personalRef(), page: 'website', lang,
       position_s: Math.min(SECONDS, Math.max(0, Math.round((video.currentTime || 0) * 10) / 10)),
       watched_s: watched, bits: toBase64(bits),
       // Meta's browser ids (owner, 4 Dec 2026): BM's server copy of a VSL mark carries the same ones as the pixel's.
