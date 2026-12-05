@@ -2,25 +2,54 @@
    one column, phone first. Nothing fixed, no blur, no animated layers (the iPhone in-app browser bug, 4 Dec 2026). */
 
 .site-lux .ch-home.st-page { padding-top: 0; min-height: 100vh; }
-.st-top { display: flex; justify-content: center; padding: 18px 16px 6px; }
-.st-logo { height: 36px; width: auto; display: block; }
+.st-top { display: flex; justify-content: center; padding: 12px 16px 0; }
+.st-logo { height: 30px; width: auto; display: block; }
 
-.st-main.ch-container { max-width: 560px; padding: 18px 16px 28px; }
-.st-page .ch-eyebrow { margin-bottom: 14px; }
+/* Video first (owner, 5 Dec 2026 ~20:15): who it is for, the video and the button on the first phone screen. */
+.site-lux .st-page .st-main.ch-container { max-width: 760px; padding: 10px 16px 28px; }
+.st-who { margin: 0; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lux-bronze); }
 .site-lux .ch-home .st-title {
-  margin: 0;
+  margin: 6px 0 0;
+  text-align: center;
   font-family: var(--lux-serif);
   font-weight: 400;
-  font-size: clamp(38px, 9vw, 52px);
-  line-height: 1.08;
+  font-size: clamp(30px, 8vw, 44px);
+  line-height: 1.1;
   color: var(--lux-navy);
 }
-.st-hook { margin: 14px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--lux-navy); }
-.st-outcome { margin: 8px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--lux-body); }
-.st-next { margin: 14px 0 22px; font-size: 15px; line-height: 1.55; color: var(--lux-body); }
+.st-hook { margin: 4px 0 14px; text-align: center; font-size: 16.5px; font-weight: 600; line-height: 1.35; color: var(--lux-navy); }
 
-.st-form.ch-audit-form { padding: 22px 18px; gap: 18px; }
-.st-filter { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--lux-navy); font-weight: 500; }
+/* The home page's player (.op .vsl*, HomeOneProduct.css) on this page's light background: the language switch in navy. */
+.st-film { margin: 0 -4px; }
+.st-page .op .vsl-switch { margin-bottom: 10px; border-color: rgba(10, 15, 34, 0.18); background: #fff; }
+.st-page .op .vsl-lang { min-height: 36px; color: var(--lux-navy); }
+.st-page .op .vsl-lang:hover { color: var(--lux-navy); background: rgba(10, 15, 34, 0.05); }
+.st-page .op .vsl-lang.is-on { background: var(--lux-navy); color: #fff; }
+.st-page .op .vsl-stage { outline-offset: 3px; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55); }
+.st-page .op .vsl-fee-note { color: var(--lux-bronze); }
+
+.st-book { margin-top: 18px; display: grid; gap: 10px; }
+.st-outcome { margin: 26px 0 0; font-size: 16px; line-height: 1.55; color: var(--lux-body); }
+.st-next { margin: -4px 0 0; text-align: center; font-size: 14px; line-height: 1.5; color: var(--lux-body); }
+
+.st-form.ch-audit-form { margin-top: 18px; padding: 20px 16px; gap: 16px; scroll-margin-top: 8px; }
+.st-form-title { margin: 0; font-family: var(--lux-serif); font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--lux-navy); outline: none; }
+.st-filter { margin: -6px 0 0; font-size: 14px; line-height: 1.5; color: var(--lux-navy); font-weight: 500; }
+
+/* Compact answers: Yes / No and the chairs on one row, the start answers and the problems two to a row. */
+.st-page #st-decision_maker .ch-choices,
+.st-page #st-chairs .ch-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.st-page #st-decision_maker .ch-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-page #st-timeline .ch-choices,
+.st-page #st-problems .ch-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.st-page #st-timeline .ch-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.st-page #st-decision_maker .ch-choice,
+.st-page #st-chairs .ch-choice,
+.st-page #st-timeline .ch-choice,
+.st-page #st-problems .ch-choice { width: 100%; box-sizing: border-box; padding: 8px 10px; gap: 8px; line-height: 1.25; }
+.st-page #st-problems .ch-choice { font-size: 14px; }
+.st-page #st-chairs .ch-choice { padding: 8px 6px; gap: 6px; white-space: nowrap; justify-content: center; }
+.st-other { margin-top: 10px; }
 
 /* Readable questions on a phone: sentence case, real size (the site's small uppercase labels are for short labels). */
 .site-lux .st-page .ch-field label,
@@ -33,7 +62,7 @@
   line-height: 1.4;
 }
 .st-page .ch-field input { width: 100%; min-height: 48px; }
-.st-page .ch-choice { min-height: 46px; font-size: 15px; }
+.st-page .ch-choice { min-height: 44px; font-size: 15px; }
 .st-hint { margin: 0; font-size: 13px; color: var(--lux-body); }
 .st-legend-hint { margin: -2px 0 8px; }
 /* Tick chips (several answers): a square tick inside, the whole chip toggles. */
@@ -42,11 +71,11 @@
 .st-page .ch-field input[aria-invalid='true'] { border-color: #b3423a; }
 
 .st-submit.ch-btn { width: 100%; min-height: 54px; font-size: 17px; }
-.st-scarcity { margin: -4px 0 0; text-align: center; font-size: 13.5px; color: var(--lux-bronze); font-weight: 500; }
+.st-scarcity { margin: 0; text-align: center; font-size: 13.5px; color: var(--lux-bronze); font-weight: 500; }
 .st-privacy.ch-fineprint { margin: 0; text-align: center; }
 
 .st-proof {
-  margin: 22px 0 0;
+  margin: 14px 0 0;
   padding-left: 14px;
   border-left: 2px solid var(--lux-gold);
   font-family: var(--lux-serif);
@@ -58,6 +87,6 @@
 .st-foot a { color: var(--lux-body); }
 
 @media (min-width: 720px) {
-  .st-main.ch-container { padding-top: 28px; }
+  .site-lux .st-page .st-main.ch-container { padding-top: 14px; }
   .st-form.ch-audit-form { padding: 30px 28px; }
 }

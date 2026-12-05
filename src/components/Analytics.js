@@ -123,6 +123,18 @@ const ensureSession = (landingPath) => {
   return id;
 };
 
+/**
+ * A form event (owner, 5 Dec 2026, /start: "track failed attempts"): 'submit_attempt' when the main button is pressed,
+ * 'validation_error' with the box's name for each box the page refused, 'submit_failed' (field 'server' | 'network')
+ * when the form could not be sent. Same visit as the page views. Never what anyone typed. Never throws.
+ */
+export const trackFormEvent = (event, field) => {
+  try {
+    const path = window.location.pathname;
+    send('event', { session_id: ensureSession(path), visitor_id: getVisitorId(), page_url: path, event, field: field || null });
+  } catch (e) { /* analytics never breaks the page */ }
+};
+
 const TICK_MS = 5000;
 
 const Analytics = () => {

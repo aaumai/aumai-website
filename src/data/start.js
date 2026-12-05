@@ -3,6 +3,11 @@
  * instant form "serious-leads form v2" asked here, in its order and words (checked against real BM form leads, 5 Dec),
  * then straight to the person's own video + booking page (aumai.co.in/call/<ref>), where watch time is tracked per person.
  *
+ * VIDEO FIRST since 5 Dec 2026 ~20:15 (owner, after a phone test: 34 of 64 in-app visitors left within 15 s, nobody
+ * pressed Continue): who it is for, then the Aumy sales video (the home page's player and watch tracking), then ONE
+ * button "Book a call with Jayesh" that opens a short form (the four questions, then name and WhatsApp; email optional),
+ * then straight to the times on /call/<ref>?watched=1 (no second video).
+ *
  * ONE copy of the words: the React page (src/pages/StartPage.js) and the crawler HTML (scripts/prerender.js, noindex,
  * not in the sitemap: this page is for ad traffic only). Words follow the marketing rules: no price, no feature list,
  * never a clinic count, "a call with Jayesh" (no length), no masterclass. Headline, outcome line, proof and scarcity are
@@ -21,7 +26,7 @@ const PATH = '/start';
 
 const SEO = {
   title: 'Stress-free dentistry · a call with Jayesh | Aumy',
-  description: 'For dental clinic owners with a front desk. Answer a few short questions, watch our video, then pick a time for a call with Jayesh.',
+  description: 'For dental clinic owners with a front desk. Watch our video, answer a few short questions, then pick a time for a call with Jayesh.',
 };
 
 const HERO = {
@@ -30,19 +35,23 @@ const HERO = {
   // The approved ad hook, then the outcome block's line (owner, 3 Dec 2026).
   hook: 'Still chasing your staff every day?',
   outcome: OUTCOME.line,
-  next: 'Answer a few short questions. Next, you watch our video and pick a time for a call with Jayesh.',
+  // Under the video (video first, owner 5 Dec 2026 ~20:15): the one button, and what it opens.
+  book: 'Book a call with Jayesh',
+  formTitle: 'A few quick questions',
+  next: 'Then you pick a time for your call with Jayesh.',
   // Owner-approved filter (24 Nov 2026, /apply): keep exactly.
   filter: 'Please fill this only if you’re serious about putting this in place in your clinic.',
 };
 
-// The contact boxes, in the instant form's order (Full name, Phone, Email, then Company name = clinic, City).
+// Who they are, after the four questions (owner, 5 Dec 2026 ~20:15: name and WhatsApp; email optional, "WhatsApp number
+// is enough"; no clinic or city on this form, the call finds them).
 const FIELDS = {
   name: { label: 'Full name', placeholder: 'Dr. Asha Kulkarni' },
-  phone: { label: 'WhatsApp number', placeholder: '98765 43210', hint: 'Your reminders come here.' },
-  email: { label: 'Email', placeholder: 'you@yourclinic.com', hint: 'The meeting invite comes here.' },
-  clinic: { label: 'Clinic name', placeholder: 'Smile Dental Studio' },
-  city: { label: 'City', placeholder: 'Pune' },
+  phone: { label: 'WhatsApp number', placeholder: '98765 43210', hint: 'Your call reminders come here.' },
+  email: { label: 'Email (optional)', placeholder: 'For the meeting invite' },
 };
+// "Something else" ticked: a short box in their words (owner, 5 Dec 2026), optional, at most 120 characters.
+const OTHER = { label: 'What else? (optional)', placeholder: 'In a few words', max: 120 };
 
 // The four questions: the instant form's words (the same as /apply). The problem question takes several answers here
 // (owner, 5 Dec 2026: multi-select, at least one); the Meta instant form keeps one.
@@ -61,17 +70,15 @@ const TIMELINES = APPLY.TIMELINES;
 const CHECKS = {
   name: 'Please type your full name.',
   phone: 'Please type your WhatsApp number, 10 digits, like 98765 43210.',
-  email: 'Please type your email, like you@yourclinic.com.',
-  clinic: 'Please type your clinic’s name.',
-  city: 'Please type your city.',
+  email: 'That email does not look right. Leave it empty if you prefer.',
   decision_maker: 'Please tell us whether you are the clinic owner or a decision-maker.',
   chairs: 'Please choose how many dental chairs you have.',
   problems: 'Please tick at least one problem.',
   timeline: 'Please choose when you would like to start.',
 };
 
-const SUBMIT = 'Continue to the video';
-const SUBMITTING = 'Opening your video…';
+const SUBMIT = 'See the times for your call';
+const SUBMITTING = 'Opening the times…';
 const ERROR = APPLY.ERROR;
 const PRIVACY = APPLY.PRIVACY;
 const PROOF = OFFER.proof;
@@ -81,7 +88,7 @@ const THANKS_WHATSAPP = APPLY.THANKS_MASTERCLASS;
 const WHATSAPP_URL = APPLY.MASTERCLASS_URL;
 
 module.exports = {
-  PATH, SEO, HERO, FIELDS, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
+  PATH, SEO, HERO, FIELDS, OTHER, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
   SUBMIT, SUBMITTING, ERROR, PRIVACY, PROOF, SCARCITY, THANKS_WHATSAPP, WHATSAPP_URL,
 };
 module.exports.default = module.exports;
