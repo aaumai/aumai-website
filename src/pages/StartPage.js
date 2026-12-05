@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import {
-  PATH, SEO, HERO, FIELDS, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
+  PATH, SEO, HERO, FIELDS, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
   SUBMIT, SUBMITTING, ERROR, PRIVACY, PROOF, SCARCITY, THANKS_WHATSAPP, WHATSAPP_URL,
 } from '../data/start';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
@@ -20,8 +20,8 @@ import './StartPage.css';
  */
 
 const API = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/apply`;
-const EMPTY = { name: '', phone: '', email: '', clinic: '', city: '', decision_maker: '', chairs: '', problem: '', timeline: '' };
-const ORDER = ['name', 'phone', 'email', 'clinic', 'city', 'decision_maker', 'chairs', 'problem', 'timeline'];
+const EMPTY = { name: '', phone: '', email: '', clinic: '', city: '', decision_maker: '', chairs: '', problems: [], timeline: '' };
+const ORDER = ['name', 'phone', 'email', 'clinic', 'city', 'decision_maker', 'chairs', 'problems', 'timeline'];
 const REDIRECT_DELAY_MS = 450; // lets the pixel's Lead leave the page before it goes
 
 /** Indian mobile as typed: 10 digits, or with +91 / 0 in front. */
@@ -38,7 +38,8 @@ function check(form) {
   if (!emailOk(form.email)) e.email = CHECKS.email;
   if (!form.clinic.trim()) e.clinic = CHECKS.clinic;
   if (!form.city.trim()) e.city = CHECKS.city;
-  ['decision_maker', 'chairs', 'problem', 'timeline'].forEach((k) => { if (!form[k]) e[k] = CHECKS[k]; });
+  ['decision_maker', 'chairs', 'timeline'].forEach((k) => { if (!form[k]) e[k] = CHECKS[k]; });
+  if (!form.problems.length) e.problems = CHECKS.problems;
   return e;
 }
 
@@ -55,6 +56,26 @@ const Choices = ({ name, legend, options, value, onChange, error }) => (
           <span>{o.label}</span>
         </label>
       ))}
+    </div>
+    {error && <p id={`st-${name}-error`} className="st-error">{error}</p>}
+  </fieldset>
+);
+
+/** Tick any number (owner, 5 Dec 2026): checkbox chips, one tap toggles, the whole chip is the tap target. */
+const Ticks = ({ name, legend, hint, options, value, onToggle, error }) => (
+  <fieldset className="ch-choices-field" aria-describedby={error ? `st-${name}-error` : `st-${name}-hint`} id={`st-${name}`}>
+    <legend>{legend}</legend>
+    <p id={`st-${name}-hint`} className="st-hint st-legend-hint">{hint}</p>
+    <div className="ch-choices">
+      {options.map((o) => {
+        const on = value.includes(o.value);
+        return (
+          <label key={o.value} className={`ch-choice st-tick${on ? ' is-on' : ''}`}>
+            <input type="checkbox" name={name} value={o.value} checked={on} onChange={() => onToggle(o.value)} />
+            <span>{o.label}</span>
+          </label>
+        );
+      })}
     </div>
     {error && <p id={`st-${name}-error`} className="st-error">{error}</p>}
   </fieldset>
@@ -103,6 +124,11 @@ const StartPage = () => {
     setErrors((cur) => (cur[name] ? { ...cur, [name]: undefined } : cur));
   };
 
+  const toggleProblem = (v) => {
+    setForm((f) => ({ ...f, problems: f.problems.includes(v) ? f.problems.filter((x) => x !== v) : [...f.problems, v] }));
+    setErrors((cur) => (cur.problems ? { ...cur, problems: undefined } : cur));
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
@@ -126,7 +152,8 @@ const StartPage = () => {
         body: JSON.stringify({
           form: 'website_form', name: form.name.trim(), whatsapp: form.phone, whatsapp_country: 'IN', email: form.email.trim(),
           clinic: form.clinic.trim(), city: form.city.trim(), decision_maker: form.decision_maker, chairs: form.chairs,
-          problem: form.problem, timeline: form.timeline, ad, utm: Object.keys(ad.utm).length ? ad.utm : null, meta: metaBrowserIds(),
+          // In the options' order, whatever order they were ticked in.
+          problems: PROBLEM_OPTIONS.map((o) => o.value).filter((v) => form.problems.includes(v)), timeline: form.timeline, ad, utm: Object.keys(ad.utm).length ? ad.utm : null, meta: metaBrowserIds(),
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -179,7 +206,7 @@ const StartPage = () => {
             <Box k="city" form={form} errors={errors} onChange={onChange} autoComplete="address-level2" />
             <Choices name="decision_maker" legend={QUESTIONS.decision_maker} options={DECISION_OPTIONS} value={form.decision_maker} onChange={onChange} error={errors.decision_maker} />
             <Choices name="chairs" legend={QUESTIONS.chairs} options={CHAIR_OPTIONS} value={form.chairs} onChange={onChange} error={errors.chairs} />
-            <Choices name="problem" legend={QUESTIONS.problem} options={PROBLEM_OPTIONS} value={form.problem} onChange={onChange} error={errors.problem} />
+            <Ticks name="problems" legend={QUESTIONS.problem} hint={PROBLEM_HINT} options={PROBLEM_OPTIONS} value={form.problems} onToggle={toggleProblem} error={errors.problems} />
             <Choices name="timeline" legend={QUESTIONS.timeline} options={TIMELINES} value={form.timeline} onChange={onChange} error={errors.timeline} />
             {error && <div className="ch-form-note ch-form-error" role="alert">{error}</div>}
             <button type="submit" className="ch-btn ch-btn-primary ch-audit-submit st-submit" disabled={busy}>

@@ -44,8 +44,10 @@ const FIELDS = {
   city: { label: 'City', placeholder: 'Pune' },
 };
 
-// The four questions: the instant form's words (the same as /apply).
+// The four questions: the instant form's words (the same as /apply). The problem question takes several answers here
+// (owner, 5 Dec 2026: multi-select, at least one); the Meta instant form keeps one.
 const QUESTIONS = APPLY.QUESTIONS;
+const PROBLEM_HINT = 'Tick all that apply.';
 const DECISION_OPTIONS = APPLY.DECISION_OPTIONS;
 const CHAIR_OPTIONS = APPLY.CHAIR_OPTIONS;
 // The instant form's order (owner's brief, 5 Dec 2026). Values are the option text; the backend accepts only these.
@@ -64,7 +66,7 @@ const CHECKS = {
   city: 'Please type your city.',
   decision_maker: 'Please tell us whether you are the clinic owner or a decision-maker.',
   chairs: 'Please choose how many dental chairs you have.',
-  problem: 'Please choose which problem you most want solved.',
+  problems: 'Please tick at least one problem.',
   timeline: 'Please choose when you would like to start.',
 };
 
@@ -79,7 +81,7 @@ const THANKS_WHATSAPP = APPLY.THANKS_MASTERCLASS;
 const WHATSAPP_URL = APPLY.MASTERCLASS_URL;
 
 module.exports = {
-  PATH, SEO, HERO, FIELDS, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
+  PATH, SEO, HERO, FIELDS, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
   SUBMIT, SUBMITTING, ERROR, PRIVACY, PROOF, SCARCITY, THANKS_WHATSAPP, WHATSAPP_URL,
 };
 module.exports.default = module.exports;

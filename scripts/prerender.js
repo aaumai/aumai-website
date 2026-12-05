@@ -698,7 +698,7 @@ const routes = [
           ${Object.values(START.FIELDS).map((f) => `<li>${esc(f.label)}</li>`).join('')}
           <li>${esc(START.QUESTIONS.decision_maker)} ${START.DECISION_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
           <li>${esc(START.QUESTIONS.chairs)} ${START.CHAIR_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(START.QUESTIONS.problem)} ${START.PROBLEM_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
+          <li>${esc(START.QUESTIONS.problem)} ${esc(START.PROBLEM_HINT)} ${START.PROBLEM_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
           <li>${esc(START.QUESTIONS.timeline)} ${START.TIMELINES.map((o) => esc(o.label)).join(' / ')}</li>
         </ol>
         <p>${esc(START.SCARCITY)} ${esc(START.PRIVACY)}</p>

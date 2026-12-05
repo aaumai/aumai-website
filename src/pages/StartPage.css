@@ -35,6 +35,9 @@
 .st-page .ch-field input { width: 100%; min-height: 48px; }
 .st-page .ch-choice { min-height: 46px; font-size: 15px; }
 .st-hint { margin: 0; font-size: 13px; color: var(--lux-body); }
+.st-legend-hint { margin: -2px 0 8px; }
+/* Tick chips (several answers): a square tick inside, the whole chip toggles. */
+.st-page .st-tick input { border-radius: 3px; }
 .st-error { margin: 6px 0 0; font-size: 13.5px; font-weight: 600; color: #b3423a; }
 .st-page .ch-field input[aria-invalid='true'] { border-color: #b3423a; }
 
