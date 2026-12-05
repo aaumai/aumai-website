@@ -18,6 +18,7 @@ import AumaiAnalytics from './pages/AumaiAnalytics';
 import OutcomePage from './pages/OutcomePage';
 import GrowthAudit from './pages/GrowthAudit';
 import ApplyPage from './pages/ApplyPage';
+import StartPage from './pages/StartPage';
 import ScorecardPage from './pages/ScorecardPage';
 import ScorecardAdmin from './pages/ScorecardAdmin';
 import MasterclassPage from './pages/MasterclassPage';
@@ -78,6 +79,8 @@ function App() {
         <Route path="/aumaianalytics" element={<AumaiAnalytics />} />
         <Route path="/scorecard-admin" element={<ScorecardAdmin />} />
         <Route path="/masterclass-admin" element={<MasterclassAdmin />} />
+        {/* The website form a Meta ad sends clinic owners to (owner, 5 Dec 2026): its own page, no menu, ad traffic only. */}
+        <Route path="/start" element={<div className="App site-lux"><Analytics /><StartPage /></div>} />
 
         {/* Main site with header/footer */}
         <Route
