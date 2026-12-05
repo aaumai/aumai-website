@@ -104,7 +104,9 @@ const clinicsServed = [
      * that stated; recorded here so nobody later reads this list as a map of
      * what we actually run, and so it can be trimmed fast if DP ever object.
      */
-    locations: ['Gachibowli', 'Tellapur', 'Kokapet', 'Manikonda', 'Narsingi'],
+    // Owner 2026-12-05: the Gachibowli branch named as its own brand, "Dental Planet Elite", so Meta's WhatsApp display-name
+    // review can see the clinic's link to AUM AI (the number sits under our Meta business).
+    locations: ['Dental Planet Elite (Gachibowli)', 'Tellapur', 'Kokapet', 'Manikonda', 'Narsingi'],
     // Principal. Name only — his IDA office is deliberately NOT published here:
     // it is a publicly checkable claim about him, on our marketing site, that we
     // have not verified. Add a title only if he confirms the exact wording.
