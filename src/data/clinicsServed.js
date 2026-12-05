@@ -147,6 +147,20 @@ const clinicsServed = [
     logo: '/logos/clinics/dental-physio-studio.png',
     consent: true, // cleared by Jayesh 2026-11-27 — back it with a permission email (template in onboarding-docket)
   },
+  {
+    // New client 2026-12-05, Dr Sudhakar Kolla's hospital. The name as their own logo and website write it
+    // (kakatiyadentalhospital.com); the owner calls it "Kakatiya Dental Hospital".
+    name: 'Kakatiya Superspeciality Dental Hospital',
+    // No address in Aumy yet; their own site (kakatiyadentalhospital.com/contactus.html): "Opp: Vijaya Talkies, Bus
+    // Stand Road, Kakaji Nagar Colony, Hanamkonda, Telangana 506011" (checked 2026-12-05). Hanamkonda is the place
+    // people know (Warangal's twin city, the owner's words "Hanamkonda, Warangal"); Kakaji Nagar Colony is too small.
+    locality: 'Hanamkonda',
+    city: 'Warangal',
+    // The header logo from their site (assets/images/Logo.png, 755x141 PNG, transparent), unaltered apart from a 1 px
+    // transparent column trimmed. The footer's JPG is the same artwork on white.
+    logo: '/logos/clinics/kakatiya.png',
+    consent: true, // cleared by Jayesh 2026-12-05 (asked for them on the strip) — back it with a permission email (template in onboarding-docket)
+  },
 ];
 
 /** Only these are ever rendered. */
