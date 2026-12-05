@@ -3,6 +3,12 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 // REACT_APP_SITE_API lets a local run point at a local backend; prod uses the default.
 const API_BASE = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/analytics`;
 
+// The /start boxes in words, for the form events table.
+const FORM_FIELD_WORDS = {
+  name: 'Full name', phone: 'WhatsApp number', email: 'Email', clinic: 'Clinic name', city: 'City',
+  decision_maker: 'Owner or decision-maker', chairs: 'Dental chairs', problems: 'Problems', timeline: 'When to start',
+};
+
 // Site selector options. '' = all sites combined.
 const SITES = [
   { value: '', label: 'All sites' },
@@ -538,6 +544,37 @@ const AumaiAnalytics = () => {
                 </table>
               </div>
             </div>
+
+            {/* Form presses and refused boxes (owner, 5 Dec 2026: "track failed attempts" on /start). */}
+            {data.form_events?.length > 0 && (
+              <div style={styles.section}>
+                <h2 style={styles.sectionTitle}>Form: presses and boxes that stopped people</h2>
+                <table style={styles.table}>
+                  <thead>
+                    <tr>
+                      <th style={styles.th}>Page</th>
+                      <th style={styles.th}>What happened</th>
+                      <th style={styles.th}>Times</th>
+                      <th style={styles.th}>Visits</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.form_events.map((row, i) => (
+                      <tr key={i} style={i % 2 === 0 ? styles.trEven : {}}>
+                        <td style={styles.td}>{row.page_url}</td>
+                        <td style={styles.td}>
+                          {row.event === 'form_open' ? 'Opened the form' : row.event === 'submit_attempt' ? 'Pressed the button'
+                            : row.event === 'validation_error' ? `Box needed fixing: ${FORM_FIELD_WORDS[row.field] || row.field}`
+                              : `Could not send (${row.field === 'network' ? 'no connection' : 'refused by the server'})`}
+                        </td>
+                        <td style={styles.td}>{row.count}</td>
+                        <td style={styles.td}>{row.visits}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
             {/* Geolocation: states/regions + cities + countries */}
             <div style={styles.twoCol}>
