@@ -1,0 +1,63 @@
+/* /start: the website form a Meta ad sends clinic owners to (owner, 5 Dec 2026). The site's lux look (src/styles/lux.css),
+   one column, phone first. Nothing fixed, no blur, no animated layers (the iPhone in-app browser bug, 4 Dec 2026). */
+
+.site-lux .ch-home.st-page { padding-top: 0; min-height: 100vh; }
+.st-top { display: flex; justify-content: center; padding: 18px 16px 6px; }
+.st-logo { height: 36px; width: auto; display: block; }
+
+.st-main.ch-container { max-width: 560px; padding: 18px 16px 28px; }
+.st-page .ch-eyebrow { margin-bottom: 14px; }
+.site-lux .ch-home .st-title {
+  margin: 0;
+  font-family: var(--lux-serif);
+  font-weight: 400;
+  font-size: clamp(38px, 9vw, 52px);
+  line-height: 1.08;
+  color: var(--lux-navy);
+}
+.st-hook { margin: 14px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--lux-navy); }
+.st-outcome { margin: 8px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--lux-body); }
+.st-next { margin: 14px 0 22px; font-size: 15px; line-height: 1.55; color: var(--lux-body); }
+
+.st-form.ch-audit-form { padding: 22px 18px; gap: 18px; }
+.st-filter { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--lux-navy); font-weight: 500; }
+
+/* Readable questions on a phone: sentence case, real size (the site's small uppercase labels are for short labels). */
+.site-lux .st-page .ch-field label,
+.site-lux .st-page .ch-choices-field legend {
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  color: var(--lux-navy);
+  line-height: 1.4;
+}
+.st-page .ch-field input { width: 100%; min-height: 48px; }
+.st-page .ch-choice { min-height: 46px; font-size: 15px; }
+.st-hint { margin: 0; font-size: 13px; color: var(--lux-body); }
+.st-legend-hint { margin: -2px 0 8px; }
+/* Tick chips (several answers): a square tick inside, the whole chip toggles. */
+.st-page .st-tick input { border-radius: 3px; }
+.st-error { margin: 6px 0 0; font-size: 13.5px; font-weight: 600; color: #b3423a; }
+.st-page .ch-field input[aria-invalid='true'] { border-color: #b3423a; }
+
+.st-submit.ch-btn { width: 100%; min-height: 54px; font-size: 17px; }
+.st-scarcity { margin: -4px 0 0; text-align: center; font-size: 13.5px; color: var(--lux-bronze); font-weight: 500; }
+.st-privacy.ch-fineprint { margin: 0; text-align: center; }
+
+.st-proof {
+  margin: 22px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--lux-gold);
+  font-family: var(--lux-serif);
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--lux-navy);
+}
+.st-foot { padding: 18px 16px 28px; text-align: center; font-size: 13px; color: var(--lux-body); }
+.st-foot a { color: var(--lux-body); }
+
+@media (min-width: 720px) {
+  .st-main.ch-container { padding-top: 28px; }
+  .st-form.ch-audit-form { padding: 30px 28px; }
+}
