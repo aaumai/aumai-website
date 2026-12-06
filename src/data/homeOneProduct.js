@@ -204,17 +204,21 @@ const DR_PRIYANKA_FILM = {
 // no-fee timeline and voice, new graphics and captions; own file names vsl/aumy-vsl-remotion-*, own poster per version).
 // English is its Remotion twin (English captions and graphics, same voice) since 2026-12-02. The old 11:54 cut that mentioned the ₹999
 // (aumy-vsl-{hinglish,english}-*) and the 11:41 aumy-vsl-nofee-* files stay in S3, unreferenced (rollback).
+// Poster since 2026-12-06 (owner: "remove my thumbnail and make one of the doctors' good frames the thumbnail", picked
+// Dr Priyanka): ONE poster for both languages, her VSL frame (0:50) on navy with the VSL's own name panel, top right so
+// the Play button never covers it. The old per-language posters (aumy-vsl-remotion-*-poster.jpg) stay in S3 (rollback).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
+const VSL_POSTER = `${VSL_BASE}/aumy-vsl-poster-dr-priyanka-20261206.jpg`;
 const VSL_FILM_NOFEE = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
   duration: 'PT11M41S',
-  poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`,
+  poster: VSL_POSTER,
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: `${VSL_BASE}/aumy-vsl-remotion-hinglish-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', poster: `${VSL_BASE}/aumy-vsl-remotion-english-poster.jpg`, src720: `${VSL_BASE}/aumy-vsl-remotion-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: VSL_POSTER, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', poster: VSL_POSTER, src720: `${VSL_BASE}/aumy-vsl-remotion-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-english-1080.mp4` },
   ],
 };
 
