@@ -95,7 +95,7 @@ const Home = () => {
           shifts 1 row down"). Words: homeOneProduct.js (DR_PRIYANKA_STERLING_FILM). */}
       <DrPriyankaFilm film={DR_PRIYANKA_STERLING_FILM} />
 
-      {/* 1b. HEAR IT FROM DR PRIYANKA (owner 2026-11-28, "Section under the hero"): one film, English | हिंदी,
+      {/* 1b. HEAR IT FROM DR PRIYANKA (owner 2026-11-28, "Section under the hero"): one film (her own full Miami recording since 2026-12-06),
           loads only on tap. Words: src/data/homeOneProduct.js (DR_PRIYANKA_FILM). */}
       <DrPriyankaFilm />
 
