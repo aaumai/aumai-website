@@ -160,11 +160,16 @@ const FAQ = {
   ],
 };
 
-// "Hear it from Dr Priyanka" (owner 2026-11-28, picked "Section under the hero"): one upright film with an
-// English | हिंदी switch, directly under the hero. src/components/DrPriyankaFilm.js draws it; scripts/prerender.js
-// writes the same words (poster + link). The caption and the line are the owner's wording, keep exactly; no claim
-// beyond them. The film loads only on tap (preload="none"), so it adds nothing to the first page load.
-// Files: public/videos/testimonials/dr-priyanka-miami-{en,hi}.mp4 (720x1280) and -poster.jpg (frame at ~1.5 s).
+// "Hear it from Dr Priyanka" (owner 2026-11-28, picked "Section under the hero"): one upright film.
+// src/components/DrPriyankaFilm.js draws it; scripts/prerender.js writes the same words (a link to the film). The caption
+// and the line are the owner's wording, keep exactly; no claim beyond them. The film loads only on tap (preload="none").
+// Since 2026-12-06 (owner: "Dr Priyanka's Miami testimonial is my car ad — it should be just her full testimonial
+// without me in it") the film is HER OWN recording, whole (29 s, her words untouched), with captions and her name
+// panel. One version, so no language switch: she speaks English, and only the founder's part differed between the old
+// EN and HI car-ad cuts. Files NOT in git or the build: CloudFront serves them from S3 aumai-marketing-media (prefix
+// site/). The old car-ad cuts public/videos/testimonials/dr-priyanka-miami-{en,hi}.mp4 stay in the repo: BM WhatsApp
+// templates send those URLs as video headers.
+const MIAMI_MEDIA_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/site';
 const DR_PRIYANKA_FILM = {
   id: 'dr-priyanka',
   eyebrow: 'From a dental clinic on Aumy',
@@ -180,15 +185,8 @@ const DR_PRIYANKA_FILM = {
       key: 'en',
       label: 'English',
       lang: 'en',
-      src: '/videos/testimonials/dr-priyanka-miami-en.mp4',
-      poster: '/videos/testimonials/dr-priyanka-miami-en-poster.jpg',
-    },
-    {
-      key: 'hi',
-      label: 'हिंदी',
-      lang: 'hi',
-      src: '/videos/testimonials/dr-priyanka-miami-hi.mp4',
-      poster: '/videos/testimonials/dr-priyanka-miami-hi-poster.jpg',
+      src: `${MIAMI_MEDIA_BASE}/dr-priyanka-miami-full-720.mp4`,
+      poster: `${MIAMI_MEDIA_BASE}/dr-priyanka-miami-full-poster.jpg`,
     },
   ],
 };
