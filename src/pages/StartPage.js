@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import {
-  PATH, SEO, HERO, FIELDS, OTHER, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
+  PATH, SEO, HERO, FIELDS, OTHER, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, BUDGET, asksBudget, PROBLEM_OPTIONS, TIMELINES, CHECKS,
   SUBMIT, SUBMITTING, ERROR, PRIVACY, PROOF, SCARCITY, THANKS_WHATSAPP, WHATSAPP_URL,
 } from '../data/start';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
@@ -30,9 +30,9 @@ import './StartPage.css';
  */
 
 const API = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/apply`;
-const EMPTY = { name: '', phone: '', email: '', decision_maker: '', chairs: '', problems: [], problem_other: '', timeline: '' };
+const EMPTY = { name: '', phone: '', email: '', decision_maker: '', chairs: '', budget_ok: '', problems: [], problem_other: '', timeline: '' };
 // The page's order: the four questions, then who they are.
-const ORDER = ['decision_maker', 'chairs', 'timeline', 'problems', 'name', 'phone', 'email'];
+const ORDER = ['decision_maker', 'chairs', 'budget_ok', 'timeline', 'problems', 'name', 'phone', 'email'];
 const OTHER_VALUE = 'Something else';
 const REDIRECT_DELAY_MS = 450; // lets the pixel's Lead leave the page before it goes
 
@@ -50,6 +50,7 @@ function check(form) {
   // Optional (owner, 5 Dec 2026: "WhatsApp number is enough"); checked only when typed.
   if (form.email.trim() && !emailOk(form.email)) e.email = CHECKS.email;
   ['decision_maker', 'chairs', 'timeline'].forEach((k) => { if (!form[k]) e[k] = CHECKS[k]; });
+  if (asksBudget(form) && !form.budget_ok) e.budget_ok = BUDGET.check;
   if (!form.problems.length) e.problems = CHECKS.problems;
   return e;
 }
@@ -167,7 +168,10 @@ const StartPage = () => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
     setErrors((cur) => (cur[name] ? { ...cur, [name]: undefined } : cur));
+    if (name === 'budget_ok') trackFormEvent(`budget_${value}`);
   };
+  // 1 or 2 chairs and "No" to the yearly figure: the form stops here (what they typed stays, if they change the answer).
+  const stopped = asksBudget(form) && form.budget_ok === 'no';
 
   const toggleProblem = (v) => {
     setForm((f) => ({ ...f, problems: f.problems.includes(v) ? f.problems.filter((x) => x !== v) : [...f.problems, v] }));
@@ -176,7 +180,7 @@ const StartPage = () => {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (busy) return;
+    if (busy || stopped) return;
     trackFormEvent('submit_attempt');
     const found = check(form);
     setErrors(found);
@@ -198,7 +202,7 @@ const StartPage = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           form: 'website_form', name: form.name.trim(), whatsapp: form.phone, whatsapp_country: 'IN', email: form.email.trim(),
-          decision_maker: form.decision_maker, chairs: form.chairs,
+          decision_maker: form.decision_maker, chairs: form.chairs, budget_ok: asksBudget(form) ? form.budget_ok : undefined,
           // Their words for "Something else", only while it is ticked (a box they typed in and then unticked keeps the
           // words on screen, never sent).
           problem_other: form.problems.includes(OTHER_VALUE) && form.problem_other.trim() ? form.problem_other.trim().slice(0, OTHER.max) : undefined,
@@ -264,6 +268,13 @@ const StartPage = () => {
             <p className="st-filter">{HERO.filter}</p>
             <Choices name="decision_maker" legend={QUESTIONS.decision_maker} options={DECISION_OPTIONS} value={form.decision_maker} onChange={onChange} error={errors.decision_maker} />
             <Choices name="chairs" legend={QUESTIONS.chairs} options={CHAIR_OPTIONS} value={form.chairs} onChange={onChange} error={errors.chairs} />
+            {asksBudget(form) && <Choices name="budget_ok" legend={BUDGET.question} options={BUDGET.options} value={form.budget_ok} onChange={onChange} error={errors.budget_ok} />}
+            {stopped ? (
+              <div role="status">
+                <p className="ch-next-title" style={{ marginBottom: 16 }}>{BUDGET.no}</p>
+                <a className="ch-btn ch-btn-primary ch-next-btn" href={WHATSAPP_URL}>{BUDGET.noButton}</a>
+              </div>
+            ) : (<>
             <Choices name="timeline" legend={QUESTIONS.timeline} options={TIMELINES} value={form.timeline} onChange={onChange} error={errors.timeline} />
             <Ticks name="problems" legend={QUESTIONS.problem} hint={PROBLEM_HINT} options={PROBLEM_OPTIONS} value={form.problems} onToggle={toggleProblem} error={errors.problems}>
               {form.problems.includes(OTHER_VALUE) && (
@@ -285,6 +296,7 @@ const StartPage = () => {
             </button>
             <p className="st-next">{HERO.next}</p>
             <p className="ch-fineprint st-privacy">{PRIVACY}</p>
+            </>)}
           </form>
         )}
 

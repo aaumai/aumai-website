@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import {
-  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, WEBSITE, checkWebsite, SUBMIT, ERROR, PRIVACY,
+  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, BUDGET, asksBudget, PROBLEM_OPTIONS, TIMELINES, WEBSITE, checkWebsite, SUBMIT, ERROR, PRIVACY,
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL,
 } from '../data/apply';
 import './HomeClinic.css';
 import { withVslSession } from '../utils/vslWatch';
 import { useBookingConfig } from '../utils/bookingConfig';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
+import { trackFormEvent } from '../components/Analytics';
 
 /**
  * /apply: the call form for serious clinic owners (owner 2026-11-24). Every word lives in src/data/apply.js,
@@ -19,7 +20,7 @@ import { metaBrowserIds } from '../lib/metaBrowserIds';
 
 const API = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/apply`;
 
-const EMPTY = { decision_maker: '', chairs: '', problem: '', timeline: '', name: '', clinic: '', city: '', whatsapp: '', email: '', website: '' };
+const EMPTY = { decision_maker: '', chairs: '', budget_ok: '', problem: '', timeline: '', name: '', clinic: '', city: '', whatsapp: '', email: '', website: '' };
 
 const utmFromUrl = () => {
   if (typeof window === 'undefined') return null;
@@ -35,7 +36,7 @@ const nextFor = (data, form) => {
   const n = data && data.next;
   if (n && n.kind === 'masterclass') return { kind: 'masterclass', url: MASTERCLASS_URL };
   if (n && n.kind === 'book' && typeof n.url === 'string' && /^https:\/\//.test(n.url)) return n;
-  return form.decision_maker === 'no' || form.timeline === 'exploring'
+  return form.decision_maker === 'no' || form.timeline === 'exploring' || (asksBudget(form) && form.timeline !== 'this_month')
     ? { kind: 'masterclass', url: MASTERCLASS_URL }
     : { kind: 'book', url: BOOK_URL };
 };
@@ -79,11 +80,15 @@ const ApplyPage = () => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
     if (name === 'website') setWebsiteError('');
+    if (name === 'budget_ok') trackFormEvent(`budget_${value}`);
   };
+  // 1 or 2 chairs and "No" to the yearly figure: the form stops here (what they typed stays, if they change the answer).
+  const stopped = asksBudget(form) && form.budget_ok === 'no';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const sent = form;
+    if (stopped) return;
+    const sent = asksBudget(form) ? form : { ...form, budget_ok: '' };
     const site = checkWebsite(sent.website, websiteRequired);
     if (site.error) {
       setWebsiteError(site.error);
@@ -147,6 +152,13 @@ const ApplyPage = () => {
               <form className="ch-audit-form" onSubmit={handleSubmit}>
                 <Choices name="decision_maker" legend={QUESTIONS.decision_maker} options={DECISION_OPTIONS} value={form.decision_maker} onChange={handleChange} />
                 <Choices name="chairs" legend={QUESTIONS.chairs} options={CHAIR_OPTIONS} value={form.chairs} onChange={handleChange} />
+                {asksBudget(form) && <Choices name="budget_ok" legend={BUDGET.question} options={BUDGET.options} value={form.budget_ok} onChange={handleChange} />}
+                {stopped ? (
+                  <div role="status">
+                    <p className="ch-next-title" style={{ marginBottom: 16 }}>{BUDGET.no}</p>
+                    <a className="ch-btn ch-btn-primary ch-next-btn" href={MASTERCLASS_URL}>{BUDGET.noButton}</a>
+                  </div>
+                ) : (<>
                 <Choices name="problem" legend={QUESTIONS.problem} options={PROBLEM_OPTIONS} value={form.problem} onChange={handleChange} />
                 <Choices name="timeline" legend={QUESTIONS.timeline} options={TIMELINES} value={form.timeline} onChange={handleChange} />
                 <div className="ch-field-row">
@@ -191,6 +203,7 @@ const ApplyPage = () => {
                 </button>
                 <p className="ch-fineprint">{PRIVACY}</p>
                 {error && <div className="ch-form-note ch-form-error" role="alert">{error}</div>}
+                </>)}
               </form>
             )}
           </div>
