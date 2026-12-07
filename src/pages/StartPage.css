@@ -40,6 +40,8 @@
 .st-page #st-decision_maker .ch-choices,
 .st-page #st-chairs .ch-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .st-page #st-decision_maker .ch-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-page #st-budget_ok .ch-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.st-page #st-budget_ok .ch-choice { width: 100%; box-sizing: border-box; padding: 8px 10px; gap: 8px; line-height: 1.25; }
 .st-page #st-timeline .ch-choices,
 .st-page #st-problems .ch-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .st-page #st-timeline .ch-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }

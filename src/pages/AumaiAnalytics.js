@@ -563,7 +563,7 @@ const AumaiAnalytics = () => {
                       <tr key={i} style={i % 2 === 0 ? styles.trEven : {}}>
                         <td style={styles.td}>{row.page_url}</td>
                         <td style={styles.td}>
-                          {row.event === 'form_open' ? 'Opened the form' : row.event === 'submit_attempt' ? 'Pressed the button'
+                          {row.event === 'form_open' ? 'Opened the form' : row.event === 'budget_yes' ? '1–2 chairs: yes to ₹4 lakh a year' : row.event === 'budget_no' ? '1–2 chairs: no to ₹4 lakh a year' : row.event === 'submit_attempt' ? 'Pressed the button'
                             : row.event === 'validation_error' ? `Box needed fixing: ${FORM_FIELD_WORDS[row.field] || row.field}`
                               : `Could not send (${row.field === 'network' ? 'no connection' : 'refused by the server'})`}
                         </td>

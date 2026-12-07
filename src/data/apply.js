@@ -6,7 +6,7 @@
  * live for members, unlinked); the backend's answer kind is still called 'masterclass'.
  * ONE copy of the words: the React page (src/pages/ApplyPage.js) and the crawler HTML (scripts/prerender.js).
  * The form posts to aumai-site-backend POST /api/aumai/apply, which stores it, emails the owner, forwards it to BM
- * and answers next: { kind: 'book' | 'masterclass', url }. No price anywhere.
+ * and answers next: { kind: 'book' | 'masterclass', url }. No price except BUDGET below (1 or 2 chairs only).
  *
  * `module.exports` on purpose: prerender.js is plain Node.
  */
@@ -49,6 +49,19 @@ const CHAIR_OPTIONS = [
   { value: '3_5', label: '3–5' },
   { value: '6_plus', label: '6+' },
 ];
+// 1 or 2 chairs (owner, 7 Dec 2026): the yearly figure, asked under the chairs answer, in the words he approved for WhatsApp
+// (3 Dec). Yes: the form goes on. No: it stops with an open door, nothing is sent. The one price on the site: shown only
+// after tapping 1 or 2, never in the crawler HTML (prerender.js does not read this).
+const BUDGET = {
+  for: ['1', '2'],
+  question: 'One thing to be clear on first: the yearly investment for this comes to around ₹4 lakh. Would that work for you?',
+  options: [{ value: 'yes', label: 'Yes, that works' }, { value: 'no', label: 'No, not right now' }],
+  check: 'Please choose Yes or No.',
+  no: 'Thank you for letting us know. Whenever you’re ready, just message us on WhatsApp.',
+  noButton: 'WhatsApp us',
+};
+const asksBudget = (form) => BUDGET.for.includes(form.chairs);
+
 const TIMELINES = [
   { value: 'this_month', label: 'This month' },
   { value: 'next_3_months', label: 'Next 3 months' },
@@ -118,7 +131,7 @@ const MASTERCLASS_URL = 'https://wa.me/918007189868';
 const CTA_LABEL = 'Book a call with Jayesh';
 
 module.exports = {
-  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, WEBSITE, checkWebsite, alsoAsked, SUBMIT, ERROR, PRIVACY,
+  PATH, SEO, HERO, QUESTIONS, DECISION_OPTIONS, CHAIR_OPTIONS, BUDGET, asksBudget, PROBLEM_OPTIONS, TIMELINES, WEBSITE, checkWebsite, alsoAsked, SUBMIT, ERROR, PRIVACY,
   THANKS_BOOK, THANKS_MASTERCLASS, BOOK_URL, MASTERCLASS_URL, CTA_LABEL,
 };
 module.exports.default = module.exports;

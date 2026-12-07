@@ -59,6 +59,8 @@ const QUESTIONS = APPLY.QUESTIONS;
 const PROBLEM_HINT = 'Tick all that apply.';
 const DECISION_OPTIONS = APPLY.DECISION_OPTIONS;
 const CHAIR_OPTIONS = APPLY.CHAIR_OPTIONS;
+// 1 or 2 chairs: the yearly figure (owner, 7 Dec 2026), the same words as /apply.
+const { BUDGET, asksBudget } = APPLY;
 // The instant form's order (owner's brief, 5 Dec 2026). Values are the option text; the backend accepts only these.
 const PROBLEM_OPTIONS = [
   'Missed calls after clinic hours', 'Not enough new patients', 'No-shows and cancellations', 'Slow WhatsApp replies',
@@ -88,7 +90,7 @@ const THANKS_WHATSAPP = APPLY.THANKS_MASTERCLASS;
 const WHATSAPP_URL = APPLY.MASTERCLASS_URL;
 
 module.exports = {
-  PATH, SEO, HERO, FIELDS, OTHER, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, PROBLEM_OPTIONS, TIMELINES, CHECKS,
+  PATH, SEO, HERO, FIELDS, OTHER, QUESTIONS, PROBLEM_HINT, DECISION_OPTIONS, CHAIR_OPTIONS, BUDGET, asksBudget, PROBLEM_OPTIONS, TIMELINES, CHECKS,
   SUBMIT, SUBMITTING, ERROR, PRIVACY, PROOF, SCARCITY, THANKS_WHATSAPP, WHATSAPP_URL,
 };
 module.exports.default = module.exports;
