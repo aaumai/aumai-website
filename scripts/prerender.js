@@ -81,8 +81,8 @@ const pooledProofHtml = (P) => `<section id="proof"><div class="ch-container ch-
 // The outcome block (owner 2026-12-03: "I dont want our feature list to be on the website, for that they call us"):
 // the two lines that replace every feature list, word for word what src/components/OutcomeBlock.js renders.
 const outcomeBlockHtml = (id) => `<section${id ? ` id="${id}"` : ''}><div class="ch-container ch-narrow">
-        <h2>${esc(OUTCOME.line)}</h2>
-        <p>${esc(OUTCOME.sub)}</p>
+        <h2>${esc(OUTCOME.title)}</h2>
+        <p>${esc(OUTCOME.promise)} ${esc(OUTCOME.sub)}</p>
       </div></section>`;
 // An outcome page (src/pages/OutcomePage.js): the page's search phrase, the outcome, the proof and the call. Nothing
 // about how Aumy does it.
@@ -367,7 +367,7 @@ function homeContent() {
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <h1 class="ch-hero-title"><span class="ch-eyebrow">${esc(HERO.eyebrow)}</span> ${esc(HERO.title)}</h1>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
-        <p><strong>${esc(HERO.outcome.line)}</strong> ${esc(HERO.outcome.sub)}</p>
+        <p><strong>${esc(HERO.outcome.title)}</strong> ${esc(HERO.outcome.promise)}</p>
         <p><strong>${esc(HERO.guarantee)}</strong></p>
         <p>${esc(HERO.proof)}</p>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>

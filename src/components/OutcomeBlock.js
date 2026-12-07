@@ -10,8 +10,8 @@ import './OutcomeBlock.css';
 const OutcomeBlock = ({ id, tint = true }) => (
   <section className={`ch-section outcome-block${tint ? ' ch-tint' : ''}`} id={id} aria-labelledby={id ? `${id}-title` : undefined}>
     <div className="ch-container ch-narrow">
-      <h2 id={id ? `${id}-title` : undefined} className="outcome-line">{OUTCOME.line}</h2>
-      <p className="outcome-sub">{OUTCOME.sub}</p>
+      <h2 id={id ? `${id}-title` : undefined} className="outcome-line">{OUTCOME.title}</h2>
+      <p className="outcome-sub">{OUTCOME.promise} {OUTCOME.sub}</p>
     </div>
   </section>
 );

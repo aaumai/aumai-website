@@ -53,8 +53,8 @@ const Home = () => {
           </div>
           <div className="hero3-cards hero3-does">
             {/* The outcome block (owner 2026-12-03: the four "What you get" lines trimmed to outcomes). */}
-            <p className="hero3-outcome"><strong>{HERO.outcome.line}</strong></p>
-            <p className="hero3-outcome-sub">{HERO.outcome.sub}</p>
+            <p className="hero3-outcome"><strong>{HERO.outcome.title}</strong></p>
+            <p className="hero3-outcome-sub">{HERO.outcome.promise}</p>
           </div>
           <div className="hero3-cta">
             {/* 3 Dec 2026, afternoon (owner's order): the outcome block, the go-live guarantee, the proof, then the one

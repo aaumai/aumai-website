@@ -50,6 +50,9 @@ const OFFER = {
  * list, module list and how-it-works walkthrough on the site: say the outcome, show the proof, offer the call.
  */
 const OUTCOME = {
+  // Owner-approved words (7 Dec 2026), also above the button on /call: keep exactly. Never "No. 1 in your city".
+  title: 'Become the best-run dental clinic in your city.',
+  promise: 'Every call answered. Every appointment confirmed. Every patient followed up.',
   line: 'Every patient followed up, every appointment confirmed, every call answered, even at night.',
   sub: 'You approve what goes out. Your team stops chasing.',
 };
