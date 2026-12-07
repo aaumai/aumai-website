@@ -1,3 +1,4 @@
+import ToCall from './components/ToCall';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
@@ -17,8 +18,6 @@ import AumaiAnalytics from './pages/AumaiAnalytics';
 // Feature-only pages became outcome pages (owner 2026-12-03: no feature lists on the site): src/pages/OutcomePage.js.
 import OutcomePage from './pages/OutcomePage';
 import GrowthAudit from './pages/GrowthAudit';
-import ApplyPage from './pages/ApplyPage';
-import StartPage from './pages/StartPage';
 import ScorecardPage from './pages/ScorecardPage';
 import ScorecardAdmin from './pages/ScorecardAdmin';
 import MasterclassPage from './pages/MasterclassPage';
@@ -80,7 +79,7 @@ function App() {
         <Route path="/scorecard-admin" element={<ScorecardAdmin />} />
         <Route path="/masterclass-admin" element={<MasterclassAdmin />} />
         {/* The website form a Meta ad sends clinic owners to (owner, 5 Dec 2026): its own page, no menu, ad traffic only. */}
-        <Route path="/start" element={<div className="App site-lux"><Analytics /><StartPage /></div>} />
+        <Route path="/start" element={<ToCall />} />
 
         {/* Main site with header/footer */}
         <Route
@@ -110,7 +109,7 @@ function App() {
                 <Route path="/revenue-generator" element={<OutcomePage />} />
                 <Route path="/growth-audit" element={<GrowthAudit />} />
                 {/* Calls with Jayesh are by application (owner 2026-11-22). */}
-                <Route path="/apply" element={<ApplyPage />} />
+                <Route path="/apply" element={<ToCall />} />
                 <Route path="/4c-scorecard" element={<ScorecardPage />} />
                 {/* The masterclass is taken down (owner 2026-12-03): /masterclass and /masterclass/register go to the home
                     page (nginx 301 on the box; Navigate here). Members keep the sign-in and their kit (paid lifetime access). */}

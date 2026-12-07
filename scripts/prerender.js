@@ -129,10 +129,6 @@ const startInAppHtml = (name) => `<p><strong>${esc(STORES.START_LINE)}</strong>:
 // Google reviews (src/data/googleReviews.js): the home links to them. Plain HTML only:
 // NO Review / AggregateRating JSON-LD (self-serving reviews break Google's guidelines).
 const GR = require('../src/data/googleReviews');
-// Calls with Jayesh by application (owner 2026-11-22): same words as src/pages/ApplyPage.js.
-const APPLY = require('../src/data/apply');
-// The website form a Meta ad sends clinic owners to (owner, 5 Dec 2026; video first since ~20:15): same words as src/pages/StartPage.js. noindex, not in the sitemap.
-const START = require('../src/data/start');
 // BM's call-booking switches (owner 2026-12-01): which VSL cut the home renders (₹999 on → the cut that mentions it, off
 // → the no-fee cut) and whether /apply requires the clinic website. Asked ONCE here, at build time, and written into
 // every page as <meta name="aumy-booking-config"> so the browser starts from the same answer (src/utils/bookingConfig.js
@@ -657,54 +653,6 @@ const routes = [
           <li>Where enquiries, follow-ups and appointments slip through the cracks — and what each gap is worth.</li>
         </ul>
         <p>Free. No obligation. Reviewed by a person before it reaches you.</p>
-      </div></section>`,
-  },
-  {
-    slug: APPLY.PATH.slice(1),
-    title: APPLY.SEO.title,
-    description: APPLY.SEO.description,
-    canonical: `${ORIGIN}${APPLY.PATH}`,
-    content: `
-      <section class="ch-hero"><div class="ch-container">
-        <p class="ch-eyebrow">${esc(APPLY.HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(APPLY.HERO.title)}</h1>
-        <p class="ch-hero-sub">${esc(APPLY.HERO.intro)}</p>
-        <h2>Four short questions</h2>
-        <ol>
-          <li>${esc(APPLY.QUESTIONS.decision_maker)} ${APPLY.DECISION_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(APPLY.QUESTIONS.chairs)} ${APPLY.CHAIR_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(APPLY.QUESTIONS.problem)} ${APPLY.PROBLEM_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(APPLY.QUESTIONS.timeline)} ${APPLY.TIMELINES.map((o) => esc(o.label)).join(' / ')}</li>
-        </ol>
-        <p>${esc(APPLY.alsoAsked(BOOKING.website_required))} ${esc(APPLY.PRIVACY)}</p>
-        <p>${esc(APPLY.THANKS_BOOK.title.replace(/^Thank you[.] */, ''))}</p>
-        <p>${esc(APPLY.THANKS_BOOK.small)}</p>
-      </div></section>`,
-  },
-  {
-    slug: START.PATH.slice(1),
-    noindex: true,
-    title: START.SEO.title,
-    description: START.SEO.description,
-    canonical: `${ORIGIN}${START.PATH}`,
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <p class="ch-eyebrow">${esc(START.HERO.eyebrow)}</p>
-        <h1 class="ch-hero-title">${esc(START.HERO.title)}</h1>
-        <p class="ch-hero-sub">${esc(START.HERO.hook)}</p>
-        <p>The Aumy video (Hinglish | English), then: <strong>${esc(START.HERO.book)}</strong>. ${esc(START.SCARCITY)}</p>
-        <h2>${esc(START.HERO.formTitle)}</h2>
-        <p>${esc(START.HERO.filter)}</p>
-        <ol>
-          <li>${esc(START.QUESTIONS.decision_maker)} ${START.DECISION_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(START.QUESTIONS.chairs)} ${START.CHAIR_OPTIONS.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(START.QUESTIONS.timeline)} ${START.TIMELINES.map((o) => esc(o.label)).join(' / ')}</li>
-          <li>${esc(START.QUESTIONS.problem)} ${esc(START.PROBLEM_HINT)} ${START.PROBLEM_OPTIONS.map((o) => esc(o.label)).join(' / ')} (${esc(START.OTHER.label)})</li>
-          ${Object.values(START.FIELDS).map((f) => `<li>${esc(f.label)}</li>`).join('')}
-        </ol>
-        <p>${esc(START.HERO.next)} ${esc(START.PRIVACY)}</p>
-        <p>${esc(START.HERO.outcome)}</p>
-        <p>${esc(START.PROOF)}</p>
       </div></section>`,
   },
   {
@@ -1313,3 +1261,14 @@ for (const r of activeRoutes) {
   console.log(`prerendered /${r.slug}`);
 }
 console.log(`\nprerender: wrote ${written} route(s).`);
+
+// /start and /apply forward to the one booking page (owner, 7 Dec 2026; src/components/ToCall.js): a tiny file, so an ad
+// click does not load the website first. Everything on the URL goes along; ?r=<ref> opens that person's own page.
+if (MARKET !== 'us') {
+  const forward = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book a call with Jayesh | Aumy</title><link rel="canonical" href="${ORIGIN}/call"><script>(function(){var q=new URLSearchParams(location.search),r=q.get('r'),o=r&&/^[A-Za-z0-9_-]{16,32}$/.test(r);if(o)q.delete('r');var s=q.toString();location.replace('/call'+(o?'/'+r:'')+(s?'?'+s:''))})()</script><noscript><meta http-equiv="refresh" content="0;url=/call"></noscript></head><body><a href="/call">Book a call with Jayesh</a></body></html>`;
+  for (const p of ['start', 'apply']) {
+    fs.mkdirSync(path.join(BUILD, p), { recursive: true });
+    fs.writeFileSync(path.join(BUILD, p, 'index.html'), forward);
+    fs.writeFileSync(path.join(BUILD, `${p}.html`), forward);
+  }
+}
