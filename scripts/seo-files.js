@@ -59,7 +59,6 @@ const SITEMAPS = {
     ...CALCULATORS.map((c) => [`/${c.slug}`, 0.8, 'monthly']),
     ['/revenue-generator', 0.9, 'weekly'],
     ['/growth-audit', 0.9, 'weekly'],
-    ['/apply', 0.8, 'monthly'],
     ['/4c-scorecard', 0.9, 'monthly'],
     // /masterclass left the sitemap (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
     // Clinic websites built for search (owner 2026-10-19). /websites only redirects here.
@@ -175,13 +174,13 @@ ${OUTCOME.line} ${OUTCOME.sub}
 - Founder: Jayesh Chaudhari — 18 years in healthcare technology; built Aumy after working closely with dental clinics in the USA, Dubai and India. ${ORIGIN}/about
 - Category: AI dental clinic software, built in and for India (AUM AI Healthcare Solutions, Pune).
 - Patient data stays in India (AWS Mumbai). Security and compliance: ${ORIGIN}/compliance
-- There is no public price list: each clinic gets its price on a call with Jayesh (${ORIGIN}/apply).
+- There is no public price list: each clinic gets its price on a call with Jayesh (${ORIGIN}/call).
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages
 - ${ORIGIN}/ — ${OFFER.headline} Aumy for dental clinics: the outcome, films from dental clinics on Aumy, the go-live guarantee and a call with Jayesh
 ${OUT.OUTCOME_PAGES.map((p) => `- ${ORIGIN}${p.path} — ${p.topic}: ${OUTCOME.line} A call with Jayesh`).join('\n')}
-- ${ORIGIN}/apply — book a call with Jayesh
+- ${ORIGIN}/call — book a call with Jayesh
 - ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks in a stretched clinic: missed enquiries, no-shows and lapsed patients
 - ${ORIGIN}/missed-call-calculator — calculator estimating what unanswered calls cost a dental clinic per month and year
 ${CALCULATORS.map((c) => `- ${ORIGIN}/${c.slug} — ${c.cardBlurb}`).join('\n')}
