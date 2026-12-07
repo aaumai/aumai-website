@@ -9,6 +9,7 @@ import { adFromUrl, firePixelEvents, newEventBase, qualifies } from '../utils/we
 import { personalRef, withVslSession } from '../utils/vslWatch';
 import { trackFormEvent } from '../components/Analytics';
 import VslFilm from '../components/VslFilm';
+import ClinicsServed from '../components/ClinicsServed';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 import './StartPage.css';
@@ -303,6 +304,8 @@ const StartPage = () => {
         <p className="st-outcome">{HERO.outcome}</p>
         <p className="st-proof">{PROOF}</p>
       </main>
+      {/* The home page's clinic logos (owner, 7 Dec 2026); one list: src/data/clinicsServed.js. */}
+      <ClinicsServed />
       <footer className="st-foot">
         <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · © AUM AI
       </footer>
