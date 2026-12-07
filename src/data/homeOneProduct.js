@@ -206,17 +206,18 @@ const DR_PRIYANKA_FILM = {
 // Dr Priyanka): ONE poster for both languages, her VSL frame (0:50) on navy with the VSL's own name panel, top right so
 // the Play button never covers it. The old per-language posters (aumy-vsl-remotion-*-poster.jpg) stay in S3 (rollback).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
-const VSL_POSTER = `${VSL_BASE}/aumy-vsl-poster-jayesh-20261207.jpg`;
+// Since 2026-12-07, evening (owner): the raised-finger frame again, one per language, as until 5 Dec.
+const vslPoster = (lang) => `${VSL_BASE}/aumy-vsl-remotion-${lang}-poster.jpg`;
 const VSL_FILM_NOFEE = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
   duration: 'PT11M41S',
-  poster: VSL_POSTER,
+  poster: vslPoster('hinglish'),
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: VSL_POSTER, src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', poster: VSL_POSTER, src720: `${VSL_BASE}/aumy-vsl-remotion-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: `${VSL_BASE}/aumy-vsl-remotion-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-english-1080.mp4` },
   ],
 };
 
