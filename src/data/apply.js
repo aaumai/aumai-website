@@ -49,12 +49,12 @@ const CHAIR_OPTIONS = [
   { value: '3_5', label: '3–5' },
   { value: '6_plus', label: '6+' },
 ];
-// 1 or 2 chairs (owner, 7 Dec 2026): the yearly figure, asked under the chairs answer, in the words he approved for WhatsApp
+// 1 or 2 chairs (owner, 7 Dec 2026): the yearly figure, asked under the chairs answer, first-year wording the same day, from the words he approved for WhatsApp
 // (3 Dec). Yes: the form goes on. No: it stops with an open door, nothing is sent. The one price on the site: shown only
 // after tapping 1 or 2, never in the crawler HTML (prerender.js does not read this).
 const BUDGET = {
   for: ['1', '2'],
-  question: 'One thing to be clear on first: the yearly investment for this comes to around ₹4 lakh. Would that work for you?',
+  question: 'One thing to be clear on first: the investment for this comes to around ₹3 to 4 lakh for the first year. Would that work for you?',
   options: [{ value: 'yes', label: 'Yes, that works' }, { value: 'no', label: 'No, not right now' }],
   check: 'Please choose Yes or No.',
   no: 'Thank you for letting us know. Whenever you’re ready, just message us on WhatsApp.',
