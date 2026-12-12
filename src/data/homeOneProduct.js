@@ -212,17 +212,20 @@ const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 // testimonial montage and his "Irrelevant" line in his own part (3:23). New file names vsl/aumy-vsl-v2-* and
 // vsl/hls/aumy-vsl-v2-*; the poster is the same raised-finger frame. Rollback: the aumy-vsl-remotion-* names
 // (still in S3, untouched).
-const vslPoster = (lang) => `${VSL_BASE}/aumy-vsl-v2-${lang}-poster.jpg`;
+// v3, same evening (owner: "the adapt karo scene doesnt fit the vsl please remove it from the middle"): the "Irrelevant" /
+// "adapt karo" insert is gone again, so his part is the live film frame for frame; 11:33.8. Names vsl/aumy-vsl-v3-*;
+// v2 stays in S3 (rollback).
+const vslPoster = (lang) => `${VSL_BASE}/aumy-vsl-v3-${lang}-poster.jpg`;
 const VSL_FILM_NOFEE = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
-  duration: 'PT11M47S',
+  duration: 'PT11M34S',
   poster: vslPoster('hinglish'),
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: `${VSL_BASE}/aumy-vsl-v2-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v2-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: `${VSL_BASE}/aumy-vsl-v2-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v2-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: `${VSL_BASE}/aumy-vsl-v3-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v3-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: `${VSL_BASE}/aumy-vsl-v3-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v3-english-1080.mp4` },
   ],
 };
 
