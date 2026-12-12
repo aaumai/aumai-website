@@ -207,17 +207,22 @@ const DR_PRIYANKA_FILM = {
 // the Play button never covers it. The old per-language posters (aumy-vsl-remotion-*-poster.jpg) stay in S3 (rollback).
 const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 // Since 2026-12-07, evening (owner): the raised-finger frame again, one per language, as until 5 Dec.
-const vslPoster = (lang) => `${VSL_BASE}/aumy-vsl-remotion-${lang}-poster.jpg`;
+// Since 2026-12-12 (owner: "put the new vsl on the website and call page"): VSL v2, 11:46.6, the same film with Dr
+// Priyanka's 11 Dec cards (194 bookings / 63 while closed, "more than ₹5 lakh", the second clinic) opening the
+// testimonial montage and his "Irrelevant" line in his own part (3:23). New file names vsl/aumy-vsl-v2-* and
+// vsl/hls/aumy-vsl-v2-*; the poster is the same raised-finger frame. Rollback: the aumy-vsl-remotion-* names
+// (still in S3, untouched).
+const vslPoster = (lang) => `${VSL_BASE}/aumy-vsl-v2-${lang}-poster.jpg`;
 const VSL_FILM_NOFEE = {
   id: 'aumy-video',
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
-  duration: 'PT11M41S',
+  duration: 'PT11M47S',
   poster: vslPoster('hinglish'),
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: `${VSL_BASE}/aumy-vsl-remotion-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: `${VSL_BASE}/aumy-vsl-remotion-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-remotion-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: `${VSL_BASE}/aumy-vsl-v2-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v2-hinglish-1080.mp4` },
+    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: `${VSL_BASE}/aumy-vsl-v2-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v2-english-1080.mp4` },
   ],
 };
 
