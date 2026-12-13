@@ -223,6 +223,7 @@ const Home = () => {
           <div className="ch-hero-cta ch-center-cta">
             <Link to={FINAL.cta.to} className="ch-btn ch-btn-primary">{FINAL.cta.label}</Link>
           </div>
+          <p className="ch-hero-trust"><Link to={FINAL.alsoFor.to}>{FINAL.alsoFor.label}</Link></p>
         </div>
       </section>
     </div>
