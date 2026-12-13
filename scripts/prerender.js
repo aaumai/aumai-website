@@ -113,6 +113,7 @@ const outcomeRoute = (p) => ({
         <h2>${esc(HOME.FINAL.title)}</h2>
         <p>${esc(HOME.FINAL.sub)}</p>
         <p><a href="${HOME.FINAL.cta.to}">${esc(HOME.FINAL.cta.label)}</a></p>
+        <p><a href="${HOME.FINAL.alsoFor.to}">${esc(HOME.FINAL.alsoFor.label)}</a></p>
       </div></section>`,
 });
 // The Aumy app in the stores + the self-serve modules (owner 2026-10-09): same file
@@ -446,6 +447,7 @@ function homeContent() {
         <h2>${esc(FINAL.title)}</h2>
         <p>${esc(FINAL.sub)}</p>
         <p><a href="${FINAL.cta.to}">${esc(FINAL.cta.label)}</a></p>
+        <p><a href="${FINAL.alsoFor.to}">${esc(FINAL.alsoFor.label)}</a></p>
       </div></section>`;
 }
 

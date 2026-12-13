@@ -56,7 +56,8 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 // INSIDE the <h1> (src/pages/Home.js, scripts/prerender.js), so the H1 reads "AI dental clinic software for dental clinic
 // owners. Stress-free dentistry." and the title tag leads with the outcome and carries the search phrase.
 const HERO = {
-  eyebrow: 'AI dental clinic software · for dental clinic owners',
+  // Owner 13 Dec 2026: no "software" in visible copy (it commoditises Aumy); the search phrase stays in the hidden title/meta.
+  eyebrow: 'AI clinic operations · for dental clinic owners',
   title: OFFER.headline,
   sub: OFFER.sub,
   proof: OFFER.proof,
@@ -116,6 +117,8 @@ const FINAL = {
   title: HERO.title,
   sub: `${OFFER.guarantee.short} ${OFFER.scarcity}`,
   cta: HERO.cta,
+  // Owner 13 Dec 2026 (picker "Quiet line, dental stays lead"): one quiet line for skin & aesthetic clinics; ads and proof stay dental.
+  alsoFor: { label: 'Also for skin & aesthetic clinics', to: HERO.cta.to },
 };
 
 // Pooled proof band (owner 2026-11-13): approved wording only, from src/data/proof.js.

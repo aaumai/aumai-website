@@ -37,8 +37,10 @@ const Footer = () => {
   // but are intentionally not linked anywhere on the Aumy site.
   const company = [
     { label: 'Aumy for Dental Clinics', path: '/revenue-generator' },
-    { label: 'AI Dental Clinic Software', path: '/modules' },
-    { label: 'AI Dental Software India', path: '/ai-dental-software-india' },
+    // Owner 13 Dec 2026: no "software" in visible labels; the page URLs keep the search phrase.
+    { label: 'AI Clinic Operations', path: '/modules' },
+    { label: 'AI for Dental Clinics in India', path: '/ai-dental-software-india' },
+    { label: 'Also for Skin & Aesthetic Clinics', path: '/apply' },
     { label: 'AI Receptionist', path: '/ai-receptionist' },
     { label: 'WhatsApp Automation', path: '/whatsapp-automation-for-clinics' },
     { label: 'Switching Dental Software?', path: '/switch' },
