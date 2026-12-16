@@ -388,6 +388,13 @@ function homeContent() {
         <ul>${CM.clinics.map((c) => '<li>' + esc(c) + '</li>').join('')}</ul>
         <p><a href="${CM.cta.to}">${esc(CM.cta.label)}</a></p>
       </div></section>
+      ${[HOME.DR_ARUNACHALAM_FILM].map((F) => `<section id="${F.id}"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(F.eyebrow)}</p>
+        <h2>${esc(F.title)}</h2>
+        <p>${F.versions.map((v) => '<a href="' + v.src + '" lang="' + v.lang + '"><strong>Watch: ' + esc(F.title) + '</strong></a>').join(' · ')}</p>
+        <p><strong>${esc(F.who)}</strong></p>
+        <p>${esc(F.line)}</p>
+      </div></section>`).join('')}
       <section id="${DRS.id}"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(DRS.eyebrow)}</p>
         <h2>${esc(DRS.title)}</h2>
@@ -404,7 +411,7 @@ function homeContent() {
         <p>${esc(DRP.line)}</p>
         <p><a href="${DRP.cta.to}">${esc(DRP.cta.label)}</a></p>
       </div></section>
-      ${[HOME.DR_RAJESH_FILM, HOME.DR_TARUN_INDU_FILM, HOME.DR_JUGAL_FILM, HOME.DR_ARUNACHALAM_FILM, HOME.DR_RONAK_FILM].map((F) => `<section id="${F.id}"><div class="ch-container ch-narrow">
+      ${[HOME.DR_RAJESH_FILM, HOME.DR_TARUN_INDU_FILM, HOME.DR_JUGAL_FILM, HOME.DR_RONAK_FILM].map((F) => `<section id="${F.id}"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(F.eyebrow)}</p>
         <h2>${esc(F.title)}</h2>
         <p>${F.versions.map((v) => '<a href="' + v.src + '" lang="' + v.lang + '"><strong>Watch: ' + esc(F.title) + '</strong></a>').join(' · ')}</p>
