@@ -161,7 +161,9 @@ const clinicsServed = [
     // The header logo from their site (assets/images/Logo.png, 755x141 PNG, transparent), unaltered apart from a 1 px
     // transparent column trimmed. The footer's JPG is the same artwork on white.
     logo: '/logos/clinics/kakatiya.png',
-    consent: true, // cleared by Jayesh 2026-12-05 (asked for them on the strip) — back it with a permission email (template in onboarding-docket)
+    // Owner 2026-12-16: HIDDEN until they sign the contract ("hide kakatiya logo from our website until they sign the
+    // contract"). Flip back to true on the day the signed docket is filed.
+    consent: false,
   },
 ];
 
