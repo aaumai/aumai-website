@@ -91,6 +91,10 @@ const Home = () => {
         </div>
       </section>
 
+      {/* 1. HEAR IT FROM DR ARUNACHALAM, first of the doctors' films (owner 2026-12-16: "put dr arunachalams testimonial at
+          the top"). Words: homeOneProduct.js (DR_ARUNACHALAM_FILM). */}
+      <DrPriyankaFilm film={DR_ARUNACHALAM_FILM} />
+
       {/* 1a. HEAR IT FROM DR PRIYANKA, her Sterling film (in the hero until 2026-12-01, owner: "dr priyankas testimonial
           shifts 1 row down"). Words: homeOneProduct.js (DR_PRIYANKA_STERLING_FILM). */}
       <DrPriyankaFilm film={DR_PRIYANKA_STERLING_FILM} />
@@ -108,8 +112,7 @@ const Home = () => {
       {/* 1e. HEAR IT FROM DR JUGAL PATEL (owner 2026-11-30). Words: homeOneProduct.js (DR_JUGAL_FILM). */}
       <DrPriyankaFilm film={DR_JUGAL_FILM} />
 
-      {/* 1f. DR ARUNACHALAM + 1g. DR RONAK OSWAL (owner 2026-11-30). Words: homeOneProduct.js. */}
-      <DrPriyankaFilm film={DR_ARUNACHALAM_FILM} />
+      {/* 1f. DR RONAK OSWAL (owner 2026-11-30); Dr Arunachalam moved to the top of the films (owner 2026-12-16). */}
       <DrPriyankaFilm film={DR_RONAK_FILM} />
 
       {/* "How it works" (the HeroStory animation) was removed on 2026-11-29 (owner). It is in git history. */}
