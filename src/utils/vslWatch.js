@@ -75,7 +75,7 @@ function metaCookie(name) {
  * so Meta keeps one. Same code as BM's /call page (aumy-bm-web src/lib/vsl-watch.ts): keep the two in step. No pixel yet:
  * nothing is marked, the next beacon tries again. Marks are shares of the film served (11:40.8 = 700.8 s).
  */
-const SERVED_DURATION_S = 693.8; // VSL v3 (12 Dec 2026), 11:33.8; BM API vslDurationS() says the same
+const SERVED_DURATION_S = 694.9; // VSL v4 (16 Dec 2026), 11:34.9 (v3 was 693.8); BM API vslDurationS() should say the same
 const MARKS = [25, 50, 90];
 function firePixelMarks(id, watchedS) {
   try {
