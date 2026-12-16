@@ -253,6 +253,9 @@ const vslFilmFor = (depositRequired) => (depositRequired === true ? VSL_FILM : V
 // browsers skip, so the voice ran ahead of the lips, most of all in the thank-you part.
 // v5 (owner, same day: "move Indu after Ronak"): Indu's card now sits between Dr Ronak's and Dr Jugal's, so no
 // Sterling cards run three in a row. Same continuous sound.
+// v6 (owner 2026-12-16: Dr Rajesh's doubt line removed everywhere): card 1 re-cut to his previous sentence, "I couldn't
+// believe that everything can be automated." (DrRajeshReddy.mp4 104.70-108.70); every other card and the thank-you
+// part are v5 frame for frame. 1:11. Names site/aumy-client-montage-v6-*; the v5 files stay in S3 (rollback). Same poster.
 // The first section under the hero; the single "Hear it from ..." films follow it. Same player as the VSL (src/components/VslFilm.js, one version so no switch, no
 // watch beacons). Files NOT in git or the build: CloudFront serves them from S3 aumai-marketing-media (prefix site/).
 // The clinic line names clinics and cities only: never a count of clinics on Aumy (owner rule).
@@ -263,10 +266,10 @@ const CLIENT_MONTAGE_FILM = {
   title: 'See what our clients say about Aumy',
   name: 'See what our clients say about Aumy',
   playLabel: 'Watch the video',
-  duration: 'PT1M10S',
+  duration: 'PT1M11S',
   poster: `${SITE_MEDIA_BASE}/aumy-client-montage-poster.jpg`,
   versions: [
-    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-v5-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-v5-1080.mp4` },
+    { key: 'clients', label: 'English', lang: 'en', src720: `${SITE_MEDIA_BASE}/aumy-client-montage-v6-720.mp4`, src1080: `${SITE_MEDIA_BASE}/aumy-client-montage-v6-1080.mp4` },
   ],
   clinicsLead: 'Doctors and teams, in their own words, from',
   clinics: [
@@ -321,14 +324,17 @@ const ORG_DESCRIPTION =
 const PRODUCT_DESCRIPTION =
   'Aumy is AI dental clinic software for dental clinics in India, for stress-free dentistry: it automates the clinic’s operations with the 4C framework (Convert, Confirm, Care, Come back): every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
 
-// Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'; hook approved:
-// 'Dr Rajesh thought it was a scam till he saw it in action in his clinic'). Same section as Dr Priyanka's film.
+// Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'). Same section as Dr
+// Priyanka's film. v2 (owner 2026-12-16: his doubt line "creates a doubt in people's mind", remove it everywhere): the
+// opening hook card and that sentence are cut out; he keeps "I couldn't believe that everything can be automated."
+// New files ...-v2.mp4 / -v2-poster.jpg; the v1 files stay in public/ unreferenced (rollback). Never bring the
+// removed line back in copy, captions, hooks or cards.
 const DR_RAJESH_FILM = {
   id: 'dr-rajesh',
   eyebrow: 'From a dental clinic on Aumy',
   title: 'Hear it from Dr Rajesh',
   who: 'Dr Rajesh K Reddy · Founder, Dental Planet, Hyderabad',
-  line: 'He thought it was a scam, until he saw it in action in his clinic.',
+  line: 'He couldn’t believe everything could be automated, until he saw it in action in his clinic.',
   switchLabel: 'Video language',
   playLabel: 'Watch his story',
   cta: { label: 'Book a call with Jayesh', to: '/apply' },
@@ -337,8 +343,8 @@ const DR_RAJESH_FILM = {
       key: 'en',
       label: 'English',
       lang: 'en',
-      src: '/videos/testimonials/dr-rajesh-reddy-dental-planet.mp4',
-      poster: '/videos/testimonials/dr-rajesh-reddy-dental-planet-poster.jpg',
+      src: '/videos/testimonials/dr-rajesh-reddy-dental-planet-v2.mp4',
+      poster: '/videos/testimonials/dr-rajesh-reddy-dental-planet-v2-poster.jpg',
     },
   ],
 };
