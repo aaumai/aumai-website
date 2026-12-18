@@ -222,7 +222,11 @@ const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 // his previous sentence, "I couldn't believe that everything can be automated." (the client montage v6 card); everything
 // else is v3, later by 1.13 s; 11:34.9. Names vsl/aumy-vsl-v4-* and vsl/hls/aumy-vsl-v4-*; v3 stays in S3 (rollback). The
 // poster frame is unchanged, so the v3 posters stay.
-const vslPoster = (lang) => `${VSL_BASE}/aumy-vsl-v3-${lang}-poster.jpg`;
+// English v5 (owner 2026-12-18): the re-shot English VSL (clean-shaven), 15:24, names vsl/aumy-vsl-v5-english-*, its own
+// raised-finger poster (aumy-vsl-v5-english-poster.jpg, 4:04 of the film). Hinglish stays v4. Rollback: English back to v4.
+const VSL_CUT = { hinglish: 'v4', english: 'v5' };
+const vslPoster = (lang) => (lang === 'english' ? `${VSL_BASE}/aumy-vsl-v5-english-poster.jpg` : `${VSL_BASE}/aumy-vsl-v3-${lang}-poster.jpg`);
+const vslSrc = (lang, res) => `${VSL_BASE}/aumy-vsl-${VSL_CUT[lang]}-${lang}-${res}.mp4`;
 const VSL_FILM_NOFEE = {
   id: 'aumy-video',
   name: 'Aumy: the video',
@@ -231,8 +235,8 @@ const VSL_FILM_NOFEE = {
   duration: 'PT11M35S',
   poster: vslPoster('hinglish'),
   versions: [
-    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: `${VSL_BASE}/aumy-vsl-v4-hinglish-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v4-hinglish-1080.mp4` },
-    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: `${VSL_BASE}/aumy-vsl-v4-english-720.mp4`, src1080: `${VSL_BASE}/aumy-vsl-v4-english-1080.mp4` },
+    { key: 'hinglish', label: 'Hinglish', lang: 'hi-Latn', poster: vslPoster('hinglish'), src720: vslSrc('hinglish', 720), src1080: vslSrc('hinglish', 1080) },
+    { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: vslSrc('english', 720), src1080: vslSrc('english', 1080) },
   ],
 };
 
