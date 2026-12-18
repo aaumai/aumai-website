@@ -20,8 +20,10 @@
 const ENDPOINT = 'https://bm.aumyai.com/api/v1/public/vsl/progress';
 const LIVE_HOSTS = ['aumai.co.in', 'www.aumai.co.in', 'aumyai.com', 'www.aumyai.com'];
 const SESSION_KEY = 'aumy_vsl_session';
-const SECONDS = 714; // 11:54 (the longer cut; the no-fee cut, 11:41 = 701 s, fits), one bit per started second
-const BYTES = 90;
+// One bit per started second, room for a 30-minute film (2026-12-18: the 15:24 English VSL; was 714 in 90 bytes).
+// BM's API takes 225-byte bitmaps from its mig 676 release on: deploy BM's API first.
+const SECONDS = 1800;
+const BYTES = 225;
 const EVERY_MS = 15000;
 const VALID_ID = /^[A-Za-z0-9_-]{16,64}$/;
 
@@ -75,13 +77,16 @@ function metaCookie(name) {
  * so Meta keeps one. Same code as BM's /call page (aumy-bm-web src/lib/vsl-watch.ts): keep the two in step. No pixel yet:
  * nothing is marked, the next beacon tries again. Marks are shares of the film served (11:40.8 = 700.8 s).
  */
-const SERVED_DURATION_S = 694.9; // VSL v4 (16 Dec 2026), 11:34.9 (v3 was 693.8); BM API vslDurationS() should say the same
+// The film each language plays (BM API vslDurationS(lang) says the same): Hinglish VSL v4 (16 Dec 2026), 11:34.9;
+// English the re-shoot (18 Dec 2026), 15:24.
+const SERVED_DURATION_S = { hinglish: 694.9, english: 924.0 };
 const MARKS = [25, 50, 90];
-function firePixelMarks(id, watchedS) {
+function firePixelMarks(id, watchedS, lang) {
+  const durationS = SERVED_DURATION_S[lang] || SERVED_DURATION_S.hinglish;
   try {
     if (typeof window.fbq !== 'function') return;
     for (const pct of MARKS) {
-      if (watchedS < (SERVED_DURATION_S * pct) / 100) continue;
+      if (watchedS < (durationS * pct) / 100) continue;
       const key = 'aumy_vsl_mark_' + pct;
       if (window.sessionStorage.getItem(key) === id) continue;
       window.fbq('trackCustom', 'VslWatch' + pct, { percent_watched: pct, content_name: 'Aumy sales video' }, { eventID: 'vsl' + pct + '_' + id });
@@ -112,7 +117,7 @@ export function trackVsl(video, lang) {
     if (!id) return;
     let watched = 0;
     for (let i = 0; i < bits.length; i++) { let v = bits[i]; while (v) { v &= v - 1; watched++; } }
-    firePixelMarks(id, watched);
+    firePixelMarks(id, watched, lang);
     const body = JSON.stringify({
       session_id: id, ref: personalRef(), page: 'website', lang,
       position_s: Math.min(SECONDS, Math.max(0, Math.round((video.currentTime || 0) * 10) / 10)),
