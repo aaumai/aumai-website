@@ -59,6 +59,7 @@ const FOOTER_OUTCOMES = [
 ];
 // One product (owner 2026-11-02).
 // The home hero's headline and sub (owner 2026-12-03, afternoon: "Stress-free dentistry." + the 4C method line).
+// Since 19 Dec 2026 the hero says "Get your best hours back."; the footer keeps this line as the closing line on every page.
 const FOOTER_TAGLINE = 'Stress-free dentistry. We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.';
 
 // The share image (used by /about, /revenue-generator and others). The HOME's title and description are in
@@ -68,8 +69,9 @@ const SEO = {
   description: 'For dental clinics in India: AI dental software plus a team that runs it with your staff. Every call answered, visits confirmed, treatment finished, patients back.',
   // Social share card (1200×630) with the home headline (2026-12-02; the earlier "Run your clinic without the stress"
   // and "Stop losing patients" cards stay in public/og for old shares).
-  shareImage: '/og/aumy-stress-free-dentistry-1200x630.png',
-  shareTitle: 'Stress-free dentistry. | Aumy for dental clinics',
+  // 19 Dec 2026 (owner): the card carries the new headline "Get your best hours back."
+  shareImage: '/og/aumy-best-hours-back-1200x630.png',
+  shareTitle: 'Get your best hours back. | Aumy for dental clinics',
 };
 
 // Hidden search data (JSON-LD, llms.txt): one product, no price (owner 2026-11-02), from the home's own file.
