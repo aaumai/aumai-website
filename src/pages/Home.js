@@ -43,8 +43,9 @@ const Home = () => {
       <section className="ch-hero lux-hero hero3">
         <div className="ch-container hero3-grid">
           <div className="ch-hero-text hero3-top">
-            {/* 3 Dec 2026, afternoon (owner): "Stress-free dentistry." The small search line sits INSIDE the h1 (SEO rule 18:
-                the home H1 carries the money keyword, "AI dental clinic software"). */}
+            {/* 19 Dec 2026 (owner): "Get your best hours back." + the systems sub-line (was 3 Dec: "Stress-free dentistry.",
+                now the closing band's line). The small search line sits INSIDE the h1 (SEO rule 18: the home H1 carries the
+                money keyword). Words: src/data/offer.js. */}
             <h1 className="ch-hero-title"><span className="ch-eyebrow hero3-h1-kicker">{HERO.eyebrow}</span>{' '}{HERO.title}</h1>
             <p className="ch-hero-sub">{HERO.sub}</p>
           </div>
@@ -218,7 +219,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 6. ONE CLOSING CALL TO ACTION: the headline again and the call with Jayesh (owner 2026-11-28) */}
+      {/* 6. ONE CLOSING CALL TO ACTION: the closing line "Stress-free dentistry." (owner 19 Dec 2026; the headline again
+          until then) and the call with Jayesh (owner 2026-11-28) */}
       <section className="ch-offer" id="book-a-call">
         <div className="ch-container ch-center">
           <h2 className="ch-offer-title">{FINAL.title}</h2>
