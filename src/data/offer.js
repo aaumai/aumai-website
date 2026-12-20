@@ -22,9 +22,19 @@
 // operations with our 4C framework (Convert, Confirm, Care, Come back) is the METHOD (owner: "Method is Automation with
 // our legacy 4C framework"). The morning's headline "Automate your clinic operations." became the sub-line. Never list
 // what each C does on a public page (no feature lists, owner 3 Dec); BM's AI explains a C only when asked, in one outcome line.
+// 19 Dec 2026 (owner, pickers; he reopened the positioning himself: "give dentists their best time back … instead of
+// selling aumy as a platform make it a medium to give dentists their time back, grow with systems, delegate and still
+// grow"). 20 Dec 2026 (owner): "let stress free dentistry be the main and sub as get your best hours back": the H1 stays
+// "Stress-free dentistry.", the sub-heading is "Get your best hours back.", the systems line supports it (it replaces the
+// 4C line in the hero), and the closing band says "Get your best hours back.". The 4C line stays under "The offer".
 const OFFER = {
   headline: 'Stress-free dentistry.',
-  sub: 'We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.',
+  subhead: 'Get your best hours back.',
+  sub: 'Aumy puts your dental clinic on systems, so your team handles the daily work, you delegate with confidence, and your clinic still grows.',
+  // The method (3 Dec 2026, M26), under the title of the home "The offer" section; was the hero sub-line until 19 Dec 2026.
+  method: 'We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.',
+  // The closing band above the last call button (owner 20 Dec 2026). It repeated the headline until then.
+  closing: 'Get your best hours back.',
   // The four "What you get" lines left on 2026-12-03 (owner: "trim them to outcomes"): the outcome block (OUTCOME below)
   // says it on the home hero, the home offer section and BM /call.
   includedTitle: 'Included, at no extra charge',

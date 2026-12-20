@@ -547,6 +547,10 @@
 @media (min-width: 1024px) and (max-width: 1399px) {
   .site-lux .op .hero3-top .hero3-h1-kicker { white-space: normal; letter-spacing: 0.16em; }
 }
+/* 20 Dec 2026 (owner): the sub-heading "Get your best hours back." under "Stress-free dentistry.", in the share card's gold
+   italic serif; the systems line follows as .ch-hero-sub. Outcome pages (light hero) use the bronze that holds contrast. */
+.site-lux .op .hero3-top .hero3-subhead { margin: 0 0 14px; font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; color: var(--lux-gold-2, #dcc594); }
+.site-lux .op .outcome-subhead { margin: 0 auto 18px; font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; color: var(--lux-bronze, #8a6a36); }
 .op .hero3-cta .hero3-guarantee { margin: 0; font-size: 17px; line-height: 1.4; color: #fff; }
 .site-lux .op .hero3-cta .hero3-guarantee strong { color: #fff; font-weight: 500; }
 .op .hero3-cta .hero3-proof { margin: 8px 0 20px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
