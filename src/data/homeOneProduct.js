@@ -326,7 +326,7 @@ const DR_PRIYANKA_STERLING_FILM = {
 // 20 Dec 2026 (owner): "Stress-free dentistry. Get your best hours back." leads, the systems line follows, the search
 // phrase stays. New card aumy-best-hours-back (the 3 Dec card aumy-stress-free-dentistry stays for old shares).
 const SEO = {
-  title: 'Stress-Free Dentistry. Get Your Best Hours Back · AI Dental Clinic Software | Aumy',
+  title: 'Stress-Free Dentistry. Get Your Best Hours Back | Aumy',
   description:
     'Stress-free dentistry. Get your best hours back. Aumy puts your dental clinic on systems, so your team handles the daily work, you delegate with confidence, and your clinic still grows. Every patient followed up, every appointment confirmed, every call answered, even at night. AI dental clinic software.',
   shareImage: '/og/aumy-best-hours-back-1200x630.png',
