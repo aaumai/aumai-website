@@ -55,12 +55,13 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 // SEO (skill clinic-website-seo rule 18, the home H1 carries the money keyword): the small line above the headline is
 // INSIDE the <h1> (src/pages/Home.js, scripts/prerender.js), so the H1 reads "AI dental clinic software for dental clinic
 // owners. Stress-free dentistry." and the title tag leads with the outcome and carries the search phrase.
-// 19 Dec 2026 (owner, pickers): headline "Get your best hours back." + the systems sub-line (src/data/offer.js). The H1
-// now ends "… for dental clinic owners Get your best hours back."; "Stress-free dentistry." is the closing band's line (FINAL).
+// 20 Dec 2026 (owner): H1 "Stress-free dentistry.", sub-heading "Get your best hours back." (HERO.subhead), then the
+// systems line (HERO.sub, in place of the 4C line); the closing band says "Get your best hours back." (FINAL).
 const HERO = {
   // Owner 13 Dec 2026: no "software" in visible copy (it commoditises Aumy); the search phrase stays in the hidden title/meta.
   eyebrow: 'AI clinic operations · for dental clinic owners',
   title: OFFER.headline,
+  subhead: OFFER.subhead,
   sub: OFFER.sub,
   proof: OFFER.proof,
   // The four "What you get" lines became the outcome block (owner 2026-12-03, "trim them to outcomes").
@@ -116,7 +117,7 @@ const OFFER_STACK = {
 // The closing band (home and /revenue-generator), owner-approved consistency pass 2026-11-28: the hero's headline,
 // its scarcity line and the call with Jayesh. The free clinic audit (AUDIT) stays live at /growth-audit.
 // 3 Dec 2026: the guarantee joins the scarcity line.
-// 19 Dec 2026 (owner): the closing line "Stress-free dentistry." (the film ends on it) instead of repeating the headline.
+// 20 Dec 2026 (owner): "Get your best hours back." instead of repeating the headline.
 const FINAL = {
   title: OFFER.closing,
   sub: `${OFFER.guarantee.short} ${OFFER.scarcity}`,
@@ -322,14 +323,14 @@ const DR_PRIYANKA_STERLING_FILM = {
 // "AI dental clinic software" kept in the description (the 13 Nov search target).
 // 3 Dec 2026, afternoon: "Stress-free dentistry." leads; the search phrase "AI dental clinic software" stays in the title
 // and the description. The 2 Dec card (aumy-automate-clinic-operations) stays in public/og for old shares.
-// 19 Dec 2026 (owner): "Get your best hours back." leads, the systems sub-line follows, the search phrase stays. The
-// 3 Dec card (aumy-stress-free-dentistry) stays in public/og for old shares.
+// 20 Dec 2026 (owner): "Stress-free dentistry. Get your best hours back." leads, the systems line follows, the search
+// phrase stays. New card aumy-best-hours-back (the 3 Dec card aumy-stress-free-dentistry stays for old shares).
 const SEO = {
-  title: 'Get Your Best Hours Back · AI Dental Clinic Software | Aumy',
+  title: 'Stress-Free Dentistry. Get Your Best Hours Back · AI Dental Clinic Software | Aumy',
   description:
-    'Get your best hours back. Aumy puts your dental clinic on systems, so your team handles the daily work, you delegate with confidence, and your clinic still grows. Every patient followed up, every appointment confirmed, every call answered, even at night. AI dental clinic software.',
+    'Stress-free dentistry. Get your best hours back. Aumy puts your dental clinic on systems, so your team handles the daily work, you delegate with confidence, and your clinic still grows. Every patient followed up, every appointment confirmed, every call answered, even at night. AI dental clinic software.',
   shareImage: '/og/aumy-best-hours-back-1200x630.png',
-  shareAlt: 'Get your best hours back. Aumy for dental clinics',
+  shareAlt: 'Stress-free dentistry. Get your best hours back. Aumy for dental clinics',
 };
 
 // Hidden search data (JSON-LD, llms.txt). public/index.html carries a typed copy of ORG_DESCRIPTION.
@@ -337,9 +338,9 @@ const SEO = {
 // 19 Dec 2026 (owner): leads with the one-line positioning ("Aumy gives dentists their best time back. We put your
 // clinic's operations on systems, so you can delegate, step away, and still grow."), in the third person here.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India. Aumy gives dentists their best time back: it puts a dental clinic’s operations on systems with the 4C framework (Convert, Confirm, Care, Come back), so the dentist can delegate, step away, and still grow. Every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
+  'AUM AI makes Aumy for dental clinics in India: stress-free dentistry. Aumy gives dentists their best time back: it puts a dental clinic’s operations on systems with the 4C framework (Convert, Confirm, Care, Come back), so the dentist can delegate, step away, and still grow. Every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
 const PRODUCT_DESCRIPTION =
-  'Aumy is AI dental clinic software for dental clinics in India. It gives dentists their best time back: it puts the clinic’s operations on systems with the 4C framework (Convert, Confirm, Care, Come back), so the dentist can delegate, step away, and still grow. Every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
+  'Aumy is AI dental clinic software for dental clinics in India, for stress-free dentistry. It gives dentists their best time back: it puts the clinic’s operations on systems with the 4C framework (Convert, Confirm, Care, Come back), so the dentist can delegate, step away, and still grow. Every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
 
 // Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'). Same section as Dr
 // Priyanka's film. v2 (owner 2026-12-16: his doubt line "creates a doubt in people's mind", remove it everywhere): the

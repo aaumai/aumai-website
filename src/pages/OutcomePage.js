@@ -47,6 +47,8 @@ const OutcomePage = () => {
         <div className="ch-container ch-narrow ch-center">
           <span className="ch-eyebrow">{page.topic}</span>
           <h1 className="ch-hero-title">{OFFER.headline}</h1>
+          {/* 20 Dec 2026 (owner): the sub-heading under "Stress-free dentistry.", as on the home page. */}
+          <p className="outcome-subhead">{OFFER.subhead}</p>
           <p className="ch-hero-sub outcome-line-hero" style={{ marginLeft: 'auto', marginRight: 'auto' }}><strong>{OUTCOME.line}</strong> {OUTCOME.sub}</p>
           {page.extra && <p className="ch-lead" style={{ marginLeft: 'auto', marginRight: 'auto' }}>{page.extra}</p>}
           <div className="ch-hero-cta ch-center-cta">

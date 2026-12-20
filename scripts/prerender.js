@@ -97,6 +97,7 @@ const outcomeRoute = (p) => ({
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(p.topic)}</p>
         <h1 class="ch-hero-title">${esc(OFFER.headline)}</h1>
+        <p class="outcome-subhead">${esc(OFFER.subhead)}</p>
         <p class="ch-hero-sub"><strong>${esc(OUTCOME.line)}</strong> ${esc(OUTCOME.sub)}</p>${p.extra ? `
         <p>${esc(p.extra)}</p>` : ''}
         <p><a href="${HOME.HERO.cta.to}">${esc(HOME.HERO.cta.label)}</a></p>
@@ -367,6 +368,7 @@ function homeContent() {
   return `
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <h1 class="ch-hero-title"><span class="ch-eyebrow">${esc(HERO.eyebrow)}</span> ${esc(HERO.title)}</h1>
+        <p class="hero3-subhead">${esc(HERO.subhead)}</p>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
         <p><strong>${esc(HERO.outcome.title)}</strong> ${esc(HERO.outcome.promise)}</p>
         <p><strong>${esc(HERO.guarantee)}</strong></p>
