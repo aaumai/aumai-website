@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { consentedClinics, servedCities } from '../data/clinicsServed';
 import './ClinicsServed.css';
 
@@ -26,25 +26,81 @@ import './ClinicsServed.css';
  *
  * No count is printed. The number of clinics is not the proof on offer here;
  * naming real ones is, and a small number argues against us.
+ *
+ * LAYOUT (owner 2026-12-20: "make it a one row horizontal strip streaming side ways like a running strip, i think that
+ * makes more impact than static 6 logos"; this brings forward the 2026-11-04 rule "switch to a scrolling marquee after
+ * the 10th clinic"): ONE row that scrolls sideways without end. The list is rendered twice in one track and the track
+ * moves by exactly one copy's width, so the loop has no jump. The second copy is hidden from screen readers.
+ * It pauses on hover and keyboard focus, and has a Pause button (WCAG 2.2.2: moving content that lasts more than
+ * 5 seconds needs a way to stop it). Visitors who ask for reduced motion get the same cards in still, centred rows.
  */
-/**
- * Where each logo starts on the grid, in HALF-column tracks (each logo spans two), so a short row can be centred:
- * desktop = 4 columns (8 tracks): rows of 4, and a last row with fewer than 4 is centred (owner 2026-11-27: "4 on
- * 1st line and 3 on next"; this replaces the 2026-11-04 Delhi-pair-alone row 1 — the two Delhi clinics still come
- * first, so they open row 1). Phone = 2 columns (4 tracks), an odd last logo centred. A start lower than the one
- * before it begins a new row.
- */
-function gridStarts(i, n) {
-  const centred = (cols, count, pos) => 1 + (cols - count) + 2 * pos;
-  const row = Math.floor(i / 4);
-  const desktop = centred(4, Math.min(4, n - row * 4), i % 4);
-  const mRow = Math.floor(i / 2);
-  const phone = centred(2, Math.min(2, n - mRow * 2), i % 2);
-  return { '--cs-start': desktop, '--cs-start-m': phone };
+
+/** One clinic card: the logo in the shared fixed-size box, the place under it. `copy` = the hidden second copy. */
+function ClinicCard({ c, copy }) {
+  return (
+    <li
+      className={[
+        'cs-logo',
+        c.logo ? '' : 'cs-logo--text',
+        c.logo && c.showName ? 'cs-logo--named' : '',
+      ].filter(Boolean).join(' ')}
+      // Per-logo optical size from `scale` in data/clinicsServed.js (1 = fills the box; the only size knob).
+      style={c.scale ? { '--cs-scale': c.scale } : undefined}
+      aria-hidden={copy ? 'true' : undefined}
+    >
+      <span className="cs-box">
+        {c.logo ? (
+          c.showName ? (
+            // A MONOGRAM logo carries no name, so the name is set in type under the mark, inside the box.
+            <span className="cs-markstack">
+              <img src={c.logo} alt={copy ? '' : c.name} loading="lazy" />
+              <span className="cs-wordmark">{c.name}</span>
+            </span>
+          ) : (
+            <img src={c.logo} alt={copy ? '' : c.name} loading="lazy" />
+          )
+        ) : (
+          <span className="cs-name">{c.name}</span>
+        )}
+      </span>
+      <span className="cs-caption">
+        {/* LOCALITY + CITY (owner 2026-11-11): the place a visitor recognises. Each part is kept whole, so a narrow
+            card breaks only between "Vasant Vihar," and "Delhi", never inside a name. */}
+        <span className="cs-city">
+          {c.locality ? (
+            <>
+              <span className="cs-city-part">{c.locality},</span>{' '}
+              <span className="cs-city-part">{c.city}</span>
+            </>
+          ) : c.descriptor ? (
+            <>
+              <span className="cs-city-part">{c.descriptor} ·</span>{' '}
+              <span className="cs-city-part">{c.city}</span>
+            </>
+          ) : (
+            c.city
+          )}
+        </span>
+        {c.lead && <span className="cs-lead">{c.lead}</span>}
+        {c.locations?.length > 0 && (
+          // Each branch name kept whole; the " · " separator stays with the name before it, so no line starts with "·".
+          <span className="cs-branches">
+            {c.locations.map((loc, j) => (
+              <React.Fragment key={loc}>
+                <span className="cs-branch">{j < c.locations.length - 1 ? `${loc} ·` : loc}</span>
+                {j < c.locations.length - 1 && ' '}
+              </React.Fragment>
+            ))}
+          </span>
+        )}
+      </span>
+    </li>
+  );
 }
 
 export default function ClinicsServed() {
   const named = consentedClinics;
+  const [paused, setPaused] = useState(false);
 
   return (
     <section className="cs" aria-labelledby="cs-title">
@@ -52,79 +108,10 @@ export default function ClinicsServed() {
         <p className="cs-eyebrow">Across India</p>
 
         {named.length > 0 ? (
-          <>
-            <h2 id="cs-title" className="cs-title">
-              {/* Owner 2026-11-24: "Trusted by dental clinics" (reads as some of many). 2026-11-03 it was "Dental clinics that run on Aumy"; before that "Trusted by growing dental clinics across India." */}
-              Trusted by dental clinics
-            </h2>
-            <ul className="cs-logos">
-              {/* One grid, identical columns and gaps on every row (owner 2026-11-11: logos were different sizes and
-                  Sterling/Omlesh sat closer together than the rest). Every logo sits in the SAME fixed-size box,
-                  centred and contained, with its caption in the area beneath, so a long caption never moves a logo.
-                  Rows of 4 (owner 2026-11-27: "4 on 1st line and 3 on next"), the two Delhi clinics first, and a
-                  short last row is centred (see gridStarts above). */}
-              {named.map((c, i) => (
-                <li
-                  key={c.name}
-                  className={[
-                    'cs-logo',
-                    c.logo ? '' : 'cs-logo--text',
-                    c.logo && c.showName ? 'cs-logo--named' : '',
-                  ].filter(Boolean).join(' ')}
-                  // Grid position, plus the per-logo optical size from `scale` in data/clinicsServed.js (1 = fills the
-                  // box; the only size knob).
-                  style={{ ...gridStarts(i, named.length), ...(c.scale ? { '--cs-scale': c.scale } : {}) }}
-                >
-                  <span className="cs-box">
-                    {c.logo ? (
-                      c.showName ? (
-                        // A MONOGRAM logo carries no name, so the name is set in type under the mark, inside the box.
-                        <span className="cs-markstack">
-                          <img src={c.logo} alt={c.name} loading="lazy" />
-                          <span className="cs-wordmark">{c.name}</span>
-                        </span>
-                      ) : (
-                        <img src={c.logo} alt={c.name} loading="lazy" />
-                      )
-                    ) : (
-                      <span className="cs-name">{c.name}</span>
-                    )}
-                  </span>
-                  <span className="cs-caption">
-                    {/* LOCALITY + CITY (owner 2026-11-11): the place a visitor recognises. Each part is kept whole, so
-                        a narrow column breaks only between "Vasant Vihar," and "Delhi", never inside a name. */}
-                    <span className="cs-city">
-                      {c.locality ? (
-                        <>
-                          <span className="cs-city-part">{c.locality},</span>{' '}
-                          <span className="cs-city-part">{c.city}</span>
-                        </>
-                      ) : c.descriptor ? (
-                        <>
-                          <span className="cs-city-part">{c.descriptor} ·</span>{' '}
-                          <span className="cs-city-part">{c.city}</span>
-                        </>
-                      ) : (
-                        c.city
-                      )}
-                    </span>
-                    {c.lead && <span className="cs-lead">{c.lead}</span>}
-                    {c.locations?.length > 0 && (
-                      // Each branch name kept whole; the " · " separator stays with the name before it, so no line starts with "·".
-                      <span className="cs-branches">
-                        {c.locations.map((loc, j) => (
-                          <React.Fragment key={loc}>
-                            <span className="cs-branch">{j < c.locations.length - 1 ? `${loc} ·` : loc}</span>
-                            {j < c.locations.length - 1 && ' '}
-                          </React.Fragment>
-                        ))}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </>
+          <h2 id="cs-title" className="cs-title">
+            {/* Owner 2026-11-24: "Trusted by dental clinics" (reads as some of many). 2026-11-03 it was "Dental clinics that run on Aumy"; before that "Trusted by growing dental clinics across India." */}
+            Trusted by dental clinics
+          </h2>
         ) : (
           <>
             <h2 id="cs-title" className="cs-title">
@@ -137,6 +124,25 @@ export default function ClinicsServed() {
           </>
         )}
       </div>
+
+      {named.length > 0 && (
+        <div className={`cs-marquee${paused ? ' is-paused' : ''}`}>
+          {/* Full page width (outside the centred container) so the strip runs edge to edge. The speed scales with
+              the number of clinics, so each logo crosses the screen at the same pace however many there are. */}
+          <ul className="cs-track" style={{ '--cs-count': named.length }}>
+            {named.map((c) => <ClinicCard key={c.name} c={c} />)}
+            {named.map((c) => <ClinicCard key={`${c.name}-copy`} c={c} copy />)}
+          </ul>
+          <button
+            type="button"
+            className="cs-pause"
+            aria-pressed={paused}
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? 'Play' : 'Pause'}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
