@@ -31,9 +31,9 @@
  * and a clinic that withdrew consent could stay named in the static HTML.
  */
 
-// 🚨 OWNER RULE (2026-11-04): once this list has MORE THAN 10 unique clinics, the homepage strip switches from these
-// static rows (since 2026-11-27: rows of 4, a short last row centred; the two Delhi clinics first) to a scrolling logo marquee. Build that switch
-// when you add the 11th clinic.
+// 🚨 OWNER RULE (2026-12-20, brings forward the 2026-11-04 'after 10 clinics' rule): the homepage strip is ONE row that
+// scrolls sideways without end (a running strip), whatever the number of clinics. Order here = order on the strip (the
+// two Delhi clinics first). See components/ClinicsServed.js.
 //
 // 🚨 OWNER RULE (2026-11-11, replaces "city only"): every clinic shows LOCALITY + CITY ("Vasant Vihar, Delhi"), large and
 // clear: visitors recognise the place before the brand ("my neighbour's clinic runs on it"). The locality is the

@@ -47,39 +47,66 @@
 }
 
 /* ── logo state (renders only for clinics that have given permission) ─────
-   Owner 2026-11-11: "the logos are not of the same size and not equally and well spaced"; Sterling and Omlesh sat
-   closer together than the rest. So this is ONE grid:
-     - every column the same width, every gap the same, on every row (row 1's Delhi pair uses the same columns as
-       row 2, it is not a separate centred flex row);
-     - every logo in the SAME fixed-size box (2:1), contained and centred, so no logo is bigger than another because
-       of its file — the files themselves are trimmed to their artwork (no built-in margins);
-     - captions in the area under the box, top-aligned, so a long caption (Dental Planet's branches) never moves a
-       logo; rows keep their natural height (equal-height rows left a big hole under every short caption on a phone).
-   A logo that still reads heavier or lighter than its neighbours gets `scale` in data/clinicsServed.js — never a
-   one-off rule here. Desktop and tablet: 4 columns. Phone: 2 columns. */
-.cs-logos {
-  --cs-cols: 4;
-  --cs-col-max: 210px;
-  --cs-gap-x: clamp(24px, 4vw, 56px);
-  --cs-gap-y: clamp(28px, 3.4vw, 40px);
-  list-style: none;
-  margin: clamp(30px, 4vw, 44px) 0 0;
-  padding: 0;
-  display: grid;
-  /* Two HALF-column tracks per column (--cs-tracks = 2 × --cs-cols), each logo spanning two, so a short row can be
-     centred (2026-11-27). With the same gap between every track, one logo is exactly one column wide and the gap
-     between logos is unchanged. */
-  --cs-tracks: 8;
-  grid-template-columns: repeat(var(--cs-tracks), minmax(0, calc((var(--cs-col-max) - var(--cs-gap-x)) / 2)));
-  justify-content: center;
-  gap: var(--cs-gap-y) var(--cs-gap-x);
+   Owner 2026-12-20: ONE row that scrolls sideways without end (a running strip), replacing the rows of 4. The track
+   holds the list twice and moves left by exactly one copy (-50%), so the loop never jumps. Every card is the same
+   width with the same gap, and every logo sits in the SAME fixed-size box (2:1), contained and centred (owner
+   2026-11-11: equal sizes, equal spacing); a logo that still reads heavier or lighter gets `scale` in
+   data/clinicsServed.js, never a one-off rule here. Captions sit under the box, so a long caption never moves a logo. */
+.cs-marquee {
+  --cs-card: 200px;
+  --cs-gap: clamp(36px, 5vw, 64px);
+  --cs-secs-per-logo: 4.5s;
+  position: relative;
+  margin-top: clamp(30px, 4vw, 44px);
+  overflow: hidden;
+  /* Soft fade at both edges so logos slide in and out instead of being cut. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
 
-/* Row 1 = the two Delhi clinics in the two middle columns; the third clinic starts row 2 (owner 2026-11-04); a short
-   last row is centred. Each logo's start track is set by the component (gridStarts in ClinicsServed.js). */
-.cs-logo { grid-column: var(--cs-start, auto) / span 2; }
+.cs-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cs-gap);
+  width: max-content;
+  /* The gap after the last card of copy 1 must equal every other gap, or the loop shows a seam: pad by one gap. */
+  padding-right: var(--cs-gap);
+  animation: cs-scroll calc(var(--cs-count, 6) * var(--cs-secs-per-logo)) linear infinite;
+}
+
+@keyframes cs-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Stops while a visitor looks at a logo or tabs through the strip, and stays stopped after Pause. */
+.cs-marquee:hover .cs-track,
+.cs-marquee:focus-within .cs-track,
+.cs-marquee.is-paused .cs-track { animation-play-state: paused; }
+
+.cs-pause {
+  display: block;
+  margin: 18px auto 0;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-ink-soft, #55636e);
+  background: transparent;
+  border: 1px solid var(--c-line, #ece9e3);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cs-pause:hover { color: var(--c-ink, #16324f); border-color: var(--c-ink-soft, #55636e); }
+.cs-pause:focus-visible { outline: 2px solid var(--c-accent-dark, #218779); outline-offset: 2px; }
 
 .cs-logo {
+  flex: 0 0 var(--cs-card);
+  width: var(--cs-card);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -206,20 +233,17 @@
 
 .cs-branch { white-space: nowrap; }
 
-/* Phone: 2 columns, same box shape, same gaps; the Delhi pair is simply the first row. */
+/* Phone: smaller cards, the same single row. */
 @media (max-width: 600px) {
-  .cs-logos {
-    --cs-cols: 2;
-    --cs-tracks: 4;
-    --cs-col-max: 200px;
-    --cs-gap-x: 20px;
-    --cs-gap-y: 28px;
-  }
+  .cs-marquee { --cs-card: 160px; --cs-gap: 28px; }
   .cs-city { font-size: 14.5px; }
   .cs-lead, .cs-branches { font-size: 13px; }
-  .cs-logo { grid-column: var(--cs-start-m, auto) / span 2; }
 }
 
+/* Reduced motion: no scrolling. The cards stand still in centred rows; the hidden second copy and the Pause button go. */
 @media (prefers-reduced-motion: reduce) {
   .cs-box img { transition: none; }
+  .cs-marquee { -webkit-mask-image: none; mask-image: none; }
+  .cs-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 32px; padding: 0 16px; }
+  .cs-track > [aria-hidden="true"], .cs-pause { display: none; }
 }
