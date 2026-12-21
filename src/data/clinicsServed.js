@@ -165,6 +165,17 @@ const clinicsServed = [
     // day until signing. Dr Sudhakar pays the setup today and signs the data migration consent.
     consent: true,
   },
+  {
+    // Dr Sudhakar Kolla's second clinic, the new premium lounge (signed with the hospital, contract rev 4, 17 Dec 2026).
+    // The name as their own site writes it (kakatiyadentallounge.com, title "… | Kakatiya Dental Lounge").
+    name: 'Kakatiya Dental Lounge',
+    // Their own site: "located in Hunter road, Hanumakonda, Telangana" (checked 2026-12-21).
+    locality: 'Hunter Road, Hanamkonda',
+    city: 'Warangal',
+    // Their site's own logo (assets/img/kakatiya-dental-logo-trans.png, 333x102 PNG, transparent), unaltered.
+    logo: '/logos/clinics/kakatiya-dental-lounge.png',
+    consent: true, // owner 2026-12-21: "in our clinic logos we also need to add Kakatiya Dental Lounge"
+  },
 ];
 
 /** Only these are ever rendered. */
