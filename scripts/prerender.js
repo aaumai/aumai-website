@@ -156,6 +156,29 @@ function fetchBookingConfigSync() {
   }
 }
 const BOOKING = fetchBookingConfigSync();
+// The home counters (owner 2026-12-22, src/data/platformStats.js): Aumy's all-time measured totals, asked ONCE here like BM's
+// switches above and written into the home's crawler HTML and every page's <meta name="aumy-platform-stats"> (the app starts
+// from it, then asks the API again). API down, slow or odd → the last measured FALLBACK with a warning, never zeros; the build
+// never fails on it. PLATFORM_STATS_URL in the environment points the build elsewhere (a local stub).
+const PSTATS = require('../src/data/platformStats');
+function fetchPlatformStatsSync() {
+  const url = process.env.PLATFORM_STATS_URL || PSTATS.PLATFORM_STATS_URL;
+  const code = `fetch(${JSON.stringify(url)}, { signal: AbortSignal.timeout(8000), headers: { accept: 'application/json' } })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then((t) => process.stdout.write(t), (e) => { process.stderr.write(String(e && e.message || e)); process.exit(1); });`;
+  try {
+    const out = require('child_process').execFileSync(process.execPath, ['-e', code], { encoding: 'utf8', timeout: 12000, stdio: ['ignore', 'pipe', 'pipe'] });
+    const s = PSTATS.parsePlatformStats(JSON.parse(out));
+    if (!s) throw new Error(`unexpected answer: ${String(out).slice(0, 120)}`);
+    console.log(`prerender: platform stats from the API, as of ${s.as_of}`);
+    return s;
+  } catch (e) {
+    const why = String((e && e.stderr) || (e && e.message) || e).trim().slice(0, 200);
+    console.warn(`prerender: WARNING could not read ${url} (${why}); using the last measured totals (as of ${PSTATS.FALLBACK.as_of})`);
+    return PSTATS.FALLBACK;
+  }
+}
+const PLATFORM_STATS = fetchPlatformStatsSync();
 // Crawler twin of src/components/PolicyBody.js: { p, lead? } / { ul } blocks; [label](href) → link; {CONTACT} → email.
 // A function, not a const: MARKET is declared further down this file.
 const policyContact = () => (MARKET === 'us' ? 'jayesh@aumyai.com' : 'jayesh.chaudhari@aumai.co.in');
@@ -276,6 +299,7 @@ function apply(html, r) {
   // BM's booking switches as the build saw them (src/utils/bookingConfig.js reads this first): outside #root, so React's
   // mount keeps it; on every page, because the app can open on any route and move to / or /apply without a reload.
   out = out.replace('</head>', `<meta name="${BOOKING_CFG.BOOKING_CONFIG_META}" content="${esc(JSON.stringify(BOOKING))}"></head>`);
+  out = out.replace('</head>', `<meta name="${PSTATS.PLATFORM_STATS_META}" content="${esc(JSON.stringify(PLATFORM_STATS))}"></head>`);
   if (ld.length) {
     const blocks = ld
       .map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`)
@@ -376,6 +400,11 @@ function homeContent() {
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
         <p>${VSL.versions.map((v) => '<a href="' + v.src1080 + '" lang="' + v.lang + '"><strong>' + esc(VSL.playLabel) + ': ' + esc(v.label) + '</strong></a>').join(' · ')}</p>${VSL.feeNote ? '\n        <p>' + esc(VSL.feeNote) + '</p>' : ''}
+      </div></section>
+      <section id="aumy-so-far"><div class="ch-container ch-narrow">
+        <h2>${esc(PSTATS.TITLE)}</h2>
+        <ul>${[...PSTATS.BIG, ...PSTATS.STRIP].map((m) => '<li><strong>' + PSTATS.formatIndian(PLATFORM_STATS.totals[m.key]) + '</strong> ' + esc(m.label) + '</li>').join('')}</ul>
+        <p>${esc(PSTATS.updatedLine(PLATFORM_STATS))}</p>
       </div></section>
       <section id="switch"><div class="ch-container ch-narrow">
         <h2>${esc(SWITCH.title)}</h2>
