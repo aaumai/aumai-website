@@ -27,10 +27,14 @@
 // grow"). 20 Dec 2026 (owner): "let stress free dentistry be the main and sub as get your best hours back": the H1 stays
 // "Stress-free dentistry.", the sub-heading is "Get your best hours back.", the systems line supports it (it replaces the
 // 4C line in the hero), and the closing band says "Get your best hours back.". The 4C line stays under "The offer".
+// 22 Dec 2026 (owner, picker): the systems line "Aumy puts your dental clinic on systems, so your team handles the daily
+// work, you delegate with confidence, and your clinic still grows." is replaced by the line in `sub` below. His reason:
+// the old line sounds like the team still does the work they are handed, which is what clinics do today; Aumy does it
+// all, even the delegation; the doctor treats patients and the team handles only what needs a person.
 const OFFER = {
   headline: 'Stress-free dentistry.',
   subhead: 'Get your best hours back.',
-  sub: 'Aumy puts your dental clinic on systems, so your team handles the daily work, you delegate with confidence, and your clinic still grows.',
+  sub: 'Aumy runs your clinic’s daily work on its own: every call and WhatsApp answered, every reminder sent, every follow-up done. You treat patients. Your team steps in only when a person is really needed.',
   // The method (3 Dec 2026, M26), under the title of the home "The offer" section; was the hero sub-line until 19 Dec 2026.
   method: 'We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.',
   // The closing band above the last call button (owner 20 Dec 2026). It repeated the headline until then.
