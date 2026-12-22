@@ -1,0 +1,66 @@
+/* The home counters (owner 2026-12-22): four big numbers, a strip of five, one small "updated" line. Ivory between the
+   navy hero and the navy switch band; serif numbers like the site's other measured figures (.op-stat). Scoped selectors
+   so the site-wide h2 / li colours never win. */
+section.pc { background: var(--lux-ivory, #faf8f4); padding: 56px 0 48px; text-align: center; border-bottom: 1px solid var(--lux-line, #e2dbcd); }
+section.pc .pc-inner { max-width: 1120px; }
+section.pc h2.pc-title {
+  margin: 0 0 28px; font-family: var(--lux-sans, inherit); font-size: 14px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--lux-bronze, #8a6a36);
+}
+section.pc ul { list-style: none; margin: 0; padding: 0; }
+
+/* The four big ones */
+section.pc .pc-big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+section.pc .pc-big-item {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 12px 20px;
+  background: #ffffff; border: 1px solid var(--lux-line, #e2dbcd); border-top: 3px solid var(--lux-gold, #b8975a); border-radius: 14px;
+}
+section.pc .pc-big-item .pc-num {
+  font-family: var(--lux-serif, Georgia, serif); font-weight: 600; font-size: clamp(40px, 4.6vw, 60px); line-height: 1;
+  color: var(--lux-navy, #0a0f22); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em;
+}
+section.pc .pc-big-item .pc-label { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--lux-navy-2, #101a3e); }
+
+/* The strip of five */
+section.pc .pc-strip {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 20px;
+  border-top: 1px solid var(--lux-line, #e2dbcd); border-bottom: 1px solid var(--lux-line, #e2dbcd);
+}
+section.pc .pc-strip-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px; }
+section.pc .pc-strip-item + .pc-strip-item { border-left: 1px solid var(--lux-line, #e2dbcd); }
+section.pc .pc-strip-item .pc-num {
+  font-family: var(--lux-serif, Georgia, serif); font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.05;
+  color: var(--lux-navy, #0a0f22); font-variant-numeric: tabular-nums lining-nums;
+}
+section.pc .pc-strip-item .pc-label { font-size: 14px; line-height: 1.3; color: var(--lux-body, #4a5163); }
+
+section.pc p.pc-updated { margin: 16px 0 0; font-size: 13px; color: var(--lux-body, #4a5163); }
+
+/* Screen readers read the final number; the moving digits are aria-hidden. */
+section.pc .pc-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 900px) {
+  section.pc .pc-big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  section.pc .pc-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  section.pc .pc-strip-item + .pc-strip-item { border-left: 0; }
+  section.pc .pc-strip-item:nth-child(n + 4) { border-top: 1px solid var(--lux-line, #e2dbcd); }
+  section.pc .pc-strip-item:nth-child(3n + 2), section.pc .pc-strip-item:nth-child(3n + 3) { border-left: 1px solid var(--lux-line, #e2dbcd); }
+}
+@media (max-width: 600px) {
+  section.pc { padding: 40px 0 36px; }
+  section.pc h2.pc-title { margin-bottom: 20px; font-size: 12px; }
+  section.pc .pc-big-item { padding: 16px 8px 14px; border-radius: 12px; }
+  section.pc .pc-big-item .pc-num { font-size: clamp(30px, 9vw, 40px); }
+  section.pc .pc-big-item .pc-label { font-size: 14px; }
+  section.pc .pc-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section.pc .pc-strip-item { padding: 14px 6px; }
+  section.pc .pc-strip-item:nth-child(n) { border-left: 0; border-top: 0; }
+  section.pc .pc-strip-item:nth-child(n + 3) { border-top: 1px solid var(--lux-line, #e2dbcd); }
+  section.pc .pc-strip-item:nth-child(2n) { border-left: 1px solid var(--lux-line, #e2dbcd); }
+  /* The fifth sits alone on its row: across both columns. */
+  section.pc .pc-strip-item:last-child { grid-column: 1 / -1; }
+  section.pc .pc-strip-item .pc-num { font-size: 26px; }
+  section.pc .pc-strip-item .pc-label { font-size: 13px; }
+}

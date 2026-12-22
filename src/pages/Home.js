@@ -6,6 +6,7 @@ import VslFilm from '../components/VslFilm';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import OutcomeBlock from '../components/OutcomeBlock';
 import SwitchBand from '../components/SwitchBand';
+import PlatformCounters from '../components/PlatformCounters';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
 import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
@@ -70,6 +71,10 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* AUMY SO FAR (owner 2026-12-22): all-time measured counts, four big and a strip of five, counting up from 1 when they come
+          into view. Numbers: Aumy's API (mig 1548), with the last measured totals as the fallback. Words: src/data/platformStats.js. */}
+      <PlatformCounters />
 
       {/* SWITCH BAND (owner 2026-12-03): stuck with your old clinic software? We move all your data. Big and bold, right under the hero. */}
       <SwitchBand />
