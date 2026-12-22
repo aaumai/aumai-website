@@ -328,7 +328,7 @@ const DR_PRIYANKA_STERLING_FILM = {
 const SEO = {
   title: 'Stress-Free Dentistry. Get Your Best Hours Back | Aumy',
   description:
-    'Stress-free dentistry. Get your best hours back. Aumy puts your dental clinic on systems, so your team handles the daily work, you delegate with confidence, and your clinic still grows. Every patient followed up, every appointment confirmed, every call answered, even at night. AI dental clinic software.',
+    'Stress-free dentistry. Get your best hours back. Aumy runs your clinic’s daily work on its own: every call and WhatsApp answered, every reminder sent, every follow-up done. You treat patients. Your team steps in only when a person is really needed. AI dental clinic software.',
   shareImage: '/og/aumy-best-hours-back-1200x630.png',
   shareAlt: 'Stress-free dentistry. Get your best hours back. Aumy for dental clinics',
 };
@@ -337,10 +337,12 @@ const SEO = {
 // Rewritten 2026-12-03 (owner: no feature lists anywhere, "for that they call us"): the outcome only. No prices.
 // 19 Dec 2026 (owner): leads with the one-line positioning ("Aumy gives dentists their best time back. We put your
 // clinic's operations on systems, so you can delegate, step away, and still grow."), in the third person here.
+// 22 Dec 2026 (owner): that line is retired for the one in src/data/offer.js OFFER.sub ("Aumy runs your clinic's daily
+// work on its own ..."), in the third person here. SEO.description above carries it word for word.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India: stress-free dentistry. Aumy gives dentists their best time back: it puts a dental clinic’s operations on systems with the 4C framework (Convert, Confirm, Care, Come back), so the dentist can delegate, step away, and still grow. Every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
+  'AUM AI makes Aumy for dental clinics in India: stress-free dentistry. Aumy gives dentists their best time back: it runs a dental clinic’s daily work on its own with the 4C framework (Convert, Confirm, Care, Come back): every call and WhatsApp answered, every reminder sent, every follow-up done. The dentist treats patients, and the team steps in only when a person is really needed. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
 const PRODUCT_DESCRIPTION =
-  'Aumy is AI dental clinic software for dental clinics in India, for stress-free dentistry. It gives dentists their best time back: it puts the clinic’s operations on systems with the 4C framework (Convert, Confirm, Care, Come back), so the dentist can delegate, step away, and still grow. Every patient followed up, every appointment confirmed, every call answered, even at night. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
+  'Aumy is AI dental clinic software for dental clinics in India, for stress-free dentistry. It gives dentists their best time back: it runs the clinic’s daily work on its own with the 4C framework (Convert, Confirm, Care, Come back): every call and WhatsApp answered, every reminder sent, every follow-up done. The dentist treats patients, and the team steps in only when a person is really needed. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
 
 // Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'). Same section as Dr
 // Priyanka's film. v2 (owner 2026-12-16: his doubt line "creates a doubt in people's mind", remove it everywhere): the
