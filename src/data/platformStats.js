@@ -17,7 +17,7 @@
  *   - measured, never rounded up or padded; the definitions are in the API migration's comments;
  *   - never a count of clinics (owner rule), no feature list (owner, 3 Dec 2026).
  *
- * FALLBACK = the measured all-time totals to 21 Dec 2026 (read-only dry run of the backfill on prod, 22 Dec 2026).
+ * FALLBACK = the measured all-time totals to 21 Dec 2026 (read-only dry run of the backfill on prod, 22 Dec 2026, after review round 1).
  * Refresh it now and then from the API so a failed read shows something recent.
  *
  * `module.exports` on purpose: prerender.js is plain Node and require()s it.
@@ -45,14 +45,14 @@ const KEYS = [...BIG, ...STRIP].map((m) => m.key);
 const FALLBACK = Object.freeze({
   totals: Object.freeze({
     calls_answered: 1636,
-    messages_answered: 14136,
+    messages_answered: 14144,
     appointments_booked_by_ai: 575,
     reminders_sent: 12889,
     appointments_rescheduled: 288,
     appointments_cancelled: 260,
-    recalls_sent: 3244,
-    other_followups_sent: 3358,
-    old_patients_messaged: 1605,
+    recalls_sent: 3648,
+    other_followups_sent: 3386,
+    old_patients_messaged: 1659,
   }),
   since: '2026-06-16',
   as_of: '2026-12-21',
