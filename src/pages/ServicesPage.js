@@ -130,7 +130,7 @@ export default function ServicesPage() {
           </div>
           <nav className="sv-siblings" aria-label="Services">
             {S.SERVICES.filter((s) => s.link).map((s) => <Link key={s.id} to={s.link.to}>{s.name}</Link>)}
-            <Link to="/revenue-generator">Aumy, our main product</Link>
+            <Link to="/">Aumy, our main product</Link>
           </nav>
         </div>
       </section>

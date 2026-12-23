@@ -36,7 +36,7 @@ const Footer = () => {
   // Services, Case Studies, Insights, Engineering Partner) keep their routes
   // but are intentionally not linked anywhere on the Aumy site.
   const company = [
-    { label: 'Aumy for Dental Clinics', path: '/revenue-generator' },
+    { label: 'Aumy for Dental Clinics', path: '/' },
     // Owner 13 Dec 2026: no "software" in visible labels; the page URLs keep the search phrase.
     { label: 'AI Clinic Operations', path: '/modules' },
     { label: 'AI for Dental Clinics in India', path: '/ai-dental-software-india' },

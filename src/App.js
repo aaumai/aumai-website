@@ -105,8 +105,9 @@ function App() {
                 {/* Legacy health-system-OS Aumy page (pages/AumyProduct.js stays
                     in code) — its story conflicts with the dental positioning,
                     so the URL lands on the dental product page instead. */}
-                <Route path="/aumy" element={<Navigate to="/revenue-generator" replace />} />
-                <Route path="/revenue-generator" element={<OutcomePage />} />
+                <Route path="/aumy" element={<Navigate to="/" replace />} />
+                {/* Forwarded to home (owner 23 Dec 2026): "aumy" searches landed here instead of the home page. */}
+                <Route path="/revenue-generator" element={<Navigate to="/" replace />} />
                 <Route path="/growth-audit" element={<GrowthAudit />} />
                 {/* Calls with Jayesh are by application (owner 2026-11-22). */}
                 <Route path="/apply" element={<ToCall />} />
