@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, FALLBACK, TITLE, parsePlatformStats, formatIndian, updatedLine,
+  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, ALL_IN_ONE, ALL_IN_ONE_TITLE, FALLBACK, TITLE, parsePlatformStats, formatIndian,
+  updatedLine,
 } from '../data/platformStats';
 import './PlatformCounters.css';
 
 /**
- * The home counters (owner, 22 Dec 2026): four big all-time numbers and a strip of five, right under the hero.
+ * The home counters (owner, 22 Dec 2026): four big all-time numbers and a strip of five, right under the hero; then the
+ * "All in one place" chips (owner, 23 Dec 2026): appointments, visit records, invoices, leads from ads.
  * Words and numbers: src/data/platformStats.js (prerender twin in scripts/prerender.js).
  *
  *   - Starts from the numbers the build saw (<meta name="aumy-platform-stats">), else the measured FALLBACK; then asks the
@@ -130,6 +132,17 @@ const PlatformCounters = () => {
             </li>
           ))}
         </ul>
+        <div className="pc-aio" role="group" aria-labelledby="pc-aio-title">
+          <p id="pc-aio-title" className="pc-aio-title">{ALL_IN_ONE_TITLE}</p>
+          <ul className="pc-aio-list">
+            {ALL_IN_ONE.map((m) => (
+              <li key={m.key} className="pc-aio-item">
+                <CountUp value={t[m.key]} started={started} animate={animate} />
+                <span className="pc-label">{m.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <p className="pc-updated">{updatedLine(stats)}</p>
       </div>
     </section>
