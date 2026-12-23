@@ -394,6 +394,7 @@ function homeContent() {
         <h1 class="ch-hero-title"><span class="ch-eyebrow">${esc(HERO.eyebrow)}</span> ${esc(HERO.title)}</h1>
         <p class="hero3-subhead">${esc(HERO.subhead)}</p>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
+        <ul class="hero3-chips">${HERO.chips.map((c) => '<li>' + esc(c) + '</li>').join('')}</ul>
         <p><strong>${esc(HERO.outcome.title)}</strong> ${esc(HERO.outcome.promise)}</p>
         <p><strong>${esc(HERO.guarantee)}</strong></p>
         <p>${esc(HERO.proof)}</p>

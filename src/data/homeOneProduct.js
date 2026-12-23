@@ -58,11 +58,14 @@ const AUDIT_NOTE = 'Free clinic audit, no obligation. On your WhatsApp within 24
 // 20 Dec 2026 (owner): H1 "Stress-free dentistry.", sub-heading "Get your best hours back." (HERO.subhead), then the
 // systems line (HERO.sub, in place of the 4C line); the closing band says "Get your best hours back." (FINAL).
 const HERO = {
-  // Owner 13 Dec 2026: no "software" in visible copy (it commoditises Aumy); the search phrase stays in the hidden title/meta.
-  eyebrow: 'AI clinic operations · for dental clinic owners',
+  // Owner 13 Dec 2026: no "software" in visible copy (it commoditises Aumy). 23 Dec 2026 (owner): visitors did not get
+  // what Aumy is, so the eyebrow says it and the sub-line names "clinic software" + "AI front desk" (src/data/offer.js).
+  // CSS sets it in capitals. It stays INSIDE the <h1> (SEO rule 18).
+  eyebrow: 'The AI platform that runs your dental clinic',
   title: OFFER.headline,
   subhead: OFFER.subhead,
   sub: OFFER.sub,
+  chips: OFFER.heroChips,
   proof: OFFER.proof,
   // The four "What you get" lines became the outcome block (owner 2026-12-03, "trim them to outcomes").
   outcome: OUTCOME,
