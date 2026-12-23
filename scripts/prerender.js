@@ -417,6 +417,14 @@ function homeContent() {
         <p>${esc(SWITCH.sub)}</p>
         <p><a href="${SWITCH.cta.to}">${esc(SWITCH.cta.label)}</a></p>
       </div></section>
+      ${[HOME.KAKATIYA_FILM].map((F) => `<section id="${F.id}"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(F.eyebrow)}</p>
+        <h2>${esc(F.title)}</h2>
+        <p>${F.versions.map((v) => '<a href="' + v.src + '" lang="' + v.lang + '"><strong>Watch: ' + esc(F.title) + '</strong></a>').join(' · ')}</p>
+        <p><strong>${esc(F.who)}</strong></p>
+        <p>${esc(F.line)}</p>
+        <p><a href="${F.cta.to}">${esc(F.cta.label)}</a></p>
+      </div></section>`).join('')}
       <section id="clients"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(CM.eyebrow)}</p>
         <h2>${esc(CM.title)}</h2>

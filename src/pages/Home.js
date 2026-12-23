@@ -7,7 +7,7 @@ import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import SwitchBand from '../components/SwitchBand';
 import PlatformCounters from '../components/PlatformCounters';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
-import { CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
+import { KAKATIYA_FILM, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM,DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, HERO, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
 
@@ -81,6 +81,10 @@ const Home = () => {
 
       {/* SWITCH BAND (owner 2026-12-03): stuck with your old clinic software? We move all your data. Big and bold, right under the hero. */}
       <SwitchBand />
+
+      {/* 0. KAKATIYA DENTAL OPENED THEIR 2ND CLINIC WITH AUMY (owner 2026-12-23: "it should be the first one"): the first
+          film on the page, above the client montage. Words: homeOneProduct.js (KAKATIYA_FILM). */}
+      <DrPriyankaFilm film={KAKATIYA_FILM} />
 
       {/* UNDER THE HERO: SEE WHAT OUR CLIENTS SAY ABOUT AUMY (owner 2026-12-01): the 54-s client montage, 16:9, in the VSL's player.
           The overview first; the single "Hear it from ..." films follow. Words: homeOneProduct.js (CLIENT_MONTAGE_FILM). */}
