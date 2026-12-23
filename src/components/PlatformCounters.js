@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, ALL_IN_ONE, ALL_IN_ONE_TITLE, FALLBACK, TITLE, parsePlatformStats, formatIndian,
+  PLATFORM_STATS_URL, PLATFORM_STATS_META, HOURS_HERO, BIG, STRIP, ALL_IN_ONE, ALL_IN_ONE_TITLE, FALLBACK, TITLE, parsePlatformStats, formatIndian,
   updatedLine,
 } from '../data/platformStats';
 import './PlatformCounters.css';
@@ -116,6 +116,12 @@ const PlatformCounters = () => {
     <section className="pc" id="aumy-so-far" aria-labelledby="pc-title" ref={ref}>
       <div className="ch-container pc-inner">
         <h2 id="pc-title" className="pc-title">{TITLE}</h2>
+        {/* The hero card (owner 23 Dec 2026): time saved, above all the other counters. */}
+        <div className="pc-hero">
+          <p className="pc-hero-num"><span className="pc-hero-big">{HOURS_HERO.number}</span> <span className="pc-hero-unit">{HOURS_HERO.unit}</span></p>
+          <p className="pc-hero-line">{HOURS_HERO.line}</p>
+          <p className="pc-hero-note">{HOURS_HERO.note}</p>
+        </div>
         <ul className="pc-big">
           {BIG.map((m) => (
             <li key={m.key} className="pc-big-item">

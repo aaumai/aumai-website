@@ -404,6 +404,7 @@ function homeContent() {
       </div></section>
       <section id="aumy-so-far"><div class="ch-container ch-narrow">
         <h2>${esc(PSTATS.TITLE)}</h2>
+        <p><strong>${esc(PSTATS.HOURS_HERO.number)} ${esc(PSTATS.HOURS_HERO.unit)}</strong> ${esc(PSTATS.HOURS_HERO.line)} ${esc(PSTATS.HOURS_HERO.note)}</p>
         <ul>${[...PSTATS.BIG, ...PSTATS.STRIP].map((m) => '<li><strong>' + PSTATS.formatIndian(PLATFORM_STATS.totals[m.key]) + '</strong> ' + esc(m.label) + '</li>').join('')}</ul>
         <h3>${esc(PSTATS.ALL_IN_ONE_TITLE)}</h3>
         <ul>${PSTATS.ALL_IN_ONE.map((m) => '<li><strong>' + PSTATS.formatIndian(PLATFORM_STATS.totals[m.key]) + '</strong> ' + esc(m.label) + '</li>').join('')}</ul>
