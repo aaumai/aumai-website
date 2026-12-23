@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
 import { OUTCOME_PAGES, OLD_MODULE_SLUGS, outcomePageFor } from '../data/outcomePages';
-import { OUTCOME, OFFER } from '../data/offer';
+import { OFFER } from '../data/offer';
 import { HERO, PROOF, POOLED_PROOF, FINAL, SEO } from '../data/homeOneProduct';
 import './HomeClinic.css';
 import './HomeOneProduct.css';
@@ -10,7 +10,7 @@ import '../components/OutcomeBlock.css';
 
 /**
  * An outcome page (owner 2026-12-03: no feature lists anywhere on the site, "for that they call us"). The page's search
- * phrase, the outcome in two lines, the proof and the call with Jayesh. Nothing about how Aumy does it.
+ * phrase, what Aumy is (the canonical sub-line, 23 Dec 2026), the proof and the call with Jayesh. Nothing about how Aumy does it.
  * Words: src/data/outcomePages.js + src/data/offer.js; scripts/prerender.js writes the same words for crawlers.
  */
 const Check = () => (
@@ -49,7 +49,8 @@ const OutcomePage = () => {
           <h1 className="ch-hero-title">{OFFER.headline}</h1>
           {/* 20 Dec 2026 (owner): the sub-heading under "Stress-free dentistry.", as on the home page. */}
           <p className="outcome-subhead">{OFFER.subhead}</p>
-          <p className="ch-hero-sub outcome-line-hero" style={{ marginLeft: 'auto', marginRight: 'auto' }}><strong>{OUTCOME.line}</strong> {OUTCOME.sub}</p>
+          {/* 23 Dec 2026 (owner, the canonical block): what Aumy is, the home hero's sub-line (was the outcome line). */}
+          <p className="ch-hero-sub outcome-line-hero" style={{ marginLeft: 'auto', marginRight: 'auto' }}>{OFFER.sub}</p>
           {page.extra && <p className="ch-lead" style={{ marginLeft: 'auto', marginRight: 'auto' }}>{page.extra}</p>}
           <div className="ch-hero-cta ch-center-cta">
             <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>

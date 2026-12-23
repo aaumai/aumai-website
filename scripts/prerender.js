@@ -98,7 +98,7 @@ const outcomeRoute = (p) => ({
         <p class="ch-eyebrow">${esc(p.topic)}</p>
         <h1 class="ch-hero-title">${esc(OFFER.headline)}</h1>
         <p class="outcome-subhead">${esc(OFFER.subhead)}</p>
-        <p class="ch-hero-sub"><strong>${esc(OUTCOME.line)}</strong> ${esc(OUTCOME.sub)}</p>${p.extra ? `
+        <p class="ch-hero-sub">${esc(OFFER.sub)}</p>${p.extra ? `
         <p>${esc(p.extra)}</p>` : ''}
         <p><a href="${HOME.HERO.cta.to}">${esc(HOME.HERO.cta.label)}</a></p>
         <p><strong>${esc(OFFER.guarantee.short)}</strong> ${esc(OFFER.scarcity)}</p>

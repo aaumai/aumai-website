@@ -17,9 +17,10 @@
  * `module.exports` on purpose: the prerender and seo-files scripts are plain Node.
  */
 
-// One description shape for every page: the page's search phrase, then the outcome, then the call.
+// One description shape for every page: the page's search phrase, then what Aumy is (src/data/offer.js OFFER.sub, the
+// canonical line, owner 23 Dec 2026), then the call.
 const describe = (phrase) =>
-  `${phrase}. Aumy for dental clinics in India: every patient followed up, every appointment confirmed, every call answered, even at night. You approve what goes out. Book a call with Jayesh.`;
+  `${phrase}. Aumy is your clinic software, CRM, marketing engine and AI front desk in one, for dental clinics in India. Your team steps in only when a person is really needed. Book a call with Jayesh.`;
 
 const page = (path, seoTitle, topic, extra) => ({
   path,
@@ -42,7 +43,7 @@ const OUTCOME_PAGES = [
   page('/whatsapp-automation-for-clinics', 'WhatsApp Automation for Dental Clinics in India | Aumy', 'WhatsApp automation for dental clinics'),
   page('/ai-dental-software-india', 'AI Dental Software in India | Aumy', 'AI dental software in India'),
   page('/nabh-dental-clinic-software', 'Dental Clinic Software for NABH Clinics in India | Aumy', 'Dental clinic software for NABH clinics'),
-  page('/revenue-generator', 'Aumy for Dental Clinics: Automate Your Clinic Operations', 'Aumy for dental clinics'),
+  page('/revenue-generator', 'Aumy for Dental Clinics: The AI Platform That Runs Your Clinic', 'Aumy for dental clinics'),
   page('/switch', 'Switching Dental Software? | Aumy', 'Switching dental software',
     'Keep your current software, or move fully to Aumy. If you move, we move your data over for you.'),
   page('/managed-follow-ups', 'Managed Dental Patient Follow-Ups | AUM AI', 'Managed patient follow-ups'),

@@ -93,8 +93,10 @@ const PROOF = {
   reviewsLink: 'Read our Google reviews',
 };
 
+// 23 Dec 2026 (owner): the canonical fit line, OFFER.fit (no revenue figure, no chairs line). Was "Built for practices
+// with 3+ chairs and a front-desk team." (chairs stopped being a filter on 17 Dec).
 const FIT = {
-  title: 'Built for practices with 3+ chairs and a front-desk team.',
+  title: OFFER.fit,
   body: 'Your front desk looks after the patients in the clinic. Aumy looks after everyone else: the enquiries, the calls, the reminders and the follow-ups that slip between busy people.',
 };
 
@@ -141,7 +143,7 @@ const FAQ = {
   items: [
     {
       q: 'What is AI dental clinic software?',
-      a: 'Software that takes the chasing off your team. Aumy is AI dental clinic software built for dental clinics in India: every patient followed up, every appointment confirmed, every call answered, even at night. You approve what goes out.',
+      a: 'Aumy is the AI platform that runs your dental clinic: your clinic software, CRM, marketing engine and AI front desk in one, built for dental clinics in India. Every patient followed up, every appointment confirmed, every call answered, even at night. You approve what goes out.',
     },
     {
       q: 'What is dental practice management software?',
@@ -149,7 +151,7 @@ const FAQ = {
     },
     {
       q: 'Does Aumy have an AI receptionist for dental clinics?',
-      a: 'Yes. Every call and WhatsApp is answered, even at night, and the patient is booked. Your team stays in control.',
+      a: 'Yes, as one part of Aumy: the AI front desk. Every call and WhatsApp is answered, even at night, and the patient is booked. Your team stays in control.',
     },
     {
       q: 'Does Aumy replace my front desk?',
@@ -331,7 +333,7 @@ const DR_PRIYANKA_STERLING_FILM = {
 const SEO = {
   title: 'Stress-Free Dentistry. Get Your Best Hours Back | Aumy',
   description:
-    'Stress-free dentistry. Get your best hours back. Aumy runs your clinic’s daily work on its own: every call and WhatsApp answered, every reminder sent, every follow-up done. You treat patients. Your team steps in only when a person is really needed. AI dental clinic software.',
+    'Stress-free dentistry. Get your best hours back. Aumy is your clinic software, CRM, marketing engine and AI front desk in one. Your team steps in only when a person is really needed. AI dental clinic software.',
   shareImage: '/og/aumy-best-hours-back-1200x630.png',
   shareAlt: 'Stress-free dentistry. Get your best hours back. Aumy for dental clinics',
 };
@@ -342,10 +344,12 @@ const SEO = {
 // clinic's operations on systems, so you can delegate, step away, and still grow."), in the third person here.
 // 22 Dec 2026 (owner): that line is retired for the one in src/data/offer.js OFFER.sub ("Aumy runs your clinic's daily
 // work on its own ..."), in the third person here. SEO.description above carries it word for word.
+// 23 Dec 2026 (owner, the canonical block): the eyebrow, OFFER.sub and the six chips, in the third person. The 4C method
+// line and "runs ... daily work on its own" are retired. public/index.html carries a typed copy of ORG_DESCRIPTION.
 const ORG_DESCRIPTION =
-  'AUM AI makes Aumy for dental clinics in India: stress-free dentistry. Aumy gives dentists their best time back: it runs a dental clinic’s daily work on its own with the 4C framework (Convert, Confirm, Care, Come back): every call and WhatsApp answered, every reminder sent, every follow-up done. The dentist treats patients, and the team steps in only when a person is really needed. The clinic approves what goes out, and its team stops chasing. Setup is done for the clinic.';
+  'AUM AI makes Aumy, the AI platform that runs a dental clinic, for dental clinics in India: stress-free dentistry. Aumy is the clinic’s software, CRM, marketing engine and AI front desk in one: appointments, records and billing; automatic inventory; calls and WhatsApp answered 24/7; reminders and recalls sent; every lead followed up till it books; ads that turn into bookings. The team steps in only when a person is really needed. Setup is done for the clinic.';
 const PRODUCT_DESCRIPTION =
-  'Aumy is AI dental clinic software for dental clinics in India, for stress-free dentistry. It gives dentists their best time back: it runs the clinic’s daily work on its own with the 4C framework (Convert, Confirm, Care, Come back): every call and WhatsApp answered, every reminder sent, every follow-up done. The dentist treats patients, and the team steps in only when a person is really needed. The clinic approves what goes out, and its team stops chasing. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
+  'Aumy is the AI platform that runs a dental clinic, built for dental clinics in India: stress-free dentistry. It is the clinic’s software, CRM, marketing engine and AI front desk in one: appointments, records and billing; automatic inventory; calls and WhatsApp answered 24/7; reminders and recalls sent; every lead followed up till it books; ads that turn into bookings. The team steps in only when a person is really needed. For dental clinics with a front desk. Live in 14 days, or the setup fee back. The details and the price are given on a call with Jayesh.';
 
 // Dr Rajesh K Reddy's testimonial (owner 2026-11-29: 'put this video on our marketing website'). Same section as Dr
 // Priyanka's film. v2 (owner 2026-12-16: his doubt line "creates a doubt in people's mind", remove it everywhere): the
