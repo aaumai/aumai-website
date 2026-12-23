@@ -72,7 +72,7 @@ function metaCookie(name) {
 }
 
 /**
- * VSL progress to Meta (owner, 4 Dec 2026: "Yes, add events + audience"): VslWatch25 / 50 / 90 through the Aumy pixel the
+ * VSL progress to Meta (owner, 4 Dec 2026: "Yes, add events + audience"): VslWatch25 / 50 / 75 / 90 / 100 through the Aumy pixel the
  * page's tag loaded, once per tab session each, with the event id BM's API uses for its server copy (vsl<pct>_<session>),
  * so Meta keeps one. Same code as BM's /call page (aumy-bm-web src/lib/vsl-watch.ts): keep the two in step. No pixel yet:
  * nothing is marked, the next beacon tries again. Marks are shares of the film served (11:40.8 = 700.8 s).
@@ -80,13 +80,17 @@ function metaCookie(name) {
 // The film each language plays (BM API vslDurationS(lang) says the same): Hinglish VSL v4 (16 Dec 2026), 11:34.9;
 // English the re-shoot, since 23 Dec 2026 v7 with the stock lines, 15:43.7.
 const SERVED_DURATION_S = { hinglish: 694.9, english: 943.7 };
-const MARKS = [25, 50, 90];
+// 75 and 100 (owner, 23 Dec 2026: "vsl watch 25% 50% 75% and 100%", one ladder on every film page). VslWatch100 = the
+// film finished: percent_watched 100, reached at 98% of its seconds really played (BM API vsl-watch.logic
+// FILM_FINISHED_PCT, the same on BM's pages); the last beacon goes on the video's `ended`.
+const MARKS = [25, 50, 75, 90, 100];
+const REACH_PCT = { 100: 98 };
 function firePixelMarks(id, watchedS, lang) {
   const durationS = SERVED_DURATION_S[lang] || SERVED_DURATION_S.hinglish;
   try {
     if (typeof window.fbq !== 'function') return;
     for (const pct of MARKS) {
-      if (watchedS < (durationS * pct) / 100) continue;
+      if (watchedS < (durationS * (REACH_PCT[pct] || pct)) / 100) continue;
       const key = 'aumy_vsl_mark_' + pct;
       if (window.sessionStorage.getItem(key) === id) continue;
       window.fbq('trackCustom', 'VslWatch' + pct, { percent_watched: pct, content_name: 'Aumy sales video' }, { eventID: 'vsl' + pct + '_' + id });
