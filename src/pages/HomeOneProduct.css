@@ -550,6 +550,23 @@
 /* 20 Dec 2026 (owner): the sub-heading "Get your best hours back." under "Stress-free dentistry.", in the share card's gold
    italic serif; the systems line follows as .ch-hero-sub. Outcome pages (light hero) use the bronze that holds contrast. */
 .site-lux .op .hero3-top .hero3-subhead { margin: 0 0 14px; font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; color: var(--lux-gold-2, #dcc594); }
+/* 23 Dec 2026 (owner): five small chips under the hero sub-line, what Aumy covers at a glance. Quiet gold outline on the
+   navy hero; they wrap, and stay small on a phone so the film still starts high. */
+.op .hero3-top .hero3-chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.op .hero3-top .hero3-chips li {
+  margin: 0; padding: 6px 12px; border: 1px solid rgba(220, 197, 148, 0.38); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.9);
+  font-size: 13.5px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .op .hero3-top .hero3-chips { margin-top: 14px; gap: 6px; }
+  .op .hero3-top .hero3-chips li { padding: 5px 10px; font-size: 12.5px; }
+}
+/* Two columns: keep the chips compact so "Book a call" stays as high as it can on a laptop screen. */
+@media (min-width: 1024px) {
+  .op .hero3-top .hero3-chips { margin-top: 12px; gap: 6px; }
+  .op .hero3-top .hero3-chips li { padding: 4px 10px; font-size: 12.5px; line-height: 1.25; }
+}
 .site-lux .op .outcome-subhead { margin: 0 auto 18px; font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; color: var(--lux-bronze, #8a6a36); }
 .op .hero3-cta .hero3-guarantee { margin: 0; font-size: 17px; line-height: 1.4; color: #fff; }
 .site-lux .op .hero3-cta .hero3-guarantee strong { color: #fff; font-weight: 500; }
