@@ -57,7 +57,6 @@ const SITEMAPS = {
     ['/switch', 0.9, 'monthly'],
     ['/missed-call-calculator', 0.8, 'monthly'],
     ...CALCULATORS.map((c) => [`/${c.slug}`, 0.8, 'monthly']),
-    ['/revenue-generator', 0.9, 'weekly'],
     ['/growth-audit', 0.9, 'weekly'],
     ['/4c-scorecard', 0.9, 'monthly'],
     // /masterclass left the sitemap (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).

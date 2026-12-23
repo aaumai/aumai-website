@@ -219,7 +219,6 @@ const SITE_LINKS = `<nav aria-label="Aumy"><ul>${[
   ['/ai-receptionist', 'AI receptionist for dental clinics'],
   ['/whatsapp-automation-for-clinics', 'WhatsApp automation for clinics'],
   ['/modules', 'AI dental clinic software'],
-  ['/revenue-generator', 'Aumy for dental clinics'],
   ['/switch', 'Switching dental software'],
   ['/growth', 'Growth Hub'],
   // /masterclass left the crawler links (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
@@ -581,7 +580,7 @@ function serviceRoute(D) {
         <p><a href="/apply">Book a call with Jayesh</a> · <a href="/growth-audit">Free clinic audit</a></p>
         <h2>${esc(D.FINAL.title)}</h2>
         <p>${esc(D.FINAL.text)}</p>
-        <p>Also from AUM AI: <a href="/services">All services</a> · <a href="/managed-follow-ups">Managed follow-ups</a> · <a href="/dental-seo">Dental SEO</a> · <a href="/clinic-websites">Dental websites</a>${VIS.showLink('/dental-ads') ? ' · <a href="/dental-ads">Dental implant ads</a>' : ''} · <a href="/revenue-generator">Aumy, our main product</a></p>
+        <p>Also from AUM AI: <a href="/services">All services</a> · <a href="/managed-follow-ups">Managed follow-ups</a> · <a href="/dental-seo">Dental SEO</a> · <a href="/clinic-websites">Dental websites</a>${VIS.showLink('/dental-ads') ? ' · <a href="/dental-ads">Dental implant ads</a>' : ''} · <a href="/">Aumy, our main product</a></p>
       </div></section>`,
   };
 }
@@ -665,6 +664,16 @@ const routes = [
     canonical: `${ORIGIN}/growth-audit`,
     refresh: '/growth-audit',
     content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="/growth-audit">get a free clinic audit</a>.</p></div></section>`,
+  },
+  {
+    // Owner 23 Dec 2026: Google showed this old "Aumy for dental clinics" page for "aumy" searches instead of the home
+    // page (the film and Book a call). It forwards to home (nginx 301 too); not in the sitemap or the crawler links.
+    slug: 'revenue-generator',
+    title: 'Aumy: The AI Platform That Runs Your Dental Clinic | AUM AI',
+    description: 'Stress-free dentistry. Get your best hours back. Aumy is your clinic software, CRM, marketing engine and AI front desk in one.',
+    canonical: `${ORIGIN}/`,
+    refresh: '/',
+    content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="/">Aumy, the AI platform that runs your dental clinic</a>.</p></div></section>`,
   },
   // /modules, /ai-receptionist, /whatsapp-automation-for-clinics, /ai-dental-software-india and the other feature-only
   // pages are outcome pages since 2026-12-03 (owner): OUT.OUTCOME_PAGES, pushed below.

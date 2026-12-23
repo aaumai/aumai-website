@@ -43,7 +43,6 @@ const OUTCOME_PAGES = [
   page('/whatsapp-automation-for-clinics', 'WhatsApp Automation for Dental Clinics in India | Aumy', 'WhatsApp automation for dental clinics'),
   page('/ai-dental-software-india', 'AI Dental Software in India | Aumy', 'AI dental software in India'),
   page('/nabh-dental-clinic-software', 'Dental Clinic Software for NABH Clinics in India | Aumy', 'Dental clinic software for NABH clinics'),
-  page('/revenue-generator', 'Aumy for Dental Clinics: The AI Platform That Runs Your Clinic', 'Aumy for dental clinics'),
   page('/switch', 'Switching Dental Software? | Aumy', 'Switching dental software',
     'Keep your current software, or move fully to Aumy. If you move, we move your data over for you.'),
   page('/managed-follow-ups', 'Managed Dental Patient Follow-Ups | AUM AI', 'Managed patient follow-ups'),
