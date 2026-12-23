@@ -17,6 +17,12 @@
  *   - measured, never rounded up or padded; the definitions are in the API migration's comments;
  *   - never a count of clinics (owner rule), no feature list (owner, 3 Dec 2026).
  *
+ * ALL IN ONE (owner, 23 Dec 2026: "chips for total appointments in Aumy and health documentation, invoices so people know
+ * it's all in one, also ads running"): four more counts of the clinic's own work in Aumy (aum-ehr-api mig 1550), each
+ * counted only from the day the clinic started with Aumy, never the history brought over from its old system. The API
+ * sends them from its next release on; until then (and if an answer has them lower than measured here, e.g. before the
+ * API's backfill runs) the page shows the FALLBACK figure, which is itself a measured total. Never higher than measured.
+ *
  * FALLBACK = the measured all-time totals to 21 Dec 2026 (read-only dry run of the backfill on prod, 22 Dec 2026, after review round 1).
  * Refresh it now and then from the API so a failed read shows something recent.
  *
@@ -40,7 +46,16 @@ const STRIP = [
   { key: 'other_followups_sent', label: 'Follow-ups sent' },
   { key: 'old_patients_messaged', label: 'Old patients reached' },
 ];
+/** The "all in one" chips (owner 23 Dec 2026), after the strip. Optional in the API's answer (see ALL IN ONE above). */
+const ALL_IN_ONE_TITLE = 'All in one place';
+const ALL_IN_ONE = [
+  { key: 'appointments_managed', label: 'Appointments managed' },
+  { key: 'visits_documented', label: 'Patient visits documented' },
+  { key: 'invoices_raised', label: 'Invoices raised' },
+  { key: 'ad_leads', label: 'Leads from ads' },
+];
 const KEYS = [...BIG, ...STRIP].map((m) => m.key);
+const EXTRA_KEYS = ALL_IN_ONE.map((m) => m.key);
 
 const FALLBACK = Object.freeze({
   totals: Object.freeze({
@@ -53,6 +68,11 @@ const FALLBACK = Object.freeze({
     recalls_sent: 3648,
     other_followups_sent: 3386,
     old_patients_messaged: 1659,
+    // The four "all in one" counts: read-only measurement on prod, 23 Dec 2026, to 22 Dec (mig 1550's definitions).
+    appointments_managed: 10454,
+    visits_documented: 7488,
+    invoices_raised: 2140,
+    ad_leads: 991,
   }),
   since: '2026-06-16',
   as_of: '2026-12-21',
@@ -74,6 +94,12 @@ function parsePlatformStats(body) {
   }
   // An empty table (all zeros) is not shown: the page keeps what it has.
   if (KEYS.every((k) => totals[k] === 0)) return null;
+  // The "all in one" four: the API's figure when it has one at least as high as the measured FALLBACK, else the FALLBACK.
+  for (const k of EXTRA_KEYS) {
+    const n = t[k];
+    const ok = typeof n === 'number' && Number.isInteger(n) && n >= 0;
+    totals[k] = ok ? Math.max(n, FALLBACK.totals[k]) : FALLBACK.totals[k];
+  }
   const since = typeof d.since === 'string' && DAY.test(d.since) ? d.since : null;
   const asOf = typeof d.as_of === 'string' && DAY.test(d.as_of) ? d.as_of : null;
   return { totals, since, as_of: asOf };
@@ -101,7 +127,7 @@ function updatedLine(stats) {
 const TITLE = 'What Aumy has done for clinics so far';
 
 module.exports = {
-  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, KEYS, FALLBACK, TITLE,
+  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, KEYS, ALL_IN_ONE, ALL_IN_ONE_TITLE, EXTRA_KEYS, FALLBACK, TITLE,
   parsePlatformStats, formatIndian, monthYear, updatedLine,
 };
 module.exports.default = module.exports;

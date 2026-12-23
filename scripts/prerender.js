@@ -405,6 +405,8 @@ function homeContent() {
       <section id="aumy-so-far"><div class="ch-container ch-narrow">
         <h2>${esc(PSTATS.TITLE)}</h2>
         <ul>${[...PSTATS.BIG, ...PSTATS.STRIP].map((m) => '<li><strong>' + PSTATS.formatIndian(PLATFORM_STATS.totals[m.key]) + '</strong> ' + esc(m.label) + '</li>').join('')}</ul>
+        <h3>${esc(PSTATS.ALL_IN_ONE_TITLE)}</h3>
+        <ul>${PSTATS.ALL_IN_ONE.map((m) => '<li><strong>' + PSTATS.formatIndian(PLATFORM_STATS.totals[m.key]) + '</strong> ' + esc(m.label) + '</li>').join('')}</ul>
         <p>${esc(PSTATS.updatedLine(PLATFORM_STATS))}</p>
       </div></section>
       <section id="switch"><div class="ch-container ch-narrow">
