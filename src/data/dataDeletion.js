@@ -15,10 +15,10 @@ const TITLE = 'Data & Account Deletion | AUM AI';
 const DESCRIPTION =
   'How to delete your Aumy account and personal data, how to remove AUM AI’s access to Facebook and Instagram, and how Meta data-deletion requests are handled.';
 const HEADLINE = 'Data & Account Deletion';
-const SUBTITLE = 'How to request deletion of your account and personal data from Aaumai Healthcare Solutions PVT LTD';
+const SUBTITLE = 'How to request deletion of your account and personal data from AAUMAI Healthcare Solution Private Limited';
 
 const INTRO = [
-  'This page explains how to ask for your account and personal data to be deleted from Aumy, including the Aumy mobile app, our hosted apps (such as aumy.aumai.co.in) and our Meta app “AUM AI Platform”. Aaumai Healthcare Solutions PVT LTD (“Aaumai”, “AUM AI”, “we”) makes software for clinics. Most accounts are created and managed by the clinic (“clinic customer”) you belong to, so the way to ask depends on who you are.',
+  'This page explains how to ask for your account and personal data to be deleted from Aumy, including the Aumy mobile app, our hosted apps (such as aumy.aumai.co.in) and our Meta app “AUM AI Platform”. AAUMAI Healthcare Solution Private Limited (“Aaumai”, “AUM AI”, “we”) makes software for clinics. Most accounts are created and managed by the clinic (“clinic customer”) you belong to, so the way to ask depends on who you are.',
 ];
 
 const SECTIONS = [

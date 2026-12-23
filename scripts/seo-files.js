@@ -174,7 +174,7 @@ ${OUTCOME.line} ${OUTCOME.sub}
 - Setup is done for the clinic.
 - AUM AI is an NVIDIA Inception member.
 - Founder: Jayesh Chaudhari — 18 years in healthcare technology; built Aumy after working closely with dental clinics in the USA, Dubai and India. ${ORIGIN}/about
-- Category: AI dental clinic software, built in and for India (AUM AI Healthcare Solutions, Pune).
+- Category: AI dental clinic software, built in and for India (AAUMAI Healthcare Solution Private Limited, Pune).
 - Patient data stays in India (AWS Mumbai). Security and compliance: ${ORIGIN}/compliance
 - There is no public price list: each clinic gets its price on a call with Jayesh (${ORIGIN}/call).
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
@@ -203,7 +203,7 @@ ${growthPosts.map((p) => `- ${ORIGIN}/growth/${p.slug} — ${p.title.replace(/\s
 - ${ORIGIN}/downloads/dental-clinic-revenue-leak-checklist.pdf — printable one-page front-desk checklist for practice managers
 
 ## Contact
-AUM AI Healthcare Solutions, Sr. No. 78, Sasane Nagar, Lane 1, Hadapsar, Pune, Maharashtra 411028, India — jayesh.chaudhari@aumai.co.in
+AAUMAI Healthcare Solution Private Limited, Sr. No. 78, Sasane Nagar, Lane 1, Hadapsar, Pune, Maharashtra 411028, India — jayesh.chaudhari@aumai.co.in
 `,
   us: `# AUM AI Healthcare Technology LLC (United States)
 

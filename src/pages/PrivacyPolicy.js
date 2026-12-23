@@ -8,7 +8,7 @@ import './Page.css';
 // so the crawler HTML Meta's checker reads carries the full policy).
 
 // The registered data controller differs by market (India Pvt Ltd vs US LLC).
-const CONTROLLER_ENTITY = IS_US ? 'AUM AI Healthcare Technology LLC' : 'Aaumai Healthcare Solutions PVT LTD';
+const CONTROLLER_ENTITY = IS_US ? 'AUM AI Healthcare Technology LLC' : 'AAUMAI Healthcare Solution Private Limited';
 const CONTROLLER_SITE = IS_US ? 'https://aumyai.com' : 'https://aumai.co.in';
 
 const PrivacyPolicy = () => {

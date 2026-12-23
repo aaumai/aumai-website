@@ -19,10 +19,10 @@ const TITLE = 'Privacy Policy | AUM AI';
 const DESCRIPTION =
   'How AUM AI collects, uses, shares and protects personal data across Aumy, its Meta (Facebook, Instagram, WhatsApp) connections and aumai.co.in.';
 const HEADLINE = 'Privacy Policy';
-const SUBTITLE = 'How Aaumai Healthcare Solutions PVT LTD collects, uses, and protects your information';
+const SUBTITLE = 'How AAUMAI Healthcare Solution Private Limited collects, uses, and protects your information';
 
 const INTRO = [
-  'Aaumai Healthcare Solutions PVT LTD (“Aaumai”, “AUM AI”, “we”, “us”, “our”) makes Aumy, software for healthcare clinics. Aumy covers patient records, appointments, billing, telehealth, an AI receptionist on WhatsApp, Facebook, Instagram and phone calls, patient reminders and follow-ups, and tools that help a clinic run its own Facebook and Instagram posts and Meta ads.',
+  'AAUMAI Healthcare Solution Private Limited (“Aaumai”, “AUM AI”, “we”, “us”, “our”) makes Aumy, software for healthcare clinics. Aumy covers patient records, appointments, billing, telehealth, an AI receptionist on WhatsApp, Facebook, Instagram and phone calls, patient reminders and follow-ups, and tools that help a clinic run its own Facebook and Instagram posts and Meta ads.',
   'This policy explains what information we collect through our website (aumai.co.in), our apps (such as aumy.aumai.co.in and the Aumy mobile app) and the services we provide to clinics (“clinic customers”). It explains how we use that information, who we share it with, how long we keep it, and your rights.',
 ];
 
