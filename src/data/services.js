@@ -25,7 +25,7 @@
 // HIDE_ADS is on this page shows two services (websites and SEO) with no ads wording.
 const { showLink, adsText, HIDE_ADS } = require('./visibility');
 const { CTA_LABEL } = require('./apply');
-const { OUTCOME } = require('./offer');
+const { OFFER } = require('./offer');
 
 const PATH = '/services';
 // Every call button goes to /apply (owner 2026-11-22; the form there leads to a booking button since 24 Nov).
@@ -52,7 +52,8 @@ const HERO = {
   // Services are for clinics on Aumy only (owner 2026-11-09, strategy lock: Aumy first, services second).
   // 3 Dec 2026: Aumy's line and its go-live guarantee (src/data/offer.js), the guarantee scoped to Aumy, never to a service.
   // 3 Dec 2026 (owner: no feature lists on the site): Aumy is said as the outcome block (src/data/offer.js OUTCOME).
-  note: `For clinics that run on Aumy. Aumy goes in first: ${OUTCOME.line} ${OUTCOME.sub} So every enquiry these services bring is answered and followed up until it books. Aumy goes live in 14 days, or your setup fee back.`,
+  // 23 Dec 2026 (owner, the canonical block): Aumy is said by OFFER.sub, the home hero's sub-line.
+  note: `For clinics that run on Aumy. Aumy goes in first: ${OFFER.sub} So every enquiry these services bring is answered and followed up until it books. Aumy goes live in 14 days, or your setup fee back.`,
   indexTitle: adsText('Our three services', 'Our two services'),
 };
 

@@ -156,12 +156,14 @@ const LLMS = {
   // Rewritten 2026-12-03 (owner: "I dont want our feature list to be on the website, for that they call us"; "our
   // competitors get what exactly our product does"): the outcome, the proof and the call. No feature or module lists.
   in: `# AUM AI — Aumy for dental clinics (India)
-Last updated: 2026-12-03
+Last updated: 2026-12-23
 
 > ${HOME.PRODUCT_DESCRIPTION} Made by AUM AI, Pune, for owners of established dental practices.
 
 ## ${OFFER.headline} ${OFFER.subhead}
-${OFFER.sub}
+${HOME.HERO.eyebrow}. ${OFFER.sub}
+- What it covers: ${OFFER.heroChips.join(' · ')}
+- ${OFFER.fit}
 ${OUTCOME.line} ${OUTCOME.sub}
 - ${OFFER.guarantee.short}
 - ${OFFER.proof}
@@ -178,7 +180,7 @@ ${OUTCOME.line} ${OUTCOME.sub}
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages
-- ${ORIGIN}/ — ${OFFER.headline} Aumy for dental clinics: the outcome, films from dental clinics on Aumy, the go-live guarantee and a call with Jayesh
+- ${ORIGIN}/ — ${OFFER.headline} ${OFFER.subhead} ${OFFER.sub} Films from dental clinics on Aumy, the go-live guarantee and a call with Jayesh
 ${OUT.OUTCOME_PAGES.map((p) => `- ${ORIGIN}${p.path} — ${p.topic}: ${OUTCOME.line} A call with Jayesh`).join('\n')}
 - ${ORIGIN}/call — book a call with Jayesh
 - ${ORIGIN}/leak-calculator — 60-second check estimating what slips through the cracks in a stretched clinic: missed enquiries, no-shows and lapsed patients

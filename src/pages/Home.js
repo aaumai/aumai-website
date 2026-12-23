@@ -50,7 +50,7 @@ const Home = () => {
             <h1 className="ch-hero-title"><span className="ch-eyebrow hero3-h1-kicker">{HERO.eyebrow}</span>{' '}{HERO.title}</h1>
             <p className="hero3-subhead">{HERO.subhead}</p>
             <p className="ch-hero-sub">{HERO.sub}</p>
-            {/* 23 Dec 2026 (owner): five small chips, what Aumy covers at a glance. Words: src/data/offer.js heroChips. */}
+            {/* 23 Dec 2026 (owner, the canonical block): six small chips, what Aumy covers at a glance. Words: src/data/offer.js heroChips. */}
             <ul className="hero3-chips">
               {HERO.chips.map((c) => <li key={c}>{c}</li>)}
             </ul>

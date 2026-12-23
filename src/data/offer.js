@@ -35,21 +35,30 @@
 // The hero now says it in 5 seconds: an eyebrow (homeOneProduct.js HERO.eyebrow), the `sub` below in his exact words, and
 // the five `heroChips`. The 22 Dec "runs your clinic's daily work on its own" line stays in the meta description and the
 // hidden search text (homeOneProduct.js SEO / ORG_DESCRIPTION). BM /call/start carries the same block (Aumy-BM-Web).
+// 23 Dec 2026, later (owner, picker "the CANONICAL block", one wording for the whole site and the VSL page): the sub-line
+// names all four things Aumy is (clinic software, CRM, marketing engine, AI front desk), six chips, the fit line below,
+// and "Book a call with Jayesh". Retired everywhere on the site, meta and search text included: "Aumy runs your clinic's
+// daily work on its own", the 4C method line, "Automate your clinic operations.", "Stop losing patients.", "Meta ads run
+// for you", and any framing of Aumy as only a receptionist, only software or a chatbot.
 const OFFER = {
   headline: 'Stress-free dentistry.',
   subhead: 'Get your best hours back.',
-  sub: 'Aumy is your clinic software and your AI front desk in one. Your team steps in only when a person is really needed.',
-  // The five small chips under the hero sub-line (owner 23 Dec 2026, exact words). What Aumy covers, in one glance; not a
-  // feature list (no rows, no detail, no prices).
+  sub: 'Aumy is your clinic software, CRM, marketing engine and AI front desk in one. Your team steps in only when a person is really needed.',
+  // The six small chips under the hero sub-line (owner 23 Dec 2026, canonical block, exact words). What Aumy covers, in
+  // one glance; not a feature list (no rows, no detail, no prices).
   heroChips: [
     'Appointments, records & billing',
     'Automatic inventory',
     'Calls & WhatsApp answered 24/7',
-    'Reminders & follow-ups sent',
-    'Meta ads run for you',
+    'Reminders & recalls sent',
+    'Every lead followed up till it books',
+    'Ads that turn into bookings',
   ],
-  // The method (3 Dec 2026, M26), under the title of the home "The offer" section; was the hero sub-line until 19 Dec 2026.
-  method: 'We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.',
+  // The fit line (owner 23 Dec 2026: no revenue figure on the website, no chairs line).
+  fit: 'For dental clinics with a front desk.',
+  // Under the title of the home "The offer" section. Was the 4C method line until 23 Dec 2026 (retired); now a faithful
+  // shortening of `sub`.
+  method: 'Your clinic software, CRM, marketing engine and AI front desk in one.',
   // The closing band above the last call button (owner 20 Dec 2026). It repeated the headline until then.
   closing: 'Get your best hours back.',
   // The four "What you get" lines left on 2026-12-03 (owner: "trim them to outcomes"): the outcome block (OUTCOME below)

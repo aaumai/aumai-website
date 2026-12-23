@@ -17,7 +17,8 @@ const WHATSAPP_LINK = 'https://wa.me/918007189868?text=' + encodeURIComponent("H
 // eyebrow, the title and the meta for SEO.
 const HERO = {
   eyebrow: 'For dental clinic owners · India',
-  title: 'Stop losing patients.',
+  // Not rendered anywhere today. "Stop losing patients." is retired (owner 23 Dec 2026, the canonical block).
+  title: 'Stress-free dentistry.',
   every: [
     'Every new enquiry, answered.',
     'Every appointment, confirmed.',
@@ -60,13 +61,15 @@ const FOOTER_OUTCOMES = [
 // One product (owner 2026-11-02).
 // The home hero's headline and sub (owner 2026-12-03, afternoon: "Stress-free dentistry." + the 4C method line).
 // Since 20 Dec 2026 the hero is "Stress-free dentistry." + "Get your best hours back." + the systems line; the footer keeps this.
-const FOOTER_TAGLINE = 'Stress-free dentistry. We automate your clinic operations with our 4C framework: Convert, Confirm, Care, Come back.';
+// 23 Dec 2026 (owner, the canonical block): the 4C method line is retired; the footer says what Aumy is (OFFER.sub, shortened).
+const FOOTER_TAGLINE = 'Stress-free dentistry. Aumy is your clinic software, CRM, marketing engine and AI front desk in one.';
 
 // The share image (used by /about, /revenue-generator and others). The HOME's title and description are in
 // src/data/homeOneProduct.js (SEO) since 2026-11-02.
 const SEO = {
-  title: 'Aumy | AI Dental Software & AI Receptionist, Run For Your Dental Clinic in India',
-  description: 'For dental clinics in India: AI dental software plus a team that runs it with your staff. Every call answered, visits confirmed, treatment finished, patients back.',
+  // title/description: not used by any page today (only shareImage is); kept in line with the canonical block (23 Dec 2026).
+  title: 'Stress-Free Dentistry. Get Your Best Hours Back | Aumy',
+  description: 'Stress-free dentistry. Get your best hours back. Aumy is your clinic software, CRM, marketing engine and AI front desk in one. Your team steps in only when a person is really needed.',
   // Social share card (1200×630) with the home headline (2026-12-02; the earlier "Run your clinic without the stress"
   // and "Stop losing patients" cards stay in public/og for old shares).
   // 20 Dec 2026 (owner): the card carries "Stress-free dentistry." + "Get your best hours back."
