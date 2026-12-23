@@ -326,7 +326,9 @@ const orgLd = {
   // Same entity as the template node in public/index.html (merged by @id).
   '@id': `${ORIGIN}/#organization`,
   ...(MARKET === 'us' ? {} : { founder: { '@id': `${ORIGIN}/about#founder` } }),
-  name: MARKET === 'us' ? 'AUM AI Healthcare Technology LLC' : 'AUM AI Healthcare Solutions',
+  name: MARKET === 'us' ? 'AUM AI Healthcare Technology LLC' : 'AUM AI',
+  // Legal name exactly as on the GST certificate (owner 23 Dec 2026).
+  ...(MARKET === 'us' ? {} : { legalName: 'AAUMAI Healthcare Solution Private Limited' }),
   // The new positioning, no price (owner 2026-10-22): src/data/homeOutcomes.js.
   ...(MARKET === 'us' ? {} : { description: HO.ORG_DESCRIPTION }),
   url: `${ORIGIN}/`,
@@ -889,7 +891,7 @@ const routes = [
         ${policyHtml(PRIV)}
         <h2>${esc(PRIV.CONTACT_HEADING)}</h2>
         <p>${esc(PRIV.CONTACT_LEAD)}</p>
-        <p><strong>${MARKET === 'us' ? 'AUM AI Healthcare Technology LLC' : 'Aaumai Healthcare Solutions PVT LTD'}</strong><br>Email: <a href="mailto:${policyContact()}">${policyContact()}</a><br>Website: <a href="${ORIGIN}">${ORIGIN}</a></p>
+        <p><strong>${MARKET === 'us' ? 'AUM AI Healthcare Technology LLC' : 'AAUMAI Healthcare Solution Private Limited'}</strong><br>Email: <a href="mailto:${policyContact()}">${policyContact()}</a><br>Website: <a href="${ORIGIN}">${ORIGIN}</a></p>
       </div></section>`,
   },
   // /data-deletion (and its alias /delete-account): the URL given to Meta as the app's data-deletion instructions.
@@ -969,7 +971,7 @@ const routes = [
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <h1 class="ch-hero-title">Get in touch.</h1>
         <p class="ch-hero-sub">Tell us what you need — a growth strategy call for your clinic, or a build partner for your product. We reply within 24 hours.</p>
-        <p><strong>India:</strong> AUM AI Healthcare Solutions &middot; Sr. No. 78, Sasane Nagar, Lane 1, Hadapsar, Pune, Maharashtra 411028, India &middot; jayesh.chaudhari@aumai.co.in &middot; +91 800 718 9868</p>
+        <p><strong>India:</strong> AAUMAI Healthcare Solution Private Limited &middot; Sr. No. 78, Sasane Nagar, Lane 1, Hadapsar, Pune, Maharashtra 411028, India &middot; jayesh.chaudhari@aumai.co.in &middot; +91 800 718 9868</p>
         <p><strong>United States:</strong> AUM AI Healthcare Technology LLC &middot; 30 N Gould St, Ste N, Sheridan, WY 82801 &middot; jayesh@aumyai.com &middot; +1 (307) 263-5098</p>
       </div></section>`,
   },
@@ -986,7 +988,7 @@ const routes = [
       name: FOUNDER.NAME,
       jobTitle: FOUNDER.ROLE,
       description: FOUNDER.SUMMARY,
-      worksFor: { '@type': 'Organization', name: 'AUM AI Healthcare Solutions', url: `${ORIGIN}/` },
+      worksFor: { '@type': 'Organization', '@id': `${ORIGIN}/#organization`, name: 'AUM AI', url: `${ORIGIN}/` },
       knowsAbout: FOUNDER.EXPERTISE.map((e) => e.title),
       url: `${ORIGIN}/about`,
       sameAs: ['https://www.linkedin.com/in/chaudhari-jayesh-b9762a3b/'],
@@ -1092,7 +1094,7 @@ for (const p of growthPosts) {
           : { '@type': 'Person', name: p.author },
         publisher: {
           '@type': 'Organization',
-          name: 'AUM AI Healthcare Solutions',
+          name: 'AUM AI',
           logo: { '@type': 'ImageObject', url: `${ORIGIN}${HO.LOGO_URL}` },
         },
         mainEntityOfPage: `${ORIGIN}/growth/${p.slug}`,
