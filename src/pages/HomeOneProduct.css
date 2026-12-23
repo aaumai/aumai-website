@@ -570,6 +570,8 @@
 .site-lux .op .outcome-subhead { margin: 0 auto 18px; font-family: var(--lux-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; color: var(--lux-bronze, #8a6a36); }
 .op .hero3-cta .hero3-guarantee { margin: 0; font-size: 17px; line-height: 1.4; color: #fff; }
 .site-lux .op .hero3-cta .hero3-guarantee strong { color: #fff; font-weight: 500; }
+/* Owner 23 Dec 2026: the step-by-step line under the guarantee (same light text as the proof line, a step quieter). */
+.op .hero3-cta .hero3-stepbystep { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.82); max-width: 640px; }
 .op .hero3-cta .hero3-proof { margin: 8px 0 20px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
 .op .op-offer-method { max-width: 700px; margin: 12px auto 0; }
 /* The outcome line is a <strong> and `.site-lux .ch-home strong` paints it navy, unreadable on the navy hero (live since
