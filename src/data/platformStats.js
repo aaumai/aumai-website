@@ -126,8 +126,23 @@ function updatedLine(stats) {
 
 const TITLE = 'What Aumy has done for clinics so far';
 
+/**
+ * HOURS HERO (owner, 23 Dec 2026: "a big card for the time saved as a hero of all cards"): the first and biggest card.
+ * A fixed, measured figure (not from the API): the Delhi clinic (never named next to it), 1–30 Nov 2026, EHR prod
+ * read-only: 14,792 automated messages delivered x 30 s + 5,502 AI chat replies x 1 min + 450 calls answered (336 call
+ * minutes) + ~187 bookings x 3 min = ~230 hours. Owner picker 23 Dec: "200+" (rounded DOWN). Stock (inventory) is NOT in
+ * it until a clinic runs stock in Aumy. Working note: AUM AI EHR Project/growth/aumy-ads/hours-saved-measured-2026-12-23.md.
+ * Same figure as the slideshow ads' "Save 200+ hours a month". Re-measure before changing it; never round up.
+ */
+const HOURS_HERO = Object.freeze({
+  number: '200+',
+  unit: 'hours a month',
+  line: 'of desk work done by Aumy at one Delhi dental clinic.',
+  note: 'Measured, November 2026.',
+});
+
 module.exports = {
-  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, KEYS, ALL_IN_ONE, ALL_IN_ONE_TITLE, EXTRA_KEYS, FALLBACK, TITLE,
+  PLATFORM_STATS_URL, PLATFORM_STATS_META, BIG, STRIP, KEYS, HOURS_HERO, ALL_IN_ONE, ALL_IN_ONE_TITLE, EXTRA_KEYS, FALLBACK, TITLE,
   parsePlatformStats, formatIndian, monthYear, updatedLine,
 };
 module.exports.default = module.exports;

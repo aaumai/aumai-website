@@ -9,6 +9,20 @@ section.pc h2.pc-title {
 }
 section.pc ul { list-style: none; margin: 0; padding: 0; }
 
+/* The hero card (owner 2026-12-23): time saved, the biggest card, navy on the ivory band. */
+section.pc .pc-hero {
+  margin: 0 auto 20px; max-width: 760px; padding: 32px 24px 26px; border-radius: 18px;
+  background: var(--lux-navy, #0a0f22); border-top: 4px solid var(--lux-gold, #b8975a);
+}
+section.pc p.pc-hero-num { margin: 0; line-height: 1; color: #ffffff; }
+section.pc .pc-hero-big {
+  font-family: var(--lux-serif, Georgia, serif); font-weight: 600; font-size: clamp(64px, 8vw, 104px);
+  color: var(--lux-gold, #b8975a); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.02em;
+}
+section.pc .pc-hero-unit { margin-left: 10px; font-family: var(--lux-serif, Georgia, serif); font-size: clamp(24px, 2.8vw, 36px); font-weight: 600; color: #ffffff; }
+section.pc p.pc-hero-line { margin: 12px 0 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: #ffffff; }
+section.pc p.pc-hero-note { margin: 6px 0 0; font-size: 13px; color: #c8cedc; }
+
 /* The four big ones */
 section.pc .pc-big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 section.pc .pc-big-item {
@@ -66,6 +80,8 @@ section.pc .pc-sr {
 }
 @media (max-width: 600px) {
   section.pc { padding: 40px 0 36px; }
+  section.pc .pc-hero { padding: 24px 16px 20px; border-radius: 14px; }
+  section.pc p.pc-hero-line { font-size: 16px; }
   section.pc h2.pc-title { margin-bottom: 20px; font-size: 12px; }
   section.pc .pc-big-item { padding: 16px 8px 14px; border-radius: 12px; }
   section.pc .pc-big-item .pc-num { font-size: clamp(30px, 9vw, 40px); }
