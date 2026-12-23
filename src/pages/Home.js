@@ -65,6 +65,7 @@ const Home = () => {
             {/* 3 Dec 2026, afternoon (owner's order): the outcome block, the go-live guarantee, the proof, then the one
                 button. The 5-a-month line stays under the button. The guarantee's terms are in "The offer" below. */}
             <p className="hero3-guarantee"><strong>{HERO.guarantee}</strong></p>
+            <p className="hero3-stepbystep">{HERO.stepByStep}</p>
             <p className="hero3-proof">{HERO.proof}</p>
             <div className="ch-hero-cta">
               <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>

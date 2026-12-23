@@ -75,6 +75,9 @@ const HERO = {
   // bm.aumyai.com/call). No call length is said anywhere (owner 3 Dec 2026).
   cta: { label: 'Book a call with Jayesh', to: '/apply' },
   guarantee: OFFER.guarantee.short,
+  // Owner 23 Dec 2026 ("many big clinics will be fearful of starting from scratch"): the same words he says in the VSL
+  // (v7, after the setup line). Shown under the guarantee.
+  stepByStep: 'Start with what hurts most. Your current software keeps running alongside, and we move you over step by step, at your pace.',
   ctaNote: OFFER.scarcity,
 };
 

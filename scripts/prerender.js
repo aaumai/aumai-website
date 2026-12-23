@@ -397,6 +397,7 @@ function homeContent() {
         <h2>${esc(HERO.chipsTitle)}</h2>
         <ul class="hero3-chips">${HERO.chips.map((c) => '<li>' + esc(c) + '</li>').join('')}</ul>
         <p><strong>${esc(HERO.guarantee)}</strong></p>
+        <p>${esc(HERO.stepByStep)}</p>
         <p>${esc(HERO.proof)}</p>
         <p><a href="${HERO.cta.to}">${esc(HERO.cta.label)}</a></p>
         <p>${esc(HERO.ctaNote)}</p>
