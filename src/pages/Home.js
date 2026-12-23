@@ -4,7 +4,6 @@ import { setPageSeo } from '../utils/seo';
 import ClinicsServed from '../components/ClinicsServed';
 import VslFilm from '../components/VslFilm';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
-import OutcomeBlock from '../components/OutcomeBlock';
 import SwitchBand from '../components/SwitchBand';
 import PlatformCounters from '../components/PlatformCounters';
 import { GOOGLE_REVIEWS_URL } from '../data/googleReviews';
@@ -133,9 +132,8 @@ const Home = () => {
       {/* "Your clinic, handled." (scroll story) and "Aumy is one product. It does four things." were removed on
           2026-11-28 (owner-approved consistency pass): the hero told the three steps until 2026-12-02. Both are in git history. */}
 
-      {/* 3. THE OUTCOME (owner 2026-12-03: "I dont want our feature list to be on the website, for that they call us").
-          Replaces "And every follow-up, done for you." and its follow-up list (in git history). Words: src/data/offer.js OUTCOME. */}
-      <OutcomeBlock id="follow-ups" />
+      {/* 3. THE OUTCOME block ("Become the best-run dental clinic in your city.") was removed from the home page on
+          23 Dec 2026 (owner: "remove it from the home page too"); the hero's chips say what Aumy does. It stays on /call. */}
 
       {/* 4. PROOF: Dr Priyanka's words and Sterling's measured number. id kept: /revenue-generator links here. */}
       <section className="ch-section" id="google-reviews" aria-label={PROOF.eyebrow}>

@@ -457,7 +457,6 @@ function homeContent() {
         <p class="ch-eyebrow">Across India</p>
         ${clinicsStripHtml()}
       </div></section>
-      ${outcomeBlockHtml('follow-ups')}
       <section id="google-reviews"><div class="ch-container ch-narrow">
         <p class="ch-eyebrow">${esc(PROOF.eyebrow)}</p>
         <blockquote>“${esc(PROOF.quote)}” — ${esc(PROOF.who)}, ${esc(PROOF.where)}</blockquote>
