@@ -422,6 +422,29 @@ const DR_JUGAL_FILM = {
   ],
 };
 
+// Kakatiya Dental, Warangal: their 2nd clinic, Kakatiya Dental Lounge, opened on Aumy (owner 2026-12-23: "put the existing
+// one on our website right away", "it should be the first one"). Built from the clinic's own opening reels, Dr Sudhakar's
+// permission given (owner 23 Dec). 26.5 s, upright. The FIRST film on the home page, above the client montage.
+const KAKATIYA_FILM = {
+  id: 'kakatiya-dental-lounge',
+  eyebrow: 'From a dental clinic on Aumy',
+  title: 'Kakatiya Dental opened their 2nd clinic with Aumy',
+  who: 'Dr K Sudhakar and Dr K Tulasi · Kakatiya Dental Lounge, Warangal',
+  line: 'Their new clinic, Kakatiya Dental Lounge, runs on Aumy.',
+  switchLabel: 'Video language',
+  playLabel: 'Watch the opening',
+  cta: { label: 'Book a call with Jayesh', to: '/apply' },
+  versions: [
+    {
+      key: 'en',
+      label: 'English',
+      lang: 'en',
+      src: '/videos/testimonials/kakatiya-dental-lounge-second-clinic.mp4',
+      poster: '/videos/testimonials/kakatiya-dental-lounge-second-clinic-poster.jpg',
+    },
+  ],
+};
+
 const DR_ARUNACHALAM_FILM = {
   id: 'dr-arunachalam',
   eyebrow: 'From a dental clinic on Aumy',
@@ -462,4 +485,4 @@ const DR_RONAK_FILM = {
   ],
 };
 
-module.exports = { AUDIT, AUDIT_NOTE, HERO, OUTCOME_BLOCK, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
+module.exports = { AUDIT, AUDIT_NOTE, HERO, OUTCOME_BLOCK, VSL_FILM, VSL_FILM_NOFEE, vslFilmFor, KAKATIYA_FILM, CLIENT_MONTAGE_FILM, DR_PRIYANKA_STERLING_FILM, DR_PRIYANKA_FILM, DR_RAJESH_FILM, DR_TARUN_INDU_FILM, DR_JUGAL_FILM, DR_ARUNACHALAM_FILM, DR_RONAK_FILM, PROOF, POOLED_PROOF, FIT, OFFER_STACK, FAQ, FINAL, SEO, ORG_DESCRIPTION, PRODUCT_DESCRIPTION };
