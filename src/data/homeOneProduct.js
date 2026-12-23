@@ -66,6 +66,8 @@ const HERO = {
   subhead: OFFER.subhead,
   sub: OFFER.sub,
   chips: OFFER.heroChips,
+  // 23 Dec 2026 (owner): the chips moved into the hero panel, under this heading, in place of the outcome lines.
+  chipsTitle: 'What Aumy does for your clinic',
   proof: OFFER.proof,
   // The four "What you get" lines became the outcome block (owner 2026-12-03, "trim them to outcomes").
   outcome: OUTCOME,
