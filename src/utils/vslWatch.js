@@ -78,8 +78,8 @@ function metaCookie(name) {
  * nothing is marked, the next beacon tries again. Marks are shares of the film served (11:40.8 = 700.8 s).
  */
 // The film each language plays (BM API vslDurationS(lang) says the same): Hinglish VSL v4 (16 Dec 2026), 11:34.9;
-// English the re-shoot (18 Dec 2026), 15:24.
-const SERVED_DURATION_S = { hinglish: 694.9, english: 924.0 };
+// English the re-shoot, since 23 Dec 2026 v7 with the stock lines, 15:43.7.
+const SERVED_DURATION_S = { hinglish: 694.9, english: 943.7 };
 const MARKS = [25, 50, 90];
 function firePixelMarks(id, watchedS, lang) {
   const durationS = SERVED_DURATION_S[lang] || SERVED_DURATION_S.hinglish;
