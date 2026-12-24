@@ -15,7 +15,7 @@
 const SIGNUP_OPEN = false;
 // The iPhone app is off the App Store (Apple membership renewed 24 Dec 2026, back within 24 hours). Turn on once
 // https://apps.apple.com/in/app/aumy/id6780580041 opens.
-const APP_STORE_LIVE = false;
+const APP_STORE_LIVE = true;
 // Owner decides: false = "See the price" link, true = the price line under the button, taken from pricing.js.
 const SHOW_PRICE = false;
 
