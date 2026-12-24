@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
 import BasicPlaceForm from '../components/BasicPlaceForm';
+import { useBasicPlaces, PlacesCounter } from '../components/BasicPlaces';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL } from '../data/pricing';
 import {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OFFER_ON, OFFER, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OFFER_ON, OFFER, PLACE, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import './HomeClinic.css';
 import './BasicStart.css';
@@ -42,13 +43,15 @@ const BasicStart = () => {
     return () => io.disconnect();
   }, []);
 
-  const start = (
-    <a href={href} className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : HERO.ctaClosed}</a>
-  );
   const offer = SHOW_PRICE && OFFER_ON;
-  const left = OFFER.places - OFFER.reserved;
+  const { places, refresh } = useBasicPlaces();
+  const full = offer && Boolean(places) && places.left === 0;
+  const closedCta = full ? PLACE.fullSubmit : HERO.ctaClosed;
+  const start = (
+    <a href={href} className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : closedCta}</a>
+  );
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}. Only {left} places left.</p>;
+  if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}.</p>;
   else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
 
   return (
@@ -63,6 +66,7 @@ const BasicStart = () => {
           <h1>{HERO.title}</h1>
           <p className="bs-sub">{HERO.sub}</p>
           <div ref={heroRef}>{start}</div>
+          {offer && <PlacesCounter places={places} />}
           {price}
           {SIGNUP_OPEN && <p className="bs-appnote">{HERO.appNote}</p>}
         </div>
@@ -75,7 +79,9 @@ const BasicStart = () => {
             <div className="bs-prices">
               <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
             </div>
-            <p className="bs-left">{OFFER.reserved} places are already reserved. Only {left} left.</p>
+            {full
+              ? <><p className="bs-left">{OFFER.full}</p><p>{OFFER.fullLine}</p></>
+              : <p className="bs-left">{places ? `${places.taken} of ${places.total} places are taken. Only ${places.left} left.` : `${OFFER.reserved} places are already taken.`}</p>}
             <p>{OFFER.demand}</p>
             <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>
             <p className="bs-gst">{OFFER.gst}</p>
@@ -83,7 +89,7 @@ const BasicStart = () => {
         </section>
       )}
 
-      {!SIGNUP_OPEN && <BasicPlaceForm />}
+      {!SIGNUP_OPEN && <BasicPlaceForm full={full} onSaved={refresh} />}
 
       <section className="bs-section">
         <ul className="bs-wrap bs-outcomes">
