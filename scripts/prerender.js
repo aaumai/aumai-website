@@ -682,7 +682,7 @@ const routes = [
         <h2>${esc(BASIC_START.GROW.title)}</h2>
         <p>${esc(BASIC_START.GROW.lead)} ${esc(BASIC_START.GROW.next.intro)} ${esc(BASIC_START.GROW.next.items.join('. '))}. ${esc(BASIC_START.GROW.foot)}</p>
         ${BASIC_START.SHOW_PRICE && BASIC_START.OFFER_ON ? `<h2>${esc(BASIC_START.OFFER.title)}</h2>
-        <p>${esc(PRICE.inr(BASIC_START.OFFER.first))} ${esc(BASIC_START.OFFER.line)}. ${BASIC_START.OFFER.reserved} places are already reserved. Only ${BASIC_START.OFFER.places - BASIC_START.OFFER.reserved} left. ${esc(BASIC_START.OFFER.demand)} ${esc(BASIC_START.OFFER.after)} ${esc(PRICE.inr(PRICE.PLANS[0].monthly))} ${esc(PRICE.PER_MONTH)}. ${esc(BASIC_START.OFFER.gst)}</p>` : `<p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>`}
+        <p>${esc(PRICE.inr(BASIC_START.OFFER.first))} ${esc(BASIC_START.OFFER.line)}. ${BASIC_START.OFFER.reserved} places are already taken. ${esc(BASIC_START.OFFER.demand)} ${esc(BASIC_START.OFFER.after)} ${esc(PRICE.inr(PRICE.PLANS[0].monthly))} ${esc(PRICE.PER_MONTH)}. ${esc(BASIC_START.OFFER.gst)}</p>` : `<p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>`}
       </div></section>`,
   },
   {

@@ -121,3 +121,14 @@
 .bs-form .bs-consent a { color: inherit; }
 .bs-form .bs-cta { width: 100%; border: 0; cursor: pointer; }
 .bs-form .bs-cta:disabled { opacity: 0.65; cursor: default; }
+
+/* The live places counter: the number beats like a heart (two quick beats, then a rest). */
+.bs-count { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 26px 0 0; font-size: 19px; font-weight: 600; color: #fff; }
+.site-lux .ch-home.bs .bs-count .bs-beat { display: inline-block; min-width: 1.2em; font-family: var(--lux-sans); font-size: 60px; font-weight: 700; line-height: 1; color: var(--lux-gold-2); font-variant-numeric: tabular-nums; animation: bs-heart 1.3s ease-in-out infinite; }
+@keyframes bs-heart {
+  0%, 56%, 100% { transform: scale(1); }
+  14% { transform: scale(1.16); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { .bs-count .bs-beat { animation: none; } }
