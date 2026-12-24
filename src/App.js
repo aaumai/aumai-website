@@ -26,6 +26,7 @@ import ClinicWebsitesPage from './pages/ClinicWebsitesPage';
 import ServicePage from './pages/ServicePage';
 import ServicesPage from './pages/ServicesPage';
 import PricingPage from './pages/PricingPage';
+import BasicStart from './pages/BasicStart';
 import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
@@ -81,6 +82,10 @@ function App() {
         <Route path="/masterclass-admin" element={<MasterclassAdmin />} />
         {/* The website form a Meta ad sends clinic owners to (owner, 5 Dec 2026): its own page, no menu, ad traffic only. */}
         <Route path="/start" element={<ToCall />} />
+
+        {/* Aumy Basic for one and two chair clinics (owner, 24 Dec 2026): the page the small-clinic ads open. No menu, one
+            button. Words and switches: src/data/basicStart.js. */}
+        <Route path="/basic" element={<div className="App site-lux bs-page"><Analytics /><BasicStart /></div>} />
 
         {/* Main site with header/footer */}
         <Route

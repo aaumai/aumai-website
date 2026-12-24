@@ -1,0 +1,123 @@
+/* /basic: ad landing page for one and two chair clinics. Phone first: most people arrive from Instagram. */
+/* The site's pages leave room for the fixed menu; this page has no menu. */
+.App.bs-page { padding-top: 0; }
+.App.bs-page .ch-home.bs { margin-top: 0; padding-top: 0; }
+.bs { background: var(--lux-ivory); padding-bottom: 88px; }
+.bs-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.bs-top { background: var(--lux-navy); padding: 18px 20px; }
+.bs-top img { display: block; height: 34px; width: auto; margin: 0 auto; max-width: 1000px; }
+.bs-hero {
+  color: #fff;
+  text-align: center;
+  padding: 44px 0 56px;
+  background: radial-gradient(46rem 26rem at 50% -10%, rgba(37, 99, 235, 0.34), transparent 65%), var(--lux-navy);
+}
+.bs-eyebrow { margin: 0; font-size: 14px; letter-spacing: 0.08em; color: var(--lux-gold-2); }
+.site-lux .ch-home.bs .bs-hero h1 {
+  margin: 14px auto 16px;
+  max-width: 14ch;
+  font-family: var(--lux-serif);
+  font-weight: 400;
+  font-size: clamp(42px, 7.4vw, 76px);
+  line-height: 1.04;
+  color: #fff;
+  text-wrap: balance;
+}
+.bs-sub { margin: 0 auto 28px; max-width: 34em; font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, 0.86); }
+.site-lux .bs .bs-cta {
+  display: inline-flex; justify-content: center; align-items: center;
+  min-height: 54px; padding: 0 32px;
+  background: var(--lux-gold-2); border: 1px solid var(--lux-gold-2); color: var(--lux-navy);
+  font-size: 17px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.site-lux .bs .bs-cta:hover { background: #fff; border-color: #fff; color: var(--lux-navy); }
+.site-lux .bs .bs-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bs-appnote { margin: 12px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.86); }
+.bs-price { margin: 16px 0 0; font-size: 16px; color: rgba(255, 255, 255, 0.86); }
+.site-lux .ch-home.bs .bs-hero .bs-price a:not(.ch-btn) { color: #fff; text-decoration-color: var(--lux-gold); }
+
+.bs-section { padding: 48px 0; }
+.bs-tint { background: var(--lux-mist); }
+.site-lux .bs .bs-h { margin: 0 0 12px; font-family: var(--lux-serif); font-weight: 500; font-size: clamp(28px, 4vw, 38px); line-height: 1.15; color: var(--lux-navy); }
+.bs-section p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--lux-body); }
+.bs-outcomes { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
+.bs-outcomes li { padding: 22px 0; border-bottom: 1px solid var(--lux-line); }
+.bs-outcomes li:first-child { grid-column: 1 / -1; padding-top: 0; }
+.site-lux .bs .bs-outcomes h2 { margin: 0 0 6px; font-family: var(--lux-serif); font-weight: 500; font-size: 27px; line-height: 1.2; color: var(--lux-navy); }
+.site-lux .bs .bs-outcomes li:first-child h2 { font-size: clamp(34px, 5vw, 46px); }
+.bs-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.bs-steps li { counter-increment: s; }
+.bs-steps li::before { content: counter(s); display: block; font-family: var(--lux-serif); font-size: 44px; line-height: 1; color: var(--lux-bronze); }
+.site-lux .bs .bs-steps h3 { margin: 10px 0 6px; font-family: var(--lux-sans); font-weight: 600; font-size: 18px; color: var(--lux-navy); }
+.bs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.bs-badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 12px; }
+.bs-section .bs-small { font-size: 15px; }
+.site-lux .ch-home.bs .bs-badges .app-badge:not(.ch-btn) { color: #fff; text-decoration: none; }
+.bs-badges .app-badge-small { font-size: 12px; }
+.bs-final { text-align: center; padding: 56px 0; background: var(--lux-navy); }
+.site-lux .ch-home.bs .bs-final h2 { margin: 0 0 22px; font-family: var(--lux-serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5vw, 52px); color: #fff; }
+.bs-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; padding: 26px 20px 8px; font-size: 15px; color: var(--lux-body); }
+.bs-stick { display: none; }
+
+@media (max-width: 760px) {
+  .bs-outcomes, .bs-steps, .bs-two { grid-template-columns: 1fr; }
+  .bs-steps { gap: 22px; }
+  .bs-steps li { display: grid; grid-template-columns: 44px 1fr; }
+  .bs-steps li::before { grid-row: 1 / span 2; font-size: 38px; }
+  .site-lux .bs .bs-steps h3 { margin-top: 6px; }
+  .bs-steps p { grid-column: 2; }
+  .site-lux .bs .bs-cta { width: 100%; }
+  .bs-stick.on { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--lux-navy); }
+}
+
+/* Basic is step one, Pro is step two (owner, 24 Dec 2026). */
+.bs-section .bs-growlead { font-size: 20px; color: var(--lux-navy); }
+.bs-grow { display: grid; grid-template-columns: 1fr 1.25fr; margin-top: 28px; }
+.bs-now, .bs-next { padding: 28px 30px; border: 1px solid var(--lux-line); }
+.bs-now { background: #fff; border-right: 0; align-self: end; }
+.bs-next { background: var(--lux-navy); border-color: var(--lux-navy); padding-top: 40px; padding-bottom: 40px; }
+.bs-section .bs-tag { font-size: 15px; color: var(--lux-bronze); }
+.bs-section .bs-next .bs-tag { color: var(--lux-gold-2); }
+.site-lux .bs .bs-grow h3 { margin: 4px 0 10px; font-family: var(--lux-serif); font-weight: 500; font-size: 30px; line-height: 1.15; color: var(--lux-navy); }
+.site-lux .bs .bs-grow .bs-next h3 { font-size: 38px; color: #fff; }
+.bs-section .bs-next p, .bs-next li { color: rgba(255, 255, 255, 0.9); }
+.bs-next ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.bs-next li { position: relative; padding: 7px 0 7px 26px; font-size: 17px; line-height: 1.5; }
+.bs-next li::before { content: ''; position: absolute; left: 0; top: 17px; width: 12px; height: 2px; background: var(--lux-gold-2); }
+.bs-section .bs-growfoot { margin-top: 20px; }
+@media (max-width: 760px) {
+  .bs-grow { grid-template-columns: 1fr; }
+  .bs-now { border-right: 1px solid var(--lux-line); border-bottom: 0; }
+  .bs-now, .bs-next { padding: 24px 22px; }
+}
+
+/* The offer for the first 25 clinics (owner, 24 Dec 2026). The one gold band on the page. */
+.site-lux .ch-home.bs .bs-hero .bs-price strong { display: block; color: var(--lux-gold-2); font-weight: 600; }
+.bs-offer { padding: 44px 0 40px; text-align: center; background: var(--lux-gold-2); color: var(--lux-navy); }
+.site-lux .ch-home.bs .bs-offer h2 { margin: 0 0 24px; font-family: var(--lux-serif); font-weight: 500; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; color: var(--lux-navy); text-wrap: balance; }
+.bs-prices { display: flex; justify-content: center; gap: 64px; }
+.site-lux .bs .bs-offer .bs-left { margin: 18px 0 6px; font-size: 20px; font-weight: 600; color: var(--lux-navy); }
+.bs-offer p { text-wrap: balance; }
+.bs-prices p { margin: 0; }
+.bs-prices strong { display: block; font-size: 30px; font-weight: 600; line-height: 1.25; font-variant-numeric: lining-nums; }
+.bs-prices p:first-child strong { font-size: 60px; line-height: 1; }
+.bs-prices p { display: flex; flex-direction: column; justify-content: flex-end; }
+.bs-prices span { font-size: 17px; }
+.bs-after { margin: 26px 0 0; font-size: 18px; font-weight: 600; }
+.bs-gst { margin: 6px 0 0; font-size: 15px; }
+@media (max-width: 760px) { .bs-prices { flex-direction: column; gap: 18px; } }
+
+/* The short form that takes a place while sign-up is not open. */
+.bs-place { padding: 48px 0; background: #fff; scroll-margin-top: 12px; }
+.bs-place .bs-wrap { max-width: 560px; }
+.site-lux .bs .bs-place h2 { margin: 0 0 10px; font-family: var(--lux-serif); font-weight: 500; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--lux-navy); }
+.bs-place p { margin: 0 0 20px; font-size: 17px; line-height: 1.55; color: var(--lux-navy); }
+.bs-form { display: grid; gap: 16px; }
+.bs-form label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; color: var(--lux-navy); }
+.bs-form input { width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 14px; border: 1px solid #8a8f9c; border-radius: 0; background: #fff; font: 400 17px/1.4 var(--lux-sans); color: var(--lux-navy); }
+.bs-form input:focus-visible { outline: 3px solid var(--lux-gold-2); outline-offset: 1px; border-color: var(--lux-navy); }
+.bs-form .bs-error { margin: 0; color: #a3261c; font-weight: 600; }
+.bs-form .bs-consent { margin: 0; font-size: 14px; }
+.bs-form .bs-consent a { color: inherit; }
+.bs-form .bs-cta { width: 100%; border: 0; cursor: pointer; }
+.bs-form .bs-cta:disabled { opacity: 0.65; cursor: default; }
