@@ -26,11 +26,11 @@ function adLine() {
   } catch (e) { return ''; }
 }
 
-export default function BasicPlaceForm() {
+export default function BasicPlaceForm({ full = false, onSaved }) {
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(''); // '' | 'saved' | 'waiting': fixed when sent, whatever the counter does after
   const set = (k) => (e) => { const { value } = e.target; setForm((f) => ({ ...f, [k]: value })); };
 
   const submit = async (e) => {
@@ -53,7 +53,8 @@ export default function BasicPlaceForm() {
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.success) { setError(data.error || PLACE.error); return; }
-      setDone(true);
+      setDone(full ? 'waiting' : 'saved');
+      if (onSaved) onSaved();
       try {
         if (typeof window.fbq === 'function') window.fbq('trackCustom', 'BasicSignup', { content_name: 'aumy_basic' }, { eventID: `basicplace_${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
       } catch (err) { /* the tag must never break the page */ }
@@ -68,18 +69,18 @@ export default function BasicPlaceForm() {
     <section className="bs-place" id="place">
       <div className="bs-wrap">
         {done ? (
-          <div role="status"><h2>{PLACE.doneTitle}</h2><p>{PLACE.done}</p></div>
+          <div role="status"><h2>{done === 'waiting' ? PLACE.fullDoneTitle : PLACE.doneTitle}</h2><p>{done === 'waiting' ? PLACE.fullDone : PLACE.done}</p></div>
         ) : (
           <>
-            <h2>{PLACE.title}</h2>
-            <p>{PLACE.intro}</p>
+            <h2>{full ? PLACE.fullTitle : PLACE.title}</h2>
+            <p>{full ? PLACE.fullIntro : PLACE.intro}</p>
             <form className="bs-form" onSubmit={submit}>
               <label>Your name<input type="text" value={form.name} onChange={set('name')} autoComplete="name" minLength={2} maxLength={120} required /></label>
               <label>Clinic name and city<input type="text" value={form.clinic} onChange={set('clinic')} autoComplete="organization" maxLength={160} required /></label>
               <label>WhatsApp number<input type="tel" inputMode="tel" value={form.mobile} onChange={set('mobile')} autoComplete="tel" maxLength={20} required /></label>
               <label>Email<input type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={160} required /></label>
               {error && <p className="bs-error" role="alert">{error}</p>}
-              <button type="submit" className="ch-btn bs-cta" disabled={busy}>{busy ? PLACE.busy : PLACE.submit}</button>
+              <button type="submit" className="ch-btn bs-cta" disabled={busy}>{busy ? PLACE.busy : (full && PLACE.fullSubmit) || PLACE.submit}</button>
               <p className="bs-consent">{PLACE.consent} <a href="/privacy">Privacy</a></p>
             </form>
           </>

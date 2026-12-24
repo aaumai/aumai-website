@@ -40,13 +40,16 @@ const OFFER_ON = true;
 const OFFER = {
   places: 25, first: 5000,
   // A partner programme has reserved 15 of the 25 places as a block (owner, 24 Dec 2026; its clinics are not chosen yet).
-  // Once sign-up is open the number left is read from Aumy, so it goes down as clinics pay.
+  // Every clinic that saves a place on the page adds one (owner, same evening: "increase the live counter from 15 to 16
+  // and so on"); the live number comes from src/components/BasicPlaces.js. This one is only the starting point.
   reserved: 15,
   title: 'The first 25 clinics pay half. For life.',
   line: 'a month, for life',
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   after: 'From clinic number 26, Basic is',
   gst: 'All prices are per clinic, + 18% GST.',
+  full: 'All 25 places are taken.',
+  fullLine: 'Join the waiting list. If a place opens up, the next clinic on the list gets it.',
 };
 
 // The form shown while SIGNUP_OPEN is false. Say plainly that sign-up is about to open: the ads run before it does.
@@ -58,8 +61,13 @@ const PLACE = {
   consent: 'We will only use this to set up Aumy with you, on WhatsApp, phone or email.',
   badMobile: 'Please check the WhatsApp number. It should have 10 digits.',
   error: 'That did not go through. Please try again, or WhatsApp us on 80071 89868.',
-  doneTitle: 'You are on the list.',
-  done: 'We will WhatsApp you as soon as sign-up opens. The first 10 clinics to sign up and pay get Aumy for ₹5,000 a month, for life.',
+  doneTitle: 'Your place is saved.',
+  done: 'Aumy for ₹5,000 a month (+ 18% GST), for life. We will WhatsApp you as soon as sign-up opens, so you can start.',
+  fullTitle: 'Join the waiting list',
+  fullIntro: 'All 25 places are taken. Leave your details and we will WhatsApp you if one opens up.',
+  fullSubmit: 'Join the waiting list',
+  fullDoneTitle: 'You are on the waiting list.',
+  fullDone: 'We will WhatsApp you if a place opens up.',
   service: 'Aumy Basic: place',
 };
 
