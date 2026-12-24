@@ -6,7 +6,7 @@ import './Header.css';
 
 // The menu (owner 2026-11-02: Aumy is ONE product; "the website is very noisy … keep it clean simple").
 // Five plain links (Services added 2026-11-05) plus the one call to action; Home (Aumy) is the logo. No module names, no services
-// dropdown and no pricing (owner 2026-11-02: "no pricing on website at all"). The module pages, the
+// dropdown. Pricing is in the menu since 2026-12-24 (owner: "we should be transparent"). The module pages, the
 // services, the Growth Hub, the podcast and the calculators keep their URLs and are linked from the footer
 // and from scripts/prerender.js SITE_LINKS. The group code below stays for any future dropdown.
 const NAV_ITEMS = [
@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   // "Watch demos" left the header on 2026-12-03 (owner: /demos taken down, 301 to home).
   // The masterclass link left the header (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Dental ads, dental websites and dental SEO on one page (owner 2026-11-05).
+  { path: '/pricing', label: 'Pricing' },
   { path: '/services', label: 'Services' },
   { path: '/contact', label: 'Contact' },
 ];

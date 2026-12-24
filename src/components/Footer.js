@@ -51,6 +51,7 @@ const Footer = () => {
     // The masterclass link left the footer (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
     { label: 'What Slips Through the Cracks — 60-second Check', path: '/leak-calculator' },
     { label: 'Missed Call Calculator', path: '/missed-call-calculator' },
+    { label: 'Pricing', path: '/pricing' },
     { label: 'Contact', path: '/contact' }
   ];
 

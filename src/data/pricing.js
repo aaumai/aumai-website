@@ -1,0 +1,129 @@
+/**
+ * /pricing: Aumy's public plans for new dental clinics. ONE copy of the numbers and the words.
+ *
+ * Owner, 24 Dec 2026: "I think we should be transparent that way many smaller clinics will also approach us". This
+ * replaces "no pricing on website at all" (2 Nov 2026, reconfirmed 4 Nov). The three plans are his standard for new
+ * clinics (Basic, Pro, Business, the same day). The one-time setup fee's AMOUNT stays off this page on his word ("keep
+ * one time set up fee off the pricing page", "we can decide that over the call"); the page still says there is one, so
+ * nobody meets it first on the call, and because the home page already promises "or your setup fee back".
+ *
+ * Read by src/pages/PricingPage.js, scripts/prerender.js (crawler HTML + JSON-LD) and scripts/seo-files.js (llms.txt),
+ * so the price a person sees and the price Google or an AI assistant quotes can never drift apart. Change a price HERE
+ * and nowhere else; other pages only link to /pricing. The same figures live in the contract's Schedule 1 and the
+ * one-page proposal: change all of them the same day.
+ *
+ * Rules for these words: one short outcome per line (owner 3 Dec 2026: no feature lists or how-it-works), "dental clinic",
+ * no trial, no discount, no clinic count, nothing the product does not do today (no combined dashboard across branches).
+ *
+ * `module.exports` on purpose: the prerender scripts are plain Node and require() it.
+ */
+const APPLY = require('./apply');
+
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+const num = (n) => Number(n).toLocaleString('en-IN');
+
+const CALL = { label: APPLY.CTA_LABEL, to: APPLY.PATH };
+
+const HERO = {
+  eyebrow: 'Pricing',
+  title: 'Simple monthly plans for your dental clinic.',
+  sub: 'Choose the plan that fits your clinic today. Move up when you grow.',
+};
+
+const PLANS = [
+  {
+    id: 'basic',
+    name: 'Basic',
+    who: 'One clinic, up to 3 doctors',
+    line: 'No patient goes unanswered.',
+    monthly: 10000,
+    includes: [
+      'Your clinic software: appointments, records, prescriptions and bills',
+      'Every WhatsApp and call answered, day and night',
+      'Visits confirmed, and missed visits booked again',
+      'Every enquiry followed up until it books',
+      'Happy patients asked for a Google review',
+    ],
+    chats: 1000,
+    minutes: 200,
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    who: 'One clinic, 4 or more doctors',
+    line: 'Patients come back and finish their treatment.',
+    monthly: 20000,
+    featured: true,
+    includes: [
+      'Everything in Basic',
+      'Every patient checked on after treatment',
+      'Every advised treatment followed up',
+      'Patients called back for check-ups, even those who stopped coming',
+      'WhatsApp campaigns to your own patients',
+      'Inventory, and visit notes written for your doctors',
+    ],
+    chats: 2500,
+    minutes: 600,
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    who: '2 or more branches',
+    line: 'Every branch runs the same way.',
+    monthly: 30000,
+    priceNote: 'for two branches',
+    extraBranch: 12000,
+    includes: [
+      'Everything in Pro, in every branch',
+      'Each branch with its own WhatsApp and phone number, timings and prices',
+      'One login and one bill for all your branches',
+      'The Aumy assistant for your staff',
+    ],
+    chats: 2500,
+    minutes: 1000,
+    perBranch: true,
+  },
+];
+
+const PER_MONTH = '/ month';
+const GST_NOTE = '+ GST';
+const priceNote = (p) => [GST_NOTE, p.priceNote].filter(Boolean).join(', ');
+const extraLine = (p) => (p.extraBranch ? `Each extra branch: ${inr(p.extraBranch)} a month + GST.` : null);
+const usageLine = (p) =>
+  `${num(p.chats)} WhatsApp conversations and ${num(p.minutes)} call minutes a month${p.perBranch ? ', for each branch' : ''}.`;
+
+// The three straight answers under the plans.
+const NOTES = [
+  { title: 'Busy month? No extra bill.', text: 'Aumy keeps answering and you pay the same. If you go over your limit two months in a row, you move to the next plan.' },
+  { title: 'WhatsApp fees at cost.', text: 'WhatsApp charges a small fee for some messages. We pass it on at cost and add nothing.' },
+  { title: 'One-time setup fee.', text: 'We move your data, set up your WhatsApp and calls, and train your team. The fee depends on your clinic, so we agree it on the call.' },
+];
+
+const FAQS = [
+  { q: 'Which plan fits my clinic?', a: 'One clinic with up to 3 doctors: Basic. One clinic with 4 or more doctors: Pro. Two or more branches: Business. If you are not sure, Jayesh will tell you on the call.' },
+  { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
+  { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
+  { q: 'Is there a setup fee?', a: 'Yes, once. It covers moving your data to Aumy, setting up your WhatsApp and calls, and training your team. It depends on your clinic, so we agree it on the call with Jayesh, before anything starts.' },
+  { q: 'Is GST included?', a: 'No. GST at 18% is added to every price on this page.' },
+  { q: 'Is there a contract?', a: 'Yes, a written service agreement. Its notice and cancellation terms are set out in it.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
+];
+
+const FINAL = {
+  title: 'See which plan fits your clinic.',
+  sub: 'Book a call with Jayesh. He looks at your clinic and answers your questions.',
+};
+
+const SEO = {
+  title: 'Aumy Pricing: Dental Clinic Software Plans in India | AUM AI',
+  description:
+    `Aumy plans for dental clinics: Basic ${inr(PLANS[0].monthly)}, Pro ${inr(PLANS[1].monthly)} and Business ${inr(PLANS[2].monthly)} a month + GST. Clinic software, and every WhatsApp and call answered.`,
+};
+
+// One line for llms.txt and anywhere a plain-text summary is needed.
+const SUMMARY =
+  PLANS.map((p) => `${p.name} (${p.who.toLowerCase()}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra branch ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
+  + '. A one-time setup fee is agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
+
+module.exports = {
+  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, NOTES, FAQS, FINAL, SEO, SUMMARY,
+};

@@ -27,6 +27,8 @@ const { CALCULATORS } = require('../src/data/calculators');
 // pages that replaced the module and feature pages (same URLs).
 const HOME = require('../src/data/homeOneProduct');
 const { OFFER, OUTCOME } = require('../src/data/offer');
+// The public plans (owner 2026-12-24): the one copy of the prices.
+const PRICE = require('../src/data/pricing');
 const OUT = require('../src/data/outcomePages');
 // The How to Run Your Clinic video series: hub + one page per live episode (src/data/runYourClinic.js).
 const RYC = require('../src/data/runYourClinic');
@@ -57,6 +59,7 @@ const SITEMAPS = {
     ['/switch', 0.9, 'monthly'],
     ['/missed-call-calculator', 0.8, 'monthly'],
     ...CALCULATORS.map((c) => [`/${c.slug}`, 0.8, 'monthly']),
+    ['/pricing', 0.9, 'monthly'],
     ['/growth-audit', 0.9, 'weekly'],
     ['/4c-scorecard', 0.9, 'monthly'],
     // /masterclass left the sitemap (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
@@ -175,7 +178,7 @@ ${OUTCOME.line} ${OUTCOME.sub}
 - Founder: Jayesh Chaudhari — 18 years in healthcare technology; built Aumy after working closely with dental clinics in the USA, Dubai and India. ${ORIGIN}/about
 - Category: AI dental clinic software, built in and for India (AAUMAI Healthcare Solution Private Limited, Pune).
 - Patient data stays in India (AWS Mumbai). Security and compliance: ${ORIGIN}/compliance
-- There is no public price list: each clinic gets its price on a call with Jayesh (${ORIGIN}/call).
+- Pricing (${ORIGIN}/pricing): ${PRICE.SUMMARY}
 - Used by dental clinics in New Delhi, Bengaluru, Hyderabad and Pune.
 
 ## Pages

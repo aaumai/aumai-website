@@ -200,7 +200,7 @@ const Home = () => {
             <p className="op-offer-guarantee-terms">{OFFER_STACK.guarantee.terms}</p>
           </div>
           <p className="op-offer-proof">{OFFER_STACK.proof}</p>
-          <p className="op-handled-more">{OFFER_STACK.scarcity} {OFFER_STACK.price}</p>
+          <p className="op-handled-more">{OFFER_STACK.scarcity} {OFFER_STACK.price} <Link to="/pricing">See our plans</Link></p>
           <div className="ch-hero-cta ch-center-cta op-offer-cta">
             <Link to={OFFER_STACK.cta.to} className="ch-btn ch-btn-primary">{OFFER_STACK.cta.label}</Link>
           </div>

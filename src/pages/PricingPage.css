@@ -1,0 +1,118 @@
+/* /pricing: three plan cards, three short notes, FAQ (owner 2026-12-24; the look is November's page).
+   Reads the HomeClinic.css tokens and, on the India site, the lux palette (src/styles/lux.css)
+   with plain fallbacks. The Pro plan is the navy card. */
+.pr { padding-bottom: 24px; }
+.pr-center { text-align: center; }
+.pr-hero { padding: 64px 0 20px; }
+.pr-title {
+  font-size: clamp(36px, 5.2vw, 64px);
+  line-height: 1.08;
+  margin: 18px 0 14px;
+  color: var(--c-ink);
+}
+.site-lux .ch-home .pr-title { font-weight: 300; }
+.pr-sub { margin: 0 auto; max-width: 620px; font-size: 18px; color: var(--c-ink-soft); }
+.pr-section { padding: 28px 0 40px; }
+
+/* Plans */
+.pr-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1160px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+.pr-plan {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 28px 28px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+}
+.pr-plan p { margin: 0; }
+.ch-home .pr-plan-name { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; margin: 0; }
+.pr-plan-who { margin-top: 6px !important; font-size: 15px; color: var(--c-ink-soft); }
+.pr-plan-line { margin-top: 18px !important; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--c-ink); min-height: 2.9em; }
+.pr-price {
+  margin-top: 22px !important;
+  font-family: var(--lux-serif, Georgia, 'Times New Roman', serif);
+  font-weight: 300;
+  font-size: clamp(40px, 4vw, 52px);
+  line-height: 1.05;
+  color: var(--c-ink);
+  font-variant-numeric: lining-nums;
+}
+.pr-per {
+  font-family: var(--lux-sans, 'Segoe UI', system-ui, sans-serif);
+  font-size: 17px;
+  font-weight: 400;
+  margin-left: 8px;
+  color: var(--c-ink-soft);
+}
+.pr-gst {
+  margin-top: 4px !important;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lux-bronze, #8a6a36);
+}
+.pr-list { list-style: none; margin: 24px 0 0; padding: 22px 0 0; border-top: 1px solid var(--c-line); display: grid; gap: 12px; }
+.pr-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.55; color: var(--c-ink); }
+.pr-check { flex: none; margin-top: 3px; color: var(--lux-gold, #b8975a); }
+.pr-usage { margin-top: auto; padding-top: 24px; }
+.pr-usage > :first-child { padding-top: 18px; border-top: 1px solid var(--c-line); }
+.pr-usage p { font-size: 15px; line-height: 1.6; }
+.pr-usage p + p { margin-top: 4px; }
+
+/* Featured (AI receptionist) plan: navy */
+.pr-plan-featured {
+  color: #fff;
+  border-color: rgba(220, 197, 148, 0.4);
+  background:
+    radial-gradient(40rem 22rem at 100% -20%, rgba(37, 99, 235, 0.26), transparent 60%),
+    var(--lux-navy, #0a0f22);
+}
+.site-lux .ch-home .pr-plan-featured .pr-plan-name,
+.ch-home .pr-plan-featured .pr-plan-name,
+.ch-home .pr-plan-featured .pr-price,
+.site-lux .ch-home .pr-plan-featured strong,
+.pr-plan-featured .pr-plan-line { color: #fff; }
+.pr-plan-featured .pr-plan-who,
+.pr-plan-featured .pr-per,
+.pr-plan-featured .pr-usage p { color: rgba(255, 255, 255, 0.78); }
+.pr-plan-featured .pr-gst { color: var(--lux-gold-2, #dcc594); }
+.pr-plan-featured .pr-list { border-top-color: rgba(255, 255, 255, 0.14); }
+.pr-plan-featured .pr-list li { color: rgba(255, 255, 255, 0.92); }
+.pr-plan-featured .pr-check { color: var(--lux-gold-2, #dcc594); }
+.pr-plan-featured .pr-usage > :first-child { border-top-color: rgba(255, 255, 255, 0.14); }
+
+.pr-plan-btn { width: 100%; margin-top: 20px; justify-content: center; text-align: center; }
+/* On the navy card the site's navy button disappears: gold instead. */
+.site-lux .ch-home .pr-plan-featured .pr-plan-btn,
+.ch-home .pr-plan-featured .pr-plan-btn { background: var(--lux-gold-2, #dcc594); border-color: var(--lux-gold-2, #dcc594); color: var(--lux-navy, #0a0f22); }
+.site-lux .ch-home .pr-plan-featured .pr-plan-btn:hover,
+.ch-home .pr-plan-featured .pr-plan-btn:hover { background: #fff; border-color: #fff; color: var(--lux-navy, #0a0f22); }
+
+/* Three straight answers under the plans */
+.pr-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1160px; margin: 34px auto 0; }
+.pr-note { padding: 4px 28px 0; }
+.ch-home .pr-note h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+.pr-note p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--c-ink-soft); }
+
+.pr-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+
+.pr-faq .ch-h2 { margin-bottom: 8px; }
+.pr-final { padding-bottom: 72px; }
+.pr-final .pr-sub { margin-top: 12px; }
+
+@media (max-width: 960px) {
+  .pr-plans, .pr-notes { grid-template-columns: 1fr; max-width: 560px; }
+  .pr-plan-line { min-height: 0; }
+  .pr-note { padding: 0 4px; }
+}
+@media (max-width: 480px) {
+  .pr-hero { padding-top: 40px; }
+  .pr-plan { padding: 28px 20px 24px; }
+  .pr-ctas .ch-btn { width: 100%; justify-content: center; text-align: center; }
+}
