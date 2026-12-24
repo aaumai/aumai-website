@@ -6,8 +6,8 @@
  *
  * Rules for these words:
  *   - headline and sub-line are the owner's exact words;
- *   - no price, plan or figure anywhere (owner 2026-11-03): the price is given only on the call with Jayesh
- *     (no call length anywhere, owner 3 Dec 2026);
+ *   - no price or figure in these words: the plans live only on /pricing (owner 24 Dec 2026, src/data/pricing.js), the
+ *     setup fee is agreed on the call with Jayesh (no call length anywhere, owner 3 Dec 2026);
  *   - no software named in the public copy ("your current software"): the owner's 11 Nov rule for this site and rule M16
  *     (no competitor names). BM's sales AI may name Practo and BestoSys when a doctor asks;
  *   - PROOF is the owner's approved unnamed figure (3 Dec 2026): measured read-only 3 Dec, 1-30 Nov 2026 IST, 194 visits
@@ -76,7 +76,7 @@ const OFFER = {
   },
   proof: 'One Delhi dental clinic: 190+ appointments booked by Aumy in November 2026, 60+ of them while the clinic was closed.',
   scarcity: 'We onboard only 5 clinics a month.',
-  price: 'Your price is given on a call with Jayesh.',
+  price: 'Our monthly plans are on the pricing page. The setup fee is agreed on a call with Jayesh.',
 };
 
 /**

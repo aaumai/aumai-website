@@ -26,8 +26,8 @@ const { CALCULATORS } = require('../src/data/calculators');
 // clinic that has NOT given permission (or withdraws it) can never survive in
 // the crawler-visible HTML after the app stops showing it.
 const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
-// No prices anywhere on the site (owner 2026-11-02: "no pricing on website at all"): /pricing redirects to
-// the free clinic audit (route 'pricing' below), and src/data/pricing.js is gone.
+// Public plans (owner 2026-12-24: "we should be transparent"): same file as src/pages/PricingPage.js. Prices live ONLY there.
+const PRICE = require('../src/data/pricing');
 // The founder: same words as the About page (src/data/founder.js).
 const FOUNDER = require('../src/data/founder');
 const COMP = require('../src/data/compliance');
@@ -220,6 +220,7 @@ const SITE_LINKS = `<nav aria-label="Aumy"><ul>${[
   ['/whatsapp-automation-for-clinics', 'WhatsApp automation for clinics'],
   ['/modules', 'AI dental clinic software'],
   ['/switch', 'Switching dental software'],
+  ['/pricing', 'Pricing'],
   ['/growth', 'Growth Hub'],
   // /masterclass left the crawler links (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
   // Product & services (owner 2026-10-23, managed follow-ups 2026-10-26): the services, as in the header.
@@ -487,7 +488,7 @@ function homeContent() {
         <ul>${OFFER_STACK.included.map((t) => '<li>' + esc(t) + '</li>').join('')}</ul>
         <p><strong>${esc(OFFER_STACK.guarantee.short)}</strong> ${esc(OFFER_STACK.guarantee.terms)}</p>
         <p>${esc(OFFER_STACK.proof)}</p>
-        <p>${esc(OFFER_STACK.scarcity)} ${esc(OFFER_STACK.price)}</p>
+        <p>${esc(OFFER_STACK.scarcity)} ${esc(OFFER_STACK.price)} <a href="/pricing">See our plans</a></p>
         <p><a href="${OFFER_STACK.cta.to}">${esc(OFFER_STACK.cta.label)}</a></p>
       </div></section>
       <section id="questions"><div class="ch-container ch-narrow">
@@ -665,13 +666,51 @@ function servicesRoute() {
 // ---- routes ---------------------------------------------------------------
 const routes = [
   {
-    // No pricing on the website (owner 2026-11-02). Old links and search results land on the free clinic audit.
+    // Public plans (owner 2026-12-24). Words and numbers: src/data/pricing.js (same as PricingPage.js).
     slug: 'pricing',
-    title: 'Free Clinic Audit for Dental Clinics | AUM AI',
-    description: 'Tell us your dental clinic and city. Within 24 hours a free audit reaches you on WhatsApp, prepared and checked by a person.',
-    canonical: `${ORIGIN}/growth-audit`,
-    refresh: '/growth-audit',
-    content: `<section><div class="ch-container ch-narrow"><p>This page has moved: <a href="/growth-audit">get a free clinic audit</a>.</p></div></section>`,
+    title: PRICE.SEO.title,
+    description: PRICE.SEO.description,
+    canonical: `${ORIGIN}/pricing`,
+    jsonld: [orgLd, faqPageLd(PRICE.FAQS), {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: 'Aumy',
+      description: PRICE.SEO.description,
+      brand: { '@type': 'Brand', name: 'Aumy' },
+      url: `${ORIGIN}/pricing`,
+      offers: PRICE.PLANS.map((p) => ({
+        '@type': 'Offer',
+        name: `Aumy ${p.name}`,
+        description: [`${p.who}.`, p.line, PRICE.usageLine(p), PRICE.extraLine(p), 'A one-time setup fee is agreed on the call.'].filter(Boolean).join(' '),
+        price: p.monthly,
+        priceCurrency: 'INR',
+        url: `${ORIGIN}/pricing#${p.id}`,
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: p.monthly, priceCurrency: 'INR', valueAddedTaxIncluded: false, unitText: 'MONTH' },
+      })),
+    }],
+    content: `
+      <section class="ch-hero"><div class="ch-container ch-narrow">
+        <p class="ch-eyebrow">${esc(PRICE.HERO.eyebrow)}</p>
+        <h1 class="ch-hero-title">${esc(PRICE.HERO.title)}</h1>
+        <p class="ch-hero-sub">${esc(PRICE.HERO.sub)}</p>
+      </div></section>
+      <section><div class="ch-container ch-narrow">
+        ${PRICE.PLANS.map((p) => `<div id="${p.id}">
+        <h2>${esc(p.name)}: ${esc(PRICE.inr(p.monthly))} ${esc(PRICE.PER_MONTH)} ${esc(PRICE.priceNote(p))}</h2>
+        <p>${esc(p.who)}. ${esc(p.line)}</p>
+        <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+        <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}</p>
+        </div>`).join('\n        ')}
+        ${PRICE.NOTES.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`).join('\n        ')}
+        <p><a href="${PRICE.CALL.to}">${esc(PRICE.CALL.label)}</a></p>
+      </div></section>
+      <section><div class="ch-container ch-narrow">
+        ${faqHtml(PRICE.FAQS, 'Questions clinics ask')}
+        <p><a href="/refund">Cancellation &amp; Refund policy</a></p>
+        <h2>${esc(PRICE.FINAL.title)}</h2>
+        <p>${esc(PRICE.FINAL.sub)}</p>
+        <p><a href="${PRICE.CALL.to}">${esc(PRICE.CALL.label)}</a></p>
+      </div></section>`,
   },
   {
     // Owner 23 Dec 2026: Google showed this old "Aumy for dental clinics" page for "aumy" searches instead of the home

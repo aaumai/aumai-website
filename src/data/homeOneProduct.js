@@ -168,7 +168,7 @@ const FAQ = {
     },
     {
       q: 'How much does Aumy cost?',
-      a: 'It depends on your clinic: how many chairs and doctors, and what you switch on. A call with Jayesh gives you the exact figure, before anything starts.',
+      a: 'There are three monthly plans: Basic, Pro and Business. The prices are on our pricing page (aumai.co.in/pricing). The one-time setup fee depends on your clinic, so we agree it on the call with Jayesh, before anything starts.',
     },
   ],
   // Internal links (owner 2026-11-13): home, the Aumy Clinic page and /ai-receptionist link to each other.

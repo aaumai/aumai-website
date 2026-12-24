@@ -25,6 +25,7 @@ import MasterclassAdmin from './pages/MasterclassAdmin';
 import ClinicWebsitesPage from './pages/ClinicWebsitesPage';
 import ServicePage from './pages/ServicePage';
 import ServicesPage from './pages/ServicesPage';
+import PricingPage from './pages/PricingPage';
 import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
@@ -128,10 +129,10 @@ function App() {
                 {/* /dental-ads hidden for now (owner 2026-11-06, src/data/visibility.js): lands on /services. */}
                 <Route path="/dental-ads" element={VIS.HIDE_DENTAL_ADS_PAGE ? <Navigate to="/services" replace /> : <ServicePage data={DENTAL_ADS} />} />
                 <Route path="/managed-follow-ups" element={<OutcomePage />} />
-                {/* No pricing on the website (owner 2026-11-02). The old URL lands on the free clinic audit,
-                    the site's one lead route; crawlers get a canonical + refresh page (scripts/prerender.js),
-                    and nginx should 301 it (see the PR). */}
-                <Route path="/pricing" element={<Navigate to="/growth-audit" replace />} />
+                {/* Public plans (owner 2026-12-24: "we should be transparent"; replaces "no pricing on website at all").
+                    Words and numbers: src/data/pricing.js (shared with scripts/prerender.js and scripts/seo-files.js).
+                    The server's old 301 of /pricing must be removed with this deploy. */}
+                <Route path="/pricing" element={<PricingPage />} />
                 {/* Buy one module or the whole connected system (owner 2026-10-08).
                     Since 2026-12-03 these are outcome pages: src/data/outcomePages.js (shared with scripts/prerender.js). */}
                 <Route path="/modules" element={<OutcomePage />} />
