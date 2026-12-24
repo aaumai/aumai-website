@@ -96,6 +96,8 @@
 .bs-offer { padding: 44px 0 40px; text-align: center; background: var(--lux-gold-2); color: var(--lux-navy); }
 .site-lux .ch-home.bs .bs-offer h2 { margin: 0 0 24px; font-family: var(--lux-serif); font-weight: 500; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; color: var(--lux-navy); text-wrap: balance; }
 .bs-prices { display: flex; justify-content: center; gap: 64px; }
+.site-lux .bs .bs-offer .bs-left { margin: 18px 0 6px; font-size: 20px; font-weight: 600; color: var(--lux-navy); }
+.bs-offer p { text-wrap: balance; }
 .bs-prices p { margin: 0; }
 .bs-prices strong { display: block; font-size: 30px; font-weight: 600; line-height: 1.25; font-variant-numeric: lining-nums; }
 .bs-prices p:first-child strong { font-size: 60px; line-height: 1; }

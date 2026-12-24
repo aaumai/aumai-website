@@ -45,8 +45,9 @@ const BasicStart = () => {
     <a href={href} className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : HERO.ctaClosed}</a>
   );
   const offer = SHOW_PRICE && OFFER_ON;
+  const left = OFFER.places - OFFER.taken;
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}</p>;
+  if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}. Only {left} places left.</p>;
   else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
 
   return (
@@ -72,8 +73,9 @@ const BasicStart = () => {
             <h2>{OFFER.title}</h2>
             <div className="bs-prices">
               <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
-              <p><strong>{inr(OFFER.then)}</strong><span>{OFFER.thenLine}</span></p>
             </div>
+            <p className="bs-left">{OFFER.taken} places are already taken. Only {left} left.</p>
+            <p>{OFFER.demand}</p>
             <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>
             <p className="bs-gst">{OFFER.gst}</p>
           </div>

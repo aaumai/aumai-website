@@ -34,15 +34,17 @@ const HERO = {
   price: 'See what Basic costs',
 };
 
-// Owner, 24 Dec 2026: "create urgency and clearly mention in our offer that 1st 25 clinics gets Aumy for 5k a month for
-// a year after that 7k a month"; after the 25 places everyone pays the public price (his choice, same evening).
-// OFFER_ON goes to false the day the 25th clinic pays: the page then shows the public price only.
+// Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000); after the 25
+// places everyone pays the public price. OFFER_ON goes to false when all 25 places are taken.
 const OFFER_ON = true;
 const OFFER = {
-  places: 25, first: 5000, then: 7000,
-  title: 'The first 25 clinics pay half.',
-  line: 'a month for your first year',
-  thenLine: 'a month after that',
+  places: 25, first: 5000,
+  // 15 places are held by clinics from a partner programme (owner, 24 Dec 2026). Before this page goes live those 15 must
+  // be in Aumy as reserved places, and this number is then read from Aumy so it goes up as clinics pay. Never a guess.
+  taken: 15,
+  title: 'The first 25 clinics pay half. For life.',
+  line: 'a month, for life',
+  demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   after: 'From clinic number 26, Basic is',
   gst: 'All prices are per clinic, + 18% GST.',
 };
