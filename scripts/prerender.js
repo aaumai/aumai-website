@@ -28,6 +28,7 @@ const { CALCULATORS } = require('../src/data/calculators');
 const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
 // Public plans (owner 2026-12-24: "we should be transparent"): same file as src/pages/PricingPage.js. Prices live ONLY there.
 const PRICE = require('../src/data/pricing');
+const BASIC_START = require('../src/data/basicStart');
 // The founder: same words as the About page (src/data/founder.js).
 const FOUNDER = require('../src/data/founder');
 const COMP = require('../src/data/compliance');
@@ -665,6 +666,22 @@ function servicesRoute() {
 
 // ---- routes ---------------------------------------------------------------
 const routes = [
+  {
+    // Aumy Basic for one and two chair clinics (owner, 24 Dec 2026): the page the small-clinic ads open. Ad traffic
+    // only, so noindex and out of the sitemap. Words: src/data/basicStart.js (same as src/pages/BasicStart.js).
+    slug: 'basic',
+    noindex: true,
+    title: BASIC_START.SEO.title,
+    description: BASIC_START.SEO.description,
+    canonical: `${ORIGIN}/basic`,
+    content: `
+      <section class="ch-hero"><div class="ch-container ch-narrow">
+        <h1 class="ch-hero-title">${esc(BASIC_START.HERO.title)}</h1>
+        <p class="ch-hero-sub">${esc(BASIC_START.HERO.sub)}</p>
+        ${BASIC_START.OUTCOMES.map((o) => `<h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>`).join('')}
+        <p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>
+      </div></section>`,
+  },
   {
     // Public plans (owner 2026-12-24). Words and numbers: src/data/pricing.js (same as PricingPage.js).
     slug: 'pricing',
