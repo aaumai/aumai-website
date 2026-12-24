@@ -679,7 +679,10 @@ const routes = [
         <h1 class="ch-hero-title">${esc(BASIC_START.HERO.title)}</h1>
         <p class="ch-hero-sub">${esc(BASIC_START.HERO.sub)}</p>
         ${BASIC_START.OUTCOMES.map((o) => `<h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>`).join('')}
-        <p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>
+        <h2>${esc(BASIC_START.GROW.title)}</h2>
+        <p>${esc(BASIC_START.GROW.lead)} ${esc(BASIC_START.GROW.next.intro)} ${esc(BASIC_START.GROW.next.items.join('. '))}. ${esc(BASIC_START.GROW.foot)}</p>
+        ${BASIC_START.SHOW_PRICE && BASIC_START.OFFER_ON ? `<h2>${esc(BASIC_START.OFFER.title)}</h2>
+        <p>${esc(PRICE.inr(BASIC_START.OFFER.first))} ${esc(BASIC_START.OFFER.line)}, ${esc(PRICE.inr(BASIC_START.OFFER.then))} ${esc(BASIC_START.OFFER.thenLine)}. ${esc(BASIC_START.OFFER.after)} ${esc(PRICE.inr(PRICE.PLANS[0].monthly))} ${esc(PRICE.PER_MONTH)}. ${esc(BASIC_START.OFFER.gst)}</p>` : `<p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>`}
       </div></section>`,
   },
   {

@@ -17,7 +17,7 @@ const SIGNUP_OPEN = false;
 // ever stops opening (the yearly Apple membership is due about 24 Dec 2027).
 const APP_STORE_LIVE = true;
 // Owner decides: false = "See the price" link, true = the price line under the button, taken from pricing.js.
-const SHOW_PRICE = false;
+const SHOW_PRICE = true; // owner, 24 Dec 2026: "clearly mention in our offer" the price for the first 25 clinics
 
 const SIGNUP_URL = 'https://aumy.aumai.co.in/signup?plan=basic';
 
@@ -28,6 +28,19 @@ const HERO = {
   cta: 'Start with Aumy Basic',
   ctaClosed: 'Book a call with Jayesh',
   price: 'See what Basic costs',
+};
+
+// Owner, 24 Dec 2026: "create urgency and clearly mention in our offer that 1st 25 clinics gets Aumy for 5k a month for
+// a year after that 7k a month"; after the 25 places everyone pays the public price (his choice, same evening).
+// OFFER_ON goes to false the day the 25th clinic pays: the page then shows the public price only.
+const OFFER_ON = true;
+const OFFER = {
+  places: 25, first: 5000, then: 7000,
+  title: 'The first 25 clinics pay half.',
+  line: 'a month for your first year',
+  thenLine: 'a month after that',
+  after: 'From clinic number 26, Basic is',
+  gst: 'All prices are per clinic, + 18% GST.',
 };
 
 const OUTCOMES = [
@@ -55,6 +68,20 @@ const NEED = {
   text: 'On normal WhatsApp? Back up your chats, then install WhatsApp Business on the same phone with the same number. Your chats move over. Use it for about a week before you connect it to Aumy, because WhatsApp can refuse a number that has just switched. You can set up everything else in the meantime.',
 };
 
+// Owner, 24 Dec 2026: "you start with basic and as your clinic grows we move you to pro which unlocks more superpowers",
+// "so user should not think anybody as alternative as aumy basic becomes their path to aumy pro". Every line under Pro
+// is in the Pro plan (src/data/pricing.js). The change of plan keeps the same account, so nothing is moved.
+const GROW = {
+  title: 'Start with Basic. Grow into Pro.',
+  lead: 'You never have to change your software again.',
+  now: { label: 'Today', name: 'Aumy Basic', text: 'Every call and WhatsApp answered. Visits confirmed. Missed visits and enquiries followed up.' },
+  next: {
+    label: 'When your clinic grows', name: 'Aumy Pro', intro: 'Unlocks more superpowers:',
+    items: ['Patients called back for their check-ups', 'Advised treatment followed up until they decide', 'A caring message after every visit', 'Campaigns to all your patients'],
+  },
+  foot: 'Same app, same patients, same team. Nothing to move and nothing to learn again.',
+};
+
 const APP = {
   title: 'Then take your clinic with you',
   text: 'Aumy works in your browser and in the app. Sign in with the same mobile number.',
@@ -75,5 +102,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, STEPS, NEED, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, STEPS, NEED, GROW, APP, FIT, FINAL, SEO,
 };

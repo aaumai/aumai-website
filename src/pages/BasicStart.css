@@ -72,3 +72,38 @@
   .site-lux .bs .bs-cta { width: 100%; }
   .bs-stick.on { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--lux-navy); }
 }
+
+/* Basic is step one, Pro is step two (owner, 24 Dec 2026). */
+.bs-section .bs-growlead { font-size: 20px; color: var(--lux-navy); }
+.bs-grow { display: grid; grid-template-columns: 1fr 1.25fr; margin-top: 28px; }
+.bs-now, .bs-next { padding: 28px 30px; border: 1px solid var(--lux-line); }
+.bs-now { background: #fff; border-right: 0; align-self: end; }
+.bs-next { background: var(--lux-navy); border-color: var(--lux-navy); padding-top: 40px; padding-bottom: 40px; }
+.bs-section .bs-tag { font-size: 15px; color: var(--lux-bronze); }
+.bs-section .bs-next .bs-tag { color: var(--lux-gold-2); }
+.site-lux .bs .bs-grow h3 { margin: 4px 0 10px; font-family: var(--lux-serif); font-weight: 500; font-size: 30px; line-height: 1.15; color: var(--lux-navy); }
+.site-lux .bs .bs-grow .bs-next h3 { font-size: 38px; color: #fff; }
+.bs-section .bs-next p, .bs-next li { color: rgba(255, 255, 255, 0.9); }
+.bs-next ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.bs-next li { position: relative; padding: 7px 0 7px 26px; font-size: 17px; line-height: 1.5; }
+.bs-next li::before { content: ''; position: absolute; left: 0; top: 17px; width: 12px; height: 2px; background: var(--lux-gold-2); }
+.bs-section .bs-growfoot { margin-top: 20px; }
+@media (max-width: 760px) {
+  .bs-grow { grid-template-columns: 1fr; }
+  .bs-now { border-right: 1px solid var(--lux-line); border-bottom: 0; }
+  .bs-now, .bs-next { padding: 24px 22px; }
+}
+
+/* The offer for the first 25 clinics (owner, 24 Dec 2026). The one gold band on the page. */
+.site-lux .ch-home.bs .bs-hero .bs-price strong { display: block; color: var(--lux-gold-2); font-weight: 600; }
+.bs-offer { padding: 44px 0 40px; text-align: center; background: var(--lux-gold-2); color: var(--lux-navy); }
+.site-lux .ch-home.bs .bs-offer h2 { margin: 0 0 24px; font-family: var(--lux-serif); font-weight: 500; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; color: var(--lux-navy); text-wrap: balance; }
+.bs-prices { display: flex; justify-content: center; gap: 64px; }
+.bs-prices p { margin: 0; }
+.bs-prices strong { display: block; font-size: 30px; font-weight: 600; line-height: 1.25; font-variant-numeric: lining-nums; }
+.bs-prices p:first-child strong { font-size: 60px; line-height: 1; }
+.bs-prices p { display: flex; flex-direction: column; justify-content: flex-end; }
+.bs-prices span { font-size: 17px; }
+.bs-after { margin: 26px 0 0; font-size: 18px; font-weight: 600; }
+.bs-gst { margin: 6px 0 0; font-size: 15px; }
+@media (max-width: 760px) { .bs-prices { flex-direction: column; gap: 18px; } }

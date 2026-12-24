@@ -3,7 +3,7 @@ import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL } from '../data/pricing';
 import {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, STEPS, NEED, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OFFER_ON, OFFER, OUTCOMES, STEPS, NEED, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import './HomeClinic.css';
 import './BasicStart.css';
@@ -44,9 +44,10 @@ const BasicStart = () => {
   const start = (
     <a href={href} className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : HERO.ctaClosed}</a>
   );
-  const price = SHOW_PRICE
-    ? <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>
-    : <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
+  const offer = SHOW_PRICE && OFFER_ON;
+  let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
+  if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}</p>;
+  else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
 
   return (
     <div className="ch-home bs">
@@ -63,6 +64,20 @@ const BasicStart = () => {
           {price}
         </div>
       </section>
+
+      {offer && (
+        <section className="bs-offer">
+          <div className="bs-wrap">
+            <h2>{OFFER.title}</h2>
+            <div className="bs-prices">
+              <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
+              <p><strong>{inr(OFFER.then)}</strong><span>{OFFER.thenLine}</span></p>
+            </div>
+            <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>
+            <p className="bs-gst">{OFFER.gst}</p>
+          </div>
+        </section>
+      )}
 
       <section className="bs-section">
         <ul className="bs-wrap bs-outcomes">
@@ -88,6 +103,27 @@ const BasicStart = () => {
       </section>
 
       <section className="bs-section">
+        <div className="bs-wrap">
+          <h2 className="bs-h">{GROW.title}</h2>
+          <p className="bs-growlead">{GROW.lead}</p>
+          <div className="bs-grow">
+            <div className="bs-now">
+              <p className="bs-tag">{GROW.now.label}</p>
+              <h3>{GROW.now.name}</h3>
+              <p>{GROW.now.text}</p>
+            </div>
+            <div className="bs-next">
+              <p className="bs-tag">{GROW.next.label}</p>
+              <h3>{GROW.next.name}</h3>
+              <p>{GROW.next.intro}</p>
+              <ul>{GROW.next.items.map((i) => <li key={i}>{i}</li>)}</ul>
+            </div>
+          </div>
+          <p className="bs-growfoot">{GROW.foot}</p>
+        </div>
+      </section>
+
+      <section className="bs-section bs-tint">
         <div className="bs-wrap bs-two">
           <div>
             <h2 className="bs-h">{APP.title}</h2>
