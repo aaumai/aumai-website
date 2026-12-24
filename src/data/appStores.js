@@ -28,7 +28,29 @@ const isSelfServe = (id) => SELF_SERVE_IDS.includes(id);
 // Module cards and module pages.
 const START_LINE = 'Sign up in the Aumy app';
 
+// /app: one short link for the app (owner, 25 Dec 2026). A phone goes straight to its own store; a computer sees the page.
+const GET_APP = {
+  title: 'Get the Aumy app',
+  description: 'Download the Aumy app for iPhone and Android.',
+  heading: 'Get the Aumy app',
+  line: 'Your dental clinic on your phone.',
+  scan: 'On a computer? Scan this with your phone.',
+  help: 'Need a hand?',
+  tel: 'Call 80071 89868',
+  telHref: 'tel:+918007189868',
+};
+// Runs in the page's head, before anything is drawn. ?from=whatsapp in the link tells Google Play where the person came
+// from (Apple has no such field). ?stay=1 shows the page on a phone.
+const STORE_REDIRECT_JS = `(function(){try{var q=new URLSearchParams(location.search);if(q.get('stay'))return;`
+  + `var u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);`
+  + `if(ios){location.replace(${JSON.stringify(APP_STORE_URL)});return}`
+  + `if(/Android/i.test(u)){var f=(q.get('from')||'website').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);`
+  + `location.replace(${JSON.stringify(PLAY_STORE_URL)}+'&referrer='+encodeURIComponent('utm_source='+f+'&utm_medium=link'))}`
+  + `}catch(e){}})()`;
+
 module.exports = {
+  GET_APP,
+  STORE_REDIRECT_JS,
   APP_STORE_URL,
   PLAY_STORE_URL,
   SELF_SERVE_IDS,
