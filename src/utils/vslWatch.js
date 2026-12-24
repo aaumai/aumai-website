@@ -78,8 +78,8 @@ function metaCookie(name) {
  * nothing is marked, the next beacon tries again. Marks are shares of the film served (11:40.8 = 700.8 s).
  */
 // The film each language plays (BM API vslDurationS(lang) says the same): Hinglish VSL v4 (16 Dec 2026), 11:34.9;
-// English the re-shoot, since 23 Dec 2026 v7 with the stock lines, 15:43.7.
-const SERVED_DURATION_S = { hinglish: 694.9, english: 943.7 };
+// English the re-shoot, since 23 Dec 2026 v7 with the stock lines, since 24 Dec 2026 v8 with the three plan cards, 15:32.4.
+const SERVED_DURATION_S = { hinglish: 694.9, english: 932.4 };
 // 75 and 100 (owner, 23 Dec 2026: "vsl watch 25% 50% 75% and 100%", one ladder on every film page). VslWatch100 = the
 // film finished: percent_watched 100, reached at 98% of its seconds really played (BM API vsl-watch.logic
 // FILM_FINISHED_PCT, the same on BM's pages); the last beacon goes on the video's `ended`.
