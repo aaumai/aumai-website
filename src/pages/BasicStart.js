@@ -62,6 +62,7 @@ const BasicStart = () => {
           <p className="bs-sub">{HERO.sub}</p>
           <div ref={heroRef}>{start}</div>
           {price}
+          {SIGNUP_OPEN && <p className="bs-appnote">{HERO.appNote}</p>}
         </div>
       </section>
 

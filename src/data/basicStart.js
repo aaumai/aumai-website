@@ -27,6 +27,8 @@ const HERO = {
   sub: 'Your patients get an answer day and night, and nobody is forgotten. Even if your clinic is just you and one assistant.',
   cta: 'Start with Aumy Basic',
   ctaClosed: 'Book a call with Jayesh',
+  // The "download the app" ads open this page too (owner, 24 Dec 2026). Sign-up comes first: it carries the ad's click.
+  appNote: 'Sign up here first. Then download the app for Android or iPhone.',
   price: 'See what Basic costs',
 };
 

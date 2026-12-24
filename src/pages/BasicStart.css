@@ -32,6 +32,7 @@
 }
 .site-lux .bs .bs-cta:hover { background: #fff; border-color: #fff; color: var(--lux-navy); }
 .site-lux .bs .bs-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bs-appnote { margin: 12px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.86); }
 .bs-price { margin: 16px 0 0; font-size: 16px; color: rgba(255, 255, 255, 0.86); }
 .site-lux .ch-home.bs .bs-hero .bs-price a:not(.ch-btn) { color: #fff; text-decoration-color: var(--lux-gold); }
 
