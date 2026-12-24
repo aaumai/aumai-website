@@ -47,6 +47,14 @@ const STEPS = {
   ],
 };
 
+// Owner, 24 Dec 2026: "clearly mention that user should have business whatsapp". Said BEFORE they pay: Meta can refuse a
+// number that has only just moved to the Business app (RB, Aug 2026), so a clinic must not find out afterwards.
+const NEED = {
+  title: 'Before you start',
+  lead: 'Your clinic number needs to be on the free WhatsApp Business app.',
+  text: 'On normal WhatsApp? Back up your chats, then install WhatsApp Business on the same phone with the same number. Your chats move over. Use it for about a week before you connect it to Aumy, because WhatsApp can refuse a number that has just switched. You can set up everything else in the meantime.',
+};
+
 const APP = {
   title: 'Then take your clinic with you',
   text: 'Aumy works in your browser and in the app. Sign in with the same mobile number.',
@@ -67,5 +75,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, STEPS, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, STEPS, NEED, APP, FIT, FINAL, SEO,
 };

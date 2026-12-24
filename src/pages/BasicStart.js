@@ -3,7 +3,7 @@ import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL } from '../data/pricing';
 import {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, STEPS, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, STEPS, NEED, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import './HomeClinic.css';
 import './BasicStart.css';
@@ -80,6 +80,10 @@ const BasicStart = () => {
               <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>
             ))}
           </ol>
+          <div className="bs-need">
+            <h3>{NEED.title}</h3>
+            <p><strong>{NEED.lead}</strong> {NEED.text}</p>
+          </div>
         </div>
       </section>
 
