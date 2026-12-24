@@ -1,0 +1,10 @@
+/* /app: the download page. Same look as /basic; the scan code is for people reading it on a computer. */
+.App.bs-page .ch-home.ga { padding-bottom: 0; }
+.ga .bs-hero { min-height: calc(100vh - 70px); display: flex; align-items: center; }
+.ga .bs-wrap { width: 100%; }
+.ga .ga-badges { justify-content: center; }
+.ga-qr { margin: 28px auto 0; }
+.ga-qr img { display: block; margin: 0 auto; padding: 12px; background: #fff; border-radius: 12px; }
+.ga-qr p { margin: 12px 0 0; font-size: 16px; color: rgba(255, 255, 255, 0.86); }
+.site-lux .ch-home.ga .bs-appnote a:not(.ch-btn) { color: #fff; }
+@media (max-width: 760px) { .ga-qr { display: none; } }

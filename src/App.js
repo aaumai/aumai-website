@@ -27,6 +27,7 @@ import ServicePage from './pages/ServicePage';
 import ServicesPage from './pages/ServicesPage';
 import PricingPage from './pages/PricingPage';
 import BasicStart from './pages/BasicStart';
+import GetApp from './pages/GetApp';
 import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
@@ -86,6 +87,10 @@ function App() {
         {/* Aumy Basic for one and two chair clinics (owner, 24 Dec 2026): the page the small-clinic ads open. No menu, one
             button. Words and switches: src/data/basicStart.js. */}
         <Route path="/basic" element={<div className="App site-lux bs-page"><Analytics /><BasicStart /></div>} />
+
+        {/* One short link for the app (owner, 25 Dec 2026): phones go straight to their store (script in the page's head,
+            scripts/prerender.js); a computer sees both buttons and a scan code. */}
+        <Route path="/app" element={<div className="App site-lux bs-page"><Analytics /><GetApp /></div>} />
 
         {/* Main site with header/footer */}
         <Route

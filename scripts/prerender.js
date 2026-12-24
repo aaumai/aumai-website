@@ -297,6 +297,8 @@ function apply(html, r) {
     + wlFoot
     + (MARKET === 'us' ? '' : SITE_LINKS) };
   if (r.refresh) out = out.replace('</head>', `<meta http-equiv="refresh" content="0; url=${r.refresh}"></head>`);
+  // First thing in the head, so a phone leaves for its store before the page's own files load (/app).
+  if (r.headScript) out = out.replace(/<head>/, () => `<head><script>${r.headScript}</script>`);
   // BM's booking switches as the build saw them (src/utils/bookingConfig.js reads this first): outside #root, so React's
   // mount keeps it; on every page, because the app can open on any route and move to / or /apply without a reload.
   out = out.replace('</head>', `<meta name="${BOOKING_CFG.BOOKING_CONFIG_META}" content="${esc(JSON.stringify(BOOKING))}"></head>`);
@@ -666,6 +668,21 @@ function servicesRoute() {
 
 // ---- routes ---------------------------------------------------------------
 const routes = [
+  {
+    // One short link for the app (owner, 25 Dec 2026), for messages and invitations: noindex, not in the sitemap.
+    slug: 'app',
+    noindex: true,
+    title: STORES.GET_APP.title,
+    description: STORES.GET_APP.description,
+    canonical: `${ORIGIN}/app`,
+    headScript: STORES.STORE_REDIRECT_JS,
+    content: `
+      <section class="ch-hero"><div class="ch-container ch-narrow">
+        <h1 class="ch-hero-title">${esc(STORES.GET_APP.heading)}</h1>
+        <p class="ch-hero-sub">${esc(STORES.GET_APP.line)}</p>
+        <p><a href="${STORES.APP_STORE_URL}">Download on the App Store</a> <a href="${esc(STORES.PLAY_STORE_URL)}">Get it on Google Play</a></p>
+      </div></section>`,
+  },
   {
     // Aumy Basic for one and two chair clinics (owner, 24 Dec 2026): the page the small-clinic ads open. Ad traffic
     // only, so noindex and out of the sitemap. Words: src/data/basicStart.js (same as src/pages/BasicStart.js).
