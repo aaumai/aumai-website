@@ -39,9 +39,9 @@ const HERO = {
 const OFFER_ON = true;
 const OFFER = {
   places: 25, first: 5000,
-  // 15 places are held by clinics from a partner programme (owner, 24 Dec 2026). Before this page goes live those 15 must
-  // be in Aumy as reserved places, and this number is then read from Aumy so it goes up as clinics pay. Never a guess.
-  taken: 15,
+  // A partner programme has reserved 15 of the 25 places as a block (owner, 24 Dec 2026; its clinics are not chosen yet).
+  // Once sign-up is open the number left is read from Aumy, so it goes down as clinics pay.
+  reserved: 15,
   title: 'The first 25 clinics pay half. For life.',
   line: 'a month, for life',
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
