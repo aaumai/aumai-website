@@ -49,10 +49,6 @@
 .bs-steps li { counter-increment: s; }
 .bs-steps li::before { content: counter(s); display: block; font-family: var(--lux-serif); font-size: 44px; line-height: 1; color: var(--lux-bronze); }
 .site-lux .bs .bs-steps h3 { margin: 10px 0 6px; font-family: var(--lux-sans); font-weight: 600; font-size: 18px; color: var(--lux-navy); }
-.bs-need { margin-top: 36px; padding: 24px 26px; background: #fff; border: 1px solid var(--lux-line); }
-.site-lux .bs .bs-need h3 { margin: 0 0 8px; font-family: var(--lux-sans); font-weight: 600; font-size: 18px; color: var(--lux-navy); }
-.bs-need p { max-width: 62em; }
-.bs-need strong { color: var(--lux-navy); }
 .bs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .bs-badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 12px; }
 .bs-section .bs-small { font-size: 15px; }

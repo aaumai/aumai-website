@@ -62,13 +62,8 @@ const STEPS = {
   ],
 };
 
-// Owner, 24 Dec 2026: "clearly mention that user should have business whatsapp". Said BEFORE they pay: Meta can refuse a
-// number that has only just moved to the Business app (RB, Aug 2026), so a clinic must not find out afterwards.
-const NEED = {
-  title: 'Before you start',
-  lead: 'Your clinic number needs to be on the free WhatsApp Business app.',
-  text: 'On normal WhatsApp? Back up your chats, then install WhatsApp Business on the same phone with the same number. Your chats move over. Use it for about a week before you connect it to Aumy, because WhatsApp can refuse a number that has just switched. You can set up everything else in the meantime.',
-};
+// No "Before you start" box here (owner, 24 Dec 2026: "scary and will drive the users away"; a dentist who had just
+// installed WhatsApp Business connected at once). WhatsApp Business is explained inside set-up, at the step that needs it.
 
 // Owner, 24 Dec 2026: "you start with basic and as your clinic grows we move you to pro which unlocks more superpowers",
 // "so user should not think anybody as alternative as aumy basic becomes their path to aumy pro". Every line under Pro
@@ -91,9 +86,9 @@ const APP = {
 };
 
 const FIT = {
-  title: 'Is Basic right for you?',
-  text: 'Basic is for one dental clinic with up to 3 doctors. Bigger clinic, or more than one branch?',
-  link: 'Book a call with Jayesh',
+  title: 'Bigger clinic?',
+  text: 'Basic is for one dental clinic with up to 3 doctors. For more doctors or branches,',
+  link: 'book a call with Jayesh',
 };
 
 const FINAL = { title: 'Small clinic. Big-clinic care.' };
@@ -104,5 +99,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, STEPS, NEED, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, STEPS, GROW, APP, FIT, FINAL, SEO,
 };
