@@ -24,11 +24,13 @@ const SIGNUP_URL = 'https://aumy.aumai.co.in/signup?plan=basic';
 const HERO = {
   eyebrow: 'By popular demand',
   title: 'Aumy is now for one-chair clinics too.',
-  sub: 'Your patients get an answer day and night, and nobody is forgotten. Even if your clinic is just you and one assistant.',
+  // Owner, 24 Dec 2026: people should "always feel its very easy and they are just few clicks away from running their
+  // entire clinic on AI". No warnings and no conditions on this page.
+  sub: 'You are a few clicks away from running your whole clinic on AI. Even if it is just you and one assistant.',
   cta: 'Start with Aumy Basic',
   ctaClosed: 'Book a call with Jayesh',
   // The "download the app" ads open this page too (owner, 24 Dec 2026). Sign-up comes first: it carries the ad's click.
-  appNote: 'Sign up here first. Then download the app for Android or iPhone.',
+  appNote: 'Sign up here, then open the app on Android or iPhone.',
   price: 'See what Basic costs',
 };
 
@@ -54,11 +56,11 @@ const OUTCOMES = [
 ];
 
 const STEPS = {
-  title: 'Three steps to start',
+  title: 'A few clicks, and your clinic runs on AI.',
   items: [
-    { title: 'Tell us about your clinic', text: 'Your name, clinic, address, mobile and email.' },
+    { title: 'Sign up', text: 'A few details about you and your clinic.' },
     { title: 'Pay for your first month', text: 'Safely, through Razorpay. You get a GST invoice.' },
-    { title: 'Open the app and set it up', text: 'One step at a time: your timings, your WhatsApp, your phone number.' },
+    { title: 'Switch Aumy on', text: 'Your messages, reminders and follow-ups are already set up for you. Connect your WhatsApp and phone, and Aumy starts answering.' },
   ],
 };
 
