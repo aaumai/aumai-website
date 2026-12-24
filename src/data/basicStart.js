@@ -10,8 +10,8 @@
  * `module.exports` on purpose: the prerender script is plain Node.
  */
 
-// Basic sign-up opens on the owner's word, after his own test payment. While false the button books a call instead, so
-// an early visitor never meets a closed door.
+// Basic sign-up opens on the owner's word, after his own test payment. While false the button goes to the short form on
+// this page that takes a place (PLACE), so an early visitor never meets a closed door.
 const SIGNUP_OPEN = false;
 // The iPhone app is back on the App Store since 24 Dec 2026. Set false only if https://apps.apple.com/in/app/aumy/id6780580041
 // ever stops opening (the yearly Apple membership is due about 24 Dec 2027).
@@ -28,7 +28,7 @@ const HERO = {
   // entire clinic on AI". No warnings and no conditions on this page.
   sub: 'You are a few clicks away from running your whole clinic on AI. Even if it is just you and one assistant.',
   cta: 'Start with Aumy Basic',
-  ctaClosed: 'Book a call with Jayesh',
+  ctaClosed: 'Take my place',
   // The "download the app" ads open this page too (owner, 24 Dec 2026). Sign-up comes first: it carries the ad's click.
   appNote: 'Sign up here, then open the app on Android or iPhone.',
   price: 'See what Basic costs',
@@ -47,6 +47,20 @@ const OFFER = {
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   after: 'From clinic number 26, Basic is',
   gst: 'All prices are per clinic, + 18% GST.',
+};
+
+// The form shown while SIGNUP_OPEN is false. Say plainly that sign-up is about to open: the ads run before it does.
+const PLACE = {
+  title: 'Take your place',
+  intro: 'Sign-up opens very soon. Leave your details and we will WhatsApp you the moment it opens.',
+  submit: 'Take my place',
+  busy: 'Saving...',
+  consent: 'We will only use this to set up Aumy with you, on WhatsApp, phone or email.',
+  badMobile: 'Please check the WhatsApp number. It should have 10 digits.',
+  error: 'That did not go through. Please try again, or WhatsApp us on 80071 89868.',
+  doneTitle: 'You are on the list.',
+  done: 'We will WhatsApp you as soon as sign-up opens. The first 10 clinics to sign up and pay get Aumy for ₹5,000 a month, for life.',
+  service: 'Aumy Basic: place',
 };
 
 const OUTCOMES = [
@@ -103,5 +117,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };

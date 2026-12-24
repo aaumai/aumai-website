@@ -106,3 +106,18 @@
 .bs-after { margin: 26px 0 0; font-size: 18px; font-weight: 600; }
 .bs-gst { margin: 6px 0 0; font-size: 15px; }
 @media (max-width: 760px) { .bs-prices { flex-direction: column; gap: 18px; } }
+
+/* The short form that takes a place while sign-up is not open. */
+.bs-place { padding: 48px 0; background: #fff; scroll-margin-top: 12px; }
+.bs-place .bs-wrap { max-width: 560px; }
+.site-lux .bs .bs-place h2 { margin: 0 0 10px; font-family: var(--lux-serif); font-weight: 500; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--lux-navy); }
+.bs-place p { margin: 0 0 20px; font-size: 17px; line-height: 1.55; color: var(--lux-navy); }
+.bs-form { display: grid; gap: 16px; }
+.bs-form label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; color: var(--lux-navy); }
+.bs-form input { width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 14px; border: 1px solid #8a8f9c; border-radius: 0; background: #fff; font: 400 17px/1.4 var(--lux-sans); color: var(--lux-navy); }
+.bs-form input:focus-visible { outline: 3px solid var(--lux-gold-2); outline-offset: 1px; border-color: var(--lux-navy); }
+.bs-form .bs-error { margin: 0; color: #a3261c; font-weight: 600; }
+.bs-form .bs-consent { margin: 0; font-size: 14px; }
+.bs-form .bs-consent a { color: inherit; }
+.bs-form .bs-cta { width: 100%; border: 0; cursor: pointer; }
+.bs-form .bs-cta:disabled { opacity: 0.65; cursor: default; }

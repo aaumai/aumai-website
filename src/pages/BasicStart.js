@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
+import BasicPlaceForm from '../components/BasicPlaceForm';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL } from '../data/pricing';
 import {
   SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OFFER_ON, OFFER, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
@@ -23,12 +24,12 @@ function withAdTags(url) {
 }
 
 const BasicStart = () => {
-  const plain = SIGNUP_OPEN ? SIGNUP_URL : CALL.to;
+  const plain = SIGNUP_OPEN ? SIGNUP_URL : '#place';
   const [href, setHref] = useState(plain);
   useEffect(() => {
     window.scrollTo(0, 0);
     setPageSeo({ title: SEO.title, description: SEO.description, canonical: 'https://aumai.co.in/basic' });
-    setHref(withAdTags(plain));
+    setHref(SIGNUP_OPEN ? withAdTags(plain) : plain);
   }, [plain]);
 
   // Phone: the button at the foot of the screen appears only once the first one has scrolled away.
@@ -82,6 +83,8 @@ const BasicStart = () => {
         </section>
       )}
 
+      {!SIGNUP_OPEN && <BasicPlaceForm />}
+
       <section className="bs-section">
         <ul className="bs-wrap bs-outcomes">
           {OUTCOMES.map((o) => (
@@ -127,11 +130,13 @@ const BasicStart = () => {
           <div>
             <h2 className="bs-h">{APP.title}</h2>
             <p>{APP.text}</p>
-            <div className="bs-badges">
-              <StoreBadge store="android" />
-              {APP_STORE_LIVE && <StoreBadge store="ios" />}
-            </div>
-            {!APP_STORE_LIVE && <p className="bs-small">{APP.iosSoon}</p>}
+            {SIGNUP_OPEN && (
+              <div className="bs-badges">
+                <StoreBadge store="android" />
+                {APP_STORE_LIVE && <StoreBadge store="ios" />}
+              </div>
+            )}
+            {SIGNUP_OPEN && !APP_STORE_LIVE && <p className="bs-small">{APP.iosSoon}</p>}
           </div>
           <div>
             <h2 className="bs-h">{FIT.title}</h2>
