@@ -1,47 +1,41 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
-import { StoreBadge } from '../components/AppDownload';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicPlaces, PlacesCounter } from '../components/BasicPlaces';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OFFER_ON, OFFER, PLACE, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_SIGNUP_OPEN, SHOW_PRICE, HERO, OFFER_ON, OFFER, PLACE, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import './HomeClinic.css';
 import './BasicStart.css';
 
 /**
  * /basic: ad landing page for one and two chair clinics (words and switches: src/data/basicStart.js). Its own page with
- * no menu, so there is one thing to do. The button carries everything that is on this page's address (the ad's click id
- * and utm tags) to the sign-up, which is how a payment is matched back to the ad.
+ * no menu, so there is one thing to do: fill the short form, then sign up. The form carries everything that is on this
+ * page's address (the ad's click id and utm tags), which is how a registration is matched back to the ad.
  */
 const BASIC = PLANS.find((p) => p.id === 'basic');
 
-function withAdTags(url) {
-  if (typeof window === 'undefined') return url;
-  const u = new URL(url, window.location.origin);
-  new URLSearchParams(window.location.search).forEach((v, k) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
-  return u.toString();
-}
-
 const BasicStart = () => {
-  const plain = SIGNUP_OPEN ? SIGNUP_URL : '#place';
-  const [href, setHref] = useState(plain);
   useEffect(() => {
     // Opened from an ad the page is already on screen before this code arrives: never pull a reader back to the top.
     const root = document.getElementById('root');
     if (root && root.dataset.static) delete root.dataset.static; else window.scrollTo(0, 0);
     setPageSeo({ title: SEO.title, description: SEO.description, canonical: 'https://aumai.co.in/basic' });
-    setHref(SIGNUP_OPEN ? withAdTags(plain) : plain);
-  }, [plain]);
+  }, []);
 
-  // Phone: the button at the foot of the screen appears only once the first one has scrolled away.
+  // Phone: the button at the foot of the screen appears once the first one has scrolled away, and never while the form is
+  // on screen: there it lay over the form's own button and looked like it, but only jumped to the form (25 Dec 2026).
   const heroRef = useRef(null);
-  const [stick, setStick] = useState(false);
+  const formRef = useRef(null);
+  const [heroSeen, setHeroSeen] = useState(true);
+  const [formSeen, setFormSeen] = useState(false);
+  const stick = !heroSeen && !formSeen;
   useEffect(() => {
-    if (!heroRef.current || typeof IntersectionObserver === 'undefined') return undefined;
-    const io = new IntersectionObserver(([e]) => setStick(!e.isIntersecting));
+    if (!heroRef.current || !formRef.current || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => (e.target === heroRef.current ? setHeroSeen : setFormSeen)(e.isIntersecting)));
     io.observe(heroRef.current);
+    io.observe(formRef.current);
     return () => io.disconnect();
   }, []);
 
@@ -50,7 +44,7 @@ const BasicStart = () => {
   const full = offer && Boolean(places) && places.left === 0;
   const closedCta = full ? PLACE.fullSubmit : HERO.ctaClosed;
   const start = (
-    <a href={href} className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : closedCta}</a>
+    <a href="#place" className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : closedCta}</a>
   );
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
   if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}.</p>;
@@ -70,7 +64,7 @@ const BasicStart = () => {
           <div ref={heroRef}>{start}</div>
           {offer && <PlacesCounter places={places} />}
           {price}
-          {SIGNUP_OPEN && <p className="bs-appnote">{HERO.appNote}</p>}
+          {APP_SIGNUP_OPEN && <p className="bs-appnote">{HERO.appNote}</p>}
         </div>
       </section>
 
@@ -94,7 +88,7 @@ const BasicStart = () => {
         </section>
       )}
 
-      {!SIGNUP_OPEN && <BasicPlaceForm full={full} onSaved={refresh} />}
+      <div ref={formRef}><BasicPlaceForm full={full} onSaved={refresh} /></div>
 
       <section className="bs-section">
         <ul className="bs-wrap bs-outcomes">
@@ -141,13 +135,7 @@ const BasicStart = () => {
           <div>
             <h2 className="bs-h">{APP.title}</h2>
             <p>{APP.text}</p>
-            {SIGNUP_OPEN && (
-              <div className="bs-badges">
-                <StoreBadge store="android" />
-                {APP_STORE_LIVE && <StoreBadge store="ios" />}
-              </div>
-            )}
-            {SIGNUP_OPEN && !APP_STORE_LIVE && <p className="bs-small">{APP.iosSoon}</p>}
+            {/* No store buttons here: the form comes first (owner, 25 Dec 2026), the download right after it. */}
           </div>
           <div>
             <h2 className="bs-h">{FIT.title}</h2>
