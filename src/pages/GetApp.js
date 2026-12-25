@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
 import { GET_APP } from '../data/appStores';
+import { GO, SIGNUP_OPEN, SIGNUP_URL } from '../data/basicStart';
 import './HomeClinic.css';
 import './BasicStart.css';
 import './GetApp.css';
@@ -34,6 +35,7 @@ const GetApp = () => {
             <img src="/app-qr.svg" alt="Scan code that opens the Aumy app in your phone's store" width="176" height="176" />
             <p>{GET_APP.scan}</p>
           </div>
+          {SIGNUP_OPEN && <p className="bs-appnote"><a href={SIGNUP_URL}>{GO.browser}</a></p>}
           <p className="bs-appnote">{GET_APP.help} <a href={GET_APP.telHref}>{GET_APP.tel}</a></p>
         </div>
       </section>
