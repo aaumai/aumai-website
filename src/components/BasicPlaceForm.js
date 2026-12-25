@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AFTER_FORM, CHAIRS, GO, HANDOVER_ON, PLACE, SIGNUP_URL } from '../data/basicStart';
+import { AFTER_FORM, CHAIRS, GO, HANDOVER_ON, NEEDS, PLACE, SIGNUP_URL } from '../data/basicStart';
 import { CALL } from '../data/pricing';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
 import { sendContact } from '../lib/sendContact';
@@ -17,7 +17,7 @@ import { StoreBadge } from './AppDownload';
  * form is never counted as a registration. The class is "bs-form" on purpose: the BM website tag counts "contact-form" and
  * "ch-audit-form" as a Lead for the call funnel, and this is not one.
  */
-const EMPTY = { name: '', clinic: '', chairs: '', mobile: '', email: '' };
+const EMPTY = { name: '', clinic: '', chairs: '', needs: [], none: false, mobile: '', email: '' };
 const WAITING = AFTER_FORM === 'wait';
 
 /** "+91 98220 41377", "098220 41377" and "9822041377" are the same mobile; anything else is null. */
@@ -44,6 +44,13 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
   const [done, setDone] = useState(''); // '' | 'saved' | 'waiting': fixed when sent, whatever the counter does after
   const set = (k) => (e) => { const { value } = e.target; setForm((f) => ({ ...f, [k]: value })); };
 
+  // "No, I can start right away" and the three needs never stand ticked together.
+  const tick = (k) => () => setForm((f) => ({ ...f, none: false, needs: f.needs.includes(k) ? f.needs.filter((x) => x !== k) : [...f.needs, k] }));
+  const tickNone = () => setForm((f) => ({ ...f, needs: [], none: !f.none }));
+  const callFor = NEEDS.call.filter((k) => form.needs.includes(k)); // what our team has to do first: the call comes before the app
+  const books = form.chairs === '3+' || NEEDS.SMALL_BOOKS; // may book on the page itself
+  const training = !callFor.length && form.needs.includes('training');
+
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
@@ -60,6 +67,8 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
       refused = await sendContact({
         name: form.name.trim(), email: form.email.trim(), company: form.clinic.trim(), service: PLACE.service,
         message: ['AUMY BASIC: PLACE REQUESTED', `Clinic: ${form.clinic.trim()}`, `Chairs: ${CHAIRS.options.find(([k]) => k === form.chairs)[1]}`,
+          `Needs to start: ${NEEDS.options.filter(([k]) => form.needs.includes(k)).map(([, label]) => label).join('; ') || (form.none ? NEEDS.none : 'not answered')}`,
+          callFor.length ? `NEXT: they were asked to ${books ? 'book a call' : 'WhatsApp us. Please call them'}` : null,
           `WhatsApp: ${mobile}`, `Ad: ${adLine() || 'not from an ad'}`,
           ids.fbc || ids.fbclid ? 'Came from a Meta ad click: yes' : null].filter(Boolean).join('\n'),
       });
@@ -76,8 +85,8 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
       if (typeof window.fbq === 'function') window.fbq('trackCustom', WAITING ? 'BasicSignup' : 'BasicForm', { content_name: 'aumy_basic' }, { eventID: `basicplace_${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
     } catch (err) { /* the tag must never break the page */ }
     // A moment for the tag to leave and the words to be read. /app sends a phone to its own store. A bigger clinic
-    // chooses for itself: the call or the app.
-    if (!WAITING && form.chairs !== '3+') setTimeout(() => window.location.assign(AFTER_FORM === 'app' ? '/app?from=basic-form' : withAdTags(SIGNUP_URL)), 1200);
+    // chooses for itself: the call or the app. So does a clinic that asked for something we do together, or for training.
+    if (!WAITING && form.chairs !== '3+' && !callFor.length && !training) setTimeout(() => window.location.assign(AFTER_FORM === 'app' ? '/app?from=basic-form' : withAdTags(SIGNUP_URL)), 1200);
   };
 
   const say = WAITING
@@ -92,11 +101,22 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
       <div className="bs-wrap">
         {done ? (
           <div role="status">
-            <h2>{say.doneTitle}</h2>
-            <p>{say.done}</p>
+            {callFor.length > 0 && (
+              <div className="bs-call" data-testid="basic-call">
+                <h2>{NEEDS.callTitle}</h2>
+                <p>{callFor.map((k) => NEEDS.callText[k]).join(' ')} {books ? NEEDS.callNext : NEEDS.waNext}</p>
+                <p><a className="ch-btn bs-cta" href={books ? CALL.to : NEEDS.waLink}>{books ? NEEDS.callCta : NEEDS.waCta}</a></p>
+                <p className="bs-bigger"><a href="tel:+918007189868">{NEEDS.phone}</a></p>
+                <p className="bs-still">{NEEDS.still[done === 'waiting' ? 'full' : AFTER_FORM]}</p>
+              </div>
+            )}
+            {!callFor.length && <h2>{say.doneTitle}</h2>}
+            {!(callFor.length && WAITING) && <p>{say.done}</p>}
+            {!callFor.length && !WAITING && <p className="bs-start">{NEEDS.start}</p>}
+            {training && <p className="bs-bigger">{NEEDS.training}{form.chairs !== '3+' && <> <a href={books ? CALL.to : NEEDS.waLink}>{books ? NEEDS.trainingCall : NEEDS.trainingWa}</a></>}</p>}
             {AFTER_FORM === 'app' && <div className="bs-badges"><StoreBadge store="android" /><StoreBadge store="ios" /></div>}
             {AFTER_FORM === 'web' && <p><a className="ch-btn bs-cta" href={withAdTags(SIGNUP_URL)}>{GO.webLink}</a></p>}
-            {form.chairs === '3+' && <p className="bs-bigger">{CHAIRS.bigger} <a href={CALL.to}>{CHAIRS.biggerCta}</a></p>}
+            {form.chairs === '3+' && !callFor.length && <p className="bs-bigger">{CHAIRS.bigger} <a href={CALL.to}>{CHAIRS.biggerCta}</a></p>}
           </div>
         ) : (
           <>
@@ -112,6 +132,17 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
                     <input type="radio" name="chairs" value={value} checked={form.chairs === value} onChange={set('chairs')} required disabled={!ready} />{label}
                   </label>
                 ))}
+              </fieldset>
+              <fieldset className="bs-chairs bs-needs">
+                <legend>{NEEDS.label}</legend>
+                {NEEDS.options.map(([value, label]) => (
+                  <label key={value} className={form.needs.includes(value) ? 'on' : ''}>
+                    <input type="checkbox" checked={form.needs.includes(value)} onChange={tick(value)} disabled={!ready} />{label}
+                  </label>
+                ))}
+                <label className={form.none ? 'on' : ''}>
+                  <input type="checkbox" checked={form.none} onChange={tickNone} disabled={!ready} />{NEEDS.none}
+                </label>
               </fieldset>
               <label>WhatsApp number<input type="tel" inputMode="tel" value={form.mobile} onChange={set('mobile')} autoComplete="tel" maxLength={20} required disabled={!ready} /></label>
               <label>Email<input type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={160} required disabled={!ready} /></label>

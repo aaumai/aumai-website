@@ -73,6 +73,43 @@ const CHAIRS = {
   bigger: 'With 3 or more chairs, a short call finds the plan that fits your clinic.',
   biggerCta: 'Book a call with Jayesh',
 };
+// What the clinic needs before it can start (owner, 25 Dec 2026: "should we also ask if they want to move data from old system
+// to aumy, would they need staff training, do they need customized messages and follow ups and based on answer we either
+// redirect them to book a call or suggest them to start on basic with no set up fee and live in 15 minutes"; one question
+// with ticks, his yes the same evening). Data or own messages: our team does that work, so they book a call. Training alone
+// is no reason for a call: they go on to the app, with a small link. Nothing ticked = they can start.
+const NEEDS = {
+  label: 'Do you need any of these to start?',
+  options: [
+    ['data', 'Move my patient data from my old software'],
+    ['training', 'Training for my staff from your team'],
+    ['messages', 'My own messages and follow-ups'],
+  ],
+  none: 'No, I can start right away',
+  /** These need our team: the call. */
+  call: ['data', 'messages'],
+  callTitle: 'Let us set this up with you.',
+  callText: {
+    data: 'Our team moves your patient data into Aumy for you, for a one-time setup fee.',
+    messages: 'Our team writes your own messages and follow-ups with you.',
+  },
+  callNext: 'Book a call with Jayesh and we plan it together.',
+  callCta: 'Book a call with Jayesh',
+  // The booking page still sends a 1 or 2 chair clinic to WhatsApp (BM applicationRoute, owner 2 Dec 2026), so until it
+  // takes them they are never shown a "Book a call" button that ends in a no: they write to us and we call them.
+  SMALL_BOOKS: false,
+  waNext: 'WhatsApp us and we will call you to plan it.',
+  waCta: 'WhatsApp us on 80071 89868',
+  waLink: 'https://wa.me/918007189868?text=' + encodeURIComponent('Hi, I want to start Aumy Basic and need help from your team first. Please call me.'),
+  phone: 'Or call us on 80071 89868.',
+  /** Under the call: they may still start by themselves. */
+  still: { app: 'You can also start with Basic today, without it.', web: 'You can also start with Basic today, without it.', wait: 'Your place at ₹5,000 a month is saved too.', full: 'You are on the waiting list for Basic too.' },
+  training: 'Training videos for your staff are part of Basic.',
+  trainingCall: 'Want our team to train them? Book a call',
+  trainingWa: 'Want our team to train them? WhatsApp us',
+  /** Under the app buttons, for a clinic that can start by itself. */
+  start: 'No setup fee. Set up in 15 minutes.',
+};
 const GO = {
   title: 'Start with Aumy Basic',
   intro: { app: 'Tell us about your clinic. The app download opens right after.', web: 'Tell us about your clinic. Your sign-up opens right after.' },
@@ -168,5 +205,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, FILM, OUTCOMES, OFFER_ON, OFFER, HANDOVER_ON, AFTER_FORM, CHAIRS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, FILM, OUTCOMES, OFFER_ON, OFFER, HANDOVER_ON, AFTER_FORM, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };
