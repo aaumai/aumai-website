@@ -66,7 +66,7 @@ const PLANS = [
       'Happy patients asked for a Google review',
     ],
     chats: 1000,
-    minutes: 200,
+    minutes: 100, // owner 25 Dec 2026: 100 a month (was 200)
   },
   {
     id: 'pro',
