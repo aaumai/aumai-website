@@ -101,6 +101,19 @@ const PLACE = {
   service: 'Aumy Basic: place',
 };
 
+// The film under the headline (owner, 25 Dec 2026: "same funnel same vsl on basic page"): 11:51, cut from the home film for
+// a clinic that starts by itself, with "Rs 5,000 a month for life, first 25 clinics" in big letters three times. When the 25
+// places are taken it says a price nobody can get any more: put the other cut in, or take it off, the same day.
+const FILM_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
+const FILM = {
+  name: 'Aumy Basic: the film',
+  play: 'Watch the film',
+  poster: `${FILM_BASE}/aumy-vsl-v5-english-poster.jpg`,
+  src720: `${FILM_BASE}/aumy-basic-v1-720.mp4`,
+  src1080: `${FILM_BASE}/aumy-basic-v1-1080.mp4`,
+  note: 'Some of what you see is part of Pro. You can move up any time.',
+};
+
 const OUTCOMES = [
   { title: 'Your clinic answers 24/7.', text: 'Every WhatsApp and every call gets a reply, even while you are treating a patient or fast asleep.' },
   { title: 'Reminders go out by themselves.', text: 'Visits get confirmed, and missed visits get booked again.' },
@@ -155,5 +168,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, HANDOVER_ON, AFTER_FORM, CHAIRS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, FILM, OUTCOMES, OFFER_ON, OFFER, HANDOVER_ON, AFTER_FORM, CHAIRS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };

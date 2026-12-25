@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
+import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicPlaces, PlacesCounter } from '../components/BasicPlaces';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
@@ -61,6 +62,7 @@ const BasicStart = () => {
           <p className="bs-eyebrow">{HERO.eyebrow}</p>
           <h1>{HERO.title}</h1>
           <p className="bs-sub">{HERO.sub}</p>
+          <BasicFilm />
           <div ref={heroRef}>{start}</div>
           {offer && <PlacesCounter places={places} />}
           {price}
