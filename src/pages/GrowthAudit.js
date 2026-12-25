@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
+import { sendContact } from '../lib/sendContact';
 import './HomeClinic.css';
 
 const Check = () => (
@@ -46,33 +47,25 @@ const GrowthAudit = () => {
     setIsSubmitting(true);
     setStatus(null);
     try {
-      const response = await fetch('https://dabbewaala.aumai.co.in/api/aumai/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email || 'not-provided@aumai.co.in',
-          company: `${form.clinic} (${form.city})`,
-          service: 'Clinic Growth Audit',
-          message: [
-            'FREE CLINIC GROWTH AUDIT REQUEST',
-            `Clinic: ${form.clinic}`,
-            `City/Area: ${form.city}`,
-            `WhatsApp: ${form.whatsapp}`,
-            form.email ? `Email: ${form.email}` : null,
-            form.headache ? `Biggest headache: ${form.headache}` : null,
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        }),
+      const refused = await sendContact({
+        name: form.name,
+        email: form.email || 'not-provided@aumai.co.in',
+        company: `${form.clinic} (${form.city})`,
+        service: 'Clinic Growth Audit',
+        message: [
+          'FREE CLINIC GROWTH AUDIT REQUEST',
+          `Clinic: ${form.clinic}`,
+          `City/Area: ${form.city}`,
+          `WhatsApp: ${form.whatsapp}`,
+          form.email ? `Email: ${form.email}` : null,
+          form.headache ? `Biggest headache: ${form.headache}` : null,
+        ]
+          .filter(Boolean)
+          .join('\n'),
       });
-      const data = await response.json();
-      if (data.success) {
-        setStatus('success');
-        setForm({ name: '', clinic: '', city: '', whatsapp: '', email: '', headache: '' });
-      } else {
-        throw new Error(data.error || 'Failed to send');
-      }
+      if (refused) { setStatus(refused); return; }
+      setStatus('success');
+      setForm({ name: '', clinic: '', city: '', whatsapp: '', email: '', headache: '' });
     } catch (err) {
       console.error('Growth audit form error:', err);
       setStatus('error');
@@ -145,9 +138,9 @@ const GrowthAudit = () => {
                   Done — your audit is being prepared. It will reach your WhatsApp within 24 hours.
                 </div>
               )}
-              {status === 'error' && (
-                <div className="ch-form-note ch-form-error">
-                  Something went wrong. WhatsApp us directly at +91 800 718 9868 and we will start your audit.
+              {status && status !== 'success' && (
+                <div className="ch-form-note ch-form-error" role="alert">
+                  {status === 'error' ? 'Something went wrong. WhatsApp us directly at +91 800 718 9868 and we will start your audit.' : status}
                 </div>
               )}
             </form>

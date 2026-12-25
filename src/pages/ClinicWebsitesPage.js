@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
+import { sendContact } from '../lib/sendContact';
 import CW from '../data/clinicWebsites';
 import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
 import './HomeClinic.css';
@@ -11,8 +12,6 @@ import './ClinicWebsitesPage.css';
 // (.ch-*) under the lux theme, like /masterclass. Every word is in
 // src/data/clinicWebsites.js, shared with scripts/prerender.js. The audit form
 // posts to the same contact endpoint as /growth-audit.
-
-const CONTACT_API = 'https://dabbewaala.aumai.co.in/api/aumai/contact';
 
 // Line icons for "What we build", in the order of CW.BUILD.items.
 const ICONS = [
@@ -63,26 +62,21 @@ export default function ClinicWebsitesPage() {
     setSending(true);
     setStatus(null);
     try {
-      const res = await fetch(CONTACT_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: 'not-provided@aumai.co.in',
-          company: `${form.clinic} (${form.city})`,
-          service: 'Clinic Website Audit',
-          message: [
-            'CLINIC WEBSITE AUDIT REQUEST',
-            `Clinic: ${form.clinic}`,
-            `City/Area: ${form.city}`,
-            `WhatsApp: ${form.whatsapp}`,
-            `Current website: ${form.website || 'none'}`,
-            form.goal ? `Wants: ${form.goal}` : null,
-          ].filter(Boolean).join('\n'),
-        }),
+      const refused = await sendContact({
+        name: form.name,
+        email: 'not-provided@aumai.co.in',
+        company: `${form.clinic} (${form.city})`,
+        service: 'Clinic Website Audit',
+        message: [
+          'CLINIC WEBSITE AUDIT REQUEST',
+          `Clinic: ${form.clinic}`,
+          `City/Area: ${form.city}`,
+          `WhatsApp: ${form.whatsapp}`,
+          `Current website: ${form.website || 'none'}`,
+          form.goal ? `Wants: ${form.goal}` : null,
+        ].filter(Boolean).join('\n'),
       });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error || 'Failed to send');
+      if (refused) { setStatus(refused); return; }
       setStatus('success');
       setForm(EMPTY);
     } catch (err) {
@@ -272,7 +266,7 @@ export default function ClinicWebsitesPage() {
               </button>
               <p className="ch-fineprint">{CW.AUDIT.fine}</p>
               {status === 'success' && <div className="ch-form-note ch-form-success">{CW.AUDIT.done}</div>}
-              {status === 'error' && <div className="ch-form-note ch-form-error">{CW.AUDIT.error}</div>}
+              {status && status !== 'success' && <div className="ch-form-note ch-form-error" role="alert">{status === 'error' ? CW.AUDIT.error : status}</div>}
             </form>
           </div>
         </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AFTER_FORM, CHAIRS, GO, HANDOVER_ON, PLACE, SIGNUP_URL } from '../data/basicStart';
 import { CALL } from '../data/pricing';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
+import { sendContact } from '../lib/sendContact';
 import { handOverBasicForm } from '../lib/basicFormHandover';
 import { withAdTags } from '../lib/withAdTags';
 import { StoreBadge } from './AppDownload';
@@ -16,7 +17,6 @@ import { StoreBadge } from './AppDownload';
  * form is never counted as a registration. The class is "bs-form" on purpose: the BM website tag counts "contact-form" and
  * "ch-audit-form" as a Lead for the call funnel, and this is not one.
  */
-const API = 'https://site-api.aumai.co.in/api/aumai/contact';
 const EMPTY = { name: '', clinic: '', chairs: '', mobile: '', email: '' };
 const WAITING = AFTER_FORM === 'wait';
 
@@ -54,24 +54,20 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
     setError('');
     if (HANDOVER_ON) handOverBasicForm({ name: form.name.trim(), clinic: form.clinic.trim(), mobile, email: form.email.trim(), chairs: form.chairs });
     let problem = '';
+    let refused = ''; // on our blocked list: they go no further, not even once sign-up is open
     try {
       const ids = metaBrowserIds();
-      const r = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name.trim(), email: form.email.trim(), company: form.clinic.trim(), service: PLACE.service,
-          message: ['AUMY BASIC: PLACE REQUESTED', `Clinic: ${form.clinic.trim()}`, `Chairs: ${CHAIRS.options.find(([k]) => k === form.chairs)[1]}`,
-            `WhatsApp: ${mobile}`, `Ad: ${adLine() || 'not from an ad'}`,
-            ids.fbc || ids.fbclid ? 'Came from a Meta ad click: yes' : null].filter(Boolean).join('\n'),
-        }),
+      refused = await sendContact({
+        name: form.name.trim(), email: form.email.trim(), company: form.clinic.trim(), service: PLACE.service,
+        message: ['AUMY BASIC: PLACE REQUESTED', `Clinic: ${form.clinic.trim()}`, `Chairs: ${CHAIRS.options.find(([k]) => k === form.chairs)[1]}`,
+          `WhatsApp: ${mobile}`, `Ad: ${adLine() || 'not from an ad'}`,
+          ids.fbc || ids.fbclid ? 'Came from a Meta ad click: yes' : null].filter(Boolean).join('\n'),
       });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || !data.success) problem = data.error || PLACE.error;
     } catch (err) {
-      problem = PLACE.error; // what they typed stays in the form
+      problem = err.said || PLACE.error; // what they typed stays in the form
     }
     setBusy(false);
+    if (refused) { setError(refused); return; }
     // Once sign-up is open, a fault on our side never stands between a dentist and the app.
     if (problem && WAITING) { setError(problem); return; }
     setDone(full && WAITING ? 'waiting' : 'saved');

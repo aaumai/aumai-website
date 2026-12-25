@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
+import { sendContact } from '../lib/sendContact';
 import VIS from '../data/visibility';
 import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
 import './HomeClinic.css';
@@ -13,7 +14,6 @@ import './ServicePage.css';
 // (.ch-*) and the /clinic-websites pieces (.cw-*) under the lux theme. The audit form posts to
 // the same contact endpoint as /clinic-websites and /growth-audit.
 
-const CONTACT_API = 'https://dabbewaala.aumai.co.in/api/aumai/contact';
 const ORIGIN = 'https://aumai.co.in';
 
 // Line icons, by name.
@@ -106,26 +106,21 @@ export default function ServicePage({ data: D }) {
     setSending(true);
     setStatus(null);
     try {
-      const res = await fetch(CONTACT_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: 'not-provided@aumai.co.in',
-          company: `${form.clinic} (${form.city})`,
-          service: D.AUDIT.service,
-          message: [
-            `${D.AUDIT.service.toUpperCase()} REQUEST`,
-            `Clinic: ${form.clinic}`,
-            `City/Area: ${form.city}`,
-            `WhatsApp: ${form.whatsapp}`,
-            `Current website: ${form.website || 'none'}`,
-            form.goal ? `Wants: ${form.goal}` : null,
-          ].filter(Boolean).join('\n'),
-        }),
+      const refused = await sendContact({
+        name: form.name,
+        email: 'not-provided@aumai.co.in',
+        company: `${form.clinic} (${form.city})`,
+        service: D.AUDIT.service,
+        message: [
+          `${D.AUDIT.service.toUpperCase()} REQUEST`,
+          `Clinic: ${form.clinic}`,
+          `City/Area: ${form.city}`,
+          `WhatsApp: ${form.whatsapp}`,
+          `Current website: ${form.website || 'none'}`,
+          form.goal ? `Wants: ${form.goal}` : null,
+        ].filter(Boolean).join('\n'),
       });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error || 'Failed to send');
+      if (refused) { setStatus(refused); return; }
       setStatus('success');
       setForm(EMPTY);
     } catch (err) {
@@ -345,7 +340,7 @@ export default function ServicePage({ data: D }) {
               </button>
               <p className="ch-fineprint">{D.AUDIT.fine}</p>
               {status === 'success' && <div className="ch-form-note ch-form-success">{D.AUDIT.done}</div>}
-              {status === 'error' && <div className="ch-form-note ch-form-error">{D.AUDIT.error}</div>}
+              {status && status !== 'success' && <div className="ch-form-note ch-form-error" role="alert">{status === 'error' ? D.AUDIT.error : status}</div>}
             </form>
           </div>
         </div>

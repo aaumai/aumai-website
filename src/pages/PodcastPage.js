@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
+import { sendContact } from '../lib/sendContact';
 import './HomeClinic.css';
 import './GrowthHub.css';
 
@@ -43,35 +44,27 @@ const PodcastPage = () => {
     setIsSubmitting(true);
     setStatus(null);
     try {
-      const response = await fetch('https://site-api.aumai.co.in/api/aumai/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email || 'not-provided@aumai.co.in',
-          company: `${form.org} (${form.city})`,
-          service: 'Podcast Guest Application',
-          message: [
-            'PODCAST GUEST APPLICATION',
-            `Name: ${form.name}`,
-            `Role: ${form.role}`,
-            `Clinic/Company: ${form.org}`,
-            `City: ${form.city}`,
-            `WhatsApp: ${form.whatsapp}`,
-            form.email ? `Email: ${form.email}` : null,
-            form.topic ? `Story/topic they want to talk about: ${form.topic}` : null,
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        }),
+      const refused = await sendContact({
+        name: form.name,
+        email: form.email || 'not-provided@aumai.co.in',
+        company: `${form.org} (${form.city})`,
+        service: 'Podcast Guest Application',
+        message: [
+          'PODCAST GUEST APPLICATION',
+          `Name: ${form.name}`,
+          `Role: ${form.role}`,
+          `Clinic/Company: ${form.org}`,
+          `City: ${form.city}`,
+          `WhatsApp: ${form.whatsapp}`,
+          form.email ? `Email: ${form.email}` : null,
+          form.topic ? `Story/topic they want to talk about: ${form.topic}` : null,
+        ]
+          .filter(Boolean)
+          .join('\n'),
       });
-      const data = await response.json();
-      if (data.success) {
-        setStatus('success');
-        setForm({ name: '', role: '', org: '', city: '', whatsapp: '', email: '', topic: '' });
-      } else {
-        throw new Error(data.error || 'Failed to send');
-      }
+      if (refused) { setStatus(refused); return; }
+      setStatus('success');
+      setForm({ name: '', role: '', org: '', city: '', whatsapp: '', email: '', topic: '' });
     } catch (err) {
       console.error('Podcast guest form error:', err);
       setStatus('error');
@@ -160,10 +153,9 @@ const PodcastPage = () => {
                   Got it — we'll be in touch on WhatsApp within 48 hours to find a slot.
                 </div>
               )}
-              {status === 'error' && (
-                <div className="ch-form-note ch-form-error">
-                  Something went wrong. WhatsApp us directly at +91 800 718 9868 with "podcast" and
-                  we'll take it from there.
+              {status && status !== 'success' && (
+                <div className="ch-form-note ch-form-error" role="alert">
+                  {status === 'error' ? 'Something went wrong. WhatsApp us directly at +91 800 718 9868 with "podcast" and we\'ll take it from there.' : status}
                 </div>
               )}
             </form>
