@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sendContact } from '../lib/sendContact';
 import { OFFICES, ICON } from '../config/contact';
 import './Contact.css';
 
@@ -27,29 +28,16 @@ const Contact = () => {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch('https://site-api.aumai.co.in/api/aumai/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      const refused = await sendContact(formData);
+      if (refused) { setSubmitStatus(refused); return; }
+      setSubmitStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        service: '',
+        message: ''
       });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setSubmitStatus('success');
-        setFormData({
-          name: '',
-          email: '',
-          company: '',
-          service: '',
-          message: ''
-        });
-      } else {
-        throw new Error(data.error || 'Failed to send message');
-      }
-
     } catch (error) {
       console.error('Contact form error:', error);
       setSubmitStatus('error');
@@ -258,12 +246,12 @@ const Contact = () => {
               </div>
             )}
 
-            {submitStatus === 'error' && (
-              <div className="alert alert-error">
+            {submitStatus && submitStatus !== 'success' && (
+              <div className="alert alert-error" role="alert">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
-                Something went wrong. Please email us directly.
+                {submitStatus === 'error' ? 'Something went wrong. Please email us directly.' : submitStatus}
               </div>
             )}
           </form>
