@@ -9,10 +9,13 @@ import { initVideoFocus } from './utils/videoFocus';
 // Every video pauses when scrolled away or the tab is hidden; one plays at a time (owner 2026-10-22).
 initVideoFocus();
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+const el = document.getElementById('root');
+// /basic arrives as a finished page (scripts/staticPage.js): take it over as it is, so nothing is drawn twice.
+if (el.dataset.static) ReactDOM.hydrateRoot(el, app);
+else ReactDOM.createRoot(el).render(app);
 

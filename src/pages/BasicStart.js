@@ -28,7 +28,9 @@ const BasicStart = () => {
   const plain = SIGNUP_OPEN ? SIGNUP_URL : '#place';
   const [href, setHref] = useState(plain);
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Opened from an ad the page is already on screen before this code arrives: never pull a reader back to the top.
+    const root = document.getElementById('root');
+    if (root && root.dataset.static) delete root.dataset.static; else window.scrollTo(0, 0);
     setPageSeo({ title: SEO.title, description: SEO.description, canonical: 'https://aumai.co.in/basic' });
     setHref(SIGNUP_OPEN ? withAdTags(plain) : plain);
   }, [plain]);

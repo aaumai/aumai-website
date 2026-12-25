@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PLACE } from '../data/basicStart';
 import { metaBrowserIds } from '../lib/metaBrowserIds';
 
@@ -28,6 +28,8 @@ function adLine() {
 
 export default function BasicPlaceForm({ full = false, onSaved }) {
   const [form, setForm] = useState(EMPTY);
+  const [ready, setReady] = useState(false); // the page shows before its code arrives: nothing typed in that second may be lost
+  useEffect(() => setReady(true), []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(''); // '' | 'saved' | 'waiting': fixed when sent, whatever the counter does after
@@ -75,12 +77,12 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
             <h2>{full ? PLACE.fullTitle : PLACE.title}</h2>
             <p>{full ? PLACE.fullIntro : PLACE.intro}</p>
             <form className="bs-form" onSubmit={submit}>
-              <label>Your name<input type="text" value={form.name} onChange={set('name')} autoComplete="name" minLength={2} maxLength={120} required /></label>
-              <label>Clinic name and city<input type="text" value={form.clinic} onChange={set('clinic')} autoComplete="organization" maxLength={160} required /></label>
-              <label>WhatsApp number<input type="tel" inputMode="tel" value={form.mobile} onChange={set('mobile')} autoComplete="tel" maxLength={20} required /></label>
-              <label>Email<input type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={160} required /></label>
+              <label>Your name<input type="text" value={form.name} onChange={set('name')} autoComplete="name" minLength={2} maxLength={120} required disabled={!ready} /></label>
+              <label>Clinic name and city<input type="text" value={form.clinic} onChange={set('clinic')} autoComplete="organization" maxLength={160} required disabled={!ready} /></label>
+              <label>WhatsApp number<input type="tel" inputMode="tel" value={form.mobile} onChange={set('mobile')} autoComplete="tel" maxLength={20} required disabled={!ready} /></label>
+              <label>Email<input type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={160} required disabled={!ready} /></label>
               {error && <p className="bs-error" role="alert">{error}</p>}
-              <button type="submit" className="ch-btn bs-cta" disabled={busy}>{busy ? PLACE.busy : (full && PLACE.fullSubmit) || PLACE.submit}</button>
+              <button type="submit" className="ch-btn bs-cta" disabled={busy || !ready}>{busy ? PLACE.busy : (full && PLACE.fullSubmit) || PLACE.submit}</button>
               <p className="bs-consent">{PLACE.consent} <a href="/privacy">Privacy</a></p>
             </form>
           </>
