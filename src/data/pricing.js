@@ -2,8 +2,8 @@
  * /pricing: Aumy's public plans for new dental clinics. ONE copy of the numbers and the words.
  *
  * Owner, 24 Dec 2026: "I think we should be transparent that way many smaller clinics will also approach us". This
- * replaces "no pricing on website at all" (2 Nov 2026, reconfirmed 4 Nov). The three plans are his standard for new
- * clinics (Basic, Pro, Business, the same day). The one-time setup fee's AMOUNT stays off this page on his word ("keep
+ * replaces "no pricing on website at all" (2 Nov 2026, reconfirmed 4 Nov). The plans are his standard for new
+ * clinics: Basic, Pro, Ultra, and Business for clinic groups (25 Dec 2026; the day before: Basic, Pro, Business). The one-time setup fee's AMOUNT stays off this page on his word ("keep
  * one time set up fee off the pricing page", "we can decide that over the call"); the page still says there is one, so
  * nobody meets it first on the call, and because the home page already promises "or your setup fee back".
  *
@@ -27,7 +27,7 @@ const CALL = { label: APPLY.CTA_LABEL, to: APPLY.PATH };
 
 // The Basic card's own button: a small clinic starts by itself (owner, 25 Dec 2026: "in basic plan can we give download app
 // button and say Run your clinic on AI within 5 minutes same thing we do on basic page"). His line and the download
-// button switch on with APP_SIGNUP_OPEN (basicStart.js); until then the button opens /basic. Pro and Business: the call.
+// button switch on with APP_SIGNUP_OPEN (basicStart.js); until then the button opens /basic. The other plans: the call.
 const START = BASIC_START.APP_SIGNUP_OPEN
   ? { line: 'Run your clinic on AI within 5 minutes.', label: 'Download the app', to: '/app?from=pricing' }
   : { line: null, label: BASIC_START.HERO.cta, to: '/basic?utm_source=website&utm_medium=pricing' };
@@ -63,41 +63,63 @@ const PLANS = [
       'Every WhatsApp and call answered, day and night',
       'Visits confirmed, and missed visits booked again',
       'Every enquiry followed up until it books',
+      'Every patient checked on after treatment', // owner 25 Dec 2026: "yes add it" (was in Pro)
       'Happy patients asked for a Google review',
     ],
     chats: 1000,
     minutes: 100, // owner 25 Dec 2026: 100 a month (was 200)
   },
   {
+    // Owner 25 Dec 2026: "3 plans and customer will pick a middle one can we have pro for 15k with lesser allowance and
+    // rename existing pro to Ultra".
     id: 'pro',
     name: 'Pro',
-    who: 'One clinic, 4 or more doctors',
+    badge: 'Recommended', // never "Most popular" until it is true
+    who: 'One clinic, up to 3 doctors',
     line: 'Patients come back and finish their treatment.',
-    monthly: 20000,
+    monthly: 15000,
     featured: true,
     includes: [
       'Everything in Basic',
-      'Every patient checked on after treatment',
-      'Every advised treatment followed up',
-      'Patients called back for check-ups, even those who stopped coming',
+      'Every advised treatment followed up until they decide',
+      'Patients called back for their check‑ups',
+      'Patients who stopped coming asked to come back',
+      'Patients told when their lab work is ready',
+      'A thank-you to every patient who refers someone',
+    ],
+    chats: 1500,
+    minutes: 250,
+  },
+  {
+    id: 'ultra',
+    name: 'Ultra',
+    who: 'One clinic, any number of doctors',
+    line: 'Reach new patients, and see which ads bring bookings.',
+    monthly: 20000,
+    includes: [
+      'Everything in Pro',
+      'Facebook and Instagram ads made in Aumy, with the cost of each booking',
       'WhatsApp campaigns to your own patients',
-      'Inventory, and visit notes written for your doctors',
+      'Visit notes written for your doctors',
+      'Inventory: your stock and orders',
     ],
     chats: 2500,
     minutes: 600,
+    small: 'You pay your ad budget to Meta directly.',
   },
   {
     id: 'business',
     name: 'Business',
-    who: '2 or more branches',
-    line: 'Every branch runs the same way.',
+    wide: true, // its own row under the three plans: a clinic group is a different choice
+    who: '2 or more clinics',
+    line: 'Every clinic runs the same way.',
     monthly: 30000,
-    priceNote: 'for two branches',
+    priceNote: 'for two clinics',
     extraBranch: 12000,
     includes: [
-      'Everything in Pro, in every branch',
-      'Each branch with its own WhatsApp and phone number, timings and prices',
-      'One login and one bill for all your branches',
+      'Everything in Ultra, in every clinic',
+      'Each clinic with its own WhatsApp and phone number, timings and prices',
+      'One login and one bill for all your clinics',
       'The Aumy assistant for your staff',
     ],
     chats: 2500,
@@ -109,24 +131,24 @@ const PLANS = [
 const PER_MONTH = '/ month';
 const GST_NOTE = '+ GST';
 const priceNote = (p) => [GST_NOTE, p.priceNote].filter(Boolean).join(', ');
-const extraLine = (p) => (p.extraBranch ? `Each extra branch: ${inr(p.extraBranch)} a month + GST.` : null);
+const extraLine = (p) => (p.extraBranch ? `Each extra clinic: ${inr(p.extraBranch)} a month + GST.` : null);
 // One sentence for search engines and AI assistants.
 const setupLine = (p) => (p.setup ? `${p.setup.none} ${p.setup.paper} ${p.setup.move}` : 'A one-time setup fee is agreed on the call.');
 const usageLine = (p) =>
-  `${num(p.chats)} WhatsApp conversations and ${num(p.minutes)} call minutes a month${p.perBranch ? ', for each branch' : ''}.`;
+  `${num(p.chats)} WhatsApp conversations and ${num(p.minutes)} call minutes a month${p.perBranch ? ', for each clinic' : ''}.`;
 
 // The three straight answers under the plans.
 const NOTES = [
   { title: 'Busy month? No extra bill.', text: 'Aumy keeps answering and you pay the same. If you go over your limit two months in a row, you move to the next plan.' },
   { title: 'WhatsApp fees at cost.', text: 'WhatsApp charges a small fee for some messages. We pass it on at cost and add nothing.' },
-  { title: 'Setup fee: only when we do it for you.', text: 'Basic has no setup fee when you sign up yourself. If we move your data, or set up Pro or Business and train your team, there is a one-time fee. We agree it on a call first.' },
+  { title: 'Setup fee: only when we do it for you.', text: 'Basic has no setup fee when you sign up yourself. If we move your data, or set up Pro, Ultra or Business and train your team, there is a one-time fee. We agree it on a call first.' },
 ];
 
 const FAQS = [
-  { q: 'Which plan fits my clinic?', a: 'One clinic with up to 3 doctors: Basic. One clinic with 4 or more doctors: Pro. Two or more branches: Business. If you are not sure, Jayesh will tell you on the call.' },
+  { q: 'Which plan fits my clinic?', a: 'Up to 3 doctors: start with Basic. If you also want advised treatment followed up and patients called back for their check-ups: Pro. If you have 4 or more doctors, or want ads and campaigns: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.' },
   { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
   { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
-  { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },
+  { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro, Ultra and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },
   { q: 'Is GST included?', a: 'No. GST at 18% is added to every price on this page.' },
   { q: 'Is there a contract?', a: 'Yes, a written service agreement. Its notice and cancellation terms are set out in it.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
 ];
@@ -139,13 +161,13 @@ const FINAL = {
 const SEO = {
   title: 'Aumy Pricing: Dental Clinic Software Plans in India | AUM AI',
   description:
-    `Aumy plans for dental clinics: Basic ${inr(PLANS[0].monthly)}, Pro ${inr(PLANS[1].monthly)} and Business ${inr(PLANS[2].monthly)} a month + GST. Clinic software, and every WhatsApp and call answered.`,
+    `Aumy plans for dental clinics: Basic ${inr(PLANS[0].monthly)}, Pro ${inr(PLANS[1].monthly)}, Ultra ${inr(PLANS[2].monthly)} and Business ${inr(PLANS[3].monthly)} a month + GST. Clinic software, and every WhatsApp and call answered.`,
 };
 
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
-  PLANS.map((p) => `${p.name} (${p.who.toLowerCase()}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra branch ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
-  + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
+  PLANS.map((p) => `${p.name} (${p.who.toLowerCase()}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
+  + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {
   inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, setupLine, SETUP, NOTES, FAQS, FINAL, SEO, SUMMARY,

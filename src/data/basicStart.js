@@ -127,10 +127,10 @@ const STEPS = {
 const GROW = {
   title: 'Start with Basic. Grow into Pro.',
   lead: 'You never have to change your software again.',
-  now: { label: 'Today', name: 'Aumy Basic', text: 'Every call and WhatsApp answered. Visits confirmed. Missed visits and enquiries followed up.' },
+  now: { label: 'Today', name: 'Aumy Basic', text: 'Every call and WhatsApp answered. Visits confirmed. Missed visits and enquiries followed up. Every patient checked on after treatment.' },
   next: {
     label: 'When your clinic grows', name: 'Aumy Pro', intro: 'Unlocks more superpowers:',
-    items: ['Patients called back for their check-ups', 'Advised treatment followed up until they decide', 'A caring message after every visit', 'Campaigns to all your patients'],
+    items: ['Patients called back for their check-ups', 'Advised treatment followed up until they decide', 'Patients who stopped coming asked to come back', 'More chats and call minutes every month'],
   },
   foot: 'Same app, same patients, same team. Nothing to move and nothing to learn again.',
 };
