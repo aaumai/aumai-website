@@ -12,10 +12,10 @@
 
 // Basic sign-up opens on the owner's word, after his own test payment. While false the button goes to the short form on
 // this page that takes a place (PLACE), so an early visitor never meets a closed door.
-const SIGNUP_OPEN = false;
+const SIGNUP_OPEN = true;
 // The app version a new clinic can sign up in is in BOTH stores. While false nothing on the site sends a new clinic to the
 // stores: until then a fresh download opens the old welcome screen, where nobody can sign up (checked 25 Dec 2026).
-const APP_SIGNUP_OPEN = false;
+const APP_SIGNUP_OPEN = true;
 // The iPhone app is back on the App Store since 24 Dec 2026. Set false only if https://apps.apple.com/in/app/aumy/id6780580041
 // ever stops opening (the yearly Apple membership is due about 24 Dec 2027).
 const APP_STORE_LIVE = true;
@@ -63,7 +63,7 @@ const OFFER = {
 //   both true           -> the phone's own store opens (/app)
 // True once aum-ehr-api answers POST /public/basic-form on production (migration 1561): the form is then also handed to
 // Aumy, which ties a registration in the app to the ad (src/lib/basicFormHandover.js).
-const HANDOVER_ON = false;
+const HANDOVER_ON = true;
 const AFTER_FORM = SIGNUP_OPEN ? (APP_SIGNUP_OPEN ? 'app' : 'web') : 'wait';
 const CHAIRS = {
   label: 'How many dental chairs?',
@@ -114,9 +114,12 @@ const GO = {
   title: 'Start with Aumy Basic',
   intro: { app: 'Tell us about your clinic. The app download opens right after.', web: 'Tell us about your clinic. Your sign-up opens right after.' },
   submit: { app: 'Continue to the app', web: 'Continue' },
-  doneTitle: { app: 'Now get the Aumy app', web: 'Opening your sign-up' },
+  doneTitle: { app: 'Now get the Aumy app', web: 'Next, your sign-up' },
   done: { app: 'Sign up in the app with the same WhatsApp number.', web: 'Use the same WhatsApp number there.' },
   webLink: 'Open the sign-up',
+  // Signing up works in the browser too (owner, 25 Dec 2026: "users can also sign up from web right"): a computer goes
+  // straight there after the form, a phone goes to its own store.
+  browser: 'Or sign up in your browser',
 };
 
 // The form's words while SIGNUP_OPEN is false. Say plainly that sign-up is about to open: the ads run before it does.

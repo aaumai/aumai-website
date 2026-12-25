@@ -19,6 +19,7 @@ import { StoreBadge } from './AppDownload';
  */
 const EMPTY = { name: '', clinic: '', chairs: '', needs: [], none: false, mobile: '', email: '' };
 const WAITING = AFTER_FORM === 'wait';
+const onPhone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 /** "+91 98220 41377", "098220 41377" and "9822041377" are the same mobile; anything else is null. */
 export function indianMobile(v) {
@@ -50,6 +51,9 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
   const callFor = NEEDS.call.filter((k) => form.needs.includes(k)); // what our team has to do first: the call comes before the app
   const books = form.chairs === '3+' || NEEDS.SMALL_BOOKS; // may book on the page itself
   const training = !callFor.length && form.needs.includes('training');
+
+  // Where the form leads from THIS screen: a computer signs up in the browser, a phone gets the app.
+  const next = AFTER_FORM === 'app' && ready && !onPhone() ? 'web' : AFTER_FORM;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -86,7 +90,7 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
     } catch (err) { /* the tag must never break the page */ }
     // A moment for the tag to leave and the words to be read. /app sends a phone to its own store. A bigger clinic
     // chooses for itself: the call or the app. So does a clinic that asked for something we do together, or for training.
-    if (!WAITING && form.chairs !== '3+' && !callFor.length && !training) setTimeout(() => window.location.assign(AFTER_FORM === 'app' ? '/app?from=basic-form' : withAdTags(SIGNUP_URL)), 1200);
+    if (!WAITING && form.chairs !== '3+' && !callFor.length && !training) setTimeout(() => window.location.assign(next === 'app' ? '/app?from=basic-form' : withAdTags(SIGNUP_URL)), 1200);
   };
 
   const say = WAITING
@@ -94,7 +98,7 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
       title: full ? PLACE.fullTitle : PLACE.title, intro: full ? PLACE.fullIntro : PLACE.intro, submit: full ? PLACE.fullSubmit : PLACE.submit,
       doneTitle: done === 'waiting' ? PLACE.fullDoneTitle : PLACE.doneTitle, done: done === 'waiting' ? PLACE.fullDone : PLACE.done,
     }
-    : { title: GO.title, intro: GO.intro[AFTER_FORM], submit: GO.submit[AFTER_FORM], doneTitle: GO.doneTitle[AFTER_FORM], done: GO.done[AFTER_FORM] };
+    : { title: GO.title, intro: GO.intro[next], submit: GO.submit[next], doneTitle: GO.doneTitle[next], done: GO.done[next] };
 
   return (
     <section className="bs-place" id="place">
@@ -114,8 +118,9 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
             {!(callFor.length && WAITING) && <p>{say.done}</p>}
             {!callFor.length && !WAITING && <p className="bs-start">{NEEDS.start}</p>}
             {training && <p className="bs-bigger">{NEEDS.training}{form.chairs !== '3+' && <> <a href={books ? CALL.to : NEEDS.waLink}>{books ? NEEDS.trainingCall : NEEDS.trainingWa}</a></>}</p>}
-            {AFTER_FORM === 'app' && <div className="bs-badges"><StoreBadge store="android" /><StoreBadge store="ios" /></div>}
-            {AFTER_FORM === 'web' && <p><a className="ch-btn bs-cta" href={withAdTags(SIGNUP_URL)}>{GO.webLink}</a></p>}
+            {next === 'app' && <div className="bs-badges"><StoreBadge store="android" /><StoreBadge store="ios" /></div>}
+            {next === 'app' && <p className="bs-bigger"><a href={withAdTags(SIGNUP_URL)}>{GO.browser}</a></p>}
+            {next === 'web' && <p><a className="ch-btn bs-cta" href={withAdTags(SIGNUP_URL)}>{GO.webLink}</a></p>}
             {form.chairs === '3+' && !callFor.length && <p className="bs-bigger">{CHAIRS.bigger} <a href={CALL.to}>{CHAIRS.biggerCta}</a></p>}
           </div>
         ) : (
