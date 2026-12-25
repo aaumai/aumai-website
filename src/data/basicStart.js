@@ -15,7 +15,9 @@
 const SIGNUP_OPEN = true;
 // The app version a new clinic can sign up in is in BOTH stores. While false nothing on the site sends a new clinic to the
 // stores: until then a fresh download opens the old welcome screen, where nobody can sign up (checked 25 Dec 2026).
-const APP_SIGNUP_OPEN = true;
+// False again since opening night (25 Dec 2026, 23:10): the stores still hold the old version, so a phone signs up in its
+// browser, which works the first time. Set true the day the new version is live in BOTH stores.
+const APP_SIGNUP_OPEN = false;
 // The iPhone app is back on the App Store since 24 Dec 2026. Set false only if https://apps.apple.com/in/app/aumy/id6780580041
 // ever stops opening (the yearly Apple membership is due about 24 Dec 2027).
 const APP_STORE_LIVE = true;
