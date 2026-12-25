@@ -1411,3 +1411,14 @@ if (MARKET !== 'us') {
     fs.writeFileSync(path.join(BUILD, `${p}.html`), forward);
   }
 }
+
+// /join: the link in our WhatsApp invitation for one and two chair clinics (owner, 25 Dec 2026). While sign-up is closed it
+// opens /basic; once SIGNUP_OPEN is true (src/data/basicStart.js) it opens the sign-up itself. The message at Meta never
+// has to change. Everything on the URL goes along, so we can tell where the person came from.
+if (MARKET !== 'us') {
+  const to = BASIC_START.SIGNUP_OPEN ? BASIC_START.SIGNUP_URL : `${ORIGIN}/basic`;
+  const join = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign up for Aumy</title><link rel="canonical" href="${ORIGIN}/basic"><script>(function(){var u=new URL(${JSON.stringify(to)});new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v)});location.replace(u.toString())})()</script><noscript><meta http-equiv="refresh" content="0;url=${esc(to)}"></noscript></head><body><a href="${esc(to)}">Sign up for Aumy</a></body></html>`;
+  fs.mkdirSync(path.join(BUILD, 'join'), { recursive: true });
+  fs.writeFileSync(path.join(BUILD, 'join', 'index.html'), join);
+  fs.writeFileSync(path.join(BUILD, 'join.html'), join);
+}
