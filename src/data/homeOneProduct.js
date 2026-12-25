@@ -243,9 +243,11 @@ const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 // is unchanged, so the v5 poster stays. Rollback: English back to v5.
 // English v8 (owner 2026-12-24): the price he says is out, the three public plan cards (/pricing) hold the screen for 5 seconds
 // instead; 15:32, names vsl/aumy-vsl-v8-english-*, the v5 poster stays. Rollback: English back to v7.
+// English v9 (owner 2026-12-25, "this is now our final pricing"): v8 with the four final plans on the two price cards; same length,
+// sound and poster, names vsl/aumy-vsl-v9-english-*. Rollback: English back to v8.
 // English only since 2026-12-18, evening (owner: "Put the new one everywhere"): the Hinglish v4 version is off the hero (one
 // version = no language switch, VslFilm.js); its files stay in S3. Rollback: add the hinglish entry back to versions.
-const VSL_CUT = { hinglish: 'v4', english: 'v8' };
+const VSL_CUT = { hinglish: 'v4', english: 'v9' };
 const vslPoster = (lang) => (lang === 'english' ? `${VSL_BASE}/aumy-vsl-v5-english-poster.jpg` : `${VSL_BASE}/aumy-vsl-v3-${lang}-poster.jpg`);
 const vslSrc = (lang, res) => `${VSL_BASE}/aumy-vsl-${VSL_CUT[lang]}-${lang}-${res}.mp4`;
 const VSL_FILM_NOFEE = {
