@@ -8,7 +8,7 @@ import './HomeClinic.css';
 import './PricingPage.css';
 
 /**
- * /pricing: Aumy's three plans (owner 24 Dec 2026: "we should be transparent"). Every number and sentence lives in
+ * /pricing: Aumy's plans (owner 24 Dec 2026: "we should be transparent"). Every number and sentence lives in
  * src/data/pricing.js, shared with scripts/prerender.js and scripts/seo-files.js. Edit it there, never here.
  */
 const Check = () => (
@@ -37,18 +37,22 @@ const PricingPage = () => {
         <div className="ch-container">
           <div className="pr-plans">
             {PLANS.map((p) => (
-              <article key={p.id} id={p.id} className={`pr-plan${p.featured ? ' pr-plan-featured' : ''}`} aria-labelledby={`plan-${p.id}`}>
+              <article key={p.id} id={p.id} className={`pr-plan${p.featured ? ' pr-plan-featured' : ''}${p.wide ? ' pr-plan-wide' : ''}`} aria-labelledby={`plan-${p.id}`}>
+                {p.badge && <p className="pr-badge">{p.badge}</p>}
+                <div className="pr-plan-top">
                 <h2 id={`plan-${p.id}`} className="pr-plan-name">{p.name}</h2>
                 <p className="pr-plan-who">{p.who}</p>
                 <p className="pr-price">{inr(p.monthly)}<span className="pr-per">{PER_MONTH}</span></p>
                 <p className="pr-gst">{priceNote(p)}</p>
                 <p className="pr-plan-line">{p.line}</p>
+                </div>
                 <ul className="pr-list">
                   {p.includes.map((item) => <li key={item}><Check /><span>{item}</span></li>)}
                 </ul>
                 <div className="pr-usage">
                   <p>{usageLine(p)}</p>
                   {extraLine(p) && <p>{extraLine(p)}</p>}
+                  {p.small && <p>{p.small}</p>}
                   {p.start && (
                     <>
                       {p.start.line && <p className="pr-start-line">{p.start.line}</p>}

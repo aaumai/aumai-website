@@ -1,4 +1,4 @@
-/* /pricing: three plan cards, three short notes, FAQ (owner 2026-12-24; the look is November's page).
+/* /pricing: three plan cards, Business in its own row, three short notes, FAQ (owner 2026-12-24; the look is November's page).
    Reads the HomeClinic.css tokens and, on the India site, the lux palette (src/styles/lux.css)
    with plain fallbacks. The Pro plan is the navy card. */
 .pr { padding-bottom: 24px; }
@@ -24,6 +24,7 @@
   align-items: stretch;
 }
 .pr-plan {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 34px 28px 28px;
@@ -65,7 +66,15 @@
 .pr-usage p { font-size: 15px; line-height: 1.6; }
 .pr-usage p + p { margin-top: 4px; }
 
-/* Featured (AI receptionist) plan: navy */
+/* Business: its own row under the three plans */
+.pr-plan-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 36px; align-items: center; }
+.pr-plan-wide .pr-plan-line { min-height: 0; }
+.pr-plan-wide .pr-list { margin: 0; padding: 0; border-top: 0; }
+.pr-plan-wide .pr-usage { margin: 0; padding: 0; }
+.pr-plan-wide .pr-usage > :first-child { padding-top: 0; border-top: 0; }
+.pr-badge { position: absolute; top: 0; right: 24px; transform: translateY(-50%); padding: 7px 14px; font-size: 13px; font-weight: 600; line-height: 1; color: var(--lux-navy, #0a0f22); background: var(--lux-gold-2, #dcc594); }
+
+/* The recommended plan: navy */
 .pr-plan-featured {
   color: #fff;
   border-color: rgba(220, 197, 148, 0.4);
@@ -117,6 +126,9 @@
 @media (max-width: 960px) {
   .pr-plans, .pr-notes { grid-template-columns: 1fr; max-width: 560px; }
   .pr-plan-line { min-height: 0; }
+  .pr-plan-wide { display: flex; gap: 0; align-items: stretch; }
+  .pr-plan-wide .pr-list { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--c-line); }
+  .pr-plan-wide .pr-usage { padding-top: 24px; }
   .pr-note { padding: 0 4px; }
 }
 @media (max-width: 480px) {
