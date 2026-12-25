@@ -49,7 +49,17 @@ const PricingPage = () => {
                 <div className="pr-usage">
                   <p>{usageLine(p)}</p>
                   {extraLine(p) && <p>{extraLine(p)}</p>}
-                  <Link to={CALL.to} className={`ch-btn pr-plan-btn ${p.featured ? 'ch-btn-primary' : 'ch-btn-ghost pr-ghost'}`} aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
+                  {p.start && (
+                    <>
+                      {p.start.line && <p className="pr-start-line">{p.start.line}</p>}
+                      {/* A full page load on purpose: /app sends a phone to its store before anything is drawn. */}
+                      <a href={p.start.to} className="ch-btn ch-btn-primary pr-plan-btn">{p.start.label}</a>
+                      <Link to={CALL.to} className="pr-call-link" aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
+                    </>
+                  )}
+                  {!p.start && (
+                    <Link to={CALL.to} className={`ch-btn pr-plan-btn ${p.featured ? 'ch-btn-primary' : 'ch-btn-ghost pr-ghost'}`} aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
+                  )}
                 </div>
               </article>
             ))}

@@ -88,6 +88,10 @@
 .pr-plan-featured .pr-usage > :first-child { border-top-color: rgba(255, 255, 255, 0.14); }
 
 .pr-plan-btn { width: 100%; margin-top: 20px; justify-content: center; text-align: center; }
+/* Basic: a clinic starts by itself; the call stays as a quiet link under the button. */
+.pr-usage .pr-start-line { margin-top: 18px; font-size: 17px; font-weight: 600; color: var(--c-ink); }
+.pr-start-line + .pr-plan-btn { margin-top: 12px; }
+.pr-call-link { display: block; padding: 14px 0 2px; text-align: center; font-size: 15px; color: var(--c-ink-soft); text-decoration: underline; text-underline-offset: 3px; }
 /* On the navy card the site's navy button disappears: gold instead. */
 .site-lux .ch-home .pr-plan-featured .pr-plan-btn,
 .ch-home .pr-plan-featured .pr-plan-btn { background: var(--lux-gold-2, #dcc594); border-color: var(--lux-gold-2, #dcc594); color: var(--lux-navy, #0a0f22); }
