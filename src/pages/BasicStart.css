@@ -124,6 +124,9 @@
 .bs-form .bs-chairs label:focus-within { outline: 3px solid var(--lux-gold-2); outline-offset: 1px; }
 .bs-form .bs-chairs input { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; padding: 0; accent-color: var(--lux-navy); }
 .bs-form .bs-chairs input:focus-visible { outline: none; }
+.bs-form .bs-needs { grid-template-columns: 1fr; }
+.bs-form .bs-needs label { padding: 10px 14px; line-height: 1.35; }
+.bs-call { margin: 0 0 24px; }
 .bs-form .bs-error { margin: 0; color: #a3261c; font-weight: 600; }
 .bs-form .bs-consent { margin: 0; font-size: 14px; }
 .bs-form .bs-consent a { color: inherit; }
