@@ -55,6 +55,10 @@ const PricingPage = () => {
                       {/* A full page load on purpose: /app sends a phone to its store before anything is drawn. */}
                       <a href={p.start.to} className="ch-btn ch-btn-primary pr-plan-btn">{p.start.label}</a>
                       <Link to={CALL.to} className="pr-call-link" aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
+                      <div className="pr-setup">
+                        <p><strong>{p.setup.none}</strong> {p.setup.paper}</p>
+                        <p>{p.setup.move} <a href={p.setup.tel}>{p.setup.call}</a>.</p>
+                      </div>
                     </>
                   )}
                   {!p.start && (

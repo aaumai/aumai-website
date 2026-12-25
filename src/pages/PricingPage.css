@@ -92,6 +92,10 @@
 .pr-usage .pr-start-line { margin-top: 18px; font-size: 17px; font-weight: 600; color: var(--c-ink); }
 .pr-start-line + .pr-plan-btn { margin-top: 12px; }
 .pr-call-link { display: block; padding: 14px 0 2px; text-align: center; font-size: 15px; color: var(--c-ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.pr-setup { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+.pr-usage .pr-setup p { font-size: 14.5px; line-height: 1.55; color: var(--c-ink-soft); }
+.pr-usage .pr-setup strong { color: var(--c-ink); font-weight: 600; }
+.pr-setup a { color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 /* On the navy card the site's navy button disappears: gold instead. */
 .site-lux .ch-home .pr-plan-featured .pr-plan-btn,
 .ch-home .pr-plan-featured .pr-plan-btn { background: var(--lux-gold-2, #dcc594); border-color: var(--lux-gold-2, #dcc594); color: var(--lux-navy, #0a0f22); }

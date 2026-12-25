@@ -3,7 +3,7 @@ import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicPlaces, PlacesCounter } from '../components/BasicPlaces';
-import { PLANS, inr, PER_MONTH, GST_NOTE, CALL } from '../data/pricing';
+import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
   SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OFFER_ON, OFFER, PLACE, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
@@ -85,6 +85,9 @@ const BasicStart = () => {
             <p>{OFFER.demand}</p>
             <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>
             <p className="bs-gst">{OFFER.gst}</p>
+            <p className="bs-after">{SETUP.none}</p>
+            <p className="bs-gst">{SETUP.paper}</p>
+            <p className="bs-gst">{SETUP.move} <a href={SETUP.tel}>{SETUP.call}</a>.</p>
           </div>
         </section>
       )}
