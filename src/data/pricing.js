@@ -60,6 +60,7 @@ const PLANS = [
     setup: SETUP,
     includes: [
       'Your clinic software: appointments, records, prescriptions and bills',
+      'Visit notes written for you: just say what you did', // owner 25 Dec 2026: "Visit notes is part of basic and Pro"
       'Every WhatsApp and call answered, day and night',
       'Visits confirmed, and missed visits booked again',
       'Every enquiry followed up until it books',
@@ -100,7 +101,6 @@ const PLANS = [
       'Everything in Pro',
       'Facebook and Instagram ads made in Aumy, with the cost of each booking',
       'WhatsApp campaigns to your own patients',
-      'Visit notes written for your doctors',
       'Inventory: your stock and orders',
     ],
     chats: 2500,
