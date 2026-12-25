@@ -46,14 +46,15 @@ const SETUP = {
 const HERO = {
   eyebrow: 'Pricing',
   title: 'Simple monthly plans for your dental clinic.',
-  sub: 'Choose the plan that fits your clinic today. Move up when you grow.',
+  sub: 'Any number of doctors in every plan. Choose what fits today, and move up when you grow.',
 };
 
+// Owner 25 Dec 2026: "any plan should not have doctor restriction its just a recommendation". `who` is advice, never a limit.
 const PLANS = [
   {
     id: 'basic',
     name: 'Basic',
-    who: 'One clinic, up to 3 doctors',
+    who: 'Best for up to 3 doctors',
     line: 'No patient goes unanswered.',
     monthly: 10000,
     start: START,
@@ -76,7 +77,7 @@ const PLANS = [
     id: 'pro',
     name: 'Pro',
     badge: 'Recommended', // never "Most popular" until it is true
-    who: 'One clinic, up to 3 doctors',
+    who: 'Best for a growing clinic',
     line: 'Patients come back and finish their treatment.',
     monthly: 15000,
     featured: true,
@@ -94,7 +95,7 @@ const PLANS = [
   {
     id: 'ultra',
     name: 'Ultra',
-    who: 'One clinic, any number of doctors',
+    who: 'Best for a busy clinic that runs ads',
     line: 'Reach new patients, and see which ads bring bookings.',
     monthly: 20000,
     includes: [
@@ -111,7 +112,7 @@ const PLANS = [
     id: 'business',
     name: 'Business',
     wide: true, // its own row under the three plans: a clinic group is a different choice
-    who: '2 or more clinics',
+    who: 'For 2 or more clinics',
     line: 'Every clinic runs the same way.',
     monthly: 30000,
     priceNote: 'for two clinics',
@@ -145,7 +146,7 @@ const NOTES = [
 ];
 
 const FAQS = [
-  { q: 'Which plan fits my clinic?', a: 'Up to 3 doctors: start with Basic. If you also want advised treatment followed up and patients called back for their check-ups: Pro. If you have 4 or more doctors, or want ads and campaigns: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.' },
+  { q: 'Which plan fits my clinic?', a: 'Every plan works for any number of doctors. Basic is best for a small clinic, often with up to 3 doctors. If you also want advised treatment followed up and patients called back for their check‑ups: Pro. If you want ads, campaigns and inventory, or your clinic is very busy: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.' },
   { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
   { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
   { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro, Ultra and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },
@@ -166,7 +167,7 @@ const SEO = {
 
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
-  PLANS.map((p) => `${p.name} (${p.who.toLowerCase()}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
+  PLANS.map((p) => `${p.name} (${p.who.charAt(0).toLowerCase()}${p.who.slice(1)}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
   + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {

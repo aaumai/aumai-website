@@ -143,8 +143,8 @@ const APP = {
 
 const FIT = {
   title: 'Bigger clinic?',
-  text: 'Basic is for one dental clinic with up to 3 doctors. For more doctors or branches,',
-  link: 'book a call with Jayesh',
+  text: 'Basic is for one dental clinic, with any number of doctors. More than one clinic, or a very busy one?',
+  link: 'Book a call with Jayesh',
 };
 
 const FINAL = { title: 'Small clinic. Big-clinic care.' };
