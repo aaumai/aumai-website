@@ -736,7 +736,8 @@ const routes = [
         <h2>${esc(p.name)}: ${esc(PRICE.inr(p.monthly))} ${esc(PRICE.PER_MONTH)} ${esc(PRICE.priceNote(p))}</h2>
         <p>${esc(p.who)}. ${esc(p.line)}</p>
         <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-        <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}</p>
+        <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}</p>${p.start ? `
+        <p>${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}
         </div>`).join('\n        ')}
         ${PRICE.NOTES.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`).join('\n        ')}
         <p><a href="${PRICE.CALL.to}">${esc(PRICE.CALL.label)}</a></p>

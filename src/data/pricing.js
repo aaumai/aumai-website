@@ -18,11 +18,19 @@
  * `module.exports` on purpose: the prerender scripts are plain Node and require() it.
  */
 const APPLY = require('./apply');
+const BASIC_START = require('./basicStart');
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const num = (n) => Number(n).toLocaleString('en-IN');
 
 const CALL = { label: APPLY.CTA_LABEL, to: APPLY.PATH };
+
+// The Basic card's own button: a small clinic starts by itself (owner, 25 Dec 2026: "in basic plan can we give download app
+// button and say Run your clinic on AI within 5 minutes same thing we do on basic page"). His line and the download
+// button switch on with APP_SIGNUP_OPEN (basicStart.js); until then the button opens /basic. Pro and Business: the call.
+const START = BASIC_START.APP_SIGNUP_OPEN
+  ? { line: 'Run your clinic on AI within 5 minutes.', label: 'Download the app', to: '/app?from=pricing' }
+  : { line: null, label: BASIC_START.HERO.cta, to: '/basic?utm_source=website&utm_medium=pricing' };
 
 const HERO = {
   eyebrow: 'Pricing',
@@ -37,6 +45,7 @@ const PLANS = [
     who: 'One clinic, up to 3 doctors',
     line: 'No patient goes unanswered.',
     monthly: 10000,
+    start: START,
     includes: [
       'Your clinic software: appointments, records, prescriptions and bills',
       'Every WhatsApp and call answered, day and night',

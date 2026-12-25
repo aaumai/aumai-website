@@ -13,6 +13,9 @@
 // Basic sign-up opens on the owner's word, after his own test payment. While false the button goes to the short form on
 // this page that takes a place (PLACE), so an early visitor never meets a closed door.
 const SIGNUP_OPEN = false;
+// The app version a new clinic can sign up in is in BOTH stores. While false nothing on the site sends a new clinic to the
+// stores: until then a fresh download opens the old welcome screen, where nobody can sign up (checked 25 Dec 2026).
+const APP_SIGNUP_OPEN = false;
 // The iPhone app is back on the App Store since 24 Dec 2026. Set false only if https://apps.apple.com/in/app/aumy/id6780580041
 // ever stops opening (the yearly Apple membership is due about 24 Dec 2027).
 const APP_STORE_LIVE = true;
@@ -125,5 +128,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };
