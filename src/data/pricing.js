@@ -32,6 +32,17 @@ const START = BASIC_START.APP_SIGNUP_OPEN
   ? { line: 'Run your clinic on AI within 5 minutes.', label: 'Download the app', to: '/app?from=pricing' }
   : { line: null, label: BASIC_START.HERO.cta, to: '/basic?utm_source=website&utm_medium=pricing' };
 
+// The setup fee (owner, 25 Dec 2026: "tell users no set up fee for basic if they self serve and no data to migrate for data
+// migration a set up fee applies and ask to call 8007189868"). Never its amount. /basic says the same two lines.
+const SETUP = {
+  none: 'No setup fee when you sign up yourself.',
+  // Owner, the same morning: "most of the clinics in india still use paper so they will be fine with this".
+  paper: 'Still on paper? There is nothing to move.',
+  move: 'Moving patient data from another software? A one-time setup fee applies.',
+  call: 'Call 80071 89868',
+  tel: 'tel:+918007189868',
+};
+
 const HERO = {
   eyebrow: 'Pricing',
   title: 'Simple monthly plans for your dental clinic.',
@@ -46,6 +57,7 @@ const PLANS = [
     line: 'No patient goes unanswered.',
     monthly: 10000,
     start: START,
+    setup: SETUP,
     includes: [
       'Your clinic software: appointments, records, prescriptions and bills',
       'Every WhatsApp and call answered, day and night',
@@ -98,6 +110,8 @@ const PER_MONTH = '/ month';
 const GST_NOTE = '+ GST';
 const priceNote = (p) => [GST_NOTE, p.priceNote].filter(Boolean).join(', ');
 const extraLine = (p) => (p.extraBranch ? `Each extra branch: ${inr(p.extraBranch)} a month + GST.` : null);
+// One sentence for search engines and AI assistants.
+const setupLine = (p) => (p.setup ? `${p.setup.none} ${p.setup.paper} ${p.setup.move}` : 'A one-time setup fee is agreed on the call.');
 const usageLine = (p) =>
   `${num(p.chats)} WhatsApp conversations and ${num(p.minutes)} call minutes a month${p.perBranch ? ', for each branch' : ''}.`;
 
@@ -105,14 +119,14 @@ const usageLine = (p) =>
 const NOTES = [
   { title: 'Busy month? No extra bill.', text: 'Aumy keeps answering and you pay the same. If you go over your limit two months in a row, you move to the next plan.' },
   { title: 'WhatsApp fees at cost.', text: 'WhatsApp charges a small fee for some messages. We pass it on at cost and add nothing.' },
-  { title: 'One-time setup fee.', text: 'We move your data, set up your WhatsApp and calls, and train your team. The fee depends on your clinic, so we agree it on the call.' },
+  { title: 'Setup fee: only when we do it for you.', text: 'Basic has no setup fee when you sign up yourself. If we move your data, or set up Pro or Business and train your team, there is a one-time fee. We agree it on a call first.' },
 ];
 
 const FAQS = [
   { q: 'Which plan fits my clinic?', a: 'One clinic with up to 3 doctors: Basic. One clinic with 4 or more doctors: Pro. Two or more branches: Business. If you are not sure, Jayesh will tell you on the call.' },
   { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
   { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
-  { q: 'Is there a setup fee?', a: 'Yes, once. It covers moving your data to Aumy, setting up your WhatsApp and calls, and training your team. It depends on your clinic, so we agree it on the call with Jayesh, before anything starts.' },
+  { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },
   { q: 'Is GST included?', a: 'No. GST at 18% is added to every price on this page.' },
   { q: 'Is there a contract?', a: 'Yes, a written service agreement. Its notice and cancellation terms are set out in it.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
 ];
@@ -131,8 +145,8 @@ const SEO = {
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
   PLANS.map((p) => `${p.name} (${p.who.toLowerCase()}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra branch ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
-  + '. A one-time setup fee is agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
+  + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {
-  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, NOTES, FAQS, FINAL, SEO, SUMMARY,
+  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, setupLine, SETUP, NOTES, FAQS, FINAL, SEO, SUMMARY,
 };

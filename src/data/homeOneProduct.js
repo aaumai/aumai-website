@@ -168,7 +168,7 @@ const FAQ = {
     },
     {
       q: 'How much does Aumy cost?',
-      a: 'There are three monthly plans: Basic, Pro and Business. The prices are on our pricing page (aumai.co.in/pricing). The one-time setup fee depends on your clinic, so we agree it on the call with Jayesh, before anything starts.',
+      a: 'There are three monthly plans: Basic, Pro and Business. The prices are on our pricing page (aumai.co.in/pricing). Basic has no setup fee when you sign up yourself and have no patient data to move. Pro, Business and moving your data have a one-time setup fee. It depends on your clinic, so we agree it on a call, before anything starts.',
     },
   ],
   // Internal links (owner 2026-11-13): home, the Aumy Clinic page and /ai-receptionist link to each other.

@@ -699,7 +699,7 @@ const routes = [
         <h2>${esc(BASIC_START.GROW.title)}</h2>
         <p>${esc(BASIC_START.GROW.lead)} ${esc(BASIC_START.GROW.next.intro)} ${esc(BASIC_START.GROW.next.items.join('. '))}. ${esc(BASIC_START.GROW.foot)}</p>
         ${BASIC_START.SHOW_PRICE && BASIC_START.OFFER_ON ? `<h2>${esc(BASIC_START.OFFER.title)}</h2>
-        <p>${esc(PRICE.inr(BASIC_START.OFFER.first))} ${esc(BASIC_START.OFFER.line)}. ${BASIC_START.OFFER.reserved} places are already taken. ${esc(BASIC_START.OFFER.demand)} ${esc(BASIC_START.OFFER.after)} ${esc(PRICE.inr(PRICE.PLANS[0].monthly))} ${esc(PRICE.PER_MONTH)}. ${esc(BASIC_START.OFFER.gst)}</p>` : `<p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>`}
+        <p>${esc(PRICE.inr(BASIC_START.OFFER.first))} ${esc(BASIC_START.OFFER.line)}. ${BASIC_START.OFFER.reserved} places are already taken. ${esc(BASIC_START.OFFER.demand)} ${esc(BASIC_START.OFFER.after)} ${esc(PRICE.inr(PRICE.PLANS[0].monthly))} ${esc(PRICE.PER_MONTH)}. ${esc(BASIC_START.OFFER.gst)} ${esc(PRICE.SETUP.none)} ${esc(PRICE.SETUP.paper)} ${esc(PRICE.SETUP.move)} ${esc(PRICE.SETUP.call)}.</p>` : `<p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>`}
       </div></section>`,
   },
   {
@@ -718,7 +718,7 @@ const routes = [
       offers: PRICE.PLANS.map((p) => ({
         '@type': 'Offer',
         name: `Aumy ${p.name}`,
-        description: [`${p.who}.`, p.line, PRICE.usageLine(p), PRICE.extraLine(p), 'A one-time setup fee is agreed on the call.'].filter(Boolean).join(' '),
+        description: [`${p.who}.`, p.line, PRICE.usageLine(p), PRICE.extraLine(p), PRICE.setupLine(p)].filter(Boolean).join(' '),
         price: p.monthly,
         priceCurrency: 'INR',
         url: `${ORIGIN}/pricing#${p.id}`,
@@ -737,7 +737,8 @@ const routes = [
         <p>${esc(p.who)}. ${esc(p.line)}</p>
         <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
         <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}</p>${p.start ? `
-        <p>${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}
+        <p>${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}${p.setup ? `
+        <p>${esc(p.setup.none)} ${esc(p.setup.paper)} ${esc(p.setup.move)} <a href="${p.setup.tel}">${esc(p.setup.call)}</a></p>` : ''}
         </div>`).join('\n        ')}
         ${PRICE.NOTES.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`).join('\n        ')}
         <p><a href="${PRICE.CALL.to}">${esc(PRICE.CALL.label)}</a></p>
