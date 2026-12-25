@@ -33,7 +33,7 @@ const HERO = {
   cta: 'Start with Aumy Basic',
   ctaClosed: 'Take my place',
   // The "download the app" ads open this page too (owner, 24 Dec 2026). Sign-up comes first: it carries the ad's click.
-  appNote: 'Sign up here, then open the app on Android or iPhone.',
+  appNote: 'A few details here, then download the app on Android or iPhone.',
   price: 'See what Basic costs',
 };
 
@@ -55,7 +55,34 @@ const OFFER = {
   fullLine: 'Join the waiting list. If a place opens up, the next clinic on the list gets it.',
 };
 
-// The form shown while SIGNUP_OPEN is false. Say plainly that sign-up is about to open: the ads run before it does.
+// The short form always stands before the sign-up (owner, 25 Dec 2026: "a small form even on small clinic campaign that
+// they can fill and then are redirected to download app on playstore or appstore", "the form will make sure the junk leads
+// dont reach app download"). What happens after it follows the two switches at the top:
+//   both false          -> the place is saved, we write when sign-up opens (PLACE)
+//   SIGNUP_OPEN only    -> the sign-up opens in this browser
+//   both true           -> the phone's own store opens (/app)
+// True once aum-ehr-api answers POST /public/basic-form on production (migration 1561): the form is then also handed to
+// Aumy, which ties a registration in the app to the ad (src/lib/basicFormHandover.js).
+const HANDOVER_ON = false;
+const AFTER_FORM = SIGNUP_OPEN ? (APP_SIGNUP_OPEN ? 'app' : 'web') : 'wait';
+const CHAIRS = {
+  label: 'How many dental chairs?',
+  missing: 'Please pick the number of chairs.',
+  options: [['1', '1 chair'], ['2', '2 chairs'], ['3+', '3 or more'], ['opening_soon', 'Opening soon']],
+  // A bigger clinic may start with Basic, and is offered the call (owner, 25 Dec 2026: "bigger will call us").
+  bigger: 'With 3 or more chairs, a short call finds the plan that fits your clinic.',
+  biggerCta: 'Book a call with Jayesh',
+};
+const GO = {
+  title: 'Start with Aumy Basic',
+  intro: { app: 'Tell us about your clinic. The app download opens right after.', web: 'Tell us about your clinic. Your sign-up opens right after.' },
+  submit: { app: 'Continue to the app', web: 'Continue' },
+  doneTitle: { app: 'Now get the Aumy app', web: 'Opening your sign-up' },
+  done: { app: 'Sign up in the app with the same WhatsApp number.', web: 'Use the same WhatsApp number there.' },
+  webLink: 'Open the sign-up',
+};
+
+// The form's words while SIGNUP_OPEN is false. Say plainly that sign-up is about to open: the ads run before it does.
 const PLACE = {
   title: 'Take your place',
   intro: 'Sign-up opens very soon. Leave your details and we will WhatsApp you the moment it opens.',
@@ -128,5 +155,5 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, OUTCOMES, OFFER_ON, OFFER, HANDOVER_ON, AFTER_FORM, CHAIRS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };

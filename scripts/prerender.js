@@ -29,6 +29,7 @@ const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
 // Public plans (owner 2026-12-24: "we should be transparent"): same file as src/pages/PricingPage.js. Prices live ONLY there.
 const PRICE = require('../src/data/pricing');
 const BASIC_START = require('../src/data/basicStart');
+const { renderStatic, usedCss } = require('./staticPage');
 // The founder: same words as the About page (src/data/founder.js).
 const FOUNDER = require('../src/data/founder');
 const COMP = require('../src/data/compliance');
@@ -309,6 +310,7 @@ function apply(html, r) {
       .join('');
     out = out.replace('</head>', `${blocks}</head>`);
   }
+  if (r.page) return finishedPage(out, r);
   // The site-wide onboarding-pause banner was removed (owner 2026-09-26),
   // here as in Header.js; pricing and contact keep their own notice.
   // The "1,000 Aumy credits" bar was removed on every page (owner 2026-11-03).
@@ -316,6 +318,27 @@ function apply(html, r) {
     '<div id="root"></div>',
     `<div id="root"><div class="ch-home">${r.content}</div></div>`
   );
+  return out;
+}
+
+/** An ad landing page as a finished page in one file: its own HTML and styles inside; the site's stylesheet and fonts load after. */
+function finishedPage(out, r) {
+  const html = renderStatic(r.page.file, r.page.wrap);
+  const link = out.match(/<link href="(\/static\/css\/main\.[^"]+\.css)" rel="stylesheet">/);
+  const fonts = out.match(/<link href="(https:\/\/fonts\.googleapis\.com\/[^"]+)" rel="stylesheet">/);
+  if (!link || !fonts) throw new Error(`prerender /${r.slug}: the stylesheet or font link was not found in the page head`);
+  const css = usedCss(fs.readFileSync(path.join(BUILD, link[1]), 'utf8'), html, r.page.later);
+  const later = (href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>`;
+  out = out.replace(link[0], () => `<style>${css}</style>${later(link[1])}`);
+  out = out.replace(fonts[0], () => `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>${later(fonts[1])}`);
+  // The code is fetched at once but runs only after the page has been painted (a phone needs over a second just to read it).
+  const code = out.match(/<script defer="defer" src="(\/static\/js\/main\.[^"]+\.js)"><\/script>/);
+  if (!code) throw new Error(`prerender /${r.slug}: the code file was not found in the page head`);
+  out = out.replace(code[0], () => `<link rel="preload" as="script" href="${code[1]}">`);
+  out = out.replace('</body>', () => `<script>(function(){var d=0,go=function(){if(d)return;d=1;var s=document.createElement('script');s.src='${code[1]}';document.body.appendChild(s)};requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1500)})()</script></body>`);
+  const before = out;
+  out = out.replace('<div id="root"></div>', () => `<div id="root" data-static="${r.slug}">${html}</div>`);
+  if (out === before) throw new Error(`prerender /${r.slug}: the page's root was not found`);
   return out;
 }
 
@@ -691,16 +714,8 @@ const routes = [
     title: BASIC_START.SEO.title,
     description: BASIC_START.SEO.description,
     canonical: `${ORIGIN}/basic`,
-    content: `
-      <section class="ch-hero"><div class="ch-container ch-narrow">
-        <h1 class="ch-hero-title">${esc(BASIC_START.HERO.title)}</h1>
-        <p class="ch-hero-sub">${esc(BASIC_START.HERO.sub)}</p>
-        ${BASIC_START.OUTCOMES.map((o) => `<h2>${esc(o.title)}</h2><p>${esc(o.text)}</p>`).join('')}
-        <h2>${esc(BASIC_START.GROW.title)}</h2>
-        <p>${esc(BASIC_START.GROW.lead)} ${esc(BASIC_START.GROW.next.intro)} ${esc(BASIC_START.GROW.next.items.join('. '))}. ${esc(BASIC_START.GROW.foot)}</p>
-        ${BASIC_START.SHOW_PRICE && BASIC_START.OFFER_ON ? `<h2>${esc(BASIC_START.OFFER.title)}</h2>
-        <p>${esc(PRICE.inr(BASIC_START.OFFER.first))} ${esc(BASIC_START.OFFER.line)}. ${BASIC_START.OFFER.reserved} places are already taken. ${esc(BASIC_START.OFFER.demand)} ${esc(BASIC_START.OFFER.after)} ${esc(PRICE.inr(PRICE.PLANS[0].monthly))} ${esc(PRICE.PER_MONTH)}. ${esc(BASIC_START.OFFER.gst)} ${esc(PRICE.SETUP.none)} ${esc(PRICE.SETUP.paper)} ${esc(PRICE.SETUP.move)} ${esc(PRICE.SETUP.call)}.</p>` : `<p><a href="/pricing#basic">${esc(BASIC_START.HERO.price)}</a></p>`}
-      </div></section>`,
+    // The finished page itself, drawn from src/pages/BasicStart.js (scripts/staticPage.js): it shows before any other file arrives.
+    page: { file: 'pages/BasicStart.js', wrap: 'App site-lux bs-page', later: ['on'] },
   },
   {
     // Public plans (owner 2026-12-24). Words and numbers: src/data/pricing.js (same as PricingPage.js).
