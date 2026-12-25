@@ -140,3 +140,28 @@
   42% { transform: scale(1.1); }
 }
 @media (prefers-reduced-motion: reduce) { .bs-count .bs-beat { animation: none; } }
+
+/* The film under the headline (25 Dec 2026). The button sits at the foot of the picture, never over the face. */
+.bs-film { margin: 0 auto 26px; max-width: 700px; }
+.bs-stage { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(220, 197, 148, 0.55); overflow: hidden; }
+.bs-stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.site-lux .ch-home.bs .bs-hero a.bs-play { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; text-decoration: none; }
+.bs-play-in {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px 0 16px;
+  background: var(--lux-gold-2); color: var(--lux-navy); font-size: 17px; font-weight: 600; line-height: 1;
+}
+.bs-play-in svg { width: 26px; height: 26px; }
+.site-lux .ch-home.bs a.bs-play:hover .bs-play-in { background: #fff; }
+.site-lux .ch-home.bs a.bs-play:focus-visible { outline: 3px solid var(--lux-gold-2); outline-offset: -3px; }
+.bs-film figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 600px) {
+  .bs-film { margin-bottom: 20px; }
+  .bs-play-in { min-height: 44px; font-size: 16px; }
+  .site-lux .ch-home.bs .bs-hero a.bs-play { padding-bottom: 10px; }
+}
+/* Laptop: the headline on one line, so the film and its button are on the first screen. */
+@media (min-width: 900px) {
+  .bs-hero { padding-top: 24px; }
+  .site-lux .ch-home.bs .bs-hero h1 { max-width: none; margin: 8px auto 10px; font-size: 52px; }
+  .bs-hero .bs-sub { margin-bottom: 18px; max-width: 46em; }
+}
