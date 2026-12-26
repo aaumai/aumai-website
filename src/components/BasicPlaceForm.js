@@ -14,11 +14,13 @@ import { StoreBadge } from './AppDownload';
  * Meta: the two ad sets learn from BasicSignup, which means a clinic REGISTERED (owner, 25 Dec 2026: "the optimisation will
  * still be on registration inside the mobile app before making the payment"). Our server sends that one. While nobody can
  * register yet, a saved place stands in for it; from the day sign-up opens this form sends BasicForm instead, so a filled
- * form is never counted as a registration. The class is "bs-form" on purpose: the BM website tag counts "contact-form" and
+ * form is never counted as a registration. A form from a clinic Basic is for (1 or 2 chairs, or opening soon) also sends
+ * BasicFormQualified, the event the Basic ad set learns from until registrations flow (owner, 26 Dec 2026). The class is "bs-form" on purpose: the BM website tag counts "contact-form" and
  * "ch-audit-form" as a Lead for the call funnel, and this is not one.
  */
 const EMPTY = { name: '', clinic: '', chairs: '', needs: [], none: false, mobile: '', email: '' };
 const WAITING = AFTER_FORM === 'wait';
+const QUALIFIED_CHAIRS = ['1', '2', 'opening_soon'];
 const onPhone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 /** "+91 98220 41377", "098220 41377" and "9822041377" are the same mobile; anything else is null. */
@@ -87,6 +89,9 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
     if (onSaved) onSaved();
     try {
       if (typeof window.fbq === 'function') window.fbq('trackCustom', WAITING ? 'BasicSignup' : 'BasicForm', { content_name: 'aumy_basic' }, { eventID: `basicplace_${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
+      // The clinics Basic is for (owner, 26 Dec 2026: the ad set learns from the "form but qualified ones"): 1 or 2 chairs, or
+      // opening soon. A bigger clinic's form is still a BasicForm, and is offered the call; it never teaches the Basic ads.
+      if (typeof window.fbq === 'function' && !WAITING && QUALIFIED_CHAIRS.includes(form.chairs)) window.fbq('trackCustom', 'BasicFormQualified', { content_name: 'aumy_basic' }, { eventID: `basicq_${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
     } catch (err) { /* the tag must never break the page */ }
     // A moment for the tag to leave and the words to be read. /app sends a phone to its own store. A bigger clinic
     // chooses for itself: the call or the app. So does a clinic that asked for something we do together, or for training.
