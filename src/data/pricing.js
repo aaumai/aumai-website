@@ -27,8 +27,9 @@ const CALL = { label: APPLY.CTA_LABEL, to: APPLY.PATH };
 
 // The Basic card's own button: a small clinic starts by itself (owner, 25 Dec 2026: "in basic plan can we give download app
 // button and say Run your clinic on AI within 5 minutes same thing we do on basic page"). His line and the download
-// button switch on with APP_SIGNUP_OPEN (basicStart.js); until then the button opens /basic. The other plans: the call.
-const START = BASIC_START.APP_SIGNUP_OPEN
+// button switch on with BOTH_STORES_OPEN (basicStart.js: both stores hold a version that signs up on first open); until then
+// the button opens /basic, which sends each phone to its own store. The other plans: the call.
+const START = BASIC_START.BOTH_STORES_OPEN
   ? { line: 'Run your clinic on AI within 5 minutes.', label: 'Download the app', to: '/app?from=pricing' }
   : { line: null, label: BASIC_START.HERO.cta, to: '/basic?utm_source=website&utm_medium=pricing' };
 

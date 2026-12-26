@@ -1,0 +1,180 @@
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import BasicStart from './BasicStart';
+import { GET } from '../data/basicStart';
+
+jest.mock('../components/BasicPlaces', () => ({ useBasicPlaces: () => ({ places: null, refresh: () => {} }) }));
+
+const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+const PLAY = 'https://play.google.com/store/apps/details?id=co.aumai.ehr';
+const APP_STORE = 'https://apps.apple.com/in/app/aumy/id6780580041';
+const SIGNUP = 'https://aumy.aumai.co.in/signup?plan=basic';
+const APP_LINE = 'Download, sign up and set up your clinic in the app.';
+const WEB_LINE = 'Sign up here, then download the app on Android or iPhone.';
+const REOPEN = 'On iPhone: after installing, close the app and open it once more to see Sign up.';
+const HELP = 'Need help setting up? Message us on WhatsApp';
+const BROWSER = 'Sign up in your browser instead';
+
+const realLocation = window.location;
+let lastClick; // how React left the last click: jsdom cannot follow a link, so the test stops it afterwards
+const watchClick = (e) => { lastClick = { prevented: e.defaultPrevented }; e.preventDefault(); };
+
+function on(userAgent, search = '') {
+  Object.defineProperty(window.navigator, 'userAgent', { value: userAgent, configurable: true });
+  Object.defineProperty(window.navigator, 'maxTouchPoints', { value: /Windows/.test(userAgent) ? 0 : 5, configurable: true });
+  delete window.location;
+  window.location = { search, origin: 'https://aumai.co.in', pathname: '/basic', href: `https://aumai.co.in/basic${search}`, assign: jest.fn() };
+}
+
+beforeEach(() => {
+  window.fbq = jest.fn();
+  window.scrollTo = jest.fn();
+  window.localStorage.clear();
+  lastClick = null;
+  document.addEventListener('click', watchClick);
+});
+afterEach(() => {
+  document.removeEventListener('click', watchClick);
+  window.location = realLocation;
+  jest.useRealTimers();
+});
+
+const tapEvent = (to, place) => ['trackCustom', 'BasicStartTap', { content_name: 'aumy_basic', to, place }, { eventID: expect.stringMatching(/^basictap_\d+_[a-z0-9]+$/) }];
+const buttons = (name) => screen.getAllByRole('link', { name });
+
+describe('the page as it arrives, before it knows the device', () => {
+  const html = renderToString(<BasicStart />).replace(/<!-- -->/g, ''); // React's marks between two pieces of text
+
+  test('the main button is a real link to the browser sign-up, and there is no form', () => {
+    expect(html).toContain(`<a href="${SIGNUP}" class="ch-btn bs-cta">Start with Aumy Basic</a>`);
+    expect(html).toContain(WEB_LINE);
+    expect(html).toContain(`<a href="https://wa.me/918007189868">${HELP}</a>`);
+    expect(html).not.toContain('<form');
+    expect(html).not.toContain('A few details here');
+    expect(html).not.toContain(REOPEN);
+  });
+
+  test('"What you get with Aumy Basic" is in it, all eight, above the offer and before the steps', () => {
+    expect(GET.items).toHaveLength(8);
+    expect(html).toContain('<h2 class="bs-h">What you get with Aumy Basic</h2>');
+    expect(html).toContain('One app for your whole clinic, and an AI receptionist that answers for you.');
+    const text = html.replace(/&#x27;/g, "'");
+    GET.items.forEach((g) => { expect(text).toContain(`<h3>${g.title}</h3><p>${g.text}</p>`); });
+    expect(html.indexOf('What you get with Aumy Basic')).toBeGreaterThan(html.indexOf('bs-hero'));
+    expect(html.indexOf('What you get with Aumy Basic')).toBeLessThan(html.indexOf('bs-offer'));
+    expect(html.indexOf('bs-offer')).toBeLessThan(html.indexOf('bs-steps'));
+  });
+
+  test('the price line and the offer are as they were, and nothing counts places or says free or trial', () => {
+    expect(html).toContain('<strong>₹5,000 + GST / month</strong> for the first 25 clinics.');
+    expect(html).toContain('The first 25 clinics pay half. For life.');
+    const words = html.replace(/<[^>]+>/g, ' ');
+    expect(words).not.toMatch(/\bfree\b|\btrial\b|places? (left|taken)|\d+ (places?|clinics?) (left|taken)/i);
+    // The new list says "app". (Two older lines elsewhere on the page still say "software": the offer's and Basic-to-Pro's.)
+    expect(JSON.stringify(GET)).not.toMatch(/software|\bPMS\b|chatbot/i);
+  });
+});
+
+describe('an Android phone', () => {
+  beforeEach(() => on(ANDROID, '?fbclid=IwAR0abc&utm_source=ig'));
+
+  test('every main button opens Google Play, with the click id in the referrer', () => {
+    render(<BasicStart />);
+    const all = buttons('Download Aumy on Google Play');
+    expect(all).toHaveLength(4); // under the film, after the list, the last section, the bar at the foot of the screen
+    all.forEach((a) => expect(a).toHaveAttribute('href', `${PLAY}&referrer=${encodeURIComponent('utm_source=aumai_basic&utm_medium=web&fbclid=IwAR0abc')}`));
+    expect(screen.getAllByText(APP_LINE)).toHaveLength(3);
+    expect(screen.queryByText(REOPEN)).toBeNull();
+    expect(screen.queryByText(WEB_LINE)).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Start with Aumy Basic' })).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull(); // no form: nothing to type into, nothing to send
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  test('a tap tells the pixel where it leads and which button it was, and the link is followed by the tap itself', () => {
+    render(<BasicStart />);
+    const [top, afterList, bottom, sticky] = buttons('Download Aumy on Google Play');
+    fireEvent.click(top);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'top'));
+    expect(lastClick).toEqual({ prevented: false });
+    fireEvent.click(afterList);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'after_list'));
+    fireEvent.click(bottom);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'bottom'));
+    fireEvent.click(sticky);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'sticky'));
+    expect(window.fbq).toHaveBeenCalledTimes(4);
+    expect(window.location.assign).not.toHaveBeenCalled();
+  });
+
+  test('the two quiet links: the browser sign-up with the ad tags, and WhatsApp', () => {
+    jest.useFakeTimers();
+    render(<BasicStart />);
+    const browser = screen.getByRole('link', { name: BROWSER });
+    expect(browser).toHaveAttribute('href', `${SIGNUP}&fbclid=IwAR0abc&utm_source=ig`);
+    expect(screen.getByRole('link', { name: HELP })).toHaveAttribute('href', 'https://wa.me/918007189868');
+    fireEvent.click(browser);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('web', 'top'));
+    expect(lastClick).toEqual({ prevented: true });
+    expect(window.location.assign).not.toHaveBeenCalled(); // the event gets its moment first
+    act(() => { jest.advanceTimersByTime(300); });
+    expect(window.location.assign).toHaveBeenCalledWith(`${SIGNUP}&fbclid=IwAR0abc&utm_source=ig`);
+  });
+});
+
+describe('an iPhone', () => {
+  beforeEach(() => on(IPHONE, '?fbclid=IwAR0abc'));
+
+  test('every main button opens the App Store, with the line about opening the app twice', () => {
+    render(<BasicStart />);
+    const all = buttons('Download Aumy on the App Store');
+    expect(all).toHaveLength(4);
+    all.forEach((a) => expect(a).toHaveAttribute('href', APP_STORE));
+    expect(screen.getAllByText(APP_LINE)).toHaveLength(3);
+    expect(screen.getAllByText(REOPEN)).toHaveLength(3);
+    expect(screen.getByRole('link', { name: BROWSER })).toHaveAttribute('href', `${SIGNUP}&fbclid=IwAR0abc`);
+    expect(screen.getByRole('link', { name: HELP })).toHaveAttribute('href', 'https://wa.me/918007189868');
+    fireEvent.click(all[0]);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('appstore', 'top'));
+    expect(lastClick).toEqual({ prevented: false });
+  });
+});
+
+describe('a computer', () => {
+  beforeEach(() => on(WINDOWS, '?fbclid=IwAR0abc&utm_campaign=basic'));
+
+  test('the main button signs up in the browser: the event first, then the sign-up with the ad tags', () => {
+    jest.useFakeTimers();
+    render(<BasicStart />);
+    const all = buttons('Start with Aumy Basic');
+    expect(all).toHaveLength(4);
+    all.forEach((a) => expect(a).toHaveAttribute('href', `${SIGNUP}&fbclid=IwAR0abc&utm_campaign=basic`));
+    expect(screen.getAllByText(WEB_LINE)).toHaveLength(3);
+    expect(screen.queryByText(REOPEN)).toBeNull();
+    expect(screen.queryByRole('link', { name: BROWSER })).toBeNull();
+    expect(screen.getByRole('link', { name: HELP })).toHaveAttribute('href', 'https://wa.me/918007189868');
+
+    fireEvent.click(all[1]);
+    fireEvent.click(all[1]); // a second tap in the same moment is not a second event
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('web', 'after_list'));
+    expect(lastClick).toEqual({ prevented: true });
+    expect(window.location.assign).not.toHaveBeenCalled();
+    act(() => { jest.advanceTimersByTime(300); });
+    expect(window.location.assign).toHaveBeenCalledTimes(1);
+    expect(window.location.assign).toHaveBeenCalledWith(`${SIGNUP}&fbclid=IwAR0abc&utm_campaign=basic`);
+  });
+
+  test('a new tab (Ctrl + click) is left to the browser, and the page with a blocked pixel still works', () => {
+    window.fbq = undefined;
+    render(<BasicStart />);
+    fireEvent.click(buttons('Start with Aumy Basic')[0], { ctrlKey: true });
+    expect(lastClick).toEqual({ prevented: false });
+    expect(window.location.assign).not.toHaveBeenCalled();
+  });
+});

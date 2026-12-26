@@ -3,19 +3,36 @@ import { setPageSeo } from '../utils/seo';
 import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicPlaces } from '../components/BasicPlaces';
+import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, APP_SIGNUP_OPEN, SHOW_PRICE, HERO, OFFER_ON, OFFER, PLACE, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, HERO, START, GET, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
+import { FIRST_ROUTE, startRoute, webSignupUrl } from '../lib/basicStartRoute';
 import './HomeClinic.css';
 import './BasicStart.css';
 
 /**
  * /basic: ad landing page for one and two chair clinics (words and switches: src/data/basicStart.js). Its own page with
- * no menu, so there is one thing to do: fill the short form, then sign up. The form carries everything that is on this
- * page's address (the ad's click id and utm tags), which is how a registration is matched back to the ad.
+ * no menu, so there is one thing to do: start. No form since 26 Dec 2026 (owner): the main button opens the phone's own
+ * store, or the sign-up in the browser on a computer (src/lib/basicStartRoute.js). The browser sign-up gets everything
+ * that is on this page's address (the ad's click id and utm tags), which is how that registration is matched back to the
+ * ad; Google Play gets the click id as its referrer; the App Store takes nothing.
+ *
+ * Our pixel: BasicStartTap on every tap that starts. `to` = 'play' | 'appstore' | 'web' (where it leads), `place` = 'top'
+ * (under the film) | 'after_list' (after "What you get") | 'bottom' (the last section) | 'sticky' (the bar at the foot of a
+ * phone's screen). The form's events (BasicForm, BasicFormQualified) went with the form.
  */
 const BASIC = PLANS.find((p) => p.id === 'basic');
+const HELP_WHATSAPP = `https://wa.me/${INDIA_WHATSAPP.number}`;
+// The sign-up opens in this same tab, so the tap waits this long for the pixel's event to leave before the page does.
+const LEAVE_MS = 300;
+
+function tellTap(to, place) {
+  try {
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'BasicStartTap', { content_name: 'aumy_basic', to, place }, { eventID: `basictap_${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
+  } catch (e) { /* the tag must never break the page */ }
+}
 
 const BasicStart = () => {
   useEffect(() => {
@@ -25,27 +42,58 @@ const BasicStart = () => {
     setPageSeo({ title: SEO.title, description: SEO.description, canonical: 'https://aumai.co.in/basic' });
   }, []);
 
-  // Phone: the button at the foot of the screen appears once the first one has scrolled away, and never while the form is
-  // on screen: there it lay over the form's own button and looked like it, but only jumped to the form (25 Dec 2026).
+  // Phone: the button at the foot of the screen shows only while none of the page's own main buttons is on screen. While
+  // sign-up is closed the page has the form, and the button never shows over it either: there it lay over the form's own
+  // button and looked like it, but only jumped to the form (25 Dec 2026).
   const heroRef = useRef(null);
+  const afterRef = useRef(null);
+  const finalRef = useRef(null);
   const formRef = useRef(null);
-  const [heroSeen, setHeroSeen] = useState(true);
-  const [formSeen, setFormSeen] = useState(false);
-  const stick = !heroSeen && !formSeen;
+  const [inView, setInView] = useState(true);
+  const stick = !inView;
   useEffect(() => {
-    if (!heroRef.current || !formRef.current || typeof IntersectionObserver === 'undefined') return undefined;
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => (e.target === heroRef.current ? setHeroSeen : setFormSeen)(e.isIntersecting)));
-    io.observe(heroRef.current);
-    io.observe(formRef.current);
+    const spots = [heroRef, afterRef, finalRef, formRef].map((r) => r.current).filter(Boolean);
+    if (!spots.length || typeof IntersectionObserver === 'undefined') return undefined;
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      setInView(seen.size > 0);
+    });
+    spots.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Where the main button leads. The page arrives already drawn, before it can know the device, so it starts as the
+  // sign-up in the browser (a real link, good on anything) and becomes the phone's own store once this code runs.
+  const [route, setRoute] = useState(FIRST_ROUTE);
+  useEffect(() => { if (SIGNUP_OPEN) setRoute(startRoute()); }, []);
+  const leaving = useRef(false);
+  const tap = (to, place) => (e) => {
+    if (leaving.current) { e.preventDefault(); return; }
+    tellTap(to, place);
+    // A store link is followed by the tap itself, never by code a moment later: a real tap on a link is the surest way
+    // to be handed to the store app, above all inside Instagram's and Facebook's own browsers, where most ad clicks open.
+    // The page stays open behind the store, so the event still leaves. A new tab or window (a computer) keeps it open too.
+    if (to !== 'web' || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    leaving.current = true;
+    setTimeout(() => { leaving.current = false; window.location.assign(webSignupUrl()); }, LEAVE_MS);
+  };
 
   const offer = SHOW_PRICE && OFFER_ON;
   const { places, refresh } = useBasicPlaces();
   const full = offer && Boolean(places) && places.left === 0;
   const closedCta = full ? PLACE.fullSubmit : HERO.ctaClosed;
-  const start = (
-    <a href="#place" className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : closedCta}</a>
+  const say = START[route.to];
+  const startAt = (place) => (SIGNUP_OPEN
+    ? <a href={route.href} className="ch-btn bs-cta" onClick={tap(route.to, place)}>{say.cta}</a>
+    : <a href="#place" className="ch-btn bs-cta">{closedCta}</a>);
+  // Under the button: what it does, and on an iPhone what to do after installing while the App Store holds the old version.
+  const does = SIGNUP_OPEN && (
+    <>
+      <p className="bs-appnote bs-does">{say.line}</p>
+      {route.to === 'appstore' && IOS_NEEDS_REOPEN && <p className="bs-appnote bs-does">{START.iosReopen}</p>}
+    </>
   );
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
   if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> for the first {OFFER.places} clinics.</p>;
@@ -63,9 +111,31 @@ const BasicStart = () => {
           <h1>{HERO.title}</h1>
           <p className="bs-sub">{HERO.sub}</p>
           <BasicFilm />
-          <div ref={heroRef}>{start}</div>
+          <div ref={heroRef}>{startAt('top')}</div>
+          {does}
           {price}
-          {APP_SIGNUP_OPEN && <p className="bs-appnote">{HERO.appNote}</p>}
+          {SIGNUP_OPEN && (
+            <p className="bs-more">
+              {route.to !== 'web' && <a href={webSignupUrl()} onClick={tap('web', 'top')}>{START.browser}</a>}
+              <a href={HELP_WHATSAPP}>{START.help}</a>
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="bs-section">
+        <div className="bs-wrap">
+          <h2 className="bs-h">{GET.title}</h2>
+          <p className="bs-lead">{GET.lead}</p>
+          <ul className="bs-get">
+            {GET.items.map((g) => (
+              <li key={g.title}><h3>{g.title}</h3><p>{g.text}</p></li>
+            ))}
+          </ul>
+          <div className="bs-getgo">
+            <div ref={afterRef}>{startAt('after_list')}</div>
+            {does}
+          </div>
         </div>
       </section>
 
@@ -87,15 +157,8 @@ const BasicStart = () => {
         </section>
       )}
 
-      <div ref={formRef}><BasicPlaceForm full={full} onSaved={refresh} /></div>
-
-      <section className="bs-section">
-        <ul className="bs-wrap bs-outcomes">
-          {OUTCOMES.map((o) => (
-            <li key={o.title}><h2>{o.title}</h2><p>{o.text}</p></li>
-          ))}
-        </ul>
-      </section>
+      {/* Only while sign-up is closed: the form takes a place. Open, there is no form on the page (owner, 26 Dec 2026). */}
+      {!SIGNUP_OPEN && <div ref={formRef}><BasicPlaceForm full={full} onSaved={refresh} /></div>}
 
       <section className="bs-section bs-tint">
         <div className="bs-wrap">
@@ -111,7 +174,7 @@ const BasicStart = () => {
       <section className="bs-section">
         <div className="bs-wrap">
           <h2 className="bs-h">{GROW.title}</h2>
-          <p className="bs-growlead">{GROW.lead}</p>
+          <p className="bs-lead">{GROW.lead}</p>
           <div className="bs-grow">
             <div className="bs-now">
               <p className="bs-tag">{GROW.now.label}</p>
@@ -134,7 +197,7 @@ const BasicStart = () => {
           <div>
             <h2 className="bs-h">{APP.title}</h2>
             <p>{APP.text}</p>
-            {/* No store buttons here: the form comes first (owner, 25 Dec 2026), the download right after it. */}
+            {/* No store buttons here: the page's main button is the download (owner, 26 Dec 2026). */}
           </div>
           <div>
             <h2 className="bs-h">{FIT.title}</h2>
@@ -146,16 +209,19 @@ const BasicStart = () => {
       <section className="bs-final">
         <div className="bs-wrap">
           <h2>{FINAL.title}</h2>
-          {start}
+          <div ref={finalRef}>{startAt('bottom')}</div>
+          {does}
         </div>
       </section>
 
       <footer className="bs-foot">
+        {/* Stood in the form (owner, 26 Dec 2026: "when they sign up they accept our agreement and terms"). The form, shown while sign-up is closed, has its own. */}
+        {SIGNUP_OPEN && <p className="bs-agree">{PLACE.agree.before} <a href={PLACE.agree.href} target="_blank" rel="noopener noreferrer">{PLACE.agree.link}</a>{PLACE.agree.after}</p>}
         <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Cancellation and refunds</a>
         <span>AUM AI</span>
       </footer>
 
-      <div className={`bs-stick${stick ? ' on' : ''}`}>{start}</div>
+      <div className={`bs-stick${stick ? ' on' : ''}`}>{startAt('sticky')}</div>
     </div>
   );
 };
