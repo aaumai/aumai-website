@@ -1,11 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { OFFER } from '../data/basicStart';
+import { useCallback, useEffect, useState } from 'react';
 
 /**
- * The live places counter on /basic (owner, 24 Dec 2026: "increase the live counter from 15 to 16 and so on and keep
- * the number beating like a heart beating"). The number is the site backend's count: the partner's 15 + every clinic that
- * saved a place. Read on opening, every 20 seconds while the page is in view, and right after this visitor saves theirs.
- * When it cannot be read, only the starting number is shown and nothing is said about how many are left.
+ * How many of the first places are taken, from the site backend. The page no longer shows the number (owner, 26 Dec 2026:
+ * "remove that beating count ... just have plain simple 5000 + gst for first 25 clinics"); it is read only to know when
+ * every place is gone, so the page can turn into the waiting list. Read on opening, every 20 seconds while the page is in
+ * view, and right after this visitor saves their place. When it cannot be read, the offer simply stays open.
  */
 const API = 'https://site-api.aumai.co.in/api/aumai/basic-places';
 const EVERY_MS = 20000;
@@ -25,14 +24,4 @@ export function useBasicPlaces() {
     return () => clearInterval(t);
   }, [refresh]);
   return { places, refresh };
-}
-
-export function PlacesCounter({ places }) {
-  const taken = places ? places.taken : OFFER.reserved;
-  return (
-    <p className="bs-count" aria-live="polite">
-      <strong key={taken} className="bs-beat">{taken}</strong>
-      <span>of {OFFER.places} places taken</span>
-    </p>
-  );
 }

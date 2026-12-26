@@ -44,10 +44,8 @@ const HERO = {
 const OFFER_ON = true;
 const OFFER = {
   places: 25, first: 5000,
-  // A partner programme has reserved 15 of the 25 places as a block (owner, 24 Dec 2026; its clinics are not chosen yet).
-  // Every clinic that saves a place on the page adds one (owner, same evening: "increase the live counter from 15 to 16
-  // and so on"); the live number comes from src/components/BasicPlaces.js. This one is only the starting point.
-  reserved: 15,
+  // The page states the offer plainly and shows no running count (owner, 26 Dec 2026). The site backend still counts the
+  // places (a partner block of 15 + every clinic that saves one) so the page can close the offer when all are gone.
   title: 'The first 25 clinics pay half. For life.',
   line: 'a month, for life',
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
