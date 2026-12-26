@@ -3,6 +3,12 @@
  * they can download the aumy app on android and playstore", then the same evening: clinic details, registration event,
  * Razorpay, purchase event). One job on the page: start Aumy Basic.
  *
+ * No form on the page since 26 Dec 2026 (owner, about 23:50: "our aumy basic funnel is too confusing and too many steps
+ * nobody will every reach sign up can we remove the form and directly route them to download aumy on playstore or appstore
+ * and let them download and complete the set up from there so they can download and start", then "Remove the form and we
+ * will optimise on the purchase or sign up"). The main button acts at once: an Android phone opens Google Play, an iPhone
+ * the App Store, a computer the sign-up in its browser (src/lib/basicStartRoute.js).
+ *
  * ONE copy of the words, read by src/pages/BasicStart.js and scripts/prerender.js. Rules: outcomes only, no product
  * screens, no clinic count, no price in the ad. The plan's price is NOT written here: the page links to /pricing#basic
  * (src/data/pricing.js is the only place a price lives) unless SHOW_PRICE is switched on, which is the owner's decision.
@@ -11,16 +17,19 @@
  */
 
 // Basic sign-up opens on the owner's word, after his own test payment. While false the button goes to the short form on
-// this page that takes a place (PLACE), so an early visitor never meets a closed door.
+// this page that takes a place (PLACE), so an early visitor never meets a closed door. That is the only time the form shows.
 const SIGNUP_OPEN = true;
-// The app version a new clinic can sign up in is in BOTH stores. While false nothing on the site sends a new clinic to the
-// stores: until then a fresh download opens the old welcome screen, where nobody can sign up (checked 25 Dec 2026).
-// False again since opening night (25 Dec 2026, 23:10): the stores still hold the old version, so a phone signs up in its
-// browser, which works the first time. Set true the day the new version is live in BOTH stores.
-const APP_SIGNUP_OPEN = false;
-// The iPhone app is back on the App Store since 24 Dec 2026. Set false only if https://apps.apple.com/in/app/aumy/id6780580041
-// ever stops opening (the yearly Apple membership is due about 24 Dec 2027).
-const APP_STORE_LIVE = true;
+// Where the main button sends a phone. These two replace the one APP_SIGNUP_OPEN switch (26 Dec 2026): the stores no
+// longer hold the same version. A computer always signs up in its browser.
+// Google Play showed 1.0.9 (updated 26 Dec 2026), which signs up on first open. False = Android signs up in the browser; only if Play ever holds a version that cannot sign up.
+const ANDROID_APP_SIGNUP_OPEN = true;
+// iPhones go to the App Store on the owner's word (26 Dec 2026: "Send both to their stores for ios users ill handle the set up by connecting with them"). False = iPhones sign up in the browser; set it if https://apps.apple.com/in/app/aumy/id6780580041 stops opening (Apple membership is due about 24 Dec 2027).
+const IOS_APP_SIGNUP_OPEN = true;
+// The App Store still showed 1.0.8 on 26 Dec 2026 (1.0.9 is with Apple): a fresh install opens the old welcome screen until the app is closed and opened once, and the page says so under the iPhone button. Set false the day the App Store shows 1.0.9.
+const IOS_NEEDS_REOPEN = true;
+// Both stores hold a version that signs up on first open. Only then does the Basic card on /pricing offer the download
+// itself (src/data/pricing.js); until then it opens this page, which knows the phone.
+const BOTH_STORES_OPEN = ANDROID_APP_SIGNUP_OPEN && IOS_APP_SIGNUP_OPEN && !IOS_NEEDS_REOPEN;
 // Owner decides: false = "See the price" link, true = the price line under the button, taken from pricing.js.
 const SHOW_PRICE = true; // owner, 24 Dec 2026: "clearly mention in our offer" the price for the first 25 clinics
 
@@ -34,9 +43,24 @@ const HERO = {
   sub: 'You are a few clicks away from running your whole clinic on AI. Even if it is just you and one assistant.',
   cta: 'Start with Aumy Basic',
   ctaClosed: 'Take my place',
-  // The "download the app" ads open this page too (owner, 24 Dec 2026). Sign-up comes first: it carries the ad's click.
-  appNote: 'A few details here, then download the app on Android or iPhone.',
   price: 'See what Basic costs',
+};
+
+// The main button and the lines under it, by where it leads (src/lib/basicStartRoute.js): play = Google Play,
+// appstore = the App Store, web = the sign-up in this browser. The page first shows `web`, which works on anything, and
+// changes to the phone's own store as soon as its code has run.
+const APP_LINE = 'Download, sign up and set up your clinic in the app.';
+const START = {
+  play: { cta: 'Download Aumy on Google Play', line: APP_LINE },
+  appstore: { cta: 'Download Aumy on the App Store', line: APP_LINE },
+  web: { cta: HERO.cta, line: 'Sign up here, then download the app on Android or iPhone.' },
+  // The other way in, on a phone: one quiet link under the button.
+  browser: 'Sign up in your browser instead',
+  // iPhone only, while IOS_NEEDS_REOPEN is true.
+  iosReopen: 'On iPhone: after installing, close the app and open it once more to see Sign up.',
+  // On every device: this is how the owner helps a clinic set up (26 Dec 2026: "ill handle the set up by connecting with
+  // them"). Opens our WhatsApp (the number is in src/config/contact.js).
+  help: 'Need help setting up? Message us on WhatsApp',
 };
 
 // Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000); after the 25
@@ -55,16 +79,14 @@ const OFFER = {
   fullLine: 'Join the waiting list. If a place opens up, the next clinic on the list gets it.',
 };
 
-// The short form always stands before the sign-up (owner, 25 Dec 2026: "a small form even on small clinic campaign that
-// they can fill and then are redirected to download app on playstore or appstore", "the form will make sure the junk leads
-// dont reach app download"). What happens after it follows the two switches at the top:
-//   both false          -> the place is saved, we write when sign-up opens (PLACE)
-//   SIGNUP_OPEN only    -> the sign-up opens in this browser
-//   both true           -> the phone's own store opens (/app)
-// True once aum-ehr-api answers POST /public/basic-form on production (migration 1561): the form is then also handed to
-// Aumy, which ties a registration in the app to the ad (src/lib/basicFormHandover.js).
+// The short form (src/components/BasicPlaceForm.js) no longer stands before the sign-up. The owner's decision of 26 Dec
+// 2026 at the top of this file replaces his decision of 25 Dec 2026 ("a small form even on small clinic campaign that they
+// can fill and then are redirected to download app on playstore or appstore", "the form will make sure the junk leads dont
+// reach app download"). The form is shown only while SIGNUP_OPEN is false, where it saves a place and we write when
+// sign-up opens (PLACE). CHAIRS and NEEDS below are its questions, so nobody is asked them while sign-up is open.
+// HANDOVER_ON: the form is also handed to Aumy (aum-ehr-api, POST /public/basic-form, migration 1561), which ties a later
+// registration with the same mobile to the ad (src/lib/basicFormHandover.js).
 const HANDOVER_ON = true;
-const AFTER_FORM = SIGNUP_OPEN ? (APP_SIGNUP_OPEN ? 'app' : 'web') : 'wait';
 const CHAIRS = {
   label: 'How many dental chairs?',
   missing: 'Please pick the number of chairs.',
@@ -102,23 +124,15 @@ const NEEDS = {
   waCta: 'WhatsApp us on 80071 89868',
   waLink: 'https://wa.me/918007189868?text=' + encodeURIComponent('Hi, I want to start Aumy Basic and need help from your team first. Please call me.'),
   phone: 'Or call us on 80071 89868.',
-  /** Under the call: they may still start by themselves. */
-  still: { app: 'You can also start with Basic today, without it.', web: 'You can also start with Basic today, without it.', wait: 'Your place at ₹5,000 a month is saved too.', full: 'You are on the waiting list for Basic too.' },
+  /** Under the call: their place is kept. */
+  still: { wait: 'Your place at ₹5,000 a month is saved too.', full: 'You are on the waiting list for Basic too.' },
   training: 'Training videos for your staff are part of Basic.',
   trainingCall: 'Want our team to train them? Book a call',
   trainingWa: 'Want our team to train them? WhatsApp us',
-  /** Under the app buttons, for a clinic that can start by itself. */
-  start: 'No setup fee. Set up in 15 minutes.',
 };
+// Read by /app (src/pages/GetApp.js). Signing up works in the browser too (owner, 25 Dec 2026: "users can also sign up
+// from web right"). The form's own words that stood here went with the form on 26 Dec 2026.
 const GO = {
-  title: 'Start with Aumy Basic',
-  intro: { app: 'Tell us about your clinic. The app download opens right after.', web: 'Tell us about your clinic. Your sign-up opens right after.' },
-  submit: { app: 'Continue to the app', web: 'Continue' },
-  doneTitle: { app: 'Now get the Aumy app', web: 'Next, your sign-up' },
-  done: { app: 'Sign up in the app with the same WhatsApp number.', web: 'Use the same WhatsApp number there.' },
-  webLink: 'Open the sign-up',
-  // Signing up works in the browser too (owner, 25 Dec 2026: "users can also sign up from web right"): a computer goes
-  // straight there after the form, a phone goes to its own store.
   browser: 'Or sign up in your browser',
 };
 
@@ -156,14 +170,34 @@ const FILM = {
   src1080: `${FILM_BASE}/aumy-basic-v1-1080.mp4`,
   note: 'Some of what you see is part of Pro. You can move up any time.',
 };
+// The new film for this page (owner, 26 Dec 2026: a film that explains "what to do how to set up and start running the
+// clinic on AI in 15 minutes", and "below vsl give button of download the app"). It is not made yet, so every value is
+// null and the page is as it was: the film above plays. The day its files are on CloudFront (S3 aumai-marketing-media/vsl/,
+// like every film on the site) put their addresses here. The new film then takes the place of the one above, under the
+// headline, with the main button directly below it. src720 is the one that switches it on; without src1080 a wide screen
+// plays the 720 file; without poster the cover picture above stays; note is the line under the film (null = none).
+const VSL = { src720: null, src1080: null, poster: null, note: null };
 
-const OUTCOMES = [
-  { title: 'Your clinic answers 24/7.', text: 'Every WhatsApp and every call gets a reply, even while you are treating a patient or fast asleep.' },
-  { title: 'Reminders go out by themselves.', text: 'Visits get confirmed, and missed visits get booked again.' },
-  { title: 'Every enquiry, followed up.', text: 'Nobody who asked about treatment is forgotten.' },
-  { title: 'Your whole clinic, in one place.', text: 'Appointments, patient records, prescriptions and bills, on your phone or computer.' },
-  { title: 'Google reviews, asked for you.', text: 'Happy patients get a gentle ask, at the right time.' },
-];
+// What a clinic gets, right under the first button and above the offer (owner, night of 26 Dec 2026: "First priority is before more
+// money is spent on ads, a proper text on vsl page on what they would get with Aumy basics start with a pms system on
+// mobile and laptop with appointments prescription billing treatments and ai on whatsappp and call in your language with
+// outcomes not features offcourse and download app button"). His words, kept as written: "app", never "software", "PMS" or
+// "chatbot". The main button stands again right after the list. This list took the place of the five outcomes that stood
+// lower on the page (OUTCOMES, in git history): one list, not two.
+const GET = {
+  title: 'What you get with Aumy Basic',
+  lead: 'One app for your whole clinic, and an AI receptionist that answers for you.',
+  items: [
+    { title: 'Your whole clinic on your phone and your laptop', text: 'Appointments, patient records, treatments, prescriptions and bills, all in one place. Open it at the chair, at home or on your laptop.' },
+    { title: 'Every WhatsApp answered', text: 'A patient writes at 11 at night. Aumy replies, answers their questions and books the appointment in your diary.' },
+    { title: "Every call answered, in your patients' language", text: 'When you cannot pick up, Aumy does. It speaks to the patient in their language and books the visit.' },
+    { title: 'Patients who remember their visit', text: 'A reminder goes out before every appointment. A patient who misses a visit gets a follow-up to book again.' },
+    { title: 'Care after the treatment', text: 'After a treatment, Aumy sends the care instructions and asks how the patient feels.' },
+    { title: 'Google reviews asked for and answered', text: 'Aumy asks your patients for a Google review and replies to each one for you.' },
+    { title: 'Notes without typing', text: "Speak your visit notes. Aumy writes them into the patient's record." },
+    { title: 'Set it up yourself, with help when you want it', text: 'Download the app, sign up and follow the steps on your phone. Stuck? Message us on WhatsApp and we finish it with you.' },
+  ],
+};
 
 const STEPS = {
   title: 'A few clicks, and your clinic runs on AI.',
@@ -211,5 +245,6 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, APP_SIGNUP_OPEN, APP_STORE_LIVE, SHOW_PRICE, SIGNUP_URL, HERO, FILM, OUTCOMES, OFFER_ON, OFFER, HANDOVER_ON, AFTER_FORM, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, OFFER_ON, OFFER,
+  HANDOVER_ON, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };

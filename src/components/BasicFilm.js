@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FILM } from '../data/basicStart';
+import { FILM, VSL } from '../data/basicStart';
 import { markVideoTouched } from '../utils/videoFocus';
 
 /**
@@ -9,8 +9,14 @@ import { markVideoTouched } from '../utils/videoFocus';
  *
  * NOT the home film's counter (utils/vslWatch.js): that one feeds the call funnel's numbers and audiences. This one tells
  * our pixel only how far this film was really played: BasicFilmPlay, then BasicFilm25 / 50 / 75 / 100, once a visit each.
+ *
+ * Which film: the new one (VSL in src/data/basicStart.js) from the day it has a file, until then the first cut (FILM).
+ * Same place, same player, same counting; the page puts its main button directly below.
  */
 const MARKS = [25, 50, 75, 100];
+const NOW = VSL.src720
+  ? { ...FILM, src720: VSL.src720, src1080: VSL.src1080 || VSL.src720, poster: VSL.poster || FILM.poster, note: VSL.note }
+  : FILM;
 
 function countFilm(video) {
   const seen = new Set();
@@ -41,7 +47,7 @@ const BasicFilm = () => {
     e.preventDefault();
     const v = ref.current;
     if (!v) return;
-    v.src = window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? FILM.src1080 : FILM.src720;
+    v.src = window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? NOW.src1080 : NOW.src720;
     markVideoTouched(v);
     setStarted(true);
     v.muted = false;
@@ -55,17 +61,17 @@ const BasicFilm = () => {
   return (
     <figure className="bs-film">
       <div className="bs-stage">
-        <video ref={ref} poster={FILM.poster} preload="none" playsInline controls={started} lang="en" aria-label={FILM.name} />
+        <video ref={ref} poster={NOW.poster} preload="none" playsInline controls={started} lang="en" aria-label={NOW.name} />
         {!started && (
-          <a className="bs-play" href={FILM.src720} onClick={start} aria-label={`${FILM.play}: ${FILM.name}`}>
+          <a className="bs-play" href={NOW.src720} onClick={start} aria-label={`${NOW.play}: ${NOW.name}`}>
             <span className="bs-play-in">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-              {FILM.play}
+              {NOW.play}
             </span>
           </a>
         )}
       </div>
-      <figcaption>{FILM.note}</figcaption>
+      {NOW.note && <figcaption>{NOW.note}</figcaption>}
     </figure>
   );
 };
