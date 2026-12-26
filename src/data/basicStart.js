@@ -131,6 +131,9 @@ const PLACE = {
   submit: 'Take my place',
   busy: 'Saving...',
   consent: 'We will only use this to set up Aumy with you, on WhatsApp, phone or email.',
+  // Signing up accepts our agreement (owner 2026-12-26: "when they sign up they accept our agreement and terms"). The link is
+  // the terms page of the sign-up itself, the same one its payment page links.
+  agree: { before: 'By signing up you accept our', link: 'agreement and terms', after: '.', href: 'https://aumy.aumai.co.in/terms/basic' },
   badMobile: 'Please check the WhatsApp number. It should have 10 digits.',
   error: 'That did not go through. Please try again, or WhatsApp us on 80071 89868.',
   doneTitle: 'Your place is saved.',

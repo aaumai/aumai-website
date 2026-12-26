@@ -154,6 +154,7 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
               {error && <p className="bs-error" role="alert">{error}</p>}
               <button type="submit" className="ch-btn bs-cta" disabled={busy || !ready}>{busy ? PLACE.busy : say.submit}</button>
               <p className="bs-consent">{PLACE.consent} <a href="/privacy">Privacy</a></p>
+              <p className="bs-consent bs-agree">{PLACE.agree.before} <a href={PLACE.agree.href} target="_blank" rel="noopener">{PLACE.agree.link}</a>{PLACE.agree.after}</p>
             </form>
           </>
         )}
