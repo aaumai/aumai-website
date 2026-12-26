@@ -188,6 +188,18 @@ const clinicsServed = [
     logo: '/logos/clinics/borade-samarth.png',
     consent: true, // owner 2026-12-26: "please put it on the website" — back it with the permission email
   },
+  {
+    // Dr Vinay's clinic in Nirmal, the first clinic to take Aumy Basic on a call (25 Dec 2026). The name as its own logo
+    // writes it; the owner calls it "Vinay Dental".
+    name: 'Vinay Multi Speciality Dental',
+    // Not set up in Aumy yet, so no address on record. The clinic's own logo sheet says "Nirmal" (the town, Telangana).
+    locality: 'Nirmal',
+    city: 'Telangana',
+    // The clinic's own logo, sent by the clinic on WhatsApp on 26 Dec 2026 (JPG, black on white): the round mark only.
+    // The two lines under it on that sheet (the town and the clinic's phone number) are left out; the artwork is untouched.
+    logo: '/logos/clinics/vinay-multi-speciality-dental.png',
+    consent: true, // owner 2026-12-26: sent the logo for the website ("Vinay Dental") — back it with the permission email
+  },
 ];
 
 /** Only these are ever rendered. */
