@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
-import { useBasicPlaces, PlacesCounter } from '../components/BasicPlaces';
+import { useBasicPlaces } from '../components/BasicPlaces';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
   SIGNUP_OPEN, APP_SIGNUP_OPEN, SHOW_PRICE, HERO, OFFER_ON, OFFER, PLACE, OUTCOMES, STEPS, GROW, APP, FIT, FINAL, SEO,
@@ -48,7 +48,7 @@ const BasicStart = () => {
     <a href="#place" className="ch-btn bs-cta">{SIGNUP_OPEN ? HERO.cta : closedCta}</a>
   );
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer) price = <p className="bs-price"><strong>First {OFFER.places} clinics: {inr(OFFER.first)}</strong> {OFFER.line}. {GST_NOTE}.</p>;
+  if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> for the first {OFFER.places} clinics.</p>;
   else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
 
   return (
@@ -64,7 +64,6 @@ const BasicStart = () => {
           <p className="bs-sub">{HERO.sub}</p>
           <BasicFilm />
           <div ref={heroRef}>{start}</div>
-          {offer && <PlacesCounter places={places} />}
           {price}
           {APP_SIGNUP_OPEN && <p className="bs-appnote">{HERO.appNote}</p>}
         </div>
@@ -77,9 +76,7 @@ const BasicStart = () => {
             <div className="bs-prices">
               <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
             </div>
-            {full
-              ? <><p className="bs-left">{OFFER.full}</p><p>{OFFER.fullLine}</p></>
-              : <p className="bs-left">{places ? `${places.taken} of ${places.total} places are taken. Only ${places.left} left.` : `${OFFER.reserved} places are already taken.`}</p>}
+            {full && <><p className="bs-left">{OFFER.full}</p><p>{OFFER.fullLine}</p></>}
             <p>{OFFER.demand}</p>
             <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>
             <p className="bs-gst">{OFFER.gst}</p>
