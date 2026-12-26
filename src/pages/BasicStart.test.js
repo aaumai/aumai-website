@@ -178,3 +178,73 @@ describe('a computer', () => {
     expect(window.location.assign).not.toHaveBeenCalled();
   });
 });
+
+// A tap on a store button is also told to Aumy itself (src/lib/basicStoreTap.js; what it sends is tested there).
+describe('the store tap, told to Aumy', () => {
+  const TAP_URL = 'https://aumy.aumai.co.in/api/v1/public/basic-store-tap';
+  const live = (userAgent, search) => { on(userAgent, search); window.location.hostname = 'aumai.co.in'; };
+  beforeEach(() => { navigator.sendBeacon = jest.fn(() => true); window.fetch = jest.fn(() => Promise.resolve({})); });
+  afterEach(() => { delete navigator.sendBeacon; });
+
+  test('Android: each tap on a Google Play button sends one beacon, and the tap still follows the link', () => {
+    live(ANDROID, '?fbclid=IwAR0abc&utm_source=ig');
+    render(<BasicStart />);
+    const all = buttons('Download Aumy on Google Play');
+    fireEvent.click(all[0]);
+    expect(navigator.sendBeacon).toHaveBeenCalledTimes(1);
+    expect(navigator.sendBeacon.mock.calls[0][0]).toBe(TAP_URL);
+    expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).toEqual({ store: 'play', ad_click: { fbclid: 'IwAR0abc', utm_source: 'ig', landing_url: 'https://aumai.co.in/basic' } });
+    expect(lastClick).toEqual({ prevented: false });
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'top'));
+    all.slice(1).forEach((a) => fireEvent.click(a));
+    expect(navigator.sendBeacon).toHaveBeenCalledTimes(4);
+    expect(window.fetch).not.toHaveBeenCalled();
+    expect(window.location.assign).not.toHaveBeenCalled();
+  });
+
+  test('iPhone: a tap on an App Store button says appstore', () => {
+    live(IPHONE, '?fbclid=IwAR0abc');
+    render(<BasicStart />);
+    fireEvent.click(buttons('Download Aumy on the App Store')[3]);
+    expect(navigator.sendBeacon).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).toMatchObject({ store: 'appstore', ad_click: { fbclid: 'IwAR0abc' } });
+    expect(lastClick).toEqual({ prevented: false });
+  });
+
+  test('the browser route is not told: neither the quiet link on a phone nor the main button on a computer', () => {
+    jest.useFakeTimers();
+    live(ANDROID, '?fbclid=IwAR0abc');
+    const phone = render(<BasicStart />);
+    fireEvent.click(screen.getByRole('link', { name: BROWSER }));
+    fireEvent.click(screen.getByRole('link', { name: HELP }));
+    act(() => { jest.advanceTimersByTime(300); });
+    phone.unmount();
+    live(WINDOWS, '?fbclid=IwAR0abc');
+    render(<BasicStart />);
+    fireEvent.click(buttons('Start with Aumy Basic')[0]);
+    act(() => { jest.advanceTimersByTime(300); });
+    expect(window.fbq).toHaveBeenCalledTimes(2); // the pixel heard both taps on the browser route
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
+    expect(window.fetch).not.toHaveBeenCalled();
+  });
+
+  test('a beacon that breaks never stops the tap: the link is followed and the pixel is told', () => {
+    live(ANDROID, '?fbclid=IwAR0abc');
+    navigator.sendBeacon = jest.fn(() => { throw new Error('blocked'); });
+    window.fetch = jest.fn(() => { throw new Error('blocked'); });
+    render(<BasicStart />);
+    expect(() => fireEvent.click(buttons('Download Aumy on Google Play')[0])).not.toThrow();
+    expect(lastClick).toEqual({ prevented: false });
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'top'));
+  });
+
+  test('away from the live site (a local build, a preview) nothing is sent', () => {
+    on(ANDROID, '?fbclid=IwAR0abc');
+    window.location.hostname = 'localhost';
+    render(<BasicStart />);
+    fireEvent.click(buttons('Download Aumy on Google Play')[0]);
+    expect(lastClick).toEqual({ prevented: false });
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
+    expect(window.fetch).not.toHaveBeenCalled();
+  });
+});

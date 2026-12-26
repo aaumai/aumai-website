@@ -9,7 +9,8 @@ import { metaBrowserIds } from './metaBrowserIds';
 const URL_ = 'https://aumy.aumai.co.in/api/v1/public/basic-form';
 const TAGS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ad_id', 'adset_id', 'campaign_id'];
 
-function adClick() {
+/** What the ad click left in this browser: Meta's ids, the address's utm tags and ad ids, and the tag's browser id. Read when called. Also sent with a store tap (src/lib/basicStoreTap.js). */
+export function adClick() {
   const q = new URLSearchParams(window.location.search);
   const ids = metaBrowserIds();
   const out = { fbclid: ids.fbclid, fbc: ids.fbc, fbp: ids.fbp, landing_url: `${window.location.origin}${window.location.pathname}` };

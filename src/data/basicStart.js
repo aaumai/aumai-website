@@ -87,6 +87,12 @@ const OFFER = {
 // HANDOVER_ON: the form is also handed to Aumy (aum-ehr-api, POST /public/basic-form, migration 1561), which ties a later
 // registration with the same mobile to the ad (src/lib/basicFormHandover.js).
 const HANDOVER_ON = true;
+// STORE_TAP_ON: a tap on the Google Play or App Store button is also told to Aumy (aum-ehr-api, POST
+// /public/basic-store-tap, migration 1567), with the ad click this browser carries. A sign-up in the phone app has no
+// click of its own; Aumy ties it to the latest tap from the same network and the same kind of phone, so the sign-up and
+// the purchase reach Meta with the ad (owner, 27 Dec 2026; src/lib/basicStoreTap.js). Nothing on the page changes, and
+// the tap never waits for it. False = the page says nothing, and a sign-up in the app is again without its ad.
+const STORE_TAP_ON = true;
 const CHAIRS = {
   label: 'How many dental chairs?',
   missing: 'Please pick the number of chairs.',
@@ -246,5 +252,5 @@ const SEO = {
 
 module.exports = {
   SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, OFFER_ON, OFFER,
-  HANDOVER_ON, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  HANDOVER_ON, STORE_TAP_ON, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };
