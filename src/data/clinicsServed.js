@@ -176,6 +176,18 @@ const clinicsServed = [
     logo: '/logos/clinics/kakatiya-dental-lounge.png',
     consent: true, // owner 2026-12-21: "in our clinic logos we also need to add Kakatiya Dental Lounge"
   },
+  {
+    // The first clinic that signed up for Aumy by itself (Aumy Basic, 25 Dec 2026). The name as its own logo writes it.
+    name: "Dr. Borade's Samarth Dental & CBCT Center",
+    // No street address in Aumy yet. The clinic's own record names the town (Vairag), and its saved Google listing sits
+    // there; Vairag is in Solapur district, the city people outside the area know.
+    locality: 'Vairag',
+    city: 'Solapur',
+    // The clinic's own logo, sent by the clinic on WhatsApp on 26 Dec 2026 (1179x878 JPG on white): only the empty white
+    // border is trimmed and it is scaled down; the artwork is untouched.
+    logo: '/logos/clinics/borade-samarth.png',
+    consent: true, // owner 2026-12-26: "please put it on the website" — back it with the permission email
+  },
 ];
 
 /** Only these are ever rendered. */
