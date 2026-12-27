@@ -1,0 +1,60 @@
+/* eslint-disable testing-library/no-node-access -- the description Google reads is a meta tag */
+import React from 'react';
+import { act, render } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import '@testing-library/jest-dom';
+import PricingPage from './PricingPage';
+import CancellationRefund from './CancellationRefund';
+
+// /pricing and /refund follow the same answer as /basic (src/components/BasicOffer.js): no page offers a free month that the
+// sign-up does not give, and nothing is wrong the day after the last day to sign up.
+const LEFT = { places_total: 25, places_taken: 16, places_left: 9, signup_open: true, price_open: true };
+const FREE = { on: true, days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' };
+const answer = (data) => () => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true, data }) });
+const offline = () => Promise.reject(new Error('offline'));
+
+async function text(Page, day, fetchMock) {
+  jest.spyOn(Date, 'now').mockReturnValue(Date.parse(`${day}T06:30:00Z`));
+  window.scrollTo = jest.fn();
+  global.fetch = jest.fn(fetchMock);
+  const { container } = render(<MemoryRouter><Page /></MemoryRouter>);
+  await act(async () => { await new Promise((ok) => { setTimeout(ok, 0); }); });
+  return container.textContent;
+}
+afterEach(() => jest.restoreAllMocks());
+const OFFERED = /first month free|month is free|first month of Basic free|Sign up by/i;
+
+test('the free month is on: both pages say it, with the last day', async () => {
+  const pricing = await text(PricingPage, '2026-12-28', answer({ ...LEFT, free_month: FREE }));
+  expect(pricing).toContain('First month free');
+  expect(pricing).toContain('The first month is free when you sign up yourself.Sign up by 31 January.You approve autopay');
+  expect(pricing).toContain('Yes, for every clinic that signs up itself by 31 January.');
+  expect(pricing).toContain('After your free month, ₹5,000 a month + GST, for life.');
+  expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('the first month is free when you sign up yourself by 31 January.'));
+  const refund = await text(CancellationRefund, '2026-12-28', answer({ ...LEFT, free_month: FREE }));
+  expect(refund).toContain('The first month is free for a clinic that signs up for Aumy Basic itself by 31 January.');
+  expect(refund).toContain('Cancel before your free month ends and nothing more is taken.');
+  expect(refund).toContain('A clinic that signed up earlier and paid for its first month at sign-up keeps our refund promise');
+});
+
+test.each([
+  ['Aumy does not give it (yet, or any more)', '2026-12-28', answer(LEFT)],
+  ['1 February', '2027-02-01', answer(LEFT)],
+  ['Aumy cannot be read', '2026-12-28', offline],
+  ['1 February, and an answer from the day before', '2027-02-01', answer({ ...LEFT, free_month: FREE })],
+])('no free month, %s: neither page offers it; ₹5,000 stays', async (_name, day, fetchMock) => {
+  const pricing = await text(PricingPage, day, fetchMock);
+  expect(pricing).not.toMatch(OFFERED);
+  expect(pricing).toContain('₹5,000/ month+ GST');
+  expect(pricing).not.toMatch(/10,000/);
+  expect(document.querySelector('meta[name="description"]').getAttribute('content')).not.toMatch(/free/);
+  const refund = await text(CancellationRefund, day, fetchMock);
+  expect(refund).not.toMatch(OFFERED);
+  expect(refund).not.toMatch(/Aumy Basic|autopay|free month/); // the page as it was
+});
+
+test('we ended the price for life (price_open false): the free month and ₹5,000, and nothing for life', async () => {
+  const pricing = await text(PricingPage, '2026-12-28', answer({ ...LEFT, price_open: false, free_month: FREE }));
+  expect(pricing).toContain('After your free month, ₹5,000 a month + GST.');
+  expect(pricing).not.toMatch(/for life|10,000/);
+});

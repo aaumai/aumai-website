@@ -29,6 +29,7 @@ const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
 // Public plans (owner 2026-12-24: "we should be transparent"): same file as src/pages/PricingPage.js. Prices live ONLY there.
 const PRICE = require('../src/data/pricing');
 const BASIC_START = require('../src/data/basicStart');
+const BASIC_REFUND = BASIC_START.refundWords(BASIC_START.UNREAD.free);
 const BASIC_GATE = require('../src/lib/basicFilmGate');
 const { renderStatic, usedCss } = require('./staticPage');
 // The founder: same words as the About page (src/data/founder.js).
@@ -736,7 +737,7 @@ const routes = [
       offers: PRICE.PLANS.map((p) => ({
         '@type': 'Offer',
         name: `Aumy ${p.name}`,
-        description: [`${p.who}.`, p.line, PRICE.usageLine(p), PRICE.extraLine(p), PRICE.setupLine(p)].filter(Boolean).join(' '),
+        description: [`${p.who}.`, p.line, p.offer && PRICE.offerWords(p), PRICE.usageLine(p), PRICE.extraLine(p), PRICE.setupLine(p)].filter(Boolean).join(' '),
         price: p.monthly,
         priceCurrency: 'INR',
         url: `${ORIGIN}/pricing#${p.id}`,
@@ -755,7 +756,7 @@ const routes = [
         <p>${esc(p.who)}. ${esc(p.line)}</p>
         <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
         <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}${p.small ? ` ${esc(p.small)}` : ''}</p>${p.start ? `
-        <p>${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}${p.setup ? `
+        <p>${p.offer ? `${esc(PRICE.offerWords(p))} ` : ''}${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}${p.setup ? `
         <p>${esc(p.setup.none)} ${esc(p.setup.paper)} ${esc(p.setup.move)} <a href="${p.setup.tel}">${esc(p.setup.call)}</a></p>` : ''}
         </div>`).join('\n        ')}
         ${PRICE.NOTES.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`).join('\n        ')}
@@ -1032,7 +1033,7 @@ const routes = [
       </div></section>`,
   },
   // The refund page (src/pages/CancellationRefund.js). The masterclass rule comes
-  // from src/data/masterclassRefund.js, the same file the page reads.
+  // from src/data/masterclassRefund.js, the same file the page reads; Aumy Basic's rules from src/data/basicStart.js.
   {
     slug: 'refund',
     title: 'Cancellation & Refund Policy | AUM AI',
@@ -1042,7 +1043,10 @@ const routes = [
       <section><div class="ch-container ch-narrow">
         <h1 class="ch-hero-title">Cancellation &amp; Refund Policy</h1>
         <p>Cancellations of a service agreement are handled under the terms of that agreement; write to ${esc(MC_REFUND.CONTACT_EMAIL)}.</p>
-        <h2>Masterclass: ${esc(MC_REFUND.HEADING)}</h2>
+        ${BASIC_REFUND ? `<h2>${esc(BASIC_REFUND.heading)}</h2>
+        <p>${esc(BASIC_REFUND.offer)}</p>
+        <ul>${BASIC_REFUND.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+        ` : ''}<h2>Masterclass: ${esc(MC_REFUND.HEADING)}</h2>
         <ul>${MC_REFUND.RULES.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       </div></section>`,
   },

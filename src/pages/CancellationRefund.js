@@ -1,8 +1,11 @@
 import React from 'react';
 import './Page.css';
 import MASTERCLASS_REFUND from '../data/masterclassRefund';
+import { refundWords } from '../data/basicStart';
+import { useBasicOffer } from '../components/BasicOffer';
 
 const CancellationRefund = () => {
+  const basic = refundWords(useBasicOffer().free);
   return (
     <div className="page-container">
       <div className="page-header">
@@ -56,6 +59,16 @@ const CancellationRefund = () => {
               Refund processing time is typically 7-14 business days from approval, depending on the payment method used.
             </p>
           </section>
+
+          {basic && (
+            <section id="aumy-basic" style={{ marginBottom: '30px' }}>
+              <h2 style={{ color: '#0f172a', marginBottom: '15px', fontSize: '1.8rem' }}>{basic.heading}</h2>
+              <p style={{ marginBottom: '15px' }}>{basic.offer}</p>
+              <ul style={{ marginLeft: '30px', marginBottom: '15px' }}>
+                {basic.rules.map((r) => <li key={r}>{r}</li>)}
+              </ul>
+            </section>
+          )}
 
           <section id="masterclass" style={{ marginBottom: '30px' }}>
             <h2 style={{ color: '#0f172a', marginBottom: '15px', fontSize: '1.8rem' }}>Masterclass: {MASTERCLASS_REFUND.HEADING}</h2>

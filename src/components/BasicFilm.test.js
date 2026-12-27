@@ -316,3 +316,21 @@ describe('before the page\'s code is here', () => {
     errors.mockRestore();
   });
 });
+
+// The page hands over another film when its offer changes (src/pages/BasicStart.js): before Play the new one, after Play the same.
+test('the film follows the page until it is played, then plays on', () => {
+  const cut = (name, minutes) => ({ src720: `https://films/${name}-720.mp4`, src1080: `https://films/${name}-1080.mp4`, poster: `https://films/${name}.jpg`, note: null, minutes });
+  remember({ ref: REF, first_name: 'Asha' });
+  const { rerender } = render(<BasicFilm film={cut('a', 6)} />);
+  rerender(<BasicFilm film={cut('b', 5)} />);
+  expect(film()).toHaveAttribute('poster', 'https://films/b.jpg');
+  fireEvent.click(screen.getByRole('link'));
+  expect(film().src).toMatch(/^https:\/\/films\/b-(720|1080)\.mp4$/);
+  rerender(<BasicFilm film={cut('a', 6)} />);
+  expect(film().src).toMatch(/films\/b-/);
+});
+
+test('the form says how long the film of the page is', () => {
+  render(<BasicFilm film={{ src720: 'https://films/b-720.mp4', note: null, minutes: 5 }} />);
+  expect(screen.getByText('See how Aumy runs a small clinic. 5-minute film.')).toBeInTheDocument();
+});

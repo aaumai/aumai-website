@@ -20,13 +20,13 @@ import BasicFilmOptin from './BasicFilmOptin';
  * 50 / 75 / 100, once a visit each. Business Manager gets the seconds under the person's reference (utils/vslWatch.js with
  * page 'basic'), apart from the home film's numbers and audiences.
  *
- * Which film: the new one (VSL in src/data/basicStart.js) from the day it has a file, until then the first cut (FILM).
- * Same place, same player, same counting; the page puts its main button directly below.
+ * Which film: the page says it (`film`: VSL or VSL_FREE in src/data/basicStart.js), with its offer. One that has started plays
+ * on. Same place, same player, same counting; the page puts its main button directly below.
  */
 const MARKS = [25, 50, 75, 100];
-const NOW = VSL.src720
-  ? { ...FILM, src720: VSL.src720, src1080: VSL.src1080 || VSL.src720, poster: VSL.poster || FILM.poster, note: VSL.note }
-  : FILM;
+const cut = (v) => (v.src720
+  ? { ...FILM, src720: v.src720, src1080: v.src1080 || v.src720, poster: v.poster || FILM.poster, note: v.note, minutes: v.minutes }
+  : FILM);
 
 function countFilm(video) {
   const seen = new Set();
@@ -49,7 +49,8 @@ function countFilm(video) {
 }
 const BASIC = { page: 'basic', key: WATCH_KEY, ref: filmRef };
 
-const BasicFilm = () => {
+const BasicFilm = ({ film = VSL }) => {
+  const NOW = cut(film);
   const ref = useRef(null);
   const [asking, setAsking] = useState(true);
   const [started, setStarted] = useState(false);
@@ -93,7 +94,7 @@ const BasicFilm = () => {
             </span>
           </a>
         )}
-        {asking && <BasicFilmOptin onWatch={watch} />}
+        {asking && <BasicFilmOptin onWatch={watch} minutes={NOW.minutes} />}
       </div>
       {NOW.note && <figcaption>{NOW.note}</figcaption>}
     </figure>

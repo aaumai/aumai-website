@@ -3,9 +3,9 @@ import { renderToString } from 'react-dom/server';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
-import { GET, KNOW, GROW, STORE_TAPS } from '../data/basicStart';
+import { GET, KNOW, GROW, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
 
-jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => 'first' })); // the other two states: BasicStart.offer.test.js
+jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'on', free: { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' } }) })); // the other two states: BasicStart.offer.test.js
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
@@ -75,11 +75,12 @@ describe('the page as it arrives, before it knows the device', () => {
     expect(KNOW.items).toHaveLength(8);
     expect(html).toContain('<h2 class="bs-h">Good to know before you start</h2>');
     const text = html.replace(/&#x27;/g, "'");
-    KNOW.items.forEach((k) => { expect(text).toContain(`<h3>${k.title}</h3><p>${k.text}</p>`); });
+    KNOW.items.map((k) => (k.decide ? freeWords({ days: 30, start_within_days: 7, approval_minor: 100 }).know : k)).forEach((k) => { expect(text).toContain(`<h3>${k.title}</h3><p>${k.text}</p>`); });
     expect(html.indexOf('Good to know before you start')).toBeGreaterThan(html.indexOf('What you get with Aumy Basic'));
     expect(html.indexOf('Good to know before you start')).toBeLessThan(html.indexOf('bs-offer'));
-    // The refund sentence is the one approved for the Basic terms (27 Dec 2026), word for word.
-    expect(text).toContain('If within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.');
+    // The first month is free in place of the 30-day refund (owner, 27 Dec 2026), in the words of the film.
+    expect(text).toContain('Use Aumy in your clinic for one full month. If it is not for you, stop before the month ends, and you will not be charged.');
+    expect(text).not.toMatch(/refund what you paid|30 days to decide/);
     expect(text).toContain('any number of users, on any number of devices');
     expect(text).toContain('our team does it for you, in a day');
     // Aumy is never "software" here; "your old software" in the records line is the clinic's old one.
@@ -88,11 +89,15 @@ describe('the page as it arrives, before it knows the device', () => {
     expect(GROW.lead).toBe('You never have to change apps again.');
   });
 
-  test('the price line and the offer are as they were, and nothing counts places or says free or trial', () => {
-    expect(html).toContain('<strong>₹5,000 + GST / month</strong> for life.');
-    expect(html).toContain('₹5,000 a month. For life.');
+  test('the first month is free, the money is exact, and nothing counts places, promises or says trial', () => {
+    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹5,000 a month + GST. That price is yours for life.<span class="bs-by">Sign up by 31 January.</span></p>');
+    expect(html).toContain('<h2>The first month is free.</h2>');
     const words = html.replace(/<[^>]+>/g, ' ');
-    expect(words).not.toMatch(/\bfree\b|\btrial\b|places? (left|taken)|\d+ (places?|clinics?) (left|taken)/i);
+    expect(words).toContain('pay just ₹1.');
+    expect(words).toContain('After your free month, autopay takes ₹5,900 a month: ₹5,000 + 18% GST.');
+    expect(words).toContain('Approve autopay');
+    expect(words).not.toContain(STEPS.items[1].title); // "Pay for your first month"
+    expect(words).not.toMatch(/\btrial\b|guarantee|first 25|pay half|10,000|places? (left|taken)|\d+ (places?|clinics?) (left|taken)/i);
     // The list says "app". (One older line elsewhere on the page still says "software": the offer's, about another software.)
     expect(JSON.stringify(GET)).not.toMatch(/software|\bPMS\b|chatbot/i);
   });

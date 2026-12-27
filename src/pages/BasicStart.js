@@ -6,7 +6,7 @@ import { useBasicOffer } from '../components/BasicOffer';
 import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, VSL, VSL_FREE, freeWords, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import { FIRST_ROUTE, playUrl, startRoute, webSignupUrl } from '../lib/basicStartRoute';
 import { newTapId, tellStoreTap } from '../lib/basicStoreTap';
@@ -91,9 +91,12 @@ const BasicStart = () => {
     setTimeout(() => { leaving.current = false; window.location.assign(webSignupUrl()); }, LEAVE_MS);
   };
 
-  // The price words: ₹5,000 for life, or the public price once we end it (src/components/BasicOffer.js).
+  // The price words, by Aumy's own answer (src/components/BasicOffer.js): with or without the first month free.
   const now = useBasicOffer();
-  const offer = SHOW_PRICE && OFFER_ON && now !== 'over';
+  const offer = SHOW_PRICE && OFFER_ON && now.price !== 'over';
+  const free = now.free && freeWords(now.free);
+  // The free month stands in place of the 30-day refund (src/data/basicStart.js KNOW).
+  const know = KNOW.items.map((k) => (free && k.decide ? free.know : k));
   const say = START[route.to];
   const startAt = (place) => (SIGNUP_OPEN
     ? <a href={route.href} className="ch-btn bs-cta" onClick={tap(route.to, place)}>{say.cta}</a>
@@ -105,9 +108,11 @@ const BasicStart = () => {
       {route.to === 'appstore' && IOS_NEEDS_REOPEN && <p className="bs-appnote bs-does">{START.iosReopen}</p>}
     </>
   );
+  const by = free && free.by && <span className="bs-by">{free.by}</span>;
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {OFFER.price}</p>;
-  else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
+  if (offer && free) price = <p className="bs-price"><strong>{free.price}</strong> {free.after} {inr(OFFER.first)} a month {GST_NOTE}. {free.life}{by}</p>;
+  else if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {OFFER.price}</p>;
+  else if (SHOW_PRICE) price = <p className="bs-price">{free && <><strong>{free.price}</strong> {free.after} </>}{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}{by}</p>;
 
   return (
     <div className="ch-home bs">
@@ -120,7 +125,7 @@ const BasicStart = () => {
           <p className="bs-eyebrow">{HERO.eyebrow}</p>
           <h1>{HERO.title}</h1>
           <p className="bs-sub">{HERO.sub}</p>
-          <BasicFilm />
+          <BasicFilm film={free ? VSL_FREE : VSL} />
           <div ref={heroRef}>{startAt('top')}</div>
           {does}
           {price}
@@ -154,7 +159,7 @@ const BasicStart = () => {
         <div className="bs-wrap">
           <h2 className="bs-h">{KNOW.title}</h2>
           <ul className="bs-get">
-            {KNOW.items.map((k) => (
+            {know.map((k) => (
               <li key={k.title}><h3>{k.title}</h3><p>{k.text}</p></li>
             ))}
           </ul>
@@ -164,9 +169,18 @@ const BasicStart = () => {
       {offer && (
         <section className="bs-offer">
           <div className="bs-wrap">
-            <h2>{OFFER.title}</h2>
+            {free ? <h2>{free.title}</h2> : <h2>{OFFER.title}</h2>}
+            {/* Without either, the title is the price itself, so it is not said twice. */}
+            {free && (
+              <div className="bs-prices">
+                <p><strong>{inr(OFFER.first)}</strong><span>{free.line}</span></p>
+              </div>
+            )}
+            {by && <p>{by}</p>}
             <p>{OFFER.demand}</p>
-            <p className="bs-gst">{OFFER.gst}</p>
+            {free
+              ? <ul className="bs-pay">{Object.values(free.rules).map((r) => <li key={r}>{r}</li>)}</ul>
+              : <p className="bs-gst">{OFFER.gst}</p>}
             <p className="bs-after">{SETUP.none}</p>
             <p className="bs-gst">{SETUP.paper}</p>
             <p className="bs-gst">{SETUP.move} <a href={SETUP.tel}>{SETUP.call}</a>.</p>
@@ -181,7 +195,7 @@ const BasicStart = () => {
         <div className="bs-wrap">
           <h2 className="bs-h">{STEPS.title}</h2>
           <ol className="bs-steps">
-            {STEPS.items.map((s) => (
+            {STEPS.items.map((item) => (free && item.pay ? free.step : item)).map((s) => (
               <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>
             ))}
           </ol>
