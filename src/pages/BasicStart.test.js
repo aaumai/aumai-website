@@ -200,8 +200,15 @@ describe('a computer', () => {
 describe('the store tap, told to Aumy', () => {
   const TAP_URL = 'https://aumy.aumai.co.in/api/v1/public/basic-store-tap';
   const live = (userAgent, search) => { on(userAgent, search); window.location.hostname = 'aumai.co.in'; };
-  beforeEach(() => { navigator.sendBeacon = jest.fn(() => true); window.fetch = jest.fn(() => Promise.resolve({})); });
-  afterEach(() => { delete navigator.sendBeacon; });
+  const ID = (n) => `11111111-1111-4111-8111-11111111111${n}`;
+  const realCrypto = Object.getOwnPropertyDescriptor(window, 'crypto');
+  beforeEach(() => {
+    navigator.sendBeacon = jest.fn(() => true); window.fetch = jest.fn(() => Promise.resolve({}));
+    let n = 0;
+    Object.defineProperty(window, 'crypto', { configurable: true, value: { randomUUID: () => ID(n += 1) } });
+  });
+  afterEach(() => { delete navigator.sendBeacon; if (realCrypto) Object.defineProperty(window, 'crypto', realCrypto); else delete window.crypto; });
+  const referrerOf = (a) => new URLSearchParams(new URL(a.getAttribute('href')).searchParams.get('referrer'));
 
   test('Android: each tap on a Google Play button sends one beacon, and the tap still follows the link', () => {
     live(ANDROID, '?fbclid=IwAR0abc&utm_source=ig');
@@ -210,13 +217,40 @@ describe('the store tap, told to Aumy', () => {
     fireEvent.click(all[0]);
     expect(navigator.sendBeacon).toHaveBeenCalledTimes(1);
     expect(navigator.sendBeacon.mock.calls[0][0]).toBe(TAP_URL);
-    expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).toEqual({ store: 'play', ad_click: { fbclid: 'IwAR0abc', utm_source: 'ig', landing_url: 'https://aumai.co.in/basic' } });
+    expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).toEqual({ store: 'play', tap_id: ID(1), ad_click: { fbclid: 'IwAR0abc', utm_source: 'ig', landing_url: 'https://aumai.co.in/basic' } });
     expect(lastClick).toEqual({ prevented: false });
     expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'top'));
     all.slice(1).forEach((a) => fireEvent.click(a));
     expect(navigator.sendBeacon).toHaveBeenCalledTimes(4);
     expect(window.fetch).not.toHaveBeenCalled();
     expect(window.location.assign).not.toHaveBeenCalled();
+  });
+
+  test('the link the tap follows carries the very id the beacon named, a new one for every tap', () => {
+    live(ANDROID, '?fbclid=IwAR0abc');
+    render(<BasicStart />);
+    const [top, afterList] = buttons('Download Aumy on Google Play');
+    expect(referrerOf(top).get('tap')).toBeNull(); // before a tap: a plain link, good on anything
+    fireEvent.click(top); fireEvent.click(top); fireEvent.click(afterList);
+    const told = navigator.sendBeacon.mock.calls.map((c) => JSON.parse(c[1]).tap_id);
+    expect(told).toEqual([ID(1), ID(2), ID(3)]);
+    expect([referrerOf(top).get('tap'), referrerOf(afterList).get('tap')]).toEqual([ID(2), ID(3)]);
+    expect(Object.fromEntries(referrerOf(top))).toEqual({ utm_source: 'aumai_basic', utm_medium: 'web', tap: ID(2), fbclid: 'IwAR0abc' });
+  });
+
+  test('Aumy was not told, or this browser cannot make an id: the link has none, and still opens the store', () => {
+    live(ANDROID, '?fbclid=IwAR0abc');
+    navigator.sendBeacon = jest.fn(() => { throw new Error('blocked'); });
+    render(<BasicStart />);
+    const [top] = buttons('Download Aumy on Google Play');
+    fireEvent.click(top);
+    expect(referrerOf(top).get('tap')).toBeNull();
+    navigator.sendBeacon = jest.fn(() => true);
+    Object.defineProperty(window, 'crypto', { configurable: true, value: undefined });
+    fireEvent.click(top);
+    expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).not.toHaveProperty('tap_id');
+    expect(top).toHaveAttribute('href', `${PLAY}&referrer=${encodeURIComponent('utm_source=aumai_basic&utm_medium=web&fbclid=IwAR0abc')}`);
+    expect(lastClick).toEqual({ prevented: false });
   });
 
   // Apple does not let an app tell who somebody is from their network connection: STORE_TAPS leaves the App Store out until the owner says so.

@@ -1,4 +1,4 @@
-import { tellStoreTap } from './basicStoreTap';
+import { newTapId, tellStoreTap } from './basicStoreTap';
 
 const URL_ = 'https://aumy.aumai.co.in/api/v1/public/basic-store-tap';
 const realLocation = window.location;
@@ -38,6 +38,15 @@ describe('a tap on a store button, told to Aumy', () => {
       },
     });
     expect(window.fetch).not.toHaveBeenCalled();
+  });
+
+  test('the id of the tap goes along when there is one', () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    tellStoreTap('play', id);
+    expect(sent()).toMatchObject({ store: 'play', tap_id: id });
+    navigator.sendBeacon.mockClear();
+    tellStoreTap('play', null);
+    expect(sent()).not.toHaveProperty('tap_id');
   });
 
   test('the App Store button says appstore; a visitor with no ad click still counts as a tap', () => {
@@ -104,5 +113,29 @@ describe('a tap on a store button, told to Aumy', () => {
     expect(tellStoreTap('play')).toBe(true);
     expect(sent().store).toBe('play');
     getItem.mockRestore();
+  });
+});
+
+describe('the random id of one tap', () => {
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  const real = Object.getOwnPropertyDescriptor(window, 'crypto');
+  const crypto = (value) => Object.defineProperty(window, 'crypto', { configurable: true, value });
+  const bytes = (b) => b.map((_, i) => (i * 37 + Math.floor(Math.random() * 256)) % 256);
+  afterEach(() => { if (real) Object.defineProperty(window, 'crypto', real); else delete window.crypto; });
+
+  test("the browser's own, or made from its random numbers on an older phone; a new one every time", () => {
+    crypto({ randomUUID: () => '11111111-1111-4111-8111-111111111111' });
+    expect(newTapId()).toBe('11111111-1111-4111-8111-111111111111');
+    crypto({ getRandomValues: bytes });
+    const many = Array.from({ length: 50 }, newTapId);
+    many.forEach((id) => expect(id).toMatch(UUID));
+    expect(new Set(many).size).toBe(50);
+  });
+
+  test('a browser that cannot make one: none, and nothing breaks', () => {
+    crypto(undefined);
+    expect(newTapId()).toBeNull();
+    crypto({ randomUUID: () => { throw new Error('not a secure page'); } });
+    expect(newTapId()).toBeNull();
   });
 });

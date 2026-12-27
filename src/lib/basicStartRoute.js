@@ -22,16 +22,37 @@ export function deviceOf(nav = typeof navigator === 'undefined' ? null : navigat
   return 'other';
 }
 
+/** The ad click this browser came with: the one on the address, else the one Meta's cookie still holds; with the time it was first seen, when that is known. */
+function lastClick(q) {
+  const ids = metaBrowserIds();
+  const [, at, held] = /^fb\.\d+\.(\d{13})\.(.+)$/.exec(ids.fbc || '') || [];
+  const id = q.get('fbclid') || held || ids.fbclid;
+  return { id, at: id && id === held ? at : null };
+}
+
 /**
- * Google Play, told where the download came from: utm_source=aumai_basic&utm_medium=web, and the ad's click id when this
- * page's address has one. The app does not read it yet; Google Play hands it to the app on first open, for later.
+ * Google Play's limit: the referrer "must be URL encoded, 512 characters or less" (developer.android.com, Play Games on PC,
+ * User acquisition; its page about the referrer itself names none).
  */
-export function playUrl(search = window.location.search) {
-  const from = new URLSearchParams({ utm_source: 'aumai_basic', utm_medium: 'web' });
-  let fbclid = null;
-  try { fbclid = new URLSearchParams(search).get('fbclid'); } catch (e) { fbclid = null; }
-  if (fbclid) from.set('fbclid', fbclid.slice(0, 500));
-  return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(from.toString())}`;
+export const REFERRER_MAX = 512;
+
+/**
+ * Google Play, told where the download came from. It hands these words to the app it installs, and the app sends them with the
+ * sign-up (aum-ehr-api, signup-ad-click.ts): utm_source=aumai_basic, which only this link writes; `tap`, the random id of this
+ * one tap, which Aumy was told too (src/lib/basicStoreTap.js), so the sign-up and the tap are joined as a fact; the ad's click
+ * id and its time; and the ad's names. The most important first: a part that would not fit any more is left out, never cut.
+ */
+export function playUrl(search = window.location.search, tapId = null) {
+  let referrer = 'utm_source=aumai_basic&utm_medium=web';
+  try {
+    const q = new URLSearchParams(search);
+    const click = lastClick(q);
+    [['tap', tapId], ['fbclid', click.id], ['fbclid_at', click.at], ...['ad_id', 'adset_id', 'campaign_id', 'utm_campaign', 'utm_content'].map((k) => [k, q.get(k)])].forEach(([k, v]) => {
+      const longer = v ? `${referrer}&${new URLSearchParams({ [k]: v })}` : referrer;
+      if (encodeURIComponent(longer).length <= REFERRER_MAX) referrer = longer;
+    });
+  } catch (e) { /* the store opens all the same */ }
+  return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(referrer)}`;
 }
 
 /**

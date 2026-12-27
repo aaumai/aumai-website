@@ -90,9 +90,10 @@ const OFFER = {
 // registration with the same mobile to the ad (src/lib/basicFormHandover.js).
 const HANDOVER_ON = true;
 // STORE_TAPS: the store buttons whose tap is also told to Aumy (aum-ehr-api, POST /public/basic-store-tap, migration 1567),
-// with the ad click this browser carries. A sign-up in the phone app has no click of its own; Aumy ties it to the latest tap
-// from the same network and the same kind of phone, so the sign-up and the purchase reach Meta with the ad (owner, 27 Dec
-// 2026; src/lib/basicStoreTap.js). Nothing on the page changes, and the tap never waits for it. Aumy has its own switch per
+// with the ad click this browser carries, so that the sign-up in the phone app and the purchase reach Meta with the ad (owner,
+// 27 Dec 2026; src/lib/basicStoreTap.js). Each tap on Google Play has an id of its own, on the link and in what Aumy is told:
+// the app gets it from Google Play. When the app cannot say, Aumy ties the sign-up to the latest tap from the same network and
+// the same kind of phone. Nothing on the page changes, and the tap never waits for it. Aumy has its own switch per
 // store (platform_settings.basic_store_tap_tie); a store that is not in this list is never told at all.
 // 'appstore' is NOT in it: Apple does not let an app tell who somebody is from their network connection or browser. It goes
 // in only on the owner's word. [] = the page says nothing.
