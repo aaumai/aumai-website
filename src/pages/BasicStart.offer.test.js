@@ -3,8 +3,8 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
 
-// The price words of /basic follow Aumy's own answer (src/components/BasicOffer.js). Owner, 27 Dec 2026: the ₹5,000 goes on
-// after the 25th clinic; "first 25" is said until the 25 are taken; no page ever shows a number of places.
+// The price words of /basic follow Aumy's own answer (src/components/BasicOffer.js). Owner, 27 Dec 2026: Basic is
+// ₹5,000 for every clinic, so nothing says "first 25" or "half", whatever Aumy answers; no page ever shows a number of places.
 const API = 'https://aumy.aumai.co.in/api/v1/public/basic-offer';
 const answer = (data, ok = true) => () => Promise.resolve({ ok, json: () => Promise.resolve({ success: ok, data }) });
 const LEFT = { places_total: 25, places_taken: 16, places_left: 9, signup_open: true, price_open: true };
@@ -25,35 +25,21 @@ async function pageWith(fetchMock) {
 const block = (name) => screen.queryByText((_text, el) => el.classList.contains(name));
 const price = () => block('bs-price').textContent;
 
-test('places are left: exactly the words the page arrives with', async () => {
-  const c = await pageWith(answer(LEFT));
-  expect(price()).toBe('₹5,000 + GST / month for the first 25 clinics.');
-  expect(block('bs-offer').textContent).toMatch(new RegExp('^The first 25 clinics pay half. For life.₹5,000a month, for life'
-    + 'Nearly 200 small clinics asked us for Aumy in the last three months.All prices are per clinic, \\+ 18% GST.'));
-  expect(c.textContent).not.toMatch(NEVER);
-  // Owner, 27 Dec 2026: the ₹5,000 goes on, so no page says what clinic number 26 pays.
-  expect(c.textContent).not.toMatch(/number 26|\b26\b|10,000/);
-});
-
-test('the 25 are taken: the same price for life, said once, no "first 25", no clinic number 26, no ₹10,000, no waiting list', async () => {
-  await pageWith(answer(LEFT));
-  const before = block('bs-offer').textContent.split('+ 18% GST.')[1];
-  document.body.innerHTML = '';
-  const c = await pageWith(answer(GONE));
+test.each([['places are left', LEFT], ['the 25 are taken', GONE]])('%s: ₹5,000 for life, said the same way, no "first 25", no half', async (_name, data) => {
+  const c = await pageWith(answer(data));
   expect(price()).toBe('₹5,000 + GST / month for life.');
   expect(within(block('bs-offer')).getByRole('heading', { level: 2 })).toHaveTextContent('₹5,000 a month. For life.');
-  expect(block('bs-offer').textContent).toBe('₹5,000 a month. For life.'
-    + `Nearly 200 small clinics asked us for Aumy in the last three months.All prices are per clinic, + 18% GST.${before}`);
+  expect(block('bs-offer').textContent).toMatch(/^₹5,000 a month\. For life\.Nearly 200 small clinics asked us for Aumy in the last three months\.All prices are per clinic, \+ 18% GST\./);
   expect(c.textContent).not.toMatch(NEVER);
-  expect(c.textContent).not.toMatch(/first 25|number 26|\b25\b|10,000|pay half/i);
+  expect(c.textContent).not.toMatch(/first 25|number 26|\b2[56]\b|10,000|pay half/i);
 });
 
 test('we ended the price: the public price and no offer', async () => {
   const c = await pageWith(answer({ ...GONE, price_open: false }));
-  expect(price()).toBe('₹10,000 / month + GST');
+  expect(price()).toBe('₹5,000 / month + GST'); // the price on /pricing since 27 Dec 2026
   expect(block('bs-offer')).toBeNull();
   expect(c.textContent).not.toMatch(NEVER);
-  expect(c.textContent).not.toMatch(/first 25|5,000/i);
+  expect(c.textContent).not.toMatch(/first 25|for life|10,000/i);
 });
 
 test.each([
@@ -63,16 +49,15 @@ test.each([
   ['something that is not our answer', () => Promise.resolve({ ok: true, json: () => Promise.reject(new Error('not JSON')) })],
 ])('not read (%s): the words stay as they are', async (_name, fetchMock) => {
   const c = await pageWith(fetchMock);
-  expect(price()).toBe('₹5,000 + GST / month for the first 25 clinics.');
-  expect(screen.getByRole('heading', { name: 'The first 25 clinics pay half. For life.' })).toBeInTheDocument();
+  expect(price()).toBe('₹5,000 + GST / month for life.');
+  expect(screen.getByRole('heading', { name: '₹5,000 a month. For life.' })).toBeInTheDocument();
   expect(c.textContent).not.toMatch(NEVER);
 });
 
-test('the last place goes while the page is open: the words change when the visitor comes back to it', async () => {
+test('we end the price while the page is open: the words change when the visitor comes back to it', async () => {
   await pageWith(answer(LEFT));
-  expect(price()).toMatch(/first 25/);
-  global.fetch.mockImplementation(answer(GONE));
+  global.fetch.mockImplementation(answer({ ...GONE, price_open: false }));
   act(() => { document.dispatchEvent(new Event('visibilitychange')); });
-  await waitFor(() => expect(price()).toBe('₹5,000 + GST / month for life.'));
+  await waitFor(() => expect(price()).toBe('₹5,000 / month + GST'));
   expect(global.fetch).toHaveBeenCalledTimes(2);
 });

@@ -91,10 +91,9 @@ const BasicStart = () => {
     setTimeout(() => { leaving.current = false; window.location.assign(webSignupUrl()); }, LEAVE_MS);
   };
 
-  // The price words: "first 25" while places are left, then the same price without them, by itself (src/components/BasicOffer.js).
+  // The price words: ₹5,000 for life, or the public price once we end it (src/components/BasicOffer.js).
   const now = useBasicOffer();
   const offer = SHOW_PRICE && OFFER_ON && now !== 'over';
-  const first = now === 'first';
   const say = START[route.to];
   const startAt = (place) => (SIGNUP_OPEN
     ? <a href={route.href} className="ch-btn bs-cta" onClick={tap(route.to, place)}>{say.cta}</a>
@@ -107,7 +106,7 @@ const BasicStart = () => {
     </>
   );
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {first ? `for the first ${OFFER.places} clinics.` : OFFER.on.price}</p>;
+  if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {OFFER.price}</p>;
   else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
 
   return (
@@ -165,13 +164,7 @@ const BasicStart = () => {
       {offer && (
         <section className="bs-offer">
           <div className="bs-wrap">
-            <h2>{first ? OFFER.title : OFFER.on.title}</h2>
-            {/* Then the title is the price itself, so it is not said twice. */}
-            {first && (
-              <div className="bs-prices">
-                <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
-              </div>
-            )}
+            <h2>{OFFER.title}</h2>
             <p>{OFFER.demand}</p>
             <p className="bs-gst">{OFFER.gst}</p>
             <p className="bs-after">{SETUP.none}</p>

@@ -57,7 +57,7 @@ const PLANS = [
     name: 'Basic',
     who: 'Best for up to 3 doctors',
     line: 'No patient goes unanswered.',
-    monthly: 10000,
+    monthly: BASIC_START.OFFER.first, // ₹5,000 for every clinic (owner, 27 Dec 2026: "make price of basic as 5k per month from 10k")
     start: START,
     setup: SETUP,
     includes: [
