@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
-import { GET, KNOW, GROW } from '../data/basicStart';
+import { GET, KNOW, GROW, STORE_TAPS } from '../data/basicStart';
 
 jest.mock('../components/BasicPlaces', () => ({ useBasicPlaces: () => ({ places: null, refresh: () => {} }) }));
 
@@ -251,6 +251,18 @@ describe('the store tap, told to Aumy', () => {
     expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).not.toHaveProperty('tap_id');
     expect(top).toHaveAttribute('href', `${PLAY}&referrer=${encodeURIComponent('utm_source=aumai_basic&utm_medium=web&fbclid=IwAR0abc')}`);
     expect(lastClick).toEqual({ prevented: false });
+  });
+
+  test('should the App Store ever be told too: no id for it, and its button never becomes a Google Play link', () => {
+    live(IPHONE, '?fbclid=IwAR0abc');
+    STORE_TAPS.push('appstore');
+    try {
+      render(<BasicStart />);
+      const [top] = buttons('Download Aumy on the App Store');
+      fireEvent.click(top);
+      expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).toEqual({ store: 'appstore', ad_click: { fbclid: 'IwAR0abc', landing_url: 'https://aumai.co.in/basic' } });
+      expect(top).toHaveAttribute('href', APP_STORE);
+    } finally { STORE_TAPS.pop(); }
   });
 
   // Apple does not let an app tell who somebody is from their network connection: STORE_TAPS leaves the App Store out until the owner says so.
