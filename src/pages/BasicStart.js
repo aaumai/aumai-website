@@ -155,11 +155,13 @@ const BasicStart = () => {
         <section className="bs-offer">
           <div className="bs-wrap">
             <h2>{first ? OFFER.title : OFFER.on.title}</h2>
-            <div className="bs-prices">
-              <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
-            </div>
+            {/* Then the title is the price itself, so it is not said twice. */}
+            {first && (
+              <div className="bs-prices">
+                <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
+              </div>
+            )}
             <p>{OFFER.demand}</p>
-            {first && <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>}
             <p className="bs-gst">{OFFER.gst}</p>
             <p className="bs-after">{SETUP.none}</p>
             <p className="bs-gst">{SETUP.paper}</p>

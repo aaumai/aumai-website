@@ -67,7 +67,8 @@ const START = {
 
 // Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000). Owner, 27 Dec
 // 2026: "keep 5k event after 25 clinic", no limit for now, and the words change when the 25 are taken. The page does that by
-// itself (src/components/BasicOffer.js): `title`, "for the first 25 clinics" and `after` while places are left, then `on`.
+// itself (src/components/BasicOffer.js): `title` and "for the first 25 clinics" while places are left, then `on` (his words,
+// approved 27 Dec 2026). "From clinic number 26, Basic is ₹10,000" is gone (the same day): it is no longer true.
 // OFFER_ON false takes the offer off the page whatever Aumy answers.
 const OFFER_ON = true;
 const OFFER = {
@@ -76,10 +77,9 @@ const OFFER = {
   title: 'The first 25 clinics pay half. For life.',
   line: 'a month, for life',
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
-  after: 'From clinic number 26, Basic is',
   gst: 'All prices are per clinic, + 18% GST.',
   // Once the first 25 are taken: the same price, for every clinic that signs up by itself.
-  on: { price: 'for life.', title: 'Your price stays the same. For life.' },
+  on: { price: 'for life.', title: '₹5,000 a month. For life.' },
 };
 
 // The short form (src/components/BasicPlaceForm.js) no longer stands before the sign-up. The owner's decision of 26 Dec

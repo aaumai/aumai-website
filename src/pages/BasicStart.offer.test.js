@@ -27,18 +27,19 @@ test('places are left: exactly the words the page arrives with', async () => {
   const c = await pageWith(answer(LEFT));
   expect(price(c)).toBe('₹5,000 + GST / month for the first 25 clinics.');
   expect(c.querySelector('.bs-offer').textContent).toMatch(new RegExp('^The first 25 clinics pay half. For life.₹5,000a month, for life'
-    + 'Nearly 200 small clinics asked us for Aumy in the last three months.From clinic number 26, Basic is ₹10,000 / month.'
-    + 'All prices are per clinic, \\+ 18% GST.'));
+    + 'Nearly 200 small clinics asked us for Aumy in the last three months.All prices are per clinic, \\+ 18% GST.'));
   expect(c.textContent).not.toMatch(NEVER);
+  // Owner, 27 Dec 2026: the ₹5,000 goes on, so no page says what clinic number 26 pays.
+  expect(c.textContent).not.toMatch(/number 26|\b26\b|10,000/);
 });
 
-test('the 25 are taken: the same price for life, no "first 25", no clinic number 26, no ₹10,000, no waiting list', async () => {
+test('the 25 are taken: the same price for life, said once, no "first 25", no clinic number 26, no ₹10,000, no waiting list', async () => {
   const before = (await pageWith(answer(LEFT))).querySelector('.bs-offer').textContent.split('+ 18% GST.')[1];
   document.body.innerHTML = '';
   const c = await pageWith(answer(GONE));
   expect(price(c)).toBe('₹5,000 + GST / month for life.');
-  expect(c.querySelector('.bs-offer h2')).toHaveTextContent('Your price stays the same. For life.');
-  expect(c.querySelector('.bs-offer').textContent).toBe('Your price stays the same. For life.₹5,000a month, for life'
+  expect(c.querySelector('.bs-offer h2')).toHaveTextContent('₹5,000 a month. For life.');
+  expect(c.querySelector('.bs-offer').textContent).toBe('₹5,000 a month. For life.'
     + `Nearly 200 small clinics asked us for Aumy in the last three months.All prices are per clinic, + 18% GST.${before}`);
   expect(c.textContent).not.toMatch(NEVER);
   expect(c.textContent).not.toMatch(/first 25|number 26|\b25\b|10,000|pay half/i);
