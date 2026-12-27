@@ -126,6 +126,7 @@ const PLANS = [
       'Facebook and Instagram ads made in Aumy, with the cost of each booking',
       'WhatsApp campaigns to your own patients',
       'Inventory: your stock and orders',
+      'Customisations for your clinic', // owner, 27 Dec 2026: "simply just mention customisations as per clinic"
     ],
     chats: 3000,
     minutes: 600,
