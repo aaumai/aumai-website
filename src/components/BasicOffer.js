@@ -12,8 +12,8 @@ import { UNREAD } from '../data/basicStart';
  *   free           the free first month (owner, 27 Dec 2026), or null. Aumy sends free_month only while it gives one, so no page
  *                  offers what the sign-up does not give.
  *
- * Until Aumy has answered the page says UNREAD (src/data/basicStart.js), with the last day to sign up. From the day after it,
- * the free month goes by itself, also when Aumy cannot be read.
+ * Until Aumy has answered, and when it cannot be read, the page says UNREAD (src/data/basicStart.js): no free month, until
+ * BASIC_FREE_MONTH_IN_BUILD. From the day after the last day to sign up the free month goes by itself, whatever Aumy says.
  *
  * The page never shows a number of places (owner, 26 Dec 2026). Read on opening, and again when the visitor comes back to
  * the page. An older Aumy that does not send price_open counts as not read.

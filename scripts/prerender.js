@@ -29,6 +29,7 @@ const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
 // Public plans (owner 2026-12-24: "we should be transparent"): same file as src/pages/PricingPage.js. Prices live ONLY there.
 const PRICE = require('../src/data/pricing');
 const BASIC_START = require('../src/data/basicStart');
+const BASIC_REFUND = BASIC_START.refundWords(BASIC_START.UNREAD.free);
 const BASIC_GATE = require('../src/lib/basicFilmGate');
 const { renderStatic, usedCss } = require('./staticPage');
 // The founder: same words as the About page (src/data/founder.js).
@@ -1042,9 +1043,9 @@ const routes = [
       <section><div class="ch-container ch-narrow">
         <h1 class="ch-hero-title">Cancellation &amp; Refund Policy</h1>
         <p>Cancellations of a service agreement are handled under the terms of that agreement; write to ${esc(MC_REFUND.CONTACT_EMAIL)}.</p>
-        ${BASIC_START.REFUND ? `<h2>${esc(BASIC_START.REFUND.heading)}</h2>
-        <p>${esc(BASIC_START.REFUND.offer(BASIC_START.UNREAD.free))}</p>
-        <ul>${BASIC_START.REFUND.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+        ${BASIC_REFUND ? `<h2>${esc(BASIC_REFUND.heading)}</h2>
+        <p>${esc(BASIC_REFUND.offer)}</p>
+        <ul>${BASIC_REFUND.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
         ` : ''}<h2>Masterclass: ${esc(MC_REFUND.HEADING)}</h2>
         <ul>${MC_REFUND.RULES.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       </div></section>`,

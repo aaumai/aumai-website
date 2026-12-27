@@ -1,8 +1,8 @@
 // The two switches of the Basic offer (basicSwitches.js): what /pricing, /refund and /basic say with each of them on and off.
-const load = (free, more) => {
+const load = (free, more, inBuild = true) => {
   let out;
   jest.isolateModules(() => {
-    jest.doMock('./basicSwitches', () => ({ BASIC_FREE_MONTH: free, BASIC_FREE_MONTH_SIGN_UP_BY: '2027-01-31', BASIC_MORE_FOLLOW_UPS: more }));
+    jest.doMock('./basicSwitches', () => ({ BASIC_FREE_MONTH: free, BASIC_FREE_MONTH_IN_BUILD: inBuild, BASIC_FREE_MONTH_SIGN_UP_BY: '2027-01-31', BASIC_MORE_FOLLOW_UPS: more }));
     out = { price: require('./pricing'), start: require('./basicStart') };
   });
   return out;
@@ -13,28 +13,28 @@ const MORE = /advised|unfinished|check.ups/i;
 test('free month on: the rules with their numbers, and every price as before', () => {
   const { price, start } = load(true, false);
   expect(price.PLANS.map((p) => p.monthly)).toEqual([5000, 15000, 20000, 30000]);
-  const said = JSON.stringify([price.FAQS, start.REFUND.rules]);
+  const said = JSON.stringify([price.FAQS, start.refundWords(start.UNREAD.free).rules]);
   expect(said).toContain('₹5,900 a month: ₹5,000 + 18% GST');
-  expect(said).toContain('you have our refund promise');
-  expect(JSON.stringify([price.PLANS[0].offer, price.FAQS, price.SEO, price.SUMMARY, start.REFUND])).not.toMatch(/trial|guarantee|first 25|10,000/i);
+  expect(said).toContain('keeps our refund promise');
+  expect(JSON.stringify([price.PLANS[0].offer, price.FAQS, price.SEO, price.SUMMARY, start.refundWords(start.UNREAD.free)])).not.toMatch(/trial|guarantee|first 25|10,000/i);
 });
 
 // What Google, an AI assistant or a phone without our code reads, on 1 February too: the free month never without its date.
 test('the built words: the free month always stands with the last day to sign up, and its year', () => {
   const { price, start } = load(true, false);
   const free = price.FAQS.find((f) => f.q === 'Is the first month of Basic free?').a;
-  [free, price.offerWords(price.PLANS[0]), price.SEO.description, price.SUMMARY, start.REFUND.offer(start.UNREAD.free), start.freeWords(start.UNREAD.free).by]
+  [free, price.offerWords(price.PLANS[0]), price.SEO.description, price.SUMMARY, start.refundWords(start.UNREAD.free).offer, start.freeWords(start.UNREAD.free).by]
     .forEach((x) => expect(x).toContain('31 January 2027'));
-  expect(start.REFUND.rules.join(' ')).not.toMatch(/first month is free/);
 });
 
-test('free month off: the pages as they were', () => {
-  const { price, start } = load(false, false);
+// Until the free month is on in Aumy (BASIC_FREE_MONTH_IN_BUILD false), and with the whole thing off.
+test.each([[true, false], [false, true]])('the built words without the free month (on %s, in the build %s): the pages as they were', (free, inBuild) => {
+  const { price, start } = load(free, false, inBuild);
   expect(price.PLANS.map((p) => p.monthly)).toEqual([5000, 15000, 20000, 30000]);
   expect(plan(price, 'basic').offer).toBeNull();
   expect(plan(price, 'basic').badge).toBeNull();
   expect(price.FAQS).toHaveLength(6);
-  expect(start.REFUND).toBeNull();
+  expect(start.refundWords(start.UNREAD.free)).toBeNull();
   expect(JSON.stringify([price.PLANS, price.FAQS, price.SEO, price.SUMMARY])).not.toMatch(/first month|free month|autopay/i);
 });
 

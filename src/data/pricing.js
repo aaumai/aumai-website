@@ -180,7 +180,7 @@ const FAQS = [
 /** The free first month: the same rules as on /basic (basicStart.js freeWords). */
 const freeFaqs = ({ free, life }) => (free ? [
   { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up itself${free.day ? ` by ${free.day}` : ''}. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${life ? `${free.life} ` : ''}${free.rules.one}` },
-  { q: 'How do I stop Basic before I am charged?', a: free.rules.stop },
+  { q: 'How do I stop Basic before my free month ends?', a: free.rules.stop },
 ] : []);
 const withFree = (b) => FAQS.slice(0, 1).concat(freeFaqs(b), FAQS.slice(1));
 

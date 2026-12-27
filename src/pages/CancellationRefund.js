@@ -1,11 +1,11 @@
 import React from 'react';
 import './Page.css';
 import MASTERCLASS_REFUND from '../data/masterclassRefund';
-import { REFUND as BASIC_REFUND } from '../data/basicStart';
+import { refundWords } from '../data/basicStart';
 import { useBasicOffer } from '../components/BasicOffer';
 
 const CancellationRefund = () => {
-  const { free } = useBasicOffer();
+  const basic = refundWords(useBasicOffer().free);
   return (
     <div className="page-container">
       <div className="page-header">
@@ -60,12 +60,12 @@ const CancellationRefund = () => {
             </p>
           </section>
 
-          {BASIC_REFUND && (
+          {basic && (
             <section id="aumy-basic" style={{ marginBottom: '30px' }}>
-              <h2 style={{ color: '#0f172a', marginBottom: '15px', fontSize: '1.8rem' }}>{BASIC_REFUND.heading}</h2>
-              {free && <p style={{ marginBottom: '15px' }}>{BASIC_REFUND.offer(free)}</p>}
+              <h2 style={{ color: '#0f172a', marginBottom: '15px', fontSize: '1.8rem' }}>{basic.heading}</h2>
+              <p style={{ marginBottom: '15px' }}>{basic.offer}</p>
               <ul style={{ marginLeft: '30px', marginBottom: '15px' }}>
-                {BASIC_REFUND.rules.map((r) => <li key={r}>{r}</li>)}
+                {basic.rules.map((r) => <li key={r}>{r}</li>)}
               </ul>
             </section>
           )}

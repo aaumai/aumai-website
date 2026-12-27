@@ -1,3 +1,4 @@
+/* eslint-disable testing-library/no-node-access -- the description Google reads is a meta tag */
 import React from 'react';
 import { act, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -30,13 +31,17 @@ test('the free month is on: both pages say it, with the last day', async () => {
   expect(pricing).toContain('Yes, for every clinic that signs up itself by 31 January.');
   expect(pricing).toContain('After your free month, ₹5,000 a month + GST, for life.');
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('the first month is free when you sign up yourself by 31 January.'));
-  expect(await text(CancellationRefund, '2026-12-28', answer({ ...LEFT, free_month: FREE }))).toContain('The first month is free for a clinic that signs up for Aumy Basic itself by 31 January.');
+  const refund = await text(CancellationRefund, '2026-12-28', answer({ ...LEFT, free_month: FREE }));
+  expect(refund).toContain('The first month is free for a clinic that signs up for Aumy Basic itself by 31 January.');
+  expect(refund).toContain('Cancel before your free month ends and nothing more is taken.');
+  expect(refund).toContain('A clinic that signed up earlier and paid for its first month at sign-up keeps our refund promise');
 });
 
 test.each([
   ['Aumy does not give it (yet, or any more)', '2026-12-28', answer(LEFT)],
   ['1 February', '2027-02-01', answer(LEFT)],
-  ['1 February, and Aumy cannot be read', '2027-02-01', offline],
+  ['Aumy cannot be read', '2026-12-28', offline],
+  ['1 February, and an answer from the day before', '2027-02-01', answer({ ...LEFT, free_month: FREE })],
 ])('no free month, %s: neither page offers it; ₹5,000 stays', async (_name, day, fetchMock) => {
   const pricing = await text(PricingPage, day, fetchMock);
   expect(pricing).not.toMatch(OFFERED);
@@ -45,8 +50,7 @@ test.each([
   expect(document.querySelector('meta[name="description"]').getAttribute('content')).not.toMatch(/free/);
   const refund = await text(CancellationRefund, day, fetchMock);
   expect(refund).not.toMatch(OFFERED);
-  expect(refund).not.toContain('Each clinic gets');
-  expect(refund).toContain('If you paid for your first month when you signed up, you have our refund promise');
+  expect(refund).not.toMatch(/Aumy Basic|autopay|free month/); // the page as it was
 });
 
 test('we ended the price for life (price_open false): the free month and ₹5,000, and nothing for life', async () => {

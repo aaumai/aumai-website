@@ -6,7 +6,7 @@ import { useBasicOffer } from '../components/BasicOffer';
 import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, VSL_SAYS_FREE, freeWords, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, VSL, VSL_FREE, freeWords, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import { FIRST_ROUTE, playUrl, startRoute, webSignupUrl } from '../lib/basicStartRoute';
 import { newTapId, tellStoreTap } from '../lib/basicStoreTap';
@@ -125,7 +125,7 @@ const BasicStart = () => {
           <p className="bs-eyebrow">{HERO.eyebrow}</p>
           <h1>{HERO.title}</h1>
           <p className="bs-sub">{HERO.sub}</p>
-          {(free || !VSL_SAYS_FREE) && <BasicFilm />}
+          <BasicFilm film={free ? VSL_FREE : VSL} />
           <div ref={heroRef}>{startAt('top')}</div>
           {does}
           {price}

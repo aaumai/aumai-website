@@ -6,9 +6,12 @@
  *   at sign-up, then ₹5,000 a month + GST for life; it replaces the 30-day refund for clinics that sign up from now on.
  *   /basic, /pricing and /refund follow Aumy's own answer (src/components/BasicOffer.js): no free_month in it = no page
  *   offers one. False = the pages as they were before, refund and all, whatever Aumy answers about free_month.
- * BASIC_FREE_MONTH_SIGN_UP_BY: the last day to sign up for it ("Lets start with 31st January and then extend it"). Only for
- *   what is read before Aumy has answered: the built pages, Google, llms.txt. There the free month always stands with this
- *   date and its year, so nothing is wrong the day after. When the date moves in Aumy, move it here too.
+ * BASIC_FREE_MONTH_IN_BUILD: also what is read before Aumy has answered (the built pages, Google, llms.txt) says the first
+ *   month is free. False until the free month is on in Aumy (platform_settings.self_serve_free_month): with false nothing here
+ *   speaks of it before Aumy does, so the site can go live first. Set it true and build again once it is on.
+ * BASIC_FREE_MONTH_SIGN_UP_BY: the last day to sign up for it ("Lets start with 31st January and then extend it"), read only
+ *   with BASIC_FREE_MONTH_IN_BUILD. There the free month always stands with this date and its year, so nothing is wrong the
+ *   day after. The pages themselves show the day Aumy sends (sign_up_by). When it moves in Aumy, move it here too.
  * BASIC_MORE_FOLLOW_UPS: Basic also follows up advised, planned and declined treatment, and check-ups and unfinished
  *   treatment. Set it true only when that is live in the app: until then no page says Basic has them.
  *
@@ -16,7 +19,8 @@
  * build turns it into an import, and a file with both import and module.exports exports nothing ("CALL is not exported").
  */
 const BASIC_FREE_MONTH = true;
+const BASIC_FREE_MONTH_IN_BUILD = false;
 const BASIC_FREE_MONTH_SIGN_UP_BY = '2027-01-31';
 const BASIC_MORE_FOLLOW_UPS = false;
 
-module.exports = { BASIC_FREE_MONTH, BASIC_FREE_MONTH_SIGN_UP_BY, BASIC_MORE_FOLLOW_UPS };
+module.exports = { BASIC_FREE_MONTH, BASIC_FREE_MONTH_IN_BUILD, BASIC_FREE_MONTH_SIGN_UP_BY, BASIC_MORE_FOLLOW_UPS };

@@ -109,8 +109,17 @@ test.each([
   ['something that is not our answer', () => Promise.resolve({ ok: true, json: () => Promise.reject(new Error('not JSON')) })],
 ])('not read (%s): the words stay as they are', async (_name, fetchMock) => {
   const c = await pageWith(fetchMock);
-  expect(price()).toBe(FREE_PRICE.replace('31 January.', '31 January 2027.')); // src/data/basicSwitches.js, with the year
+  expect(price()).toBe('₹5,000 + GST / month for life.');
   expect(c.textContent).not.toMatch(NEVER);
+  expect(c.textContent).not.toMatch(/free month|month is free|autopay/i);
+});
+
+test('Aumy starts to give the free month while the page is open: the words change when the visitor comes back to it', async () => {
+  const c = await pageWith(answer(LEFT));
+  expect(c.textContent).not.toMatch(/free month|month is free/i);
+  global.fetch.mockImplementation(answer({ ...LEFT, free_month: FREE }));
+  act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+  await waitFor(() => expect(price()).toBe(FREE_PRICE));
 });
 
 test('Aumy stops giving the free month while the page is open: the words change when the visitor comes back to it', async () => {

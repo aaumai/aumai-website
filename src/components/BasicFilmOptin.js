@@ -13,7 +13,7 @@ import { nameProblem, numberProblem } from '../lib/basicFilmOptin';
  *
  * The page shows before its code arrives, so the fields are not controlled by React: nothing typed in that time is lost.
  */
-const BasicFilmOptin = ({ onWatch }) => {
+const BasicFilmOptin = ({ onWatch, minutes }) => {
   const form = useRef(null);
   const name = useRef(null);
   const phone = useRef(null);
@@ -72,7 +72,7 @@ const BasicFilmOptin = ({ onWatch }) => {
   );
   return (
     <form ref={form} className="bs-optin" noValidate aria-labelledby="bf-title">
-      <p id="bf-title" className="bs-optin-t">{OPTIN.title}</p>
+      <p id="bf-title" className="bs-optin-t">{OPTIN.title(minutes)}</p>
       <div className="bs-optin-fs">
         {field('name', name, OPTIN.name, { type: 'text', autoComplete: 'name', autoCapitalize: 'words', maxLength: 60, enterKeyHint: 'next' })}
         {field('phone', phone, OPTIN.whatsapp, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', maxLength: 25, enterKeyHint: 'go' })}

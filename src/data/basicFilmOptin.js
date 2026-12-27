@@ -8,7 +8,7 @@
  * `module.exports` on purpose: scripts/prerender.js draws the page in plain Node.
  */
 const OPTIN = {
-  title: 'See how Aumy runs a small clinic. 6-minute film.',
+  title: (minutes) => `See how Aumy runs a small clinic. ${minutes}-minute film.`,
   name: 'Your name',
   whatsapp: 'WhatsApp number',
   button: 'Watch the film',
