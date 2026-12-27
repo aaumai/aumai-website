@@ -200,12 +200,34 @@ const GET = {
   items: [
     { title: 'Your whole clinic on your phone and your laptop', text: 'Appointments, patient records, treatments, prescriptions and bills, all in one place. Open it at the chair, at home or on your laptop.' },
     { title: 'Every WhatsApp answered', text: 'A patient writes at 11 at night. Aumy replies, answers their questions and books the appointment in your diary.' },
-    { title: "Every call answered, in your patients' language", text: 'When you cannot pick up, Aumy does. It speaks to the patient in their language and books the visit.' },
+    { title: "Every call answered, in your patients' language", text: 'When you cannot pick up, Aumy does. It speaks to the patient in their own language: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Marathi and more. And it books the visit.' },
     { title: 'Patients who remember their visit', text: 'A reminder goes out before every appointment. A patient who misses a visit gets a follow-up to book again.' },
     { title: 'Care after the treatment', text: 'After a treatment, Aumy sends the care instructions and asks how the patient feels.' },
     { title: 'Google reviews asked for and answered', text: 'Aumy asks your patients for a Google review and replies to each one for you.' },
     { title: 'Notes without typing', text: "Speak your visit notes. Aumy writes them into the patient's record." },
     { title: 'Set it up yourself, with help when you want it', text: 'Download the app, sign up and follow the steps on your phone. Stuck? Message us on WhatsApp and we finish it with you.' },
+  ],
+};
+
+// Good to know, between the list and the offer (27 Dec 2026, tracker task 65). The film at the top of this page now says
+// these things, so the page says them too, in the film's own sentences (teleprompter lines 39-40, 50-53, 55, 85-89,
+// 91-97 in growth/aumy-ads/basic-film-2026-12-27/shoot). Two of them are public promises:
+//   - the refund sentence is the one the owner approved for the Basic terms (27 Dec 2026), word for word. Change it
+//     here, on the terms page (aum-ehr-web, terms-basic-online) and in the film together, or not at all;
+//   - "in a day" for old records is said in the film. Whether it is charged is the offer box's line (SETUP.move in
+//     src/data/pricing.js), not this one.
+// When the film changes, this block changes the same day.
+const KNOW = {
+  title: 'Good to know before you start',
+  items: [
+    { title: 'Phone and laptop, for your whole team', text: 'Aumy works on your phone and on your laptop. Your whole team can use it: any number of users, on any number of devices.' },
+    { title: 'No yearly commitment', text: 'No contract. You pay month by month, and you can stop whenever you want.' },
+    { title: '30 days to decide', text: 'If within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.' },
+    { title: 'Why the price is so low', text: 'Because you set it up yourself, on your phone. For bigger clinics, our team does all of it.' },
+    { title: 'Your old records', text: "You do not have to move your old records: you can start with today's patients. If you want them moved from your old software, our team does it for you, in a day." },
+    { title: 'Same clinic number', text: 'Your patients do not have to learn a new number. Same clinic number, same WhatsApp number.' },
+    { title: 'Not a tech person?', text: 'You do not need to be. There is a short video for every step. If you get stuck, call us on 80071 89868 and we finish it with you.' },
+    { title: 'Ready in an hour to a day', text: "After you switch Aumy on, WhatsApp checks your clinic's messages. That takes an hour to a day, and the app tells you the moment everything is ready." },
   ],
 };
 
@@ -226,7 +248,7 @@ const STEPS = {
 // is in the Pro plan (src/data/pricing.js). The change of plan keeps the same account, so nothing is moved.
 const GROW = {
   title: 'Start with Basic. Grow into Pro.',
-  lead: 'You never have to change your software again.',
+  lead: 'You never have to change apps again.',
   now: { label: 'Today', name: 'Aumy Basic', text: 'Every call and WhatsApp answered. Visits confirmed. Missed visits and enquiries followed up. Every patient checked on after treatment.' },
   next: {
     label: 'When your clinic grows', name: 'Aumy Pro', intro: 'Unlocks more superpowers:',
@@ -255,6 +277,6 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, OFFER_ON, OFFER,
+  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, KNOW, OFFER_ON, OFFER,
   HANDOVER_ON, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };

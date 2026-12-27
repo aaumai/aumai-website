@@ -6,7 +6,7 @@ import { useBasicPlaces } from '../components/BasicPlaces';
 import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, HERO, START, GET, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, HERO, START, GET, KNOW, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import { FIRST_ROUTE, startRoute, webSignupUrl } from '../lib/basicStartRoute';
 import './HomeClinic.css';
@@ -136,6 +136,18 @@ const BasicStart = () => {
             <div ref={afterRef}>{startAt('after_list')}</div>
             {does}
           </div>
+        </div>
+      </section>
+
+      {/* What the film says before the price: devices, commitment, refund, old records, the three questions. */}
+      <section className="bs-section bs-tint">
+        <div className="bs-wrap">
+          <h2 className="bs-h">{KNOW.title}</h2>
+          <ul className="bs-get">
+            {KNOW.items.map((k) => (
+              <li key={k.title}><h3>{k.title}</h3><p>{k.text}</p></li>
+            ))}
+          </ul>
         </div>
       </section>
 
