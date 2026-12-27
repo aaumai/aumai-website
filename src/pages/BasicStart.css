@@ -114,6 +114,9 @@
 .bs-prices p:first-child strong { font-size: 60px; line-height: 1; }
 .bs-prices p { display: flex; flex-direction: column; justify-content: flex-end; }
 .bs-prices span { font-size: 17px; }
+.bs-by { display: block; margin-top: 4px; font-weight: 600; }
+.bs-hero .bs-by { color: #fff; }
+.bs-offer .bs-by { margin: 14px 0 6px; font-size: 20px; }
 /* The free first month: what is paid and when, one rule a row. */
 .bs-pay { list-style: none; max-width: 680px; margin: 26px auto 0; padding: 0; text-align: left; border-top: 1px solid rgba(10, 15, 34, 0.28); }
 .bs-pay li { padding: 12px 0; border-bottom: 1px solid rgba(10, 15, 34, 0.28); font-size: 17px; line-height: 1.5; }

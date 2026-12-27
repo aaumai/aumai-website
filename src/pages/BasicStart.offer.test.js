@@ -9,12 +9,16 @@ import BasicStart from './BasicStart';
 const API = 'https://aumy.aumai.co.in/api/v1/public/basic-offer';
 const answer = (data, ok = true) => () => Promise.resolve({ ok, json: () => Promise.resolve({ success: ok, data }) });
 const LEFT = { places_total: 25, places_taken: 16, places_left: 9, signup_open: true, price_open: true };
-const FREE = { on: true, days: 30, start_within_days: 7, approval_minor: 100 };
-const FREE_PRICE = 'The first month is free. After that, ₹5,000 a month + GST. That price is yours for life.';
+const FREE = { on: true, days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' };
+const FREE_PRICE = 'The first month is free. After that, ₹5,000 a month + GST. That price is yours for life.Sign up by 31 January.';
 const GONE = { ...LEFT, places_taken: 25, places_left: 0 };
 const NEVER = /waiting list|places? (are |is )?(left|taken)|\b(9|16) (places?|clinics?)\b/i;
 
-beforeEach(() => { window.scrollTo = jest.fn(); });
+/** The clock of the visitor: noon in India on this day. */
+const on = (day) => jest.spyOn(Date, 'now').mockReturnValue(Date.parse(`${day}T06:30:00Z`));
+
+beforeEach(() => { window.scrollTo = jest.fn(); on('2026-12-28'); });
+afterEach(() => jest.restoreAllMocks());
 
 /** The page once Aumy has answered, as one line of text. */
 async function pageWith(fetchMock) {
@@ -44,14 +48,39 @@ test('the numbers are the ones Aumy sends', async () => {
 
 test('the first month is free and we ended the ₹5,000: free, then the public price, and no offer', async () => {
   const c = await pageWith(answer({ ...GONE, price_open: false, free_month: FREE }));
-  expect(price()).toBe('The first month is free. After that, ₹10,000 / month + GST');
+  expect(price()).toBe('The first month is free. After that, ₹10,000 / month + GSTSign up by 31 January.');
   expect(block('bs-offer')).toBeNull();
   expect(c.textContent).not.toMatch(/5,000|5,900/);
 });
 
-test('Aumy gives no free month: the offer from before, with its refund and its first payment', async () => {
+test('no last day in the answer: free, and nothing about a date; another date: that date', async () => {
+  await pageWith(answer({ ...LEFT, free_month: { ...FREE, sign_up_by: undefined } }));
+  expect(price()).toBe(FREE_PRICE.replace('Sign up by 31 January.', ''));
+  document.body.innerHTML = '';
+  await pageWith(answer({ ...LEFT, free_month: { ...FREE, sign_up_by: '2027-02-28' } }));
+  expect(price()).toContain('Sign up by 28 February.');
+});
+
+test.each([
+  ['Aumy no longer sends it', answer(LEFT)],
+  ['an answer from the day before', answer({ ...LEFT, free_month: FREE })],
+  ['Aumy cannot be read', () => Promise.reject(new Error('offline'))],
+])('1 February, nobody touched the site, %s: nothing says free', async (_name, fetchMock) => {
+  on('2027-02-01');
+  const c = await pageWith(fetchMock);
+  expect(price()).toBe('₹5,000 + GST / month for the first 25 clinics.');
+  expect(c.textContent).not.toMatch(/free month|month is free|autopay|31 January|refund what you paid/i);
+});
+
+test('31 January, late in the evening in India: still free', async () => {
+  Date.now.mockReturnValue(Date.parse('2027-01-31T18:29:00Z')); // 23:59 in India
+  await pageWith(answer({ ...LEFT, free_month: FREE }));
+  expect(price()).toBe(FREE_PRICE);
+});
+
+test('Aumy gives no free month: the first payment at sign-up, and no refund promise to a new clinic', async () => {
   const c = await pageWith(answer(LEFT));
-  expect(c.textContent).toContain('tell us and we refund what you paid.');
+  expect(c.textContent).not.toContain('refund what you paid');
   expect(c.textContent).toContain('Pay for your first month');
   expect(c.textContent).not.toMatch(/free month|first month is free|autopay/i);
 });
@@ -93,7 +122,7 @@ test.each([
   ['something that is not our answer', () => Promise.resolve({ ok: true, json: () => Promise.reject(new Error('not JSON')) })],
 ])('not read (%s): the words stay as they are', async (_name, fetchMock) => {
   const c = await pageWith(fetchMock);
-  expect(price()).toBe(FREE_PRICE); // BASIC_FREE_MONTH in src/data/basicSwitches.js
+  expect(price()).toBe(FREE_PRICE.replace('31 January.', '31 January 2027.')); // src/data/basicSwitches.js, with the year
   expect(c.textContent).not.toMatch(NEVER);
 });
 

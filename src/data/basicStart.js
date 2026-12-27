@@ -15,7 +15,7 @@
  *
  * `module.exports` on purpose: the prerender script is plain Node.
  */
-const { BASIC_FREE_MONTH, BASIC_MORE_FOLLOW_UPS } = require('./basicSwitches');
+const { BASIC_FREE_MONTH, BASIC_FREE_MONTH_SIGN_UP_BY, BASIC_MORE_FOLLOW_UPS } = require('./basicSwitches');
 
 // Basic sign-up opens on the owner's word, after his own test payment. While false the button goes to the short form on
 // this page that takes a place (PLACE), so an early visitor never meets a closed door. That is the only time the form shows.
@@ -80,26 +80,38 @@ const OFFER = {
   gst: 'All prices are per clinic, + 18% GST.',
 };
 
-// The first month free (owner, 27 Dec 2026; BASIC_FREE_MONTH in basicSwitches.js). The first sentences are the ones he says in
-// the film. `n` = the numbers of the offer as Aumy sends them (free_month in GET /public/basic-offer); FREE_MONTH below is
-// what the pages use when nothing was read. The rules (when it starts, how to stop, a payment that fails) say the same as
-// the terms a clinic agrees to (aum-ehr-web, terms-basic-online) and the payment page: change them together.
-const FREE_MONTH = { days: 30, start_within_days: 7, approval_minor: 100 };
+// The first month free (owner, 27 Dec 2026; basicSwitches.js). The first sentences are the ones he says in the film. `n` = the
+// offer as Aumy sends it (free_month in GET /public/basic-offer; sign_up_by = the last day to sign up, absent = none). The
+// rules (when it starts, how to stop, a payment that fails) say the same as the terms a clinic agrees to (aum-ehr-web,
+// terms-basic-online) and the payment page: change them together. `price` = what is paid a month after it.
+//
+// UNREAD: what a page says before Aumy has answered, which is also what the build writes. `year`: its date has the year, so
+// the words are true whenever they are read.
+const UNREAD = {
+  price: 'first',
+  free: BASIC_FREE_MONTH ? { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: BASIC_FREE_MONTH_SIGN_UP_BY, year: true } : null,
+};
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** '2027-01-31' → "31 January", with the year when asked. */
+const dayWords = (iso, year) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}${year ? ` ${y}` : ''}`; };
 const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
-const MONTH_WITH_GST = rupees(Math.round(OFFER.first * 1.18));
-const freeWords = (n = FREE_MONTH) => {
+const freeWords = (n, price = OFFER.first) => {
   const today = rupees(n.approval_minor / 100);
+  const day = n.sign_up_by ? dayWords(n.sign_up_by, n.year) : null;
   // Whole sentences, the same on /basic, /pricing and /refund.
   const rules = {
     approve: `When you sign up, you approve autopay with your UPI app and pay just ${today}.`,
     month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you sign up if it is not on by then.`,
-    then: `After your free month, autopay takes ${MONTH_WITH_GST} a month: ${rupees(OFFER.first)} + 18% GST.`,
+    then: `After your free month, autopay takes ${rupees(Math.round(price * 1.18))} a month: ${rupees(price)} + 18% GST.`,
     stop: 'To stop, cancel on the web, in Plan & billing. There is no notice period and no fee. Cancel before your free month ends and nothing more is taken.',
     fails: 'If a payment fails, we email you and try again on the next days. Aumy stays on for 7 more days. If you pay in that time, nothing changes, your price too. After that Aumy is switched off. When you pay again it comes back, at the price of that day.',
     one: 'Each clinic gets one free month, and the price is for one clinic.',
   };
   return {
-    // Under the button: `price` in gold, then the price after it, then `life`.
+    day,
+    /** On a line of its own: right before "After that," it would read as "after 31 January". */
+    by: day ? `Sign up by ${day}.` : null,
+    // Under the button: `price` in gold, then the price after it, then `life`, then `by`.
     price: 'The first month is free.',
     after: 'After that,',
     life: 'That price is yours for life.',
@@ -114,13 +126,18 @@ const freeWords = (n = FREE_MONTH) => {
 };
 
 // On /refund (src/pages/CancellationRefund.js and scripts/prerender.js). Null = the page says nothing about Basic, as before.
-// The last rule is a promise we keep: clinics that paid before the free month began have their 30-day refund.
+// `offer` stands there only while Aumy gives the free month. The rules are for a clinic that already has one, so they stay
+// true after the last day to sign up. The last one is a promise we keep: who paid before it began has the 30-day refund.
 const REFUND = BASIC_FREE_MONTH ? {
-  heading: 'Aumy Basic: the first month is free',
-  rules: ['The first month is free for every clinic that signs up for Aumy Basic by itself.'].concat(Object.values(freeWords().rules), [
+  heading: 'Aumy Basic',
+  offer: (n) => { const w = freeWords(n); return `The first month is free for a clinic that signs up for Aumy Basic itself${w.day ? ` by ${w.day}` : ''}. ${w.rules.approve}`; },
+  rules: ((w) => [
+    `If your clinic has a free first month, it is ${UNREAD.free.days} days. It starts when Aumy is switched on for your clinic, or ${UNREAD.free.start_within_days} days after you sign up if it is not on by then.`,
+    w.rules.then, w.rules.stop, w.rules.fails,
+    'A clinic can have a free month only once.',
     'We do not give back part of a month. A payment taken twice, or after you cancelled, is given back in full.',
     'If you paid for your first month before we made it free, your refund promise stays: if within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.',
-  ]),
+  ])(freeWords(UNREAD.free)),
 } : null;
 
 // The short form (src/components/BasicPlaceForm.js) no longer stands before the sign-up. The owner's decision of 26 Dec
@@ -229,8 +246,11 @@ const FILM = {
 // from your old software ... in a day": when the offer or those promises change, the film changes the same day.
 // The page's own words change by themselves (src/components/BasicOffer.js); the film cannot.
 // VSL_FILE is the one line to change for a new film: <name>-720.mp4, <name>-1080.mp4 and <name>-poster.jpg in FILM_BASE.
-// v2 speaks of the first 25 clinics and the 30-day refund, so it must not play beside "the first month is free".
+// v2 speaks of the first 25 clinics and the 30-day refund, so it must not play beside "the first month is free". Every film
+// after it says "your first month is free": VSL_SAYS_FREE takes such a film off the page, with the form before it, as soon as
+// Aumy answers that there is no free month (the day after the last day to sign up, when nobody extends it).
 const VSL_FILE = 'aumy-basic-film-v2';
+const VSL_SAYS_FREE = VSL_FILE !== 'aumy-basic-film-v2';
 const VSL = {
   src720: `${FILM_BASE}/${VSL_FILE}-720.mp4`,
   src1080: `${FILM_BASE}/${VSL_FILE}-1080.mp4`,
@@ -266,7 +286,8 @@ const GET = {
 // 91-97 in growth/aumy-ads/basic-film-2026-12-27/shoot). Two of them are public promises:
 //   - the refund sentence is the one the owner approved for the Basic terms (27 Dec 2026), word for word. Change it
 //     here, on the terms page (aum-ehr-web, terms-basic-online) and in the film together, or not at all. `decide`: while the
-//     first month is free, freeWords().know stands in its place;
+//     first month is free, freeWords().know stands in its place. Since the free month took the place of the refund
+//     (BASIC_FREE_MONTH), the refund is not promised to anybody new, also not when there is no free month to give;
 //   - "in a day" for old records is said in the film. Whether it is charged is the offer box's line (SETUP.move in
 //     src/data/pricing.js), not this one.
 // When the film changes, this block changes the same day.
@@ -333,7 +354,7 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, KNOW, OFFER_ON, OFFER,
+  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, VSL_SAYS_FREE, GET, KNOW, OFFER_ON, OFFER,
   HANDOVER_ON, STORE_TAPS, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
-  BASIC_FREE_MONTH, FREE_MONTH, freeWords, REFUND,
+  UNREAD, freeWords, REFUND,
 };

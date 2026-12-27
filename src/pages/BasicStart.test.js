@@ -5,7 +5,7 @@ import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
 import { GET, KNOW, GROW, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
 
-jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'first', free: { days: 30, start_within_days: 7, approval_minor: 100 } }) })); // the other two states: BasicStart.offer.test.js
+jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'first', free: { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' } }) })); // the other two states: BasicStart.offer.test.js
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
@@ -75,7 +75,7 @@ describe('the page as it arrives, before it knows the device', () => {
     expect(KNOW.items).toHaveLength(8);
     expect(html).toContain('<h2 class="bs-h">Good to know before you start</h2>');
     const text = html.replace(/&#x27;/g, "'");
-    KNOW.items.map((k) => (k.decide ? freeWords().know : k)).forEach((k) => { expect(text).toContain(`<h3>${k.title}</h3><p>${k.text}</p>`); });
+    KNOW.items.map((k) => (k.decide ? freeWords({ days: 30, start_within_days: 7, approval_minor: 100 }).know : k)).forEach((k) => { expect(text).toContain(`<h3>${k.title}</h3><p>${k.text}</p>`); });
     expect(html.indexOf('Good to know before you start')).toBeGreaterThan(html.indexOf('What you get with Aumy Basic'));
     expect(html.indexOf('Good to know before you start')).toBeLessThan(html.indexOf('bs-offer'));
     // The first month is free in place of the 30-day refund (owner, 27 Dec 2026), in the words of the film.
@@ -90,7 +90,7 @@ describe('the page as it arrives, before it knows the device', () => {
   });
 
   test('the first month is free, the money is exact, and nothing counts places, promises or says trial', () => {
-    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹5,000 a month + GST. That price is yours for life.');
+    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹5,000 a month + GST. That price is yours for life.<span class="bs-by">Sign up by 31 January.</span></p>');
     expect(html).toContain('<h2>The first month is free.</h2>');
     const words = html.replace(/<[^>]+>/g, ' ');
     expect(words).toContain('pay just ₹1.');

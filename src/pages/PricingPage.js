@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
+import { useBasicOffer } from '../components/BasicOffer';
 import {
-  inr, CALL, HERO, PLANS, PER_MONTH, priceNote, extraLine, usageLine, NOTES, FAQS, FINAL, SEO,
+  inr, CALL, HERO, PER_MONTH, priceNote, extraLine, usageLine, NOTES, FINAL, SEO, pricingFor,
 } from '../data/pricing';
 import './HomeClinic.css';
 import './PricingPage.css';
@@ -18,10 +19,12 @@ const Check = () => (
 );
 
 const PricingPage = () => {
+  // Basic's price and its free first month as Aumy gives them now, the same answer /basic and the sign-up go by.
+  const { PLANS, FAQS, description } = pricingFor(useBasicOffer());
+  useEffect(() => { window.scrollTo(0, 0); }, []);
   useEffect(() => {
-    window.scrollTo(0, 0);
-    setPageSeo({ title: SEO.title, description: SEO.description, canonical: 'https://aumai.co.in/pricing' });
-  }, []);
+    setPageSeo({ title: SEO.title, description, canonical: 'https://aumai.co.in/pricing' });
+  }, [description]);
 
   return (
     <div className="ch-home pr">
@@ -55,7 +58,8 @@ const PricingPage = () => {
                   {p.small && <p>{p.small}</p>}
                   {p.start && (
                     <>
-                      {p.offer && <><p className="pr-start-line">{p.offer.title}</p><p>{p.offer.text}</p></>}
+                      {p.offer && <><p className="pr-start-line">{p.offer.title}</p>{p.offer.by && <p><strong>{p.offer.by}</strong></p>}<p>{p.offer.text}</p></>}
+                      {p.both && <p>{p.both}</p>}
                       {p.start.line && <p className="pr-start-line">{p.start.line}</p>}
                       {/* A full page load on purpose: /app sends a phone to its store before anything is drawn. */}
                       <a href={p.start.to} className="ch-btn ch-btn-primary pr-plan-btn">{p.start.label}</a>

@@ -51,12 +51,28 @@ const HERO = {
   sub: 'Any number of doctors in every plan. Choose what fits today, and move up when you grow.',
 };
 
-// Aumy Basic's list price, for a clinic our team sets up. A clinic that signs up by itself pays ₹5,000 for life (basicStart.js
-// OFFER). Since the first month is free (owner, 27 Dec 2026: "we also need to update our pricing page"), the page shows the
-// price of the clinic that signs up by itself, which is what the card's own button does.
+// Basic has two prices (owner, 27 Dec 2026, "list price stays"): ₹10,000 when our team sets the clinic up, ₹5,000 for life for a
+// clinic that signs up by itself (basicStart.js OFFER), which is what the card's own button does. The card says both.
 const BASIC_LIST = 10000;
 const SELF = BASIC_START.OFFER.first;
-const free = BASIC_FREE_MONTH ? BASIC_START.freeWords() : null;
+/** The words of Basic that depend on the offer. `o` = src/components/BasicOffer.js; BASIC_FREE_MONTH false = the old page. */
+const basicOffer = (o) => {
+  const self = BASIC_FREE_MONTH && o.price !== 'over';
+  const monthly = self ? SELF : BASIC_LIST;
+  const free = o.free ? BASIC_START.freeWords(o.free, monthly) : null;
+  return {
+    monthly, free,
+    badge: free ? 'First month free' : null,
+    priceNote: self ? 'yours for life' : null,
+    offer: free ? {
+      title: 'The first month is free when you sign up yourself.',
+      by: free.by,
+      text: `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}. After your free month, ${inr(monthly)} a month + GST${self ? ', for life' : ''}.`,
+    } : null,
+    both: self ? `${inr(SELF)} a month + GST when you sign up yourself, ${inr(BASIC_LIST)} a month + GST when our team sets it up for you.` : null,
+  };
+};
+const UNREAD = basicOffer(BASIC_START.UNREAD);
 
 // Owner 25 Dec 2026: "any plan should not have doctor restriction its just a recommendation". `who` is advice, never a limit.
 const PLANS = [
@@ -66,10 +82,11 @@ const PLANS = [
     who: 'Best for up to 3 doctors',
     line: 'No patient goes unanswered.',
     list: BASIC_LIST,
-    monthly: free ? SELF : BASIC_LIST,
-    badge: free ? 'First month free' : null,
-    priceNote: free ? 'yours for life' : null,
-    offer: free ? { title: 'The first month is free when you sign up yourself.', text: `You approve autopay with your UPI app and pay just ₹1. After your free month, ${inr(SELF)} a month + GST, for life.` } : null,
+    monthly: UNREAD.monthly,
+    badge: UNREAD.badge,
+    priceNote: UNREAD.priceNote,
+    offer: UNREAD.offer,
+    both: UNREAD.both,
     start: START,
     setup: SETUP,
     includes: [
@@ -149,6 +166,7 @@ const PER_MONTH = '/ month';
 const GST_NOTE = '+ GST';
 const priceNote = (p) => [GST_NOTE, p.priceNote].filter(Boolean).join(', ');
 const extraLine = (p) => (p.extraBranch ? `Each extra clinic: ${inr(p.extraBranch)} a month + GST.` : null);
+const offerWords = (p) => [p.offer.title, p.offer.by, p.offer.text].filter(Boolean).join(' ');
 // One sentence for search engines and AI assistants.
 const setupLine = (p) => (p.setup ? `${p.setup.none} ${p.setup.paper} ${p.setup.move}` : 'A one-time setup fee is agreed on the call.');
 const usageLine = (p) =>
@@ -163,34 +181,47 @@ const NOTES = [
 
 const FAQS = [
   { q: 'Which plan fits my clinic?', a: `Every plan works for any number of doctors. Basic is best for a small clinic, often with up to 3 doctors. If you also want ${BASIC_MORE_FOLLOW_UPS ? 'patients who stopped coming asked to come back, and more WhatsApp conversations and call minutes' : 'advised treatment followed up and patients called back for their check‑ups'}: Pro. If you want ads, campaigns and inventory, or your clinic is very busy: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.` },
-  // The free first month: the same rules as on /basic (basicStart.js freeWords).
-  free && { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up by itself. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${free.life} ${free.rules.one}` },
-  free && { q: 'How do I stop Basic before I am charged?', a: free.rules.stop },
   { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
   { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
   { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro, Ultra and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },
   { q: 'Is GST included?', a: 'No. GST at 18% is added to every price on this page.' },
-  { q: 'Is there a contract?', a: 'Yes, a written service agreement. Its notice and cancellation terms are set out in it.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
-].filter(Boolean);
+  { q: 'Is there a contract?', a: 'No contract for Basic when you sign up for it yourself: you accept our online terms. Pro, Ultra and Business: a written service agreement, with its notice and cancellation terms.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
+];
+/** The free first month: the same rules as on /basic (basicStart.js freeWords). */
+const freeFaqs = ({ free, priceNote: life }) => (free ? [
+  { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up itself${free.day ? ` by ${free.day}` : ''}. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${life ? `${free.life} ` : ''}${free.rules.one}` },
+  { q: 'How do I stop Basic before I am charged?', a: free.rules.stop },
+] : []);
+const withFree = (b) => FAQS.slice(0, 1).concat(freeFaqs(b), FAQS.slice(1));
 
 const FINAL = {
   title: 'See which plan fits your clinic.',
   sub: 'Book a call with Jayesh. He looks at your clinic and answers your questions.',
 };
 
+const list = PLANS.slice(1).map((p) => inr(p.monthly));
+const description = (b) => (BASIC_FREE_MONTH
+  ? `Aumy plans for dental clinics. Basic ${inr(b.monthly)} a month${b.both ? ' when you sign up yourself' : ''}${b.free ? `, first month free${b.free.day ? ` if you sign up by ${b.free.day}` : ''}` : ''}. Pro ${list[0]}, Ultra ${list[1]}, Business ${list[2]} a month. All + GST.`
+  : `Aumy plans for dental clinics: Basic ${inr(BASIC_LIST)}, Pro ${list[0]}, Ultra ${list[1]} and Business ${list[2]} a month + GST. Clinic software, and every WhatsApp and call answered.`);
 const SEO = {
   title: 'Aumy Pricing: Dental Clinic Software Plans in India | AUM AI',
-  description: free
-    ? `Aumy plans for dental clinics. Basic: first month free, then ${inr(SELF)} a month when you sign up yourself. Pro ${inr(PLANS[1].monthly)}, Ultra ${inr(PLANS[2].monthly)}, Business ${inr(PLANS[3].monthly)} a month. All + GST.`
-    : `Aumy plans for dental clinics: Basic ${inr(PLANS[0].monthly)}, Pro ${inr(PLANS[1].monthly)}, Ultra ${inr(PLANS[2].monthly)} and Business ${inr(PLANS[3].monthly)} a month + GST. Clinic software, and every WhatsApp and call answered.`,
+  description: description(UNREAD),
+};
+
+/** The page as Aumy's own answer has it (src/pages/PricingPage.js). Everything else here is the page before that answer. */
+const pricingFor = (o) => {
+  const b = basicOffer(o);
+  const basic = Object.assign({}, PLANS[0], { monthly: b.monthly, badge: b.badge, priceNote: b.priceNote, offer: b.offer, both: b.both });
+  return { PLANS: [basic].concat(PLANS.slice(1)), FAQS: withFree(b), description: description(b) };
 };
 
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
   PLANS.map((p) => `${p.name} (${p.who.charAt(0).toLowerCase()}${p.who.slice(1)}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
-  + (free ? `. The first month of Basic is free for a clinic that signs up by itself. It approves autopay with its UPI app and pays ₹1. After the free month it pays ${inr(SELF)} a month + GST, for life. Each clinic gets one free month` : '')
+  + (UNREAD.both ? `. Basic is ${inr(SELF)} a month + GST for a clinic that signs up by itself, and ${inr(BASIC_LIST)} a month + GST when our team sets it up` : '')
+  + (UNREAD.free ? `. The first month of Basic is free for a clinic that signs up itself${UNREAD.free.day ? ` by ${UNREAD.free.day}` : ''}. It approves autopay with its UPI app and pays ₹1. Each clinic gets one free month` : '')
   + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {
-  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, setupLine, SETUP, NOTES, FAQS, FINAL, SEO, SUMMARY,
+  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, setupLine, SETUP, NOTES, FAQS: withFree(UNREAD), FINAL, SEO, SUMMARY, pricingFor, offerWords,
 };
