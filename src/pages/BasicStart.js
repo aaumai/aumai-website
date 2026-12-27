@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
-import { useBasicPlaces } from '../components/BasicPlaces';
+import { useBasicOffer } from '../components/BasicOffer';
 import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
@@ -80,14 +80,14 @@ const BasicStart = () => {
     setTimeout(() => { leaving.current = false; window.location.assign(webSignupUrl()); }, LEAVE_MS);
   };
 
-  const offer = SHOW_PRICE && OFFER_ON;
-  const { places, refresh } = useBasicPlaces();
-  const full = offer && Boolean(places) && places.left === 0;
-  const closedCta = full ? PLACE.fullSubmit : HERO.ctaClosed;
+  // The price words: "first 25" while places are left, then the same price without them, by itself (src/components/BasicOffer.js).
+  const now = useBasicOffer();
+  const offer = SHOW_PRICE && OFFER_ON && now !== 'over';
+  const first = now === 'first';
   const say = START[route.to];
   const startAt = (place) => (SIGNUP_OPEN
     ? <a href={route.href} className="ch-btn bs-cta" onClick={tap(route.to, place)}>{say.cta}</a>
-    : <a href="#place" className="ch-btn bs-cta">{closedCta}</a>);
+    : <a href="#place" className="ch-btn bs-cta">{HERO.ctaClosed}</a>);
   // Under the button: what it does, and on an iPhone what to do after installing while the App Store holds the old version.
   const does = SIGNUP_OPEN && (
     <>
@@ -96,7 +96,7 @@ const BasicStart = () => {
     </>
   );
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> for the first {OFFER.places} clinics.</p>;
+  if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {first ? `for the first ${OFFER.places} clinics.` : OFFER.on.price}</p>;
   else if (SHOW_PRICE) price = <p className="bs-price">{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}</p>;
 
   return (
@@ -154,13 +154,14 @@ const BasicStart = () => {
       {offer && (
         <section className="bs-offer">
           <div className="bs-wrap">
-            <h2>{OFFER.title}</h2>
-            <div className="bs-prices">
-              <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
-            </div>
-            {full && <><p className="bs-left">{OFFER.full}</p><p>{OFFER.fullLine}</p></>}
+            <h2>{first ? OFFER.title : OFFER.on.title}</h2>
+            {/* Then the title is the price itself, so it is not said twice. */}
+            {first && (
+              <div className="bs-prices">
+                <p><strong>{inr(OFFER.first)}</strong><span>{OFFER.line}</span></p>
+              </div>
+            )}
             <p>{OFFER.demand}</p>
-            <p className="bs-after">{OFFER.after} {inr(BASIC.monthly)} {PER_MONTH}.</p>
             <p className="bs-gst">{OFFER.gst}</p>
             <p className="bs-after">{SETUP.none}</p>
             <p className="bs-gst">{SETUP.paper}</p>
@@ -170,7 +171,7 @@ const BasicStart = () => {
       )}
 
       {/* Only while sign-up is closed: the form takes a place. Open, there is no form on the page (owner, 26 Dec 2026). */}
-      {!SIGNUP_OPEN && <div ref={formRef}><BasicPlaceForm full={full} onSaved={refresh} /></div>}
+      {!SIGNUP_OPEN && <div ref={formRef}><BasicPlaceForm /></div>}
 
       <section className="bs-section bs-tint">
         <div className="bs-wrap">
