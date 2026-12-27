@@ -122,8 +122,19 @@ const BasicStart = () => {
 
       <section className="bs-hero">
         <div className="bs-wrap">
-          <p className="bs-eyebrow">{HERO.eyebrow}</p>
-          <h1>{HERO.title}</h1>
+          {/* While Aumy gives the first month free, that is the headline (owner, 27 Dec 2026); the title goes under it. */}
+          {free ? (
+            <>
+              <h1 className="bs-free">{free.big.month} <strong>{free.big.free}</strong></h1>
+              <p className="bs-then">{offer && free.big.then} {free.by}</p>
+              <p className="bs-title">{HERO.title}</p>
+            </>
+          ) : (
+            <>
+              <p className="bs-eyebrow">{HERO.eyebrow}</p>
+              <h1>{HERO.title}</h1>
+            </>
+          )}
           <p className="bs-sub">{HERO.sub}</p>
           <BasicFilm film={free ? VSL_FREE : VSL} />
           <div ref={heroRef}>{startAt('top')}</div>
