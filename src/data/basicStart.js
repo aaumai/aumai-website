@@ -25,8 +25,10 @@ const SIGNUP_OPEN = true;
 const ANDROID_APP_SIGNUP_OPEN = true;
 // iPhones go to the App Store on the owner's word (26 Dec 2026: "Send both to their stores for ios users ill handle the set up by connecting with them"). False = iPhones sign up in the browser; set it if https://apps.apple.com/in/app/aumy/id6780580041 stops opening (Apple membership is due about 24 Dec 2027).
 const IOS_APP_SIGNUP_OPEN = true;
-// The App Store still showed 1.0.8 on 26 Dec 2026 (1.0.9 is with Apple): a fresh install opens the old welcome screen until the app is closed and opened once, and the page says so under the iPhone button. Set false the day the App Store shows 1.0.9.
-const IOS_NEEDS_REOPEN = true;
+// True = the App Store holds a version whose fresh install opens the old welcome screen until the app is closed and
+// opened once; the page then says so under the iPhone button. The App Store shows 1.0.9 since 27 Dec 2026 (released
+// 00:51 IST), which signs up on first open, so the note is off. Set true only if the store ever holds such a version again.
+const IOS_NEEDS_REOPEN = false;
 // Both stores hold a version that signs up on first open. Only then does the Basic card on /pricing offer the download
 // itself (src/data/pricing.js); until then it opens this page, which knows the phone.
 const BOTH_STORES_OPEN = ANDROID_APP_SIGNUP_OPEN && IOS_APP_SIGNUP_OPEN && !IOS_NEEDS_REOPEN;
@@ -177,12 +179,20 @@ const FILM = {
   note: 'Some of what you see is part of Pro. You can move up any time.',
 };
 // The new film for this page (owner, 26 Dec 2026: a film that explains "what to do how to set up and start running the
-// clinic on AI in 15 minutes", and "below vsl give button of download the app"). It is not made yet, so every value is
-// null and the page is as it was: the film above plays. The day its files are on CloudFront (S3 aumai-marketing-media/vsl/,
-// like every film on the site) put their addresses here. The new film then takes the place of the one above, under the
-// headline, with the main button directly below it. src720 is the one that switches it on; without src1080 a wide screen
-// plays the 720 file; without poster the cover picture above stays; note is the line under the film (null = none).
-const VSL = { src720: null, src1080: null, poster: null, note: null };
+// clinic on AI in 15 minutes", and "below vsl give button of download the app"). Live since 27 Dec 2026 (owner: "start
+// editing and once done upload it to basic and replace the current vsl"): 6:30, shot by him that morning, files on
+// CloudFront (S3 aumai-marketing-media/vsl/, like every film on the site). It takes the place of the film above, under the
+// headline, with the main button directly below it. src720 is the one that switches it on (null = the film above plays
+// again); without src1080 a wide screen plays the 720 file; without poster the cover picture above stays; note is the line
+// under the film (null = none; the old line about Pro belonged to the old film). In it he says "for the first 25 clinics, it
+// is Rs 5,000 only a month, plus GST, and that is for life", "if within 30 days ... we refund what you paid" and "moved
+// from your old software ... in a day": when the offer or those promises change, the film changes the same day.
+const VSL = {
+  src720: `${FILM_BASE}/aumy-basic-film-v2-720.mp4`,
+  src1080: `${FILM_BASE}/aumy-basic-film-v2-1080.mp4`,
+  poster: `${FILM_BASE}/aumy-basic-film-v2-poster.jpg`,
+  note: null,
+};
 
 // What a clinic gets, right under the first button and above the offer (owner, night of 26 Dec 2026: "First priority is before more
 // money is spent on ads, a proper text on vsl page on what they would get with Aumy basics start with a pms system on
