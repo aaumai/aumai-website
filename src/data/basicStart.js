@@ -25,8 +25,10 @@ const SIGNUP_OPEN = true;
 const ANDROID_APP_SIGNUP_OPEN = true;
 // iPhones go to the App Store on the owner's word (26 Dec 2026: "Send both to their stores for ios users ill handle the set up by connecting with them"). False = iPhones sign up in the browser; set it if https://apps.apple.com/in/app/aumy/id6780580041 stops opening (Apple membership is due about 24 Dec 2027).
 const IOS_APP_SIGNUP_OPEN = true;
-// The App Store still showed 1.0.8 on 26 Dec 2026 (1.0.9 is with Apple): a fresh install opens the old welcome screen until the app is closed and opened once, and the page says so under the iPhone button. Set false the day the App Store shows 1.0.9.
-const IOS_NEEDS_REOPEN = true;
+// True = the App Store holds a version whose fresh install opens the old welcome screen until the app is closed and
+// opened once; the page then says so under the iPhone button. The App Store shows 1.0.9 since 27 Dec 2026 (released
+// 00:51 IST), which signs up on first open, so the note is off. Set true only if the store ever holds such a version again.
+const IOS_NEEDS_REOPEN = false;
 // Both stores hold a version that signs up on first open. Only then does the Basic card on /pricing offer the download
 // itself (src/data/pricing.js); until then it opens this page, which knows the phone.
 const BOTH_STORES_OPEN = ANDROID_APP_SIGNUP_OPEN && IOS_APP_SIGNUP_OPEN && !IOS_NEEDS_REOPEN;

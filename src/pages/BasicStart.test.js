@@ -147,13 +147,13 @@ describe('an Android phone', () => {
 describe('an iPhone', () => {
   beforeEach(() => on(IPHONE, '?fbclid=IwAR0abc'));
 
-  test('every main button opens the App Store, with the line about opening the app twice', () => {
+  test('every main button opens the App Store, and nothing about opening the app twice (the App Store holds 1.0.9)', () => {
     render(<BasicStart />);
     const all = buttons('Download Aumy on the App Store');
     expect(all).toHaveLength(4);
     all.forEach((a) => expect(a).toHaveAttribute('href', APP_STORE));
     expect(screen.getAllByText(APP_LINE)).toHaveLength(3);
-    expect(screen.getAllByText(REOPEN)).toHaveLength(3);
+    expect(screen.queryByText(REOPEN)).toBeNull();
     expect(screen.getByRole('link', { name: BROWSER })).toHaveAttribute('href', `${SIGNUP}&fbclid=IwAR0abc`);
     expect(screen.getByRole('link', { name: HELP })).toHaveAttribute('href', 'https://wa.me/918007189868');
     fireEvent.click(all[0]);
