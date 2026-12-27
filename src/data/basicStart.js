@@ -171,12 +171,20 @@ const FILM = {
   note: 'Some of what you see is part of Pro. You can move up any time.',
 };
 // The new film for this page (owner, 26 Dec 2026: a film that explains "what to do how to set up and start running the
-// clinic on AI in 15 minutes", and "below vsl give button of download the app"). It is not made yet, so every value is
-// null and the page is as it was: the film above plays. The day its files are on CloudFront (S3 aumai-marketing-media/vsl/,
-// like every film on the site) put their addresses here. The new film then takes the place of the one above, under the
-// headline, with the main button directly below it. src720 is the one that switches it on; without src1080 a wide screen
-// plays the 720 file; without poster the cover picture above stays; note is the line under the film (null = none).
-const VSL = { src720: null, src1080: null, poster: null, note: null };
+// clinic on AI in 15 minutes", and "below vsl give button of download the app"). Live since 27 Dec 2026 (owner: "start
+// editing and once done upload it to basic and replace the current vsl"): 6:30, shot by him that morning, files on
+// CloudFront (S3 aumai-marketing-media/vsl/, like every film on the site). It takes the place of the film above, under the
+// headline, with the main button directly below it. src720 is the one that switches it on (null = the film above plays
+// again); without src1080 a wide screen plays the 720 file; without poster the cover picture above stays; note is the line
+// under the film (null = none; the old line about Pro belonged to the old film). In it he says "for the first 25 clinics, it
+// is Rs 5,000 only a month, plus GST, and that is for life", "if within 30 days ... we refund what you paid" and "moved
+// from your old software ... in a day": when the offer or those promises change, the film changes the same day.
+const VSL = {
+  src720: `${FILM_BASE}/aumy-basic-film-v2-720.mp4`,
+  src1080: `${FILM_BASE}/aumy-basic-film-v2-1080.mp4`,
+  poster: `${FILM_BASE}/aumy-basic-film-v2-poster.jpg`,
+  note: null,
+};
 
 // What a clinic gets, right under the first button and above the offer (owner, night of 26 Dec 2026: "First priority is before more
 // money is spent on ads, a proper text on vsl page on what they would get with Aumy basics start with a pms system on
