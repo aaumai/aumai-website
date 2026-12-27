@@ -101,7 +101,7 @@ const freeWords = (n) => {
   // Whole sentences, the same on /basic, /pricing and /refund.
   const rules = {
     approve: `When you sign up, you approve autopay with your UPI app and pay just ${today}.`,
-    month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you sign up if it is not on by then.`,
+    month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you approve autopay if it is not on by then.`,
     then: `After your free month, autopay takes ${rupees(Math.round(OFFER.first * 1.18))} a month: ${rupees(OFFER.first)} + 18% GST.`,
     stop: 'To stop, cancel on the web, in Plan & billing. There is no notice period and no fee. Cancel before your free month ends and nothing more is taken.',
     fails: 'If a payment fails, we email you and try again on the next days. Aumy stays on for 7 more days. If you pay in that time, nothing changes, your price too. After that Aumy is switched off. When you pay again it comes back, at the price of that day.',
@@ -137,7 +137,7 @@ const refundWords = (n) => {
     rules: [
       w.rules.month, w.rules.then, w.rules.stop, w.rules.fails, w.rules.one,
       'We do not give back part of a month. A payment taken twice, or after you cancelled, is given back in full.',
-      'A clinic that signed up earlier and paid for its first month at sign-up keeps our refund promise: if within 30 days of that payment it feels Aumy is not working for it, we refund what it paid.',
+      'A clinic that paid for its first month before we made it free keeps our refund promise: if within 30 days of that payment it feels Aumy is not working for it, we refund what it paid.',
     ],
   };
 };
