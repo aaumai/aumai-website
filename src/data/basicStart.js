@@ -90,6 +90,15 @@ const OFFER = {
 // HANDOVER_ON: the form is also handed to Aumy (aum-ehr-api, POST /public/basic-form, migration 1561), which ties a later
 // registration with the same mobile to the ad (src/lib/basicFormHandover.js).
 const HANDOVER_ON = true;
+// STORE_TAPS: the store buttons whose tap is also told to Aumy (aum-ehr-api, POST /public/basic-store-tap, migration 1567),
+// with the ad click this browser carries, so that the sign-up in the phone app and the purchase reach Meta with the ad (owner,
+// 27 Dec 2026; src/lib/basicStoreTap.js). Each tap on Google Play has an id of its own, on the link and in what Aumy is told:
+// the app gets it from Google Play. When the app cannot say, Aumy ties the sign-up to the latest tap from the same network and
+// the same kind of phone. Nothing on the page changes, and the tap never waits for it. Aumy has its own switch per
+// store (platform_settings.basic_store_tap_tie); a store that is not in this list is never told at all.
+// 'appstore' is NOT in it: Apple does not let an app tell who somebody is from their network connection or browser. It goes
+// in only on the owner's word. [] = the page says nothing.
+const STORE_TAPS = ['play'];
 const CHAIRS = {
   label: 'How many dental chairs?',
   missing: 'Please pick the number of chairs.',
@@ -275,5 +284,5 @@ const SEO = {
 
 module.exports = {
   SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, KNOW, OFFER_ON, OFFER,
-  HANDOVER_ON, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  HANDOVER_ON, STORE_TAPS, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 };

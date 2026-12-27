@@ -1,4 +1,4 @@
-import { FIRST_ROUTE, deviceOf, playUrl, startRoute, webSignupUrl } from './basicStartRoute';
+import { FIRST_ROUTE, REFERRER_MAX, deviceOf, playUrl, startRoute, webSignupUrl } from './basicStartRoute';
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const ANDROID_INSTAGRAM = 'Mozilla/5.0 (Linux; Android 13; SM-A546E Build/TP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Instagram 361.0.0.46.88 Android';
@@ -37,11 +37,41 @@ describe('playUrl', () => {
     expect(new URL(url).searchParams.get('id')).toBe('co.aumai.ehr');
   });
 
-  test("the ad's click id goes into the referrer when the page address has one, and nothing else does", () => {
-    const url = playUrl('?fbclid=IwAR0_abc-123&utm_campaign=basic&ad_id=42');
-    expect(new URL(url).searchParams.get('referrer')).toBe('utm_source=aumai_basic&utm_medium=web&fbclid=IwAR0_abc-123');
+  const referrerOf = (url) => new URL(url).searchParams.get('referrer');
+  const TAP = '11111111-1111-4111-8111-111111111111';
+
+  test("the ad's click id and the ad's names go into the referrer, and nothing else on the page's address does", () => {
+    const url = playUrl('?fbclid=IwAR0_abc-123&utm_source=fb&utm_medium=paid&utm_campaign=basic&utm_content=film%202&utm_term=x&ad_id=42&adset_id=43&campaign_id=44&name=Priya&mobile=9876543210');
+    expect(referrerOf(url)).toBe('utm_source=aumai_basic&utm_medium=web&fbclid=IwAR0_abc-123&ad_id=42&adset_id=43&campaign_id=44&utm_campaign=basic&utm_content=film+2');
     expect(new URL(url).searchParams.get('id')).toBe('co.aumai.ehr'); // the click id never spills into Google Play's own address
     expect(new URL(url).searchParams.get('fbclid')).toBeNull();
+  });
+
+  test("the id of the tap comes first, then the click with the time Meta's cookie noted for it", () => {
+    document.cookie = '_fbc=fb.1.1766770000000.IwAR0abc; path=/';
+    expect(referrerOf(playUrl('?fbclid=IwAR0abc&ad_id=42', TAP))).toBe(`utm_source=aumai_basic&utm_medium=web&tap=${TAP}&fbclid=IwAR0abc&fbclid_at=1766770000000&ad_id=42`);
+    // The cookie holds another, older click: the address's own counts, and its time is not known.
+    expect(referrerOf(playUrl('?fbclid=NEWER'))).toBe('utm_source=aumai_basic&utm_medium=web&fbclid=NEWER');
+  });
+
+  test("the address lost the click: the one Meta's cookie still holds, with its own time", () => {
+    document.cookie = '_fbc=fb.1.1766770000000.IwAR0abc; path=/';
+    expect(referrerOf(playUrl(''))).toBe('utm_source=aumai_basic&utm_medium=web&fbclid=IwAR0abc&fbclid_at=1766770000000');
+    clearCookies();
+    document.cookie = '_fbc=nonsense; path=/';
+    expect(referrerOf(playUrl(''))).toBe('utm_source=aumai_basic&utm_medium=web');
+  });
+
+  test("never longer than Google Play takes: what does not fit is left out whole, the tap and the click before the ad's names", () => {
+    const fbclid = `IwZXh0bgNhZW0B${'x'.repeat(180)}`;
+    const ids = 'ad_id=120250382119210403&adset_id=120250382119210404&campaign_id=120250365102080403';
+    const url = playUrl(`?fbclid=${fbclid}&${ids}&utm_campaign=${'y'.repeat(400)}&utm_content=film2`, TAP);
+    expect(url.split('&referrer=')[1].length).toBeLessThanOrEqual(REFERRER_MAX);
+    const got = new URLSearchParams(referrerOf(url));
+    expect([got.get('tap'), got.get('fbclid'), got.get('ad_id'), got.get('campaign_id'), got.get('utm_campaign'), got.get('utm_content')]).toEqual([TAP, fbclid, '120250382119210403', '120250365102080403', null, 'film2']);
+    // A click id that cannot fit is not cut: half an id is a wrong one. The tap's id still says which click it was.
+    const over = new URLSearchParams(referrerOf(playUrl(`?fbclid=${'z'.repeat(600)}`, TAP)));
+    expect([over.get('tap'), over.get('fbclid')]).toEqual([TAP, null]);
   });
 
   test('a click id with odd characters stays inside the referrer', () => {
