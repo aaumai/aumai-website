@@ -14,6 +14,9 @@
  *   day after. The pages themselves show the day Aumy sends (sign_up_by). When it moves in Aumy, move it here too.
  * BASIC_MORE_FOLLOW_UPS: Basic also follows up advised, planned and declined treatment, and check-ups and unfinished
  *   treatment. Set it true only when that is live in the app: until then no page says Basic has them.
+ * BASIC_FILM_OPTIN: a short form (name, WhatsApp) stands before the film on /basic. Off since the free month (owner, 27 Dec 2026,
+ *   evening: "now there is no requirement to put a optin gate before vsl as aumy is now free and we anyways get all clinic
+ *   info when they sign up"). True = the form is back, as it was that afternoon.
  *
  * `module.exports` on purpose: the prerender scripts are plain Node. In the files that read this, no `...` spread: the
  * build turns it into an import, and a file with both import and module.exports exports nothing ("CALL is not exported").
@@ -22,5 +25,6 @@ const BASIC_FREE_MONTH = true;
 const BASIC_FREE_MONTH_IN_BUILD = false;
 const BASIC_FREE_MONTH_SIGN_UP_BY = '2027-01-31';
 const BASIC_MORE_FOLLOW_UPS = false;
+const BASIC_FILM_OPTIN = false;
 
-module.exports = { BASIC_FREE_MONTH, BASIC_FREE_MONTH_IN_BUILD, BASIC_FREE_MONTH_SIGN_UP_BY, BASIC_MORE_FOLLOW_UPS };
+module.exports = { BASIC_FREE_MONTH, BASIC_FREE_MONTH_IN_BUILD, BASIC_FREE_MONTH_SIGN_UP_BY, BASIC_MORE_FOLLOW_UPS, BASIC_FILM_OPTIN };

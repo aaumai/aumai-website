@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FILM, VSL } from '../data/basicStart';
+import { BASIC_FILM_OPTIN } from '../data/basicSwitches';
 import { WATCH_KEY, filmRef, linkRef, remembered, sendOptIn, tellOptIn } from '../lib/basicFilmOptin';
 import { markVideoTouched } from '../utils/videoFocus';
 import { trackVsl } from '../utils/vslWatch';
@@ -10,7 +11,9 @@ import BasicFilmOptin from './BasicFilmOptin';
  * cover picture loads with the page; the film starts with sound when the visitor taps Play. The page shows before its
  * code arrives, so until then Play is a plain link to the film: a tap in that first second still plays it.
  *
- * Since 27 Dec 2026 a short form stands before the film (owner: "so that we know who is opting in and then send them to
+ * The form before the film is OFF since the evening of 27 Dec 2026 (BASIC_FILM_OPTIN in src/data/basicSwitches.js): everybody
+ * gets the Play button. What follows is how it works when it is on.
+ * From 27 Dec 2026 a short form stood before the film (owner: "so that we know who is opting in and then send them to
  * vsl to watch"; BasicFilmOptin.js). The film starts in the tap on its button and never waits for our server. Somebody who
  * opted in before in this browser, or who comes from the link in our WhatsApp message (?r=), gets the Play button as before.
  * The first drawing always has the form: it must be the page the build wrote. src/lib/basicFilmGate.js hides it for those
@@ -49,10 +52,10 @@ function countFilm(video) {
 }
 const BASIC = { page: 'basic', key: WATCH_KEY, ref: filmRef };
 
-const BasicFilm = ({ film = VSL }) => {
+const BasicFilm = ({ film = VSL, optin = BASIC_FILM_OPTIN }) => {
   const NOW = cut(film);
   const ref = useRef(null);
-  const [asking, setAsking] = useState(true);
+  const [asking, setAsking] = useState(optin);
   const [started, setStarted] = useState(false);
   useEffect(() => countFilm(ref.current), []);
   useEffect(() => trackVsl(ref.current, 'english', BASIC), []);

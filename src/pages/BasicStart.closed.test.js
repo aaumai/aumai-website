@@ -14,8 +14,8 @@ beforeEach(() => {
   global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) }));
 });
 
-// The opt-in before the film (27 Dec 2026) has the same two labels; it comes first on the page.
-const inPlaceForm = (label) => screen.getAllByLabelText(label)[1];
+// The only form on the page: the one before the film is off (BASIC_FILM_OPTIN). When it is on, it comes first with the same two labels.
+const inPlaceForm = (label) => screen.getAllByLabelText(label).slice(-1)[0];
 
 test('closed: every main button goes to the form on the page, never to a store or the sign-up', () => {
   render(<BasicStart />);

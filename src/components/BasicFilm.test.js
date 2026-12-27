@@ -54,7 +54,7 @@ afterEach(() => { window.dispatchEvent(new Event('online')); window.location = r
 
 describe('somebody new', () => {
   test('the approved words, and no way past the form to the film', () => {
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     expect(screen.getByText('See how Aumy runs a small clinic. 6-minute film.')).toBeInTheDocument();
     expect(screen.getByRole('form', { name: 'See how Aumy runs a small clinic. 6-minute film.' })).toHaveTextContent(
       /We will send you the film and may message you about Aumy Basic on WhatsApp\. Reply STOP any time\. Privacy$/);
@@ -66,7 +66,7 @@ describe('somebody new', () => {
 
   test('the film starts in the tap itself, before anything is sent; the opt-in goes beside it, once', async () => {
     visit('?utm_source=ig&utm_content=BASIC%20-%2001&fbclid=IwAR0abc');
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type(' Dr Asha Rao ', '98220 41377');
     fireEvent.click(button());
     expect(played[0]).toBe('play'); // no wait for anything: this is the same tap
@@ -85,7 +85,7 @@ describe('somebody new', () => {
 
   test('our server is down: the film plays, and the page tries again quietly until it is saved', async () => {
     answers = [new Error('down'), no(503), no(429)];
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type('Asha', '+91 98220 41377');
     fireEvent.click(button());
     expect(played[0]).toBe('play');
@@ -106,7 +106,7 @@ describe('somebody new', () => {
 
   test('a server that never answers holds nothing up, and closing the page sends it once more', async () => {
     window.fetch.mockImplementation(() => new Promise(() => undefined));
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type('Asha', '9822041377');
     fireEvent.click(button());
     expect(played[0]).toBe('play');
@@ -119,7 +119,7 @@ describe('somebody new', () => {
 
   test('the server refuses what was typed: not sent again, and asked again next time', async () => {
     answers = [no(400)];
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type('Asha', '9822041377');
     fireEvent.click(button());
     await settle(600000);
@@ -128,7 +128,7 @@ describe('somebody new', () => {
   });
 
   test('a mistake is said under its field, the film waits and nothing is sent', () => {
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     fireEvent.click(button());
     const name = screen.getByLabelText('Your name');
     const phone = screen.getByLabelText('WhatsApp number');
@@ -149,7 +149,7 @@ describe('somebody new', () => {
   });
 
   test('our pixel hears that somebody opted in and nothing about who; the browser keeps the reference only', async () => {
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type('Asha Rao', '9822041377');
     fireEvent.click(button());
     await settle(20000);
@@ -161,7 +161,7 @@ describe('somebody new', () => {
 
   test('a pixel that comes late still hears it, once', async () => {
     delete window.fbq;
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type('Asha', '9822041377');
     fireEvent.click(button());
     window.fbq = jest.fn();
@@ -173,7 +173,7 @@ describe('somebody new', () => {
     const heard = jest.fn();
     document.addEventListener('click', heard, true);
     document.addEventListener('submit', heard, true);
-    render(<><BasicFilm /><a href="#x">Another link</a></>);
+    render(<><BasicFilm optin /><a href="#x">Another link</a></>);
     type('Asha', '9822041377');
     fireEvent.click(screen.getByLabelText('Your name'));
     fireEvent.click(button());
@@ -188,7 +188,7 @@ describe('somebody new', () => {
   test('the download bar is away over the form\'s button, and near a form somebody has begun; else it is there', () => {
     let tell;
     window.IntersectionObserver = class { constructor(f) { tell = f; this.seen = []; } observe(el) { this.seen.push(el); window.lastIo = this; } disconnect() { this.seen = []; } };
-    const { unmount } = render(<BasicFilm />);
+    const { unmount } = render(<BasicFilm optin />);
     const [whole, end] = window.lastIo.seen;
     const see = (form, button) => act(() => tell([{ target: whole, isIntersecting: form }, { target: end, isIntersecting: button }]));
     const away = () => document.documentElement.classList.contains('bs-asking');
@@ -208,7 +208,7 @@ describe('somebody new', () => {
   });
 
   test('the field no person can see goes along as it is', async () => {
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     const trap = screen.getAllByRole('textbox', { hidden: true }).find((i) => i.name === 'bf_trap');
     expect(trap).toHaveAttribute('tabindex', '-1');
     expect(screen.getAllByRole('textbox')).toHaveLength(2); // out of a screen reader's way
@@ -227,7 +227,7 @@ describe('who watched how much', () => {
   };
 
   test('the seconds go to Business Manager as the Basic film, with the opt-in\'s session and then the person\'s reference', async () => {
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     running();
     type('Asha', '9822041377');
     fireEvent.click(button());
@@ -245,7 +245,7 @@ describe('who watched how much', () => {
 
   test('a preview or a laptop build sends no seconds', () => {
     window.location.hostname = 'localhost';
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     type('Asha', '9822041377');
     fireEvent.click(button());
     expect(beacons()).toHaveLength(0);
@@ -254,7 +254,7 @@ describe('who watched how much', () => {
 
 describe('somebody who opted in before', () => {
   const plain = async (ref) => {
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     expect(screen.queryByRole('textbox')).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: `${FILM.play}: ${FILM.name}` }));
     expect(played[0]).toBe('play');
@@ -282,7 +282,7 @@ describe('somebody who opted in before', () => {
 
   test('a link with something else in ?r= is somebody new', () => {
     visit('?r=hello');
-    render(<BasicFilm />);
+    render(<BasicFilm optin />);
     expect(screen.getAllByRole('textbox')).toHaveLength(2);
   });
 });
@@ -302,12 +302,12 @@ describe('before the page\'s code is here', () => {
     const errors = jest.spyOn(console, 'error').mockImplementation(() => undefined);
     runGate();
     const box = document.body.appendChild(document.createElement('div'));
-    box.innerHTML = renderToString(<BasicFilm />);
+    box.innerHTML = renderToString(<BasicFilm optin />);
     type('Asha', '9822041377');
     fireEvent.click(button());
     expect(played).toEqual([]);
     let root;
-    await act(async () => { root = hydrateRoot(box, <BasicFilm />); });
+    await act(async () => { root = hydrateRoot(box, <BasicFilm optin />); });
     expect(played[0]).toBe('play');
     expect(optIns()[0].body).toMatchObject({ name: 'Asha', phone: '9822041377' });
     expect(errors).not.toHaveBeenCalled(); // the built page and the first drawing are the same
@@ -321,16 +321,25 @@ describe('before the page\'s code is here', () => {
 test('the film follows the page until it is played, then plays on', () => {
   const cut = (name, minutes) => ({ src720: `https://films/${name}-720.mp4`, src1080: `https://films/${name}-1080.mp4`, poster: `https://films/${name}.jpg`, note: null, minutes });
   remember({ ref: REF, first_name: 'Asha' });
-  const { rerender } = render(<BasicFilm film={cut('a', 6)} />);
-  rerender(<BasicFilm film={cut('b', 5)} />);
+  const { rerender } = render(<BasicFilm optin film={cut('a', 6)} />);
+  rerender(<BasicFilm optin film={cut('b', 5)} />);
   expect(film()).toHaveAttribute('poster', 'https://films/b.jpg');
   fireEvent.click(screen.getByRole('link'));
   expect(film().src).toMatch(/^https:\/\/films\/b-(720|1080)\.mp4$/);
-  rerender(<BasicFilm film={cut('a', 6)} />);
+  rerender(<BasicFilm optin film={cut('a', 6)} />);
   expect(film().src).toMatch(/films\/b-/);
 });
 
 test('the form says how long the film of the page is', () => {
-  render(<BasicFilm film={{ src720: 'https://films/b-720.mp4', note: null, minutes: 5 }} />);
+  render(<BasicFilm optin film={{ src720: 'https://films/b-720.mp4', note: null, minutes: 5 }} />);
   expect(screen.getByText('See how Aumy runs a small clinic. 5-minute film.')).toBeInTheDocument();
+});
+
+test('today there is no form before the film: one tap on Play starts it', () => {
+  render(<BasicFilm film={{ src720: 'https://films/b-720.mp4', note: null, minutes: 7 }} />);
+  expect(screen.queryByRole('form')).toBeNull();
+  expect(screen.queryByRole('textbox')).toBeNull();
+  fireEvent.click(screen.getByRole('link', { name: /^Watch the film/ }));
+  expect(film().src).toMatch(/films\/b-720\.mp4$/);
+  expect(window.HTMLMediaElement.prototype.play).toHaveBeenCalled();
 });

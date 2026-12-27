@@ -50,12 +50,11 @@ const buttons = (name) => screen.getAllByRole('link', { name });
 describe('the page as it arrives, before it knows the device', () => {
   const html = renderToString(<BasicStart />).replace(/<!-- -->/g, ''); // React's marks between two pieces of text
 
-  test('the main button is a real link to the browser sign-up, and the only form stands before the film', () => {
+  test('the main button is a real link to the browser sign-up, and there is no form on the page', () => {
     expect(html).toContain(`<a href="${SIGNUP}" class="ch-btn bs-cta">Start with Aumy Basic</a>`);
     expect(html).toContain(WEB_LINE);
     expect(html).toContain(`<a href="https://wa.me/918007189868">${HELP}</a>`);
-    expect(html.match(/<form/g)).toHaveLength(1);
-    expect(html).toContain('<form class="bs-optin"');
+    expect(html).not.toContain('<form');
     expect(html).not.toContain('A few details here');
     expect(html).not.toContain(REOPEN);
   });
@@ -115,8 +114,8 @@ describe('an Android phone', () => {
     expect(screen.queryByText(REOPEN)).toBeNull();
     expect(screen.queryByText(WEB_LINE)).toBeNull();
     expect(screen.queryByRole('link', { name: 'Start with Aumy Basic' })).toBeNull();
-    expect(screen.getAllByRole('textbox')).toHaveLength(2); // the film's opt-in (BasicFilm.test.js), nothing before a download
-    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryAllByRole('textbox')).toHaveLength(0); // no form anywhere (BASIC_FILM_OPTIN is off)
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 
   test('a tap tells the pixel where it leads and which button it was, and the link is followed by the tap itself', () => {
