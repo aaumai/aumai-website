@@ -50,10 +50,10 @@ test('the 25 are taken: the same price for life, said once, no "first 25", no cl
 
 test('we ended the price: the public price and no offer', async () => {
   const c = await pageWith(answer({ ...GONE, price_open: false }));
-  expect(price()).toBe('₹10,000 / month + GST');
+  expect(price()).toBe('₹5,000 / month + GST'); // the price on /pricing since 27 Dec 2026
   expect(block('bs-offer')).toBeNull();
   expect(c.textContent).not.toMatch(NEVER);
-  expect(c.textContent).not.toMatch(/first 25|5,000/i);
+  expect(c.textContent).not.toMatch(/first 25|for life|10,000/i);
 });
 
 test.each([
