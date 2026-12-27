@@ -168,3 +168,39 @@
   .site-lux .ch-home.bs .bs-hero h1 { max-width: none; margin: 8px auto 10px; font-size: 52px; }
   .bs-hero .bs-sub { margin-bottom: 18px; max-width: 46em; }
 }
+
+/* The opt-in before the film (owner, 27 Dec 2026). It lies on the film's own cover, and the film starts in its place. On a
+   laptop it fits inside the picture; on a phone the picture is shorter than the form, so the box is as tall as the form
+   until the film starts. bs-seen (src/lib/basicFilmGate.js): this visitor gets the Play button, as before. */
+.bs-stage.bs-ask { overflow: visible; }
+.bs-ask a.bs-play { visibility: hidden; }
+.bs-ask video { position: absolute; inset: 0; object-fit: cover; }
+.bs-optin { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 100%; padding: 22px 40px; background: linear-gradient(rgba(10, 15, 34, 0.985) 35%, rgba(10, 15, 34, 0.86)); text-align: left; }
+.bs-optin-t { margin: 0 0 14px; font-family: var(--lux-serif); font-size: 27px; line-height: 1.2; color: #fff; text-align: center; text-wrap: balance; }
+.bs-optin-fs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.bs-optin label { display: block; margin: 0 0 5px; font-size: 15px; font-weight: 600; line-height: 1.3; color: #fff; }
+.bs-optin input { display: block; width: 100%; box-sizing: border-box; height: 50px; margin: 0; padding: 0 14px; border: 1px solid #fff; border-radius: 0; background: #fff; font: 400 17px/1.4 var(--lux-sans); color: var(--lux-navy); }
+.bs-optin input:focus-visible { outline: 3px solid var(--lux-gold-2); outline-offset: 1px; }
+.bs-optin input[aria-invalid='true'] { border-color: #ffb4a8; box-shadow: 0 0 0 2px #ffb4a8; }
+.bs-optin-e { min-height: 50px; margin: 0; padding: 5px 0 8px; box-sizing: border-box; font-size: 14px; font-weight: 600; line-height: 1.3; color: #ffc9c0; }
+.bs-optin-x { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.site-lux .ch-home.bs .bs-optin-b { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin: 0; padding: 0 24px; border: 1px solid var(--lux-gold-2); border-radius: 0; background: var(--lux-gold-2); color: var(--lux-navy); font: 600 17px/1.2 var(--lux-sans); letter-spacing: 0; text-transform: none; cursor: pointer; }
+@media (hover: hover) { .site-lux .ch-home.bs .bs-optin-b:hover { background: #fff; border-color: #fff; color: var(--lux-navy); } }
+.site-lux .ch-home.bs .bs-optin-b:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bs-optin-n { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.86); text-align: center; text-wrap: balance; }
+.site-lux .ch-home.bs .bs-optin-n a:not(.ch-btn) { color: #fff; text-decoration: underline; text-decoration-color: var(--lux-gold); text-underline-offset: 3px; }
+.bs-seen .bs-stage.bs-ask { overflow: hidden; }
+.bs-seen .bs-ask video { position: static; object-fit: contain; }
+.bs-seen .bs-ask .bs-optin { display: none; }
+.bs-seen .bs-ask a.bs-play { visibility: visible; }
+@media (max-width: 640px) {
+  .bs-stage.bs-ask { aspect-ratio: auto; }
+  .bs-seen .bs-stage.bs-ask { aspect-ratio: 16 / 9; }
+  .bs-optin { padding: 20px 18px; }
+  .bs-optin-t { margin-bottom: 12px; font-size: 24px; }
+  .bs-optin-fs { grid-template-columns: 1fr; }
+  .bs-optin-e { min-height: 14px; }
+}
+/* The download bar is away while it would lie over the form's button, or while somebody types (BasicFilmOptin.js). The
+   download buttons on the page itself stay where they are, all the time. */
+.bs-asking .bs-stick.on { display: none; }

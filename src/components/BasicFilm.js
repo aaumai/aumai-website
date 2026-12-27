@@ -1,14 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FILM, VSL } from '../data/basicStart';
+import { WATCH_KEY, filmRef, linkRef, remembered, sendOptIn, tellOptIn } from '../lib/basicFilmOptin';
 import { markVideoTouched } from '../utils/videoFocus';
+import { trackVsl } from '../utils/vslWatch';
+import BasicFilmOptin from './BasicFilmOptin';
 
 /**
  * The film on /basic (owner, 25 Dec 2026: "same funnel same vsl on basic page", then "yes" to putting it live). Only the
  * cover picture loads with the page; the film starts with sound when the visitor taps Play. The page shows before its
  * code arrives, so until then Play is a plain link to the film: a tap in that first second still plays it.
  *
- * NOT the home film's counter (utils/vslWatch.js): that one feeds the call funnel's numbers and audiences. This one tells
- * our pixel only how far this film was really played: BasicFilmPlay, then BasicFilm25 / 50 / 75 / 100, once a visit each.
+ * Since 27 Dec 2026 a short form stands before the film (owner: "so that we know who is opting in and then send them to
+ * vsl to watch"; BasicFilmOptin.js). The film starts in the tap on its button and never waits for our server. Somebody who
+ * opted in before in this browser, or who comes from the link in our WhatsApp message (?r=), gets the Play button as before.
+ * The first drawing always has the form: it must be the page the build wrote. src/lib/basicFilmGate.js hides it for those
+ * people before anything is painted.
+ *
+ * Two counts of what was really played. Our pixel hears how far, and nothing about who: BasicFilmPlay, then BasicFilm25 /
+ * 50 / 75 / 100, once a visit each. Business Manager gets the seconds under the person's reference (utils/vslWatch.js with
+ * page 'basic'), apart from the home film's numbers and audiences.
  *
  * Which film: the new one (VSL in src/data/basicStart.js) from the day it has a file, until then the first cut (FILM).
  * Same place, same player, same counting; the page puts its main button directly below.
@@ -37,19 +47,30 @@ function countFilm(video) {
   video.addEventListener('timeupdate', onTime);
   return () => { video.removeEventListener('play', onPlay); video.removeEventListener('timeupdate', onTime); };
 }
+const BASIC = { page: 'basic', key: WATCH_KEY, ref: filmRef };
 
 const BasicFilm = () => {
   const ref = useRef(null);
+  const [asking, setAsking] = useState(true);
   const [started, setStarted] = useState(false);
   useEffect(() => countFilm(ref.current), []);
+  useEffect(() => trackVsl(ref.current, 'english', BASIC), []);
+  useEffect(() => { if (linkRef() || remembered() || document.documentElement.classList.contains('bs-seen')) setAsking(false); }, []);
+  // The form is gone and the film plays in its place: on a phone it is shorter than the form was, so bring it into view.
+  useEffect(() => {
+    if (!started) return;
+    const v = ref.current;
+    v.focus({ preventScroll: true });
+    if (v.scrollIntoView) v.scrollIntoView({ block: 'nearest' });
+  }, [started]);
 
-  const start = (e) => {
-    e.preventDefault();
+  const start = () => {
     const v = ref.current;
     if (!v) return;
     v.src = window.matchMedia && window.matchMedia('(min-width: 900px)').matches ? NOW.src1080 : NOW.src720;
     markVideoTouched(v);
     setStarted(true);
+    setAsking(false);
     v.muted = false;
     v.play().catch(() => {
       // A browser that blocks sound even after a tap: play muted; the controls offer sound.
@@ -57,19 +78,22 @@ const BasicFilm = () => {
       v.play().catch(() => undefined);
     });
   };
+  // Inside the tap: the film first, the rest beside it.
+  const watch = (who) => { start(); tellOptIn(); sendOptIn(who); };
 
   return (
     <figure className="bs-film">
-      <div className="bs-stage">
-        <video ref={ref} poster={NOW.poster} preload="none" playsInline controls={started} lang="en" aria-label={NOW.name} />
+      <div className={`bs-stage${asking ? ' bs-ask' : ''}`}>
+        <video ref={ref} poster={NOW.poster} preload="none" playsInline controls={started} tabIndex={started ? 0 : undefined} lang="en" aria-label={NOW.name} />
         {!started && (
-          <a className="bs-play" href={NOW.src720} onClick={start} aria-label={`${NOW.play}: ${NOW.name}`}>
+          <a className="bs-play" href={NOW.src720} onClick={(e) => { e.preventDefault(); start(); }} aria-label={`${NOW.play}: ${NOW.name}`}>
             <span className="bs-play-in">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
               {NOW.play}
             </span>
           </a>
         )}
+        {asking && <BasicFilmOptin onWatch={watch} />}
       </div>
       {NOW.note && <figcaption>{NOW.note}</figcaption>}
     </figure>
