@@ -40,6 +40,20 @@ test.each([['places are left', LEFT], ['the 25 are taken', GONE]])('the first mo
   expect(c.textContent).not.toMatch(/first 25|\b25\b|10,000|pay half|refund what you paid|Pay for your first month/i);
 });
 
+// Owner, 27 Dec 2026: "1st month Free should be at top in big bold letters that is hard for anyone to not notice".
+test('while the first month is free, that is the headline above the film, with the price after it; else the page keeps its title', async () => {
+  const c = await pageWith(answer({ ...LEFT, free_month: FREE }));
+  const h1 = screen.getByRole('heading', { level: 1 });
+  expect(h1).toHaveTextContent('First month FREE');
+  expect(h1.nextSibling).toHaveTextContent('Then ₹5,000 a month + GST. Sign up by 31 January.');
+  expect(block('bs-title').textContent).toBe('Aumy is now for one-chair clinics too.');
+  expect(c.querySelectorAll('h1')).toHaveLength(1);
+  document.body.innerHTML = '';
+  await pageWith(answer(LEFT));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aumy is now for one-chair clinics too.');
+  expect(block('bs-free')).toBeNull();
+});
+
 test('the numbers are the ones Aumy sends', async () => {
   const c = await pageWith(answer({ ...LEFT, free_month: { on: true, days: 31, start_within_days: 10, approval_minor: 200 } }));
   expect(c.textContent).toContain('Your free month is 31 days. It starts when Aumy is switched on for your clinic, or 10 days after you approve autopay');

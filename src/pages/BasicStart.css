@@ -23,6 +23,11 @@
   color: #fff;
   text-wrap: balance;
 }
+/* The first month free as the headline (owner, 27 Dec 2026: big bold letters nobody can miss), like the ads' end card. */
+.site-lux .ch-home.bs .bs-hero h1.bs-free { margin: 0 auto; max-width: none; font-family: 'DM Sans', var(--lux-sans); font-weight: 700; font-size: clamp(40px, 11.5vw, 84px); line-height: 1; letter-spacing: -0.035em; }
+.site-lux .ch-home.bs .bs-hero h1.bs-free strong { display: block; margin-top: 4px; font-weight: 700; font-size: 2.55em; line-height: 0.92; letter-spacing: -0.045em; color: var(--lux-gold-2); }
+.bs-then { margin: 18px auto 0; font-size: clamp(18px, 4.8vw, 22px); font-weight: 600; line-height: 1.4; color: #fff; text-wrap: balance; }
+.bs-title { margin: 26px auto 8px; font-family: var(--lux-serif); font-size: clamp(19px, 5.8vw, 36px); line-height: 1.2; color: #fff; text-wrap: balance; }
 .bs-sub { margin: 0 auto 28px; max-width: 34em; font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, 0.86); }
 .site-lux .bs .bs-cta {
   display: inline-flex; justify-content: center; align-items: center;

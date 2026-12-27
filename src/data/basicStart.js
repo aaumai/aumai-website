@@ -111,6 +111,10 @@ const freeWords = (n) => {
     day,
     /** On a line of its own: right before "After that," it would read as "after 31 January". */
     by: day ? `Sign up by ${day}.` : null,
+    // The page's headline (owner, 27 Dec 2026: "1st month Free should be at top in big bold letters that is hard for anyone
+    // to not notice"): two lines in the ads' own look, above the film. `then` stands right under it, so nobody reads FREE
+    // without the price after it.
+    big: { month: 'First month', free: 'FREE', then: `Then ${rupees(OFFER.first)} a month + GST.` },
     // Under the button: `price` in gold, then the price after it, then `life`, then `by`.
     price: 'The first month is free.',
     after: 'After that,',
