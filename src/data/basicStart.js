@@ -127,7 +127,8 @@ const freeWords = (n, price = OFFER.first) => {
 
 // On /refund (src/pages/CancellationRefund.js and scripts/prerender.js). Null = the page says nothing about Basic, as before.
 // `offer` stands there only while Aumy gives the free month. The rules are for a clinic that already has one, so they stay
-// true after the last day to sign up. The last one is a promise we keep: who paid before it began has the 30-day refund.
+// true after the last day to sign up. The last one is the promise of the terms to who pays for the first month at sign-up:
+// the clinics from before the free month, and any that sign up when there is none.
 const REFUND = BASIC_FREE_MONTH ? {
   heading: 'Aumy Basic',
   offer: (n) => { const w = freeWords(n); return `The first month is free for a clinic that signs up for Aumy Basic itself${w.day ? ` by ${w.day}` : ''}. ${w.rules.approve}`; },
@@ -136,7 +137,7 @@ const REFUND = BASIC_FREE_MONTH ? {
     w.rules.then, w.rules.stop, w.rules.fails,
     'A clinic can have a free month only once.',
     'We do not give back part of a month. A payment taken twice, or after you cancelled, is given back in full.',
-    'If you paid for your first month before we made it free, your refund promise stays: if within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.',
+    'If you paid for your first month when you signed up, you have our refund promise: if within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.',
   ])(freeWords(UNREAD.free)),
 } : null;
 
@@ -286,8 +287,8 @@ const GET = {
 // 91-97 in growth/aumy-ads/basic-film-2026-12-27/shoot). Two of them are public promises:
 //   - the refund sentence is the one the owner approved for the Basic terms (27 Dec 2026), word for word. Change it
 //     here, on the terms page (aum-ehr-web, terms-basic-online) and in the film together, or not at all. `decide`: while the
-//     first month is free, freeWords().know stands in its place. Since the free month took the place of the refund
-//     (BASIC_FREE_MONTH), the refund is not promised to anybody new, also not when there is no free month to give;
+//     first month is free, freeWords().know stands in its place. With no free month to give, a clinic pays for its first
+//     month at sign-up, and the terms it then accepts have this refund (aum-ehr-web, terms-basic-online, paid at sign-up);
 //   - "in a day" for old records is said in the film. Whether it is charged is the offer box's line (SETUP.move in
 //     src/data/pricing.js), not this one.
 // When the film changes, this block changes the same day.

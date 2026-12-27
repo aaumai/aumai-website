@@ -5,7 +5,6 @@ import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicOffer } from '../components/BasicOffer';
 import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
-import { BASIC_FREE_MONTH } from '../data/basicSwitches';
 import {
   SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, VSL_SAYS_FREE, freeWords, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
@@ -98,8 +97,8 @@ const BasicStart = () => {
   const offer = SHOW_PRICE && OFFER_ON && now.price !== 'over';
   const first = now.price === 'first';
   const free = now.free && freeWords(now.free);
-  // The 30-day refund is not promised beside the free month, and not after it either (src/data/basicStart.js KNOW).
-  const know = KNOW.items.map((k) => (k.decide && BASIC_FREE_MONTH ? free && free.know : k)).filter(Boolean);
+  // The free month stands in place of the 30-day refund (src/data/basicStart.js KNOW).
+  const know = KNOW.items.map((k) => (free && k.decide ? free.know : k));
   const say = START[route.to];
   const startAt = (place) => (SIGNUP_OPEN
     ? <a href={route.href} className="ch-btn bs-cta" onClick={tap(route.to, place)}>{say.cta}</a>

@@ -16,7 +16,7 @@ test('free month on: ₹5,000 for life for who signs up itself, ₹10,000 when o
   expect(price.PLANS[0].both).toBe('₹5,000 a month + GST when you sign up yourself, ₹10,000 a month + GST when our team sets it up for you.');
   const said = JSON.stringify([price.FAQS, start.REFUND.rules]);
   expect(said).toContain('₹5,900 a month: ₹5,000 + 18% GST');
-  expect(said).toContain('your refund promise stays');
+  expect(said).toContain('you have our refund promise');
   expect(JSON.stringify([price.PLANS[0].offer, price.FAQS, price.SEO, price.SUMMARY, start.REFUND])).not.toMatch(/trial|guarantee|first 25/i);
 });
 

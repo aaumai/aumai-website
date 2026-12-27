@@ -45,7 +45,7 @@ test.each([
   const refund = await text(CancellationRefund, day, fetchMock);
   expect(refund).not.toMatch(OFFERED);
   expect(refund).not.toContain('Each clinic gets');
-  expect(refund).toContain('If you paid for your first month before we made it free, your refund promise stays');
+  expect(refund).toContain('If you paid for your first month when you signed up, you have our refund promise');
 });
 
 test('we ended the ₹5,000 (price_open false): /pricing says ₹10,000 and nothing of ₹5,000', async () => {

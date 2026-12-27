@@ -69,7 +69,7 @@ test.each([
   on('2027-02-01');
   const c = await pageWith(fetchMock);
   expect(price()).toBe('₹5,000 + GST / month for the first 25 clinics.');
-  expect(c.textContent).not.toMatch(/free month|month is free|autopay|31 January|refund what you paid/i);
+  expect(c.textContent).not.toMatch(/free month|month is free|autopay|31 January/i);
 });
 
 test('31 January, late in the evening in India: still free', async () => {
@@ -78,9 +78,9 @@ test('31 January, late in the evening in India: still free', async () => {
   expect(price()).toBe(FREE_PRICE);
 });
 
-test('Aumy gives no free month: the first payment at sign-up, and no refund promise to a new clinic', async () => {
+test('Aumy gives no free month: the first payment at sign-up, with the refund of the terms it accepts', async () => {
   const c = await pageWith(answer(LEFT));
-  expect(c.textContent).not.toContain('refund what you paid');
+  expect(c.textContent).toContain('tell us and we refund what you paid.');
   expect(c.textContent).toContain('Pay for your first month');
   expect(c.textContent).not.toMatch(/free month|first month is free|autopay/i);
 });
