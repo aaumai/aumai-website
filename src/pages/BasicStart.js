@@ -6,9 +6,10 @@ import { useBasicOffer } from '../components/BasicOffer';
 import { INDIA_WHATSAPP } from '../config/contact';
 import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, HERO, START, GET, KNOW, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
-import { FIRST_ROUTE, startRoute, webSignupUrl } from '../lib/basicStartRoute';
+import { FIRST_ROUTE, playUrl, startRoute, webSignupUrl } from '../lib/basicStartRoute';
+import { newTapId, tellStoreTap } from '../lib/basicStoreTap';
 import './HomeClinic.css';
 import './BasicStart.css';
 
@@ -17,11 +18,15 @@ import './BasicStart.css';
  * no menu, so there is one thing to do: start. No form since 26 Dec 2026 (owner): the main button opens the phone's own
  * store, or the sign-up in the browser on a computer (src/lib/basicStartRoute.js). The browser sign-up gets everything
  * that is on this page's address (the ad's click id and utm tags), which is how that registration is matched back to the
- * ad; Google Play gets the click id as its referrer; the App Store takes nothing.
+ * ad; Google Play gets the click, the ad and this one tap's id as its referrer; the App Store takes nothing.
  *
  * Our pixel: BasicStartTap on every tap that starts. `to` = 'play' | 'appstore' | 'web' (where it leads), `place` = 'top'
  * (under the film) | 'after_list' (after "What you get") | 'bottom' (the last section) | 'sticky' (the bar at the foot of a
  * phone's screen). The form's events (BasicForm, BasicFormQualified) went with the form.
+ *
+ * Aumy itself: a tap on a store button is also told to Aumy with the ad click this browser carries (STORE_TAPS,
+ * src/lib/basicStoreTap.js), because the app that is then installed knows little of the ad. The browser route is not told:
+ * it carries its own click.
  */
 const BASIC = PLANS.find((p) => p.id === 'basic');
 const HELP_WHATSAPP = `https://wa.me/${INDIA_WHATSAPP.number}`;
@@ -71,6 +76,12 @@ const BasicStart = () => {
   const tap = (to, place) => (e) => {
     if (leaving.current) { e.preventDefault(); return; }
     tellTap(to, place);
+    if (STORE_TAPS.includes(to)) {
+      // The id goes on the link only when Aumy was told it: an id nobody knows would say less than none. The link is read
+      // after this handler, so the store opens with it.
+      const id = to === 'play' ? newTapId() : null;
+      if (tellStoreTap(to, id) && id) e.currentTarget.setAttribute('href', playUrl(window.location.search, id));
+    }
     // A store link is followed by the tap itself, never by code a moment later: a real tap on a link is the surest way
     // to be handed to the store app, above all inside Instagram's and Facebook's own browsers, where most ad clicks open.
     // The page stays open behind the store, so the event still leaves. A new tab or window (a computer) keeps it open too.
