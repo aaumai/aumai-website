@@ -15,6 +15,7 @@
  *
  * `module.exports` on purpose: the prerender script is plain Node.
  */
+const { BASIC_FREE_MONTH, BASIC_MORE_FOLLOW_UPS } = require('./basicSwitches');
 
 // Basic sign-up opens on the owner's word, after his own test payment. While false the button goes to the short form on
 // this page that takes a place (PLACE), so an early visitor never meets a closed door. That is the only time the form shows.
@@ -78,6 +79,49 @@ const OFFER = {
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   gst: 'All prices are per clinic, + 18% GST.',
 };
+
+// The first month free (owner, 27 Dec 2026; BASIC_FREE_MONTH in basicSwitches.js). The first sentences are the ones he says in
+// the film. `n` = the numbers of the offer as Aumy sends them (free_month in GET /public/basic-offer); FREE_MONTH below is
+// what the pages use when nothing was read. The rules (when it starts, how to stop, a payment that fails) say the same as
+// the terms a clinic agrees to (aum-ehr-web, terms-basic-online) and the payment page: change them together.
+const FREE_MONTH = { days: 30, start_within_days: 7, approval_minor: 100 };
+const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+const MONTH_WITH_GST = rupees(Math.round(OFFER.first * 1.18));
+const freeWords = (n = FREE_MONTH) => {
+  const today = rupees(n.approval_minor / 100);
+  // Whole sentences, the same on /basic, /pricing and /refund.
+  const rules = {
+    approve: `When you sign up, you approve autopay with your UPI app and pay just ${today}.`,
+    month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you sign up if it is not on by then.`,
+    then: `After your free month, autopay takes ${MONTH_WITH_GST} a month: ${rupees(OFFER.first)} + 18% GST.`,
+    stop: 'To stop, cancel on the web, in Plan & billing. There is no notice period and no fee. Cancel before your free month ends and nothing more is taken.',
+    fails: 'If a payment fails, we email you and try again on the next days. Aumy stays on for 7 more days. If you pay in that time, nothing changes, your price too. After that Aumy is switched off. When you pay again it comes back, at the price of that day.',
+    one: 'Each clinic gets one free month, and the price is for one clinic.',
+  };
+  return {
+    // Under the button: `price` in gold, then the price after it, then `life`.
+    price: 'The first month is free.',
+    after: 'After that,',
+    life: 'That price is yours for life.',
+    // The gold band, with every rule under it.
+    title: 'The first month is free.',
+    line: 'a month + GST after that, yours for life',
+    rules,
+    // In place of "Pay for your first month" (STEPS) and "30 days to decide" (KNOW).
+    step: { title: 'Approve autopay', text: `With your UPI app, safely through Razorpay. You pay just ${today} today. Your first payment comes only after your free month.` },
+    know: { title: 'One full month to decide', text: 'Use Aumy in your clinic for one full month. If it is not for you, stop before the month ends, and you will not be charged.' },
+  };
+};
+
+// On /refund (src/pages/CancellationRefund.js and scripts/prerender.js). Null = the page says nothing about Basic, as before.
+// The last rule is a promise we keep: clinics that paid before the free month began have their 30-day refund.
+const REFUND = BASIC_FREE_MONTH ? {
+  heading: 'Aumy Basic: the first month is free',
+  rules: ['The first month is free for every clinic that signs up for Aumy Basic by itself.'].concat(Object.values(freeWords().rules), [
+    'We do not give back part of a month. A payment taken twice, or after you cancelled, is given back in full.',
+    'If you paid for your first month before we made it free, your refund promise stays: if within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.',
+  ]),
+} : null;
 
 // The short form (src/components/BasicPlaceForm.js) no longer stands before the sign-up. The owner's decision of 26 Dec
 // 2026 at the top of this file replaces his decision of 25 Dec 2026 ("a small form even on small clinic campaign that they
@@ -180,14 +224,17 @@ const FILM = {
 // CloudFront (S3 aumai-marketing-media/vsl/, like every film on the site). It takes the place of the film above, under the
 // headline, with the main button directly below it. src720 is the one that switches it on (null = the film above plays
 // again); without src1080 a wide screen plays the 720 file; without poster the cover picture above stays; note is the line
-// under the film (null = none; the old line about Pro belonged to the old film). In it he says "for the first 25 clinics, it
+// under the film (null = none; the old line about Pro belonged to the old film). In v2 he says "for the first 25 clinics, it
 // is Rs 5,000 only a month, plus GST, and that is for life", "if within 30 days ... we refund what you paid" and "moved
 // from your old software ... in a day": when the offer or those promises change, the film changes the same day.
-// The page's own words change by themselves when the 25 are taken (OFFER); the film cannot. Aumy then opens a ticket for us.
+// The page's own words change by themselves (src/components/BasicOffer.js); the film cannot.
+// VSL_FILE is the one line to change for a new film: <name>-720.mp4, <name>-1080.mp4 and <name>-poster.jpg in FILM_BASE.
+// v2 speaks of the first 25 clinics and the 30-day refund, so it must not play beside "the first month is free".
+const VSL_FILE = 'aumy-basic-film-v2';
 const VSL = {
-  src720: `${FILM_BASE}/aumy-basic-film-v2-720.mp4`,
-  src1080: `${FILM_BASE}/aumy-basic-film-v2-1080.mp4`,
-  poster: `${FILM_BASE}/aumy-basic-film-v2-poster.jpg`,
+  src720: `${FILM_BASE}/${VSL_FILE}-720.mp4`,
+  src1080: `${FILM_BASE}/${VSL_FILE}-1080.mp4`,
+  poster: `${FILM_BASE}/${VSL_FILE}-poster.jpg`,
   note: null,
 };
 
@@ -205,18 +252,21 @@ const GET = {
     { title: 'Every WhatsApp answered', text: 'A patient writes at 11 at night. Aumy replies, answers their questions and books the appointment in your diary.' },
     { title: "Every call answered, in your patients' language", text: 'When you cannot pick up, Aumy does. It speaks to the patient in their own language: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Marathi and more. And it books the visit.' },
     { title: 'Patients who remember their visit', text: 'A reminder goes out before every appointment. A patient who misses a visit gets a follow-up to book again.' },
+    BASIC_MORE_FOLLOW_UPS && { title: 'Treatment you advised, followed up', text: 'A patient was advised a treatment, planned one or said no. Aumy writes to them again by itself. You can switch this off.' },
+    BASIC_MORE_FOLLOW_UPS && { title: 'Check-ups and unfinished treatment', text: 'When a check-up is due, or a treatment is not finished, Aumy reminds the patient by itself. You can switch this off.' },
     { title: 'Care after the treatment', text: 'After a treatment, Aumy sends the care instructions and asks how the patient feels.' },
     { title: 'Google reviews asked for and answered', text: 'Aumy asks your patients for a Google review and replies to each one for you.' },
     { title: 'Notes without typing', text: "Speak your visit notes. Aumy writes them into the patient's record." },
     { title: 'Set it up yourself, with help when you want it', text: 'Download the app, sign up and follow the steps on your phone. Stuck? Message us on WhatsApp and we finish it with you.' },
-  ],
+  ].filter(Boolean),
 };
 
 // Good to know, between the list and the offer (27 Dec 2026, tracker task 65). The film at the top of this page now says
 // these things, so the page says them too, in the film's own sentences (teleprompter lines 39-40, 50-53, 55, 85-89,
 // 91-97 in growth/aumy-ads/basic-film-2026-12-27/shoot). Two of them are public promises:
 //   - the refund sentence is the one the owner approved for the Basic terms (27 Dec 2026), word for word. Change it
-//     here, on the terms page (aum-ehr-web, terms-basic-online) and in the film together, or not at all;
+//     here, on the terms page (aum-ehr-web, terms-basic-online) and in the film together, or not at all. `decide`: while the
+//     first month is free, freeWords().know stands in its place;
 //   - "in a day" for old records is said in the film. Whether it is charged is the offer box's line (SETUP.move in
 //     src/data/pricing.js), not this one.
 // When the film changes, this block changes the same day.
@@ -225,7 +275,7 @@ const KNOW = {
   items: [
     { title: 'Phone and laptop, for your whole team', text: 'Aumy works on your phone and on your laptop. Your whole team can use it: any number of users, on any number of devices.' },
     { title: 'No yearly commitment', text: 'No contract. You pay month by month, and you can stop whenever you want.' },
-    { title: '30 days to decide', text: 'If within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.' },
+    { decide: true, title: '30 days to decide', text: 'If within 30 days of your first payment you feel Aumy is not working for your clinic, tell us and we refund what you paid.' },
     { title: 'Why the price is so low', text: 'Because you set it up yourself, on your phone. For bigger clinics, our team does all of it.' },
     { title: 'Your old records', text: "You do not have to move your old records: you can start with today's patients. If you want them moved from your old software, our team does it for you, in a day." },
     { title: 'Same clinic number', text: 'Your patients do not have to learn a new number. Same clinic number, same WhatsApp number.' },
@@ -238,7 +288,8 @@ const STEPS = {
   title: 'A few clicks, and your clinic runs on AI.',
   items: [
     { title: 'Sign up', text: 'A few details about you and your clinic.' },
-    { title: 'Pay for your first month', text: 'Safely, through Razorpay. You get a GST invoice.' },
+    // `pay`: while the first month is free, freeWords().step stands in its place.
+    { pay: true, title: 'Pay for your first month', text: 'Safely, through Razorpay. You get a GST invoice.' },
     { title: 'Switch Aumy on', text: 'Your messages, reminders and follow-ups are already set up for you. Connect your WhatsApp and phone, and Aumy starts answering.' },
   ],
 };
@@ -252,10 +303,12 @@ const STEPS = {
 const GROW = {
   title: 'Start with Basic. Grow into Pro.',
   lead: 'You never have to change apps again.',
-  now: { label: 'Today', name: 'Aumy Basic', text: 'Every call and WhatsApp answered. Visits confirmed. Missed visits and enquiries followed up. Every patient checked on after treatment.' },
+  now: { label: 'Today', name: 'Aumy Basic', text: `Every call and WhatsApp answered. Visits confirmed. Missed visits and enquiries followed up.${BASIC_MORE_FOLLOW_UPS ? ' Advised treatment and check-ups followed up.' : ''} Every patient checked on after treatment.` },
   next: {
     label: 'When your clinic grows', name: 'Aumy Pro', intro: 'Unlocks more superpowers:',
-    items: ['Patients called back for their check-ups', 'Advised treatment followed up until they decide', 'Patients who stopped coming asked to come back', 'More chats and call minutes every month'],
+    items: BASIC_MORE_FOLLOW_UPS
+      ? ['Patients who stopped coming asked to come back', 'Patients told when their lab work is ready', 'A thank-you to every patient who refers someone', 'More chats and call minutes every month']
+      : ['Patients called back for their check-ups', 'Advised treatment followed up until they decide', 'Patients who stopped coming asked to come back', 'More chats and call minutes every month'],
   },
   foot: 'Same app, same patients, same team. Nothing to move and nothing to learn again.',
 };
@@ -282,4 +335,5 @@ const SEO = {
 module.exports = {
   SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, GET, KNOW, OFFER_ON, OFFER,
   HANDOVER_ON, STORE_TAPS, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  BASIC_FREE_MONTH, FREE_MONTH, freeWords, REFUND,
 };

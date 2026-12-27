@@ -19,6 +19,7 @@
  */
 const APPLY = require('./apply');
 const BASIC_START = require('./basicStart');
+const { BASIC_FREE_MONTH, BASIC_MORE_FOLLOW_UPS } = require('./basicSwitches');
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const num = (n) => Number(n).toLocaleString('en-IN');
@@ -50,6 +51,13 @@ const HERO = {
   sub: 'Any number of doctors in every plan. Choose what fits today, and move up when you grow.',
 };
 
+// Aumy Basic's list price, for a clinic our team sets up. A clinic that signs up by itself pays ₹5,000 for life (basicStart.js
+// OFFER). Since the first month is free (owner, 27 Dec 2026: "we also need to update our pricing page"), the page shows the
+// price of the clinic that signs up by itself, which is what the card's own button does.
+const BASIC_LIST = 10000;
+const SELF = BASIC_START.OFFER.first;
+const free = BASIC_FREE_MONTH ? BASIC_START.freeWords() : null;
+
 // Owner 25 Dec 2026: "any plan should not have doctor restriction its just a recommendation". `who` is advice, never a limit.
 const PLANS = [
   {
@@ -57,7 +65,11 @@ const PLANS = [
     name: 'Basic',
     who: 'Best for up to 3 doctors',
     line: 'No patient goes unanswered.',
-    monthly: BASIC_START.OFFER.first, // ₹5,000 for every clinic (owner, 27 Dec 2026: "make price of basic as 5k per month from 10k")
+    list: BASIC_LIST,
+    monthly: free ? SELF : BASIC_LIST,
+    badge: free ? 'First month free' : null,
+    priceNote: free ? 'yours for life' : null,
+    offer: free ? { title: 'The first month is free when you sign up yourself.', text: `You approve autopay with your UPI app and pay just ₹1. After your free month, ${inr(SELF)} a month + GST, for life.` } : null,
     start: START,
     setup: SETUP,
     includes: [
@@ -66,9 +78,11 @@ const PLANS = [
       'Every WhatsApp and call answered, day and night',
       'Visits confirmed, and missed visits booked again',
       'Every enquiry followed up until it books',
+      BASIC_MORE_FOLLOW_UPS && 'Treatment followed up: advised, planned or declined',
+      BASIC_MORE_FOLLOW_UPS && 'Patients called back for check‑ups and unfinished treatment',
       'Every patient checked on after treatment', // owner 25 Dec 2026: "yes add it" (was in Pro)
       'Happy patients asked for a Google review',
-    ],
+    ].filter(Boolean),
     chats: 1000,
     minutes: 100, // owner 25 Dec 2026: 100 a month (was 200)
   },
@@ -79,17 +93,18 @@ const PLANS = [
     name: 'Pro',
     badge: 'Recommended', // never "Most popular" until it is true
     who: 'Best for a growing clinic',
-    line: 'Patients come back and finish their treatment.',
+    line: BASIC_MORE_FOLLOW_UPS ? 'Patients who stopped coming are asked to come back.' : 'Patients come back and finish their treatment.',
     monthly: 15000,
     featured: true,
     includes: [
       'Everything in Basic',
-      'Every advised treatment followed up until they decide',
-      'Patients called back for their check‑ups',
+      !BASIC_MORE_FOLLOW_UPS && 'Every advised treatment followed up until they decide',
+      !BASIC_MORE_FOLLOW_UPS && 'Patients called back for their check‑ups',
       'Patients who stopped coming asked to come back',
       'Patients told when their lab work is ready',
       'A thank-you to every patient who refers someone',
-    ],
+      BASIC_MORE_FOLLOW_UPS && 'More WhatsApp conversations and call minutes every month',
+    ].filter(Boolean),
     chats: 2000,
     minutes: 300,
   },
@@ -147,13 +162,16 @@ const NOTES = [
 ];
 
 const FAQS = [
-  { q: 'Which plan fits my clinic?', a: 'Every plan works for any number of doctors. Basic is best for a small clinic, often with up to 3 doctors. If you also want advised treatment followed up and patients called back for their check‑ups: Pro. If you want ads, campaigns and inventory, or your clinic is very busy: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.' },
+  { q: 'Which plan fits my clinic?', a: `Every plan works for any number of doctors. Basic is best for a small clinic, often with up to 3 doctors. If you also want ${BASIC_MORE_FOLLOW_UPS ? 'patients who stopped coming asked to come back, and more WhatsApp conversations and call minutes' : 'advised treatment followed up and patients called back for their check‑ups'}: Pro. If you want ads, campaigns and inventory, or your clinic is very busy: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.` },
+  // The free first month: the same rules as on /basic (basicStart.js freeWords).
+  free && { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up by itself. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${free.life} ${free.rules.one}` },
+  free && { q: 'How do I stop Basic before I am charged?', a: free.rules.stop },
   { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
   { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
   { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro, Ultra and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },
   { q: 'Is GST included?', a: 'No. GST at 18% is added to every price on this page.' },
   { q: 'Is there a contract?', a: 'Yes, a written service agreement. Its notice and cancellation terms are set out in it.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
-];
+].filter(Boolean);
 
 const FINAL = {
   title: 'See which plan fits your clinic.',
@@ -162,13 +180,15 @@ const FINAL = {
 
 const SEO = {
   title: 'Aumy Pricing: Dental Clinic Software Plans in India | AUM AI',
-  description:
-    `Aumy plans for dental clinics: Basic ${inr(PLANS[0].monthly)}, Pro ${inr(PLANS[1].monthly)}, Ultra ${inr(PLANS[2].monthly)} and Business ${inr(PLANS[3].monthly)} a month + GST. Clinic software, and every WhatsApp and call answered.`,
+  description: free
+    ? `Aumy plans for dental clinics. Basic: first month free, then ${inr(SELF)} a month when you sign up yourself. Pro ${inr(PLANS[1].monthly)}, Ultra ${inr(PLANS[2].monthly)}, Business ${inr(PLANS[3].monthly)} a month. All + GST.`
+    : `Aumy plans for dental clinics: Basic ${inr(PLANS[0].monthly)}, Pro ${inr(PLANS[1].monthly)}, Ultra ${inr(PLANS[2].monthly)} and Business ${inr(PLANS[3].monthly)} a month + GST. Clinic software, and every WhatsApp and call answered.`,
 };
 
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
   PLANS.map((p) => `${p.name} (${p.who.charAt(0).toLowerCase()}${p.who.slice(1)}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
+  + (free ? `. The first month of Basic is free for a clinic that signs up by itself. It approves autopay with its UPI app and pays ₹1. After the free month it pays ${inr(SELF)} a month + GST, for life. Each clinic gets one free month` : '')
   + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {

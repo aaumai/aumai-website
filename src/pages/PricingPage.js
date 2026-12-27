@@ -55,6 +55,7 @@ const PricingPage = () => {
                   {p.small && <p>{p.small}</p>}
                   {p.start && (
                     <>
+                      {p.offer && <><p className="pr-start-line">{p.offer.title}</p><p>{p.offer.text}</p></>}
                       {p.start.line && <p className="pr-start-line">{p.start.line}</p>}
                       {/* A full page load on purpose: /app sends a phone to its store before anything is drawn. */}
                       <a href={p.start.to} className="ch-btn ch-btn-primary pr-plan-btn">{p.start.label}</a>
