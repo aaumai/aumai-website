@@ -253,7 +253,7 @@ const FILM = {
 //   VSL_FREE_FILE   while Aumy gives one ("your first month is free"): the page changes to it by itself, with its words, and
 //                   back when the free month ends. Null = VSL_FILE plays then too, and says something else than the page.
 const VSL_FILE = ['aumy-basic-film-v2', 6];
-const VSL_FREE_FILE = null; // for example ['aumy-basic-film-v3', 5]
+const VSL_FREE_FILE = ['aumy-basic-film-v3', 7]; // 6:36, shot 27 Dec 2026: "your first month is free"
 const film = ([name, minutes]) => ({
   minutes,
   src720: `${FILM_BASE}/${name}-720.mp4`,
