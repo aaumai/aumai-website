@@ -202,23 +202,25 @@ describe('the store tap, told to Aumy', () => {
     expect(window.location.assign).not.toHaveBeenCalled();
   });
 
-  test('iPhone: a tap on an App Store button says appstore', () => {
+  // Apple does not let an app tell who somebody is from their network connection: STORE_TAPS leaves the App Store out until the owner says so.
+  test('iPhone: a tap on an App Store button is told to our pixel only, never to Aumy, and still opens the store', () => {
     live(IPHONE, '?fbclid=IwAR0abc');
     render(<BasicStart />);
     fireEvent.click(buttons('Download Aumy on the App Store')[3]);
-    expect(navigator.sendBeacon).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(navigator.sendBeacon.mock.calls[0][1])).toMatchObject({ store: 'appstore', ad_click: { fbclid: 'IwAR0abc' } });
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
+    expect(window.fetch).not.toHaveBeenCalled();
+    expect(window.fbq).toHaveBeenCalledTimes(1);
     expect(lastClick).toEqual({ prevented: false });
   });
 
   test('the browser route is not told: neither the quiet link on a phone nor the main button on a computer', () => {
     jest.useFakeTimers();
     live(ANDROID, '?fbclid=IwAR0abc');
-    const phone = render(<BasicStart />);
+    const view = render(<BasicStart />);
     fireEvent.click(screen.getByRole('link', { name: BROWSER }));
     fireEvent.click(screen.getByRole('link', { name: HELP }));
     act(() => { jest.advanceTimersByTime(300); });
-    phone.unmount();
+    view.unmount();
     live(WINDOWS, '?fbclid=IwAR0abc');
     render(<BasicStart />);
     fireEvent.click(buttons('Start with Aumy Basic')[0]);

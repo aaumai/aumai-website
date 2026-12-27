@@ -14,7 +14,7 @@
  * lead-in) or { ul: [ 'text' | ['bold lead', 'text'] ] }. Inside any text,
  * [label](href) becomes a link. Text is plain (no HTML).
  */
-const LAST_UPDATED = '8 November 2026';
+const LAST_UPDATED = '27 December 2026';
 const TITLE = 'Privacy Policy | AUM AI';
 const DESCRIPTION =
   'How AUM AI collects, uses, shares and protects personal data across Aumy, its Meta (Facebook, Instagram, WhatsApp) connections and aumai.co.in.';
@@ -193,6 +193,7 @@ const SECTIONS = [
     blocks: [
       { lead: 'Our own analytics:', p: 'our website stores an anonymous visitor ID in a cookie so we can recognise a returning visit, and records the pages you view, the time spent on each and an approximate city and state worked out from your IP address. This does not identify you by name, and our team may be told about visits as they happen.' },
       { lead: 'Meta Pixel and Conversions API (our own ads):', p: 'our website loads our own tracking tag, which also loads the Meta Pixel. It tells Meta about page views and actions such as sending a form, starting a checkout or making a purchase, from your browser and from our server through Meta’s Conversions API, so we can measure and improve our own ads on Facebook and Instagram. When you type a phone number, email or name into a form on our website, it may be sent to Meta to match the visit to a Meta account. Meta’s Pixel and our server scramble (hash) these details before they are sent. You can control ads based on this in your Facebook settings (Ad preferences). This applies to our own website only. Nothing inside Aumy, and no clinic or patient data, is sent to our own Meta Pixel.' },
+      { lead: 'App store buttons:', p: 'when you tap an app store button on aumai.co.in, we record the tap: your browser type, your internet (IP) address and, if one of our ads brought you, that ad’s click ID. If you then sign up in the Aumy app, we use this to see which ad brought you, and we share it with Meta along with your contact details in scrambled form. We delete it after 7 days if you don’t sign up, and after 90 days if you do.' },
       { lead: 'Embedded videos:', p: 'some pages show videos from YouTube, which may set its own cookies when you play them.' },
       { lead: 'Inside Aumy:', p: 'the clinic app uses only the cookies and storage needed for logging in. No advertising trackers are loaded inside Aumy.' },
     ],
