@@ -15,6 +15,9 @@
  *     and then books on bm.aumyai.com/call is known to have watched (only when the video was played here).
  *   - Only on the live sites (aumai.co.in, aumyai.com): local builds and previews send nothing.
  *   - Never throws and never blocks the player: a failed beacon is simply lost.
+ *
+ * Since 27 Dec 2026 the film on /basic counts with the same code (src/components/BasicFilm.js, page 'basic'), and stays
+ * apart from this film's numbers: its own session id, its own page in BM, no VslWatch marks for Meta.
  */
 
 const ENDPOINT = 'https://bm.aumyai.com/api/v1/public/vsl/progress';
@@ -48,20 +51,23 @@ function toBase64(a) {
   return window.btoa(s);
 }
 
-function sessionId(create = true) {
+function sessionId(create = true, key = SESSION_KEY) {
   try {
-    const have = window.sessionStorage.getItem(SESSION_KEY);
+    const have = window.sessionStorage.getItem(key);
     if (have && VALID_ID.test(have)) return have;
     if (!create) return null;
     const a = new Uint8Array(16);
     window.crypto.getRandomValues(a);
     const id = toBase64(a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    window.sessionStorage.setItem(SESSION_KEY, id);
+    window.sessionStorage.setItem(key, id);
     return id;
   } catch (e) {
     return null; // sessionStorage blocked (some private modes): no beacons
   }
 }
+
+/** Another film's session id for this tab (made when there is none yet), or null. */
+export const watchSession = (key) => sessionId(true, key);
 
 /** A Meta cookie (_fbp / _fbc) set by the Aumy tag's pixel, or null. */
 function metaCookie(name) {
@@ -99,8 +105,15 @@ function firePixelMarks(id, watchedS, lang) {
   } catch (e) { /* storage blocked or no pixel: BM's server copy (ad viewers) still counts */ }
 }
 
-/** Start counting one <video>. lang: 'hinglish' | 'english'. Returns the stop function. */
-export function trackVsl(video, lang) {
+/** The sales video: what trackVsl counts unless it is told another film. */
+const SALES_FILM = { page: 'website', key: SESSION_KEY, ref: personalRef };
+
+/**
+ * Start counting one <video>. lang: 'hinglish' | 'english'. Returns the stop function.
+ * film: another film than the sales video: { page, key, ref } = its page in BM, its session key, and whose seconds they are
+ * (asked at every beacon). It sends the film's own length and nothing for Meta.
+ */
+export function trackVsl(video, lang, film = SALES_FILM) {
   if (typeof window === 'undefined' || !video || !window.fetch || !LIVE_HOSTS.includes(window.location.hostname)) return () => undefined;
   const bits = new Uint8Array(BYTES);
   let last = null; // the last position counted from; null while seeking
@@ -117,17 +130,18 @@ export function trackVsl(video, lang) {
   };
 
   const send = (viaBeacon) => {
-    const id = sessionId();
+    const id = sessionId(true, film.key);
     if (!id) return;
     let watched = 0;
     for (let i = 0; i < bits.length; i++) { let v = bits[i]; while (v) { v &= v - 1; watched++; } }
-    firePixelMarks(id, watched, lang);
+    const sales = film === SALES_FILM;
+    if (sales) firePixelMarks(id, watched, lang);
     const body = JSON.stringify({
-      session_id: id, ref: personalRef(), page: 'website', lang,
+      session_id: id, ref: film.ref(), page: film.page, lang,
       position_s: Math.min(SECONDS, Math.max(0, Math.round((video.currentTime || 0) * 10) / 10)),
       watched_s: watched, bits: toBase64(bits),
       // Meta's browser ids (owner, 4 Dec 2026): BM's server copy of a VSL mark carries the same ones as the pixel's.
-      fbp: metaCookie('_fbp'), fbc: metaCookie('_fbc'),
+      ...(sales ? { fbp: metaCookie('_fbp'), fbc: metaCookie('_fbc') } : { length_s: Number.isFinite(video.duration) ? Math.round(video.duration * 10) / 10 : null }),
     });
     // text/plain: no CORS preflight. keepalive survives the page closing; credentials 'omit' sends no cookies.
     // Leaving the page in a browser without fetch keepalive (older Firefox): sendBeacon, which survives the unload.

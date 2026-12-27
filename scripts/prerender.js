@@ -29,6 +29,7 @@ const { consentedClinics, servedCities } = require('../src/data/clinicsServed');
 // Public plans (owner 2026-12-24: "we should be transparent"): same file as src/pages/PricingPage.js. Prices live ONLY there.
 const PRICE = require('../src/data/pricing');
 const BASIC_START = require('../src/data/basicStart');
+const BASIC_GATE = require('../src/lib/basicFilmGate');
 const { renderStatic, usedCss } = require('./staticPage');
 // The founder: same words as the About page (src/data/founder.js).
 const FOUNDER = require('../src/data/founder');
@@ -715,7 +716,9 @@ const routes = [
     description: BASIC_START.SEO.description,
     canonical: `${ORIGIN}/basic`,
     // The finished page itself, drawn from src/pages/BasicStart.js (scripts/staticPage.js): it shows before any other file arrives.
-    page: { file: 'pages/BasicStart.js', wrap: 'App site-lux bs-page', later: ['on'] },
+    page: { file: 'pages/BasicStart.js', wrap: 'App site-lux bs-page', later: ['on', 'bs-seen', 'bs-asking'] },
+    // The opt-in before the film: hidden before the first paint for who has opted in; what is typed stays ours.
+    headScript: BASIC_GATE.GATE_JS,
   },
   {
     // Public plans (owner 2026-12-24). Words and numbers: src/data/pricing.js (same as PricingPage.js).
