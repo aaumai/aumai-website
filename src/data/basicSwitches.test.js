@@ -10,14 +10,13 @@ const load = (free, more) => {
 const plan = (p, id) => p.PLANS.find((x) => x.id === id);
 const MORE = /advised|unfinished|check.ups/i;
 
-test('free month on: ₹5,000 for life for who signs up itself, ₹10,000 when our team sets it up, and the other prices stay', () => {
+test('free month on: the rules with their numbers, and every price as before', () => {
   const { price, start } = load(true, false);
   expect(price.PLANS.map((p) => p.monthly)).toEqual([5000, 15000, 20000, 30000]);
-  expect(price.PLANS[0].both).toBe('₹5,000 a month + GST when you sign up yourself, ₹10,000 a month + GST when our team sets it up for you.');
   const said = JSON.stringify([price.FAQS, start.REFUND.rules]);
   expect(said).toContain('₹5,900 a month: ₹5,000 + 18% GST');
   expect(said).toContain('you have our refund promise');
-  expect(JSON.stringify([price.PLANS[0].offer, price.FAQS, price.SEO, price.SUMMARY, start.REFUND])).not.toMatch(/trial|guarantee|first 25/i);
+  expect(JSON.stringify([price.PLANS[0].offer, price.FAQS, price.SEO, price.SUMMARY, start.REFUND])).not.toMatch(/trial|guarantee|first 25|10,000/i);
 });
 
 // What Google, an AI assistant or a phone without our code reads, on 1 February too: the free month never without its date.
@@ -31,10 +30,9 @@ test('the built words: the free month always stands with the last day to sign up
 
 test('free month off: the pages as they were', () => {
   const { price, start } = load(false, false);
-  expect(price.PLANS.map((p) => p.monthly)).toEqual([10000, 15000, 20000, 30000]);
+  expect(price.PLANS.map((p) => p.monthly)).toEqual([5000, 15000, 20000, 30000]);
   expect(plan(price, 'basic').offer).toBeNull();
   expect(plan(price, 'basic').badge).toBeNull();
-  expect(plan(price, 'basic').both).toBeNull();
   expect(price.FAQS).toHaveLength(6);
   expect(start.REFUND).toBeNull();
   expect(JSON.stringify([price.PLANS, price.FAQS, price.SEO, price.SUMMARY])).not.toMatch(/first month|free month|autopay/i);

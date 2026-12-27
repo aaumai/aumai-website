@@ -66,16 +66,16 @@ const START = {
   help: 'Need help setting up? Message us on WhatsApp',
 };
 
-// Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life"; 27 Dec 2026: "keep 5k event after 25 clinic", no
-// limit for now, and "on pricing page make price of basic as 5k per month from 10k". So ₹5,000 is the price of Basic for every
-// clinic, and "The first 25 clinics pay half" is gone: half of what is no longer true. `price` and `title` are his words,
-// approved 27 Dec 2026. The page states the price plainly and shows no running count (owner, 26 Dec 2026).
+// Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000). Owner, 27 Dec
+// 2026: "keep 5k event after 25 clinic", then "make price of basic as 5k per month from 10k" on /pricing. So "the first 25
+// clinics pay half" is gone: ₹5,000 is the price for everybody, and the words are the ones he approved for after the 25.
 // OFFER_ON false takes the offer off the page whatever Aumy answers.
 const OFFER_ON = true;
 const OFFER = {
   first: 5000,
-  price: 'for life.',
+  // The page states the offer plainly and shows no running count (owner, 26 Dec 2026).
   title: '₹5,000 a month. For life.',
+  price: 'for life.',
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   gst: 'All prices are per clinic, + 18% GST.',
 };
@@ -83,26 +83,26 @@ const OFFER = {
 // The first month free (owner, 27 Dec 2026; basicSwitches.js). The first sentences are the ones he says in the film. `n` = the
 // offer as Aumy sends it (free_month in GET /public/basic-offer; sign_up_by = the last day to sign up, absent = none). The
 // rules (when it starts, how to stop, a payment that fails) say the same as the terms a clinic agrees to (aum-ehr-web,
-// terms-basic-online) and the payment page: change them together. `price` = what is paid a month after it.
+// terms-basic-online) and the payment page: change them together.
 //
 // UNREAD: what a page says before Aumy has answered, which is also what the build writes. `year`: its date has the year, so
 // the words are true whenever they are read.
 const UNREAD = {
-  price: 'first',
+  price: 'on',
   free: BASIC_FREE_MONTH ? { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: BASIC_FREE_MONTH_SIGN_UP_BY, year: true } : null,
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** '2027-01-31' → "31 January", with the year when asked. */
 const dayWords = (iso, year) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}${year ? ` ${y}` : ''}`; };
 const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
-const freeWords = (n, price = OFFER.first) => {
+const freeWords = (n) => {
   const today = rupees(n.approval_minor / 100);
   const day = n.sign_up_by ? dayWords(n.sign_up_by, n.year) : null;
   // Whole sentences, the same on /basic, /pricing and /refund.
   const rules = {
     approve: `When you sign up, you approve autopay with your UPI app and pay just ${today}.`,
     month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you sign up if it is not on by then.`,
-    then: `After your free month, autopay takes ${rupees(Math.round(price * 1.18))} a month: ${rupees(price)} + 18% GST.`,
+    then: `After your free month, autopay takes ${rupees(Math.round(OFFER.first * 1.18))} a month: ${rupees(OFFER.first)} + 18% GST.`,
     stop: 'To stop, cancel on the web, in Plan & billing. There is no notice period and no fee. Cancel before your free month ends and nothing more is taken.',
     fails: 'If a payment fails, we email you and try again on the next days. Aumy stays on for 7 more days. If you pay in that time, nothing changes, your price too. After that Aumy is switched off. When you pay again it comes back, at the price of that day.',
     one: 'Each clinic gets one free month, and the price is for one clinic.',

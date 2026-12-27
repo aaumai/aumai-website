@@ -28,8 +28,8 @@ test('the free month is on: both pages say it, with the last day', async () => {
   expect(pricing).toContain('First month free');
   expect(pricing).toContain('The first month is free when you sign up yourself.Sign up by 31 January.You approve autopay');
   expect(pricing).toContain('Yes, for every clinic that signs up itself by 31 January.');
-  expect(pricing).toContain('₹5,000 / month+ GST, yours for life'.replace(' / ', '/ '));
-  expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('first month free if you sign up by 31 January.'));
+  expect(pricing).toContain('After your free month, ₹5,000 a month + GST, for life.');
+  expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('the first month is free when you sign up yourself by 31 January.'));
   expect(await text(CancellationRefund, '2026-12-28', answer({ ...LEFT, free_month: FREE }))).toContain('The first month is free for a clinic that signs up for Aumy Basic itself by 31 January.');
 });
 
@@ -37,10 +37,11 @@ test.each([
   ['Aumy does not give it (yet, or any more)', '2026-12-28', answer(LEFT)],
   ['1 February', '2027-02-01', answer(LEFT)],
   ['1 February, and Aumy cannot be read', '2027-02-01', offline],
-])('no free month, %s: neither page offers it; ₹5,000 for who signs up itself stays', async (_name, day, fetchMock) => {
+])('no free month, %s: neither page offers it; ₹5,000 stays', async (_name, day, fetchMock) => {
   const pricing = await text(PricingPage, day, fetchMock);
   expect(pricing).not.toMatch(OFFERED);
-  expect(pricing).toContain('₹5,000 a month + GST when you sign up yourself, ₹10,000 a month + GST when our team sets it up for you.');
+  expect(pricing).toContain('₹5,000/ month+ GST');
+  expect(pricing).not.toMatch(/10,000/);
   expect(document.querySelector('meta[name="description"]').getAttribute('content')).not.toMatch(/free/);
   const refund = await text(CancellationRefund, day, fetchMock);
   expect(refund).not.toMatch(OFFERED);
@@ -48,8 +49,8 @@ test.each([
   expect(refund).toContain('If you paid for your first month when you signed up, you have our refund promise');
 });
 
-test('we ended the ₹5,000 (price_open false): /pricing says ₹10,000 and nothing of ₹5,000', async () => {
-  const pricing = await text(PricingPage, '2026-12-28', answer({ ...LEFT, price_open: false }));
-  expect(pricing).toContain('₹10,000/ month+ GST');
-  expect(pricing).not.toMatch(/₹5,000|₹5,900|yours for life/);
+test('we ended the price for life (price_open false): the free month and ₹5,000, and nothing for life', async () => {
+  const pricing = await text(PricingPage, '2026-12-28', answer({ ...LEFT, price_open: false, free_month: FREE }));
+  expect(pricing).toContain('After your free month, ₹5,000 a month + GST.');
+  expect(pricing).not.toMatch(/for life|10,000/);
 });

@@ -6,13 +6,11 @@ import { UNREAD } from '../data/basicStart';
  * Which price words /basic, /pricing and /refund show, from Aumy itself: GET /public/basic-offer, the same answer the
  * sign-up goes by.
  *
- *   price 'first'  places are left: "for the first 25 clinics" (also what the page arrives with, and what stays when the
- *                  answer cannot be read)
- *         'on'     the last place is gone and the price goes on (owner, 27 Dec 2026: "keep 5k event after 25 clinic", no
- *                  limit for now): the same price, with nothing about the first 25
- *         'over'   we ended the price (price_open false): the public price, and no offer on the page
+ *   price 'on'    ₹5,000 for life for a clinic that signs up by itself (owner, 27 Dec 2026: "keep 5k event after 25 clinic");
+ *                 also what the page arrives with, and what stays when the answer cannot be read
+ *         'over'  we ended that (price_open false): the price on /pricing, and no offer on the page
  *   free           the free first month (owner, 27 Dec 2026), or null. Aumy sends free_month only while it gives one, so no page
- *                  offers what the sign-up does not give. While there is one, nothing is said about the first 25.
+ *                  offers what the sign-up does not give.
  *
  * Until Aumy has answered the page says UNREAD (src/data/basicStart.js), with the last day to sign up. From the day after it,
  * the free month goes by itself, also when Aumy cannot be read.
@@ -40,9 +38,8 @@ export function useBasicOffer() {
       try {
         const r = await fetch(API, { headers: { Accept: 'application/json' } });
         const { success, data } = await r.json();
-        if (!r.ok || !success || typeof data.price_open !== 'boolean' || !Number.isInteger(data.places_left)) return;
-        const left = data.places_left > 0 ? 'first' : 'on';
-        setOffer({ price: data.price_open ? left : 'over', free: freeMonth(data.free_month) });
+        if (!r.ok || !success || typeof data.price_open !== 'boolean') return;
+        setOffer({ price: data.price_open ? 'on' : 'over', free: freeMonth(data.free_month) });
       } catch (e) { /* the words on the page stay */ }
     };
     const back = () => { if (document.visibilityState === 'visible') read(); };

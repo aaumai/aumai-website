@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
 
 // The price words of /basic follow Aumy's own answer (src/components/BasicOffer.js). Owner, 27 Dec 2026: the ₹5,000 goes on
-// after the 25th clinic; "first 25" is said until the 25 are taken; no page ever shows a number of places. The same evening:
+// after the 25th clinic, and is the price on /pricing too; no page ever shows a number of places. The same evening:
 // the first month is free. Aumy says so with free_month; without it in the answer the page is the one from before.
 const API = 'https://aumy.aumai.co.in/api/v1/public/basic-offer';
 const answer = (data, ok = true) => () => Promise.resolve({ ok, json: () => Promise.resolve({ success: ok, data }) });
@@ -48,9 +48,9 @@ test('the numbers are the ones Aumy sends', async () => {
 
 test('the first month is free and we ended the ₹5,000: free, then the public price, and no offer', async () => {
   const c = await pageWith(answer({ ...GONE, price_open: false, free_month: FREE }));
-  expect(price()).toBe('The first month is free. After that, ₹10,000 / month + GSTSign up by 31 January.');
+  expect(price()).toBe('The first month is free. After that, ₹5,000 / month + GSTSign up by 31 January.');
   expect(block('bs-offer')).toBeNull();
-  expect(c.textContent).not.toMatch(/5,000|5,900/);
+  expect(c.textContent).not.toMatch(/for life|10,000/);
 });
 
 test('no last day in the answer: free, and nothing about a date; another date: that date', async () => {
@@ -68,7 +68,7 @@ test.each([
 ])('1 February, nobody touched the site, %s: nothing says free', async (_name, fetchMock) => {
   on('2027-02-01');
   const c = await pageWith(fetchMock);
-  expect(price()).toBe('₹5,000 + GST / month for the first 25 clinics.');
+  expect(price()).toBe('₹5,000 + GST / month for life.');
   expect(c.textContent).not.toMatch(/free month|month is free|autopay|31 January/i);
 });
 
@@ -85,24 +85,11 @@ test('Aumy gives no free month: the first payment at sign-up, with the refund of
   expect(c.textContent).not.toMatch(/free month|first month is free|autopay/i);
 });
 
-test('places are left: the words with "first 25"', async () => {
-  const c = await pageWith(answer(LEFT));
-  expect(price()).toBe('₹5,000 + GST / month for the first 25 clinics.');
-  expect(block('bs-offer').textContent).toMatch(new RegExp('^The first 25 clinics pay half. For life.₹5,000a month, for life'
-    + 'Nearly 200 small clinics asked us for Aumy in the last three months.All prices are per clinic, \\+ 18% GST.'));
-  expect(c.textContent).not.toMatch(NEVER);
-  // Owner, 27 Dec 2026: the ₹5,000 goes on, so no page says what clinic number 26 pays.
-  expect(c.textContent).not.toMatch(/number 26|\b26\b|10,000/);
-});
-
-test('the 25 are taken: the same price for life, said once, no "first 25", no clinic number 26, no ₹10,000, no waiting list', async () => {
-  await pageWith(answer(LEFT));
-  const before = block('bs-offer').textContent.split('+ 18% GST.')[1];
-  document.body.innerHTML = '';
-  const c = await pageWith(answer(GONE));
+// ₹5,000 is the public price since 27 Dec 2026 (/pricing), so nobody "pays half" and nothing is only for the first 25.
+test.each([['places are left', LEFT], ['the 25 are taken', GONE]])('no free month, %s: the price for life, said once in the band, nothing about 25 or ₹10,000', async (_name, data) => {
+  const c = await pageWith(answer(data));
   expect(price()).toBe('₹5,000 + GST / month for life.');
-  expect(within(block('bs-offer')).getByRole('heading', { level: 2 })).toHaveTextContent('₹5,000 a month. For life.');
-  expect(block('bs-offer').textContent).toMatch(/^₹5,000 a month\. For life\.Nearly 200 small clinics asked us for Aumy in the last three months\.All prices are per clinic, \+ 18% GST\./);
+  expect(block('bs-offer').textContent).toMatch(/^₹5,000 a month. For life.Nearly 200 small clinics asked us for Aumy in the last three months.All prices are per clinic, \+ 18% GST./);
   expect(c.textContent).not.toMatch(NEVER);
   expect(c.textContent).not.toMatch(/first 25|number 26|\b2[56]\b|10,000|pay half/i);
 });
@@ -126,10 +113,11 @@ test.each([
   expect(c.textContent).not.toMatch(NEVER);
 });
 
-test('we end the price while the page is open: the words change when the visitor comes back to it', async () => {
-  await pageWith(answer(LEFT));
-  global.fetch.mockImplementation(answer({ ...GONE, price_open: false }));
+test('Aumy stops giving the free month while the page is open: the words change when the visitor comes back to it', async () => {
+  await pageWith(answer({ ...LEFT, free_month: FREE }));
+  expect(price()).toBe(FREE_PRICE);
+  global.fetch.mockImplementation(answer(LEFT));
   act(() => { document.dispatchEvent(new Event('visibilitychange')); });
-  await waitFor(() => expect(price()).toBe('₹5,000 / month + GST'));
+  await waitFor(() => expect(price()).toBe('₹5,000 + GST / month for life.'));
   expect(global.fetch).toHaveBeenCalledTimes(2);
 });

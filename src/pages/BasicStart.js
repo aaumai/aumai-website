@@ -91,11 +91,9 @@ const BasicStart = () => {
     setTimeout(() => { leaving.current = false; window.location.assign(webSignupUrl()); }, LEAVE_MS);
   };
 
-  // The price words (src/components/BasicOffer.js): the first month free, or before that "first 25" while places are left,
-  // then the same price without them, by itself.
+  // The price words, by Aumy's own answer (src/components/BasicOffer.js): with or without the first month free.
   const now = useBasicOffer();
   const offer = SHOW_PRICE && OFFER_ON && now.price !== 'over';
-  const first = now.price === 'first';
   const free = now.free && freeWords(now.free);
   // The free month stands in place of the 30-day refund (src/data/basicStart.js KNOW).
   const know = KNOW.items.map((k) => (free && k.decide ? free.know : k));
@@ -113,8 +111,8 @@ const BasicStart = () => {
   const by = free && free.by && <span className="bs-by">{free.by}</span>;
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
   if (offer && free) price = <p className="bs-price"><strong>{free.price}</strong> {free.after} {inr(OFFER.first)} a month {GST_NOTE}. {free.life}{by}</p>;
-  else if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {first ? `for the first ${OFFER.places} clinics.` : OFFER.on.price}</p>;
-  else if (SHOW_PRICE) price = <p className="bs-price">{free && <><strong>{free.price}</strong> {free.after} </>}{inr(BASIC.list)} {PER_MONTH} {GST_NOTE}{by}</p>;
+  else if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {OFFER.price}</p>;
+  else if (SHOW_PRICE) price = <p className="bs-price">{free && <><strong>{free.price}</strong> {free.after} </>}{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}{by}</p>;
 
   return (
     <div className="ch-home bs">
@@ -171,11 +169,11 @@ const BasicStart = () => {
       {offer && (
         <section className="bs-offer">
           <div className="bs-wrap">
-            {free ? <h2>{free.title}</h2> : <h2>{first ? OFFER.title : OFFER.on.title}</h2>}
+            {free ? <h2>{free.title}</h2> : <h2>{OFFER.title}</h2>}
             {/* Without either, the title is the price itself, so it is not said twice. */}
-            {(free || first) && (
+            {free && (
               <div className="bs-prices">
-                <p><strong>{inr(OFFER.first)}</strong><span>{free ? free.line : OFFER.line}</span></p>
+                <p><strong>{inr(OFFER.first)}</strong><span>{free.line}</span></p>
               </div>
             )}
             {by && <p>{by}</p>}

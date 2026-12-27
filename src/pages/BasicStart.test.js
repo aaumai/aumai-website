@@ -5,7 +5,7 @@ import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
 import { GET, KNOW, GROW, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
 
-jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'first', free: { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' } }) })); // the other two states: BasicStart.offer.test.js
+jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'on', free: { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' } }) })); // the other two states: BasicStart.offer.test.js
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';

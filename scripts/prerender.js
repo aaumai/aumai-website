@@ -736,7 +736,7 @@ const routes = [
       offers: PRICE.PLANS.map((p) => ({
         '@type': 'Offer',
         name: `Aumy ${p.name}`,
-        description: [`${p.who}.`, p.line, p.offer && PRICE.offerWords(p), p.both, PRICE.usageLine(p), PRICE.extraLine(p), PRICE.setupLine(p)].filter(Boolean).join(' '),
+        description: [`${p.who}.`, p.line, p.offer && PRICE.offerWords(p), PRICE.usageLine(p), PRICE.extraLine(p), PRICE.setupLine(p)].filter(Boolean).join(' '),
         price: p.monthly,
         priceCurrency: 'INR',
         url: `${ORIGIN}/pricing#${p.id}`,
@@ -755,7 +755,7 @@ const routes = [
         <p>${esc(p.who)}. ${esc(p.line)}</p>
         <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
         <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}${p.small ? ` ${esc(p.small)}` : ''}</p>${p.start ? `
-        <p>${p.offer ? `${esc(PRICE.offerWords(p))} ` : ''}${p.both ? `${esc(p.both)} ` : ''}${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}${p.setup ? `
+        <p>${p.offer ? `${esc(PRICE.offerWords(p))} ` : ''}${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a></p>` : ''}${p.setup ? `
         <p>${esc(p.setup.none)} ${esc(p.setup.paper)} ${esc(p.setup.move)} <a href="${p.setup.tel}">${esc(p.setup.call)}</a></p>` : ''}
         </div>`).join('\n        ')}
         ${PRICE.NOTES.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`).join('\n        ')}

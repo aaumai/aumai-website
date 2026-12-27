@@ -19,7 +19,7 @@
  */
 const APPLY = require('./apply');
 const BASIC_START = require('./basicStart');
-const { BASIC_FREE_MONTH, BASIC_MORE_FOLLOW_UPS } = require('./basicSwitches');
+const { BASIC_MORE_FOLLOW_UPS } = require('./basicSwitches');
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const num = (n) => Number(n).toLocaleString('en-IN');
@@ -51,25 +51,18 @@ const HERO = {
   sub: 'Any number of doctors in every plan. Choose what fits today, and move up when you grow.',
 };
 
-// Basic has two prices (owner, 27 Dec 2026, "list price stays"): ₹10,000 when our team sets the clinic up, ₹5,000 for life for a
-// clinic that signs up by itself (basicStart.js OFFER), which is what the card's own button does. The card says both.
-const BASIC_LIST = 10000;
-const SELF = BASIC_START.OFFER.first;
-/** The words of Basic that depend on the offer. `o` = src/components/BasicOffer.js; BASIC_FREE_MONTH false = the old page. */
+/** The words of Basic that depend on the offer. `o` = src/components/BasicOffer.js. "For life" is for who signs up itself. */
 const basicOffer = (o) => {
-  const self = BASIC_FREE_MONTH && o.price !== 'over';
-  const monthly = self ? SELF : BASIC_LIST;
-  const free = o.free ? BASIC_START.freeWords(o.free, monthly) : null;
+  const free = o.free ? BASIC_START.freeWords(o.free) : null;
+  const life = o.price !== 'over';
   return {
-    monthly, free,
+    free, life,
     badge: free ? 'First month free' : null,
-    priceNote: self ? 'yours for life' : null,
     offer: free ? {
       title: 'The first month is free when you sign up yourself.',
       by: free.by,
-      text: `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}. After your free month, ${inr(monthly)} a month + GST${self ? ', for life' : ''}.`,
+      text: `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}. After your free month, ${inr(BASIC_START.OFFER.first)} a month + GST${life ? ', for life' : ''}.`,
     } : null,
-    both: self ? `${inr(SELF)} a month + GST when you sign up yourself, ${inr(BASIC_LIST)} a month + GST when our team sets it up for you.` : null,
   };
 };
 const UNREAD = basicOffer(BASIC_START.UNREAD);
@@ -81,12 +74,9 @@ const PLANS = [
     name: 'Basic',
     who: 'Best for up to 3 doctors',
     line: 'No patient goes unanswered.',
-    list: BASIC_LIST,
-    monthly: UNREAD.monthly,
+    monthly: BASIC_START.OFFER.first, // ₹5,000 for every clinic (owner, 27 Dec 2026: "make price of basic as 5k per month from 10k")
     badge: UNREAD.badge,
-    priceNote: UNREAD.priceNote,
     offer: UNREAD.offer,
-    both: UNREAD.both,
     start: START,
     setup: SETUP,
     includes: [
@@ -188,7 +178,7 @@ const FAQS = [
   { q: 'Is there a contract?', a: 'No contract for Basic when you sign up for it yourself: you accept our online terms. Pro, Ultra and Business: a written service agreement, with its notice and cancellation terms.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
 ];
 /** The free first month: the same rules as on /basic (basicStart.js freeWords). */
-const freeFaqs = ({ free, priceNote: life }) => (free ? [
+const freeFaqs = ({ free, life }) => (free ? [
   { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up itself${free.day ? ` by ${free.day}` : ''}. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${life ? `${free.life} ` : ''}${free.rules.one}` },
   { q: 'How do I stop Basic before I am charged?', a: free.rules.stop },
 ] : []);
@@ -199,10 +189,9 @@ const FINAL = {
   sub: 'Book a call with Jayesh. He looks at your clinic and answers your questions.',
 };
 
-const list = PLANS.slice(1).map((p) => inr(p.monthly));
-const description = (b) => (BASIC_FREE_MONTH
-  ? `Aumy plans for dental clinics. Basic ${inr(b.monthly)} a month${b.both ? ' when you sign up yourself' : ''}${b.free ? `, first month free${b.free.day ? ` if you sign up by ${b.free.day}` : ''}` : ''}. Pro ${list[0]}, Ultra ${list[1]}, Business ${list[2]} a month. All + GST.`
-  : `Aumy plans for dental clinics: Basic ${inr(BASIC_LIST)}, Pro ${list[0]}, Ultra ${list[1]} and Business ${list[2]} a month + GST. Clinic software, and every WhatsApp and call answered.`);
+const description = ({ free }) => `Aumy plans for dental clinics: ${PLANS.map((x) => `${x.name} ${inr(x.monthly)}`).join(', ').replace(/, (?=\S+ \S+$)/, ' and ')} a month + GST. ${free
+  ? `Basic: the first month is free when you sign up yourself${free.day ? ` by ${free.day}` : ''}.`
+  : 'Clinic software, and every WhatsApp and call answered.'}`;
 const SEO = {
   title: 'Aumy Pricing: Dental Clinic Software Plans in India | AUM AI',
   description: description(UNREAD),
@@ -211,14 +200,13 @@ const SEO = {
 /** The page as Aumy's own answer has it (src/pages/PricingPage.js). Everything else here is the page before that answer. */
 const pricingFor = (o) => {
   const b = basicOffer(o);
-  const basic = Object.assign({}, PLANS[0], { monthly: b.monthly, badge: b.badge, priceNote: b.priceNote, offer: b.offer, both: b.both });
+  const basic = Object.assign({}, PLANS[0], { badge: b.badge, offer: b.offer });
   return { PLANS: [basic].concat(PLANS.slice(1)), FAQS: withFree(b), description: description(b) };
 };
 
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
   PLANS.map((p) => `${p.name} (${p.who.charAt(0).toLowerCase()}${p.who.slice(1)}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
-  + (UNREAD.both ? `. Basic is ${inr(SELF)} a month + GST for a clinic that signs up by itself, and ${inr(BASIC_LIST)} a month + GST when our team sets it up` : '')
   + (UNREAD.free ? `. The first month of Basic is free for a clinic that signs up itself${UNREAD.free.day ? ` by ${UNREAD.free.day}` : ''}. It approves autopay with its UPI app and pays ₹1. Each clinic gets one free month` : '')
   + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
