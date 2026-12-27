@@ -42,7 +42,7 @@ test.each([['places are left', LEFT], ['the 25 are taken', GONE]])('the first mo
 
 test('the numbers are the ones Aumy sends', async () => {
   const c = await pageWith(answer({ ...LEFT, free_month: { on: true, days: 31, start_within_days: 10, approval_minor: 200 } }));
-  expect(c.textContent).toContain('Your free month is 31 days. It starts when Aumy is switched on for your clinic, or 10 days after you sign up');
+  expect(c.textContent).toContain('Your free month is 31 days. It starts when Aumy is switched on for your clinic, or 10 days after you approve autopay');
   expect(c.textContent).toContain('pay just ₹2.');
 });
 
@@ -109,9 +109,11 @@ test.each([
   ['something that is not our answer', () => Promise.resolve({ ok: true, json: () => Promise.reject(new Error('not JSON')) })],
 ])('not read (%s): the words stay as they are', async (_name, fetchMock) => {
   const c = await pageWith(fetchMock);
-  expect(price()).toBe('₹5,000 + GST / month for life.');
-  expect(c.textContent).not.toMatch(NEVER);
-  expect(c.textContent).not.toMatch(/free month|month is free|autopay/i);
+  // The built words: the free month, with its last day and year (BASIC_FREE_MONTH_IN_BUILD).
+  expect(c.textContent).toContain('The first month is free.');
+  expect(c.textContent).toContain('Sign up by 31 January 2027.');
+  expect(c.textContent).toContain('pay just ₹1.');
+  expect(c.textContent).not.toMatch(/30 days to decide|refund what you paid|10,000/i);
 });
 
 test('Aumy starts to give the free month while the page is open: the words change when the visitor comes back to it', async () => {

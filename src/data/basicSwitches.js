@@ -22,7 +22,7 @@
  * build turns it into an import, and a file with both import and module.exports exports nothing ("CALL is not exported").
  */
 const BASIC_FREE_MONTH = true;
-const BASIC_FREE_MONTH_IN_BUILD = false;
+const BASIC_FREE_MONTH_IN_BUILD = true;
 const BASIC_FREE_MONTH_SIGN_UP_BY = '2027-01-31';
 const BASIC_MORE_FOLLOW_UPS = false;
 const BASIC_FILM_OPTIN = false;
