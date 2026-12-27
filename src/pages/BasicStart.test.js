@@ -89,8 +89,8 @@ describe('the page as it arrives, before it knows the device', () => {
   });
 
   test('the price line and the offer are as they were, and nothing counts places or says free or trial', () => {
-    expect(html).toContain('<strong>₹5,000 + GST / month</strong> for the first 25 clinics.');
-    expect(html).toContain('The first 25 clinics pay half. For life.');
+    expect(html).toContain('<strong>₹5,000 + GST / month</strong> for life.');
+    expect(html).toContain('₹5,000 a month. For life.');
     const words = html.replace(/<[^>]+>/g, ' ');
     expect(words).not.toMatch(/\bfree\b|\btrial\b|places? (left|taken)|\d+ (places?|clinics?) (left|taken)/i);
     // The list says "app". (One older line elsewhere on the page still says "software": the offer's, about another software.)
