@@ -126,7 +126,8 @@ test.each([
   // The built words: the free month, with its last day and year (BASIC_FREE_MONTH_IN_BUILD).
   expect(c.textContent).toContain('The first month is free.');
   expect(c.textContent).toContain('Sign up by 31 January 2027.');
-  expect(c.textContent).toContain('pay just ₹1.');
+  expect(c.textContent).toContain('You pay nothing when you sign up.');
+  expect(c.textContent).not.toMatch(/₹1(?![,\d])/);
   expect(c.textContent).not.toMatch(/30 days to decide|refund what you paid|10,000/i);
 });
 

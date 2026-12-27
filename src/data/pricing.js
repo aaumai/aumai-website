@@ -61,7 +61,7 @@ const basicOffer = (o) => {
     offer: free ? {
       title: 'The first month is free when you sign up yourself.',
       by: free.by,
-      text: `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}. After your free month, ${inr(BASIC_START.OFFER.first)} a month + GST${life ? ', for life' : ''}.`,
+      text: `${o.free.nothing_to_pay ? 'You pay nothing when you sign up.' : `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}.`} After your free month, ${inr(BASIC_START.OFFER.first)} a month + GST${life ? ', for life' : ''}.`,
     } : null,
   };
 };
@@ -208,7 +208,7 @@ const pricingFor = (o) => {
 // One line for llms.txt and anywhere a plain-text summary is needed.
 const SUMMARY =
   PLANS.map((p) => `${p.name} (${p.who.charAt(0).toLowerCase()}${p.who.slice(1)}): ${inr(p.monthly)} a month ${priceNote(p)}, ${usageLine(p).replace(/\.$/, '')}${p.extraBranch ? `, each extra clinic ${inr(p.extraBranch)} a month + GST` : ''}`).join('. ')
-  + (UNREAD.free ? `. The first month of Basic is free for a clinic that signs up itself${UNREAD.free.day ? ` by ${UNREAD.free.day}` : ''}. It approves autopay with its UPI app and pays ₹1. Each clinic gets one free month` : '')
+  + (UNREAD.free ? `. The first month of Basic is free for a clinic that signs up itself${UNREAD.free.day ? ` by ${UNREAD.free.day}` : ''}. It pays nothing when it signs up. Each clinic gets one free month` : '')
   + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {

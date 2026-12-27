@@ -37,6 +37,18 @@ test('the free month is on: both pages say it, with the last day', async () => {
   expect(refund).toContain('A clinic that paid for its first month before we made it free keeps our refund promise');
 });
 
+// Owner, 28 Dec 2026: "no autopay set up for trial skip it auto pay only once first month ends".
+test('it begins with the sign-up: no autopay and no ₹1 is asked at sign-up, on both pages', async () => {
+  const now = answer({ ...LEFT, free_month: { ...FREE, nothing_to_pay: true } });
+  const pricing = await text(PricingPage, '2026-12-28', now);
+  expect(pricing).toContain('The first month is free when you sign up yourself.Sign up by 31 January.You pay nothing when you sign up.');
+  expect(pricing).not.toMatch(/₹1(?![,\d])|You approve autopay/);
+  const refund = await text(CancellationRefund, '2026-12-28', now);
+  expect(refund).toContain('You pay nothing when you sign up.');
+  expect(refund).toContain('Nothing is taken by itself: to keep Aumy, you pay for your first month in Plan & billing and approve UPI autopay there.');
+  expect(refund).not.toMatch(/₹1(?![,\d])/);
+});
+
 test.each([
   ['Aumy does not give it (yet, or any more)', '2026-12-28', answer(LEFT)],
   ['1 February', '2027-02-01', answer(LEFT)],

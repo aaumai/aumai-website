@@ -81,7 +81,8 @@ const OFFER = {
 };
 
 // The first month free (owner, 27 Dec 2026; basicSwitches.js). The first sentences are the ones he says in the film. `n` = the
-// offer as Aumy sends it (free_month in GET /public/basic-offer; sign_up_by = the last day to sign up, absent = none). The
+// offer as Aumy sends it (free_month in GET /public/basic-offer; sign_up_by = the last day to sign up, absent = none;
+// nothing_to_pay = it begins with the sign-up, with no autopay and no ₹1: owner, 28 Dec 2026; absent = the ₹1 way). The
 // rules (when it starts, how to stop, a payment that fails) say the same as the terms a clinic agrees to (aum-ehr-web,
 // terms-basic-online) and the payment page: change them together.
 //
@@ -89,7 +90,7 @@ const OFFER = {
 // BASIC_FREE_MONTH_IN_BUILD. `year`: its date has the year, so the words are true whenever they are read.
 const UNREAD = {
   price: 'on',
-  free: BASIC_FREE_MONTH && BASIC_FREE_MONTH_IN_BUILD ? { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: BASIC_FREE_MONTH_SIGN_UP_BY, year: true } : null,
+  free: BASIC_FREE_MONTH && BASIC_FREE_MONTH_IN_BUILD ? { days: 30, start_within_days: 7, approval_minor: 100, nothing_to_pay: true, sign_up_by: BASIC_FREE_MONTH_SIGN_UP_BY, year: true } : null,
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** '2027-01-31' → "31 January", with the year when asked. */
@@ -97,12 +98,16 @@ const dayWords = (iso, year) => { const [y, m, d] = iso.split('-').map(Number); 
 const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const freeWords = (n) => {
   const today = rupees(n.approval_minor / 100);
+  const none = n.nothing_to_pay === true;
+  const month = rupees(Math.round(OFFER.first * 1.18));
   const day = n.sign_up_by ? dayWords(n.sign_up_by, n.year) : null;
   // Whole sentences, the same on /basic, /pricing and /refund.
   const rules = {
-    approve: `When you sign up, you approve autopay with your UPI app and pay just ${today}.`,
-    month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you approve autopay if it is not on by then.`,
-    then: `After your free month, autopay takes ${rupees(Math.round(OFFER.first * 1.18))} a month: ${rupees(OFFER.first)} + 18% GST.`,
+    approve: none ? 'You pay nothing when you sign up.' : `When you sign up, you approve autopay with your UPI app and pay just ${today}.`,
+    month: `Your free month is ${n.days} days. It starts when Aumy is switched on for your clinic, or ${n.start_within_days} days after you ${none ? 'sign up' : 'approve autopay'} if it is not on by then.`,
+    then: none
+      ? `After your free month, Aumy Basic is ${month} a month: ${rupees(OFFER.first)} + 18% GST. Nothing is taken by itself: to keep Aumy, you pay for your first month in Plan & billing and approve UPI autopay there.`
+      : `After your free month, autopay takes ${month} a month: ${rupees(OFFER.first)} + 18% GST.`,
     stop: 'To stop, cancel on the web, in Plan & billing. There is no notice period and no fee. Cancel before your free month ends and nothing more is taken.',
     fails: 'If a payment fails, we email you and try again on the next days. Aumy stays on for 7 more days. If you pay in that time, nothing changes, your price too. After that Aumy is switched off. When you pay again it comes back, at the price of that day.',
     one: 'Each clinic gets one free month, and the price is for one clinic.',
@@ -124,8 +129,9 @@ const freeWords = (n) => {
     line: 'a month + GST after that, yours for life',
     rules,
     // In place of "Pay for your first month" (STEPS) and "30 days to decide" (KNOW).
-    step: { title: 'Approve autopay', text: `With your UPI app, safely through Razorpay. You pay just ${today} today. Your first payment comes only after your free month.` },
-    know: { title: 'One full month to decide', text: 'Use Aumy in your clinic for one full month. If it is not for you, stop before the month ends, and you will not be charged.' },
+    step: none ? { title: 'Your free month begins', text: 'Nothing to pay today. You pay only if you keep Aumy after your free month.' }
+      : { title: 'Approve autopay', text: `With your UPI app, safely through Razorpay. You pay just ${today} today. Your first payment comes only after your free month.` },
+    know: { title: 'One full month to decide', text: none ? 'Use Aumy in your clinic for one full month. If it is not for you, you do not pay.' : 'Use Aumy in your clinic for one full month. If it is not for you, stop before the month ends, and you will not be charged.' },
   };
 };
 
