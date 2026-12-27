@@ -34,13 +34,13 @@ function adLine() {
   } catch (e) { return ''; }
 }
 
-export default function BasicPlaceForm({ full = false, onSaved }) {
+export default function BasicPlaceForm() {
   const [form, setForm] = useState(EMPTY);
   const [ready, setReady] = useState(false); // the page shows before its code arrives: nothing typed in that second may be lost
   useEffect(() => setReady(true), []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [done, setDone] = useState(''); // '' | 'saved' | 'waiting': fixed when sent, whatever the counter does after
+  const [done, setDone] = useState(false);
   const set = (k) => (e) => { const { value } = e.target; setForm((f) => ({ ...f, [k]: value })); };
 
   // "No, I can start right away" and the three needs never stand ticked together.
@@ -77,16 +77,10 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
     setBusy(false);
     if (refused) { setError(refused); return; }
     if (problem) { setError(problem); return; }
-    setDone(full ? 'waiting' : 'saved');
-    if (onSaved) onSaved();
+    setDone(true);
     try {
       if (typeof window.fbq === 'function') window.fbq('trackCustom', 'BasicSignup', { content_name: 'aumy_basic' }, { eventID: `basicplace_${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
     } catch (err) { /* the tag must never break the page */ }
-  };
-
-  const say = {
-    title: full ? PLACE.fullTitle : PLACE.title, intro: full ? PLACE.fullIntro : PLACE.intro, submit: full ? PLACE.fullSubmit : PLACE.submit,
-    doneTitle: done === 'waiting' ? PLACE.fullDoneTitle : PLACE.doneTitle, done: done === 'waiting' ? PLACE.fullDone : PLACE.done,
   };
 
   return (
@@ -100,18 +94,18 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
                 <p>{callFor.map((k) => NEEDS.callText[k]).join(' ')} {books ? NEEDS.callNext : NEEDS.waNext}</p>
                 <p><a className="ch-btn bs-cta" href={books ? CALL.to : NEEDS.waLink}>{books ? NEEDS.callCta : NEEDS.waCta}</a></p>
                 <p className="bs-bigger"><a href="tel:+918007189868">{NEEDS.phone}</a></p>
-                <p className="bs-still">{NEEDS.still[done === 'waiting' ? 'full' : 'wait']}</p>
+                <p className="bs-still">{NEEDS.still}</p>
               </div>
             )}
-            {!callFor.length && <h2>{say.doneTitle}</h2>}
-            {!callFor.length && <p>{say.done}</p>}
+            {!callFor.length && <h2>{PLACE.doneTitle}</h2>}
+            {!callFor.length && <p>{PLACE.done}</p>}
             {training && <p className="bs-bigger">{NEEDS.training}{form.chairs !== '3+' && <> <a href={books ? CALL.to : NEEDS.waLink}>{books ? NEEDS.trainingCall : NEEDS.trainingWa}</a></>}</p>}
             {form.chairs === '3+' && !callFor.length && <p className="bs-bigger">{CHAIRS.bigger} <a href={CALL.to}>{CHAIRS.biggerCta}</a></p>}
           </div>
         ) : (
           <>
-            <h2>{say.title}</h2>
-            <p>{say.intro}</p>
+            <h2>{PLACE.title}</h2>
+            <p>{PLACE.intro}</p>
             <form className="bs-form" onSubmit={submit}>
               <label>Your name<input type="text" value={form.name} onChange={set('name')} autoComplete="name" minLength={2} maxLength={120} required disabled={!ready} /></label>
               <label>Clinic name and city<input type="text" value={form.clinic} onChange={set('clinic')} autoComplete="organization" maxLength={160} required disabled={!ready} /></label>
@@ -137,7 +131,7 @@ export default function BasicPlaceForm({ full = false, onSaved }) {
               <label>WhatsApp number<input type="tel" inputMode="tel" value={form.mobile} onChange={set('mobile')} autoComplete="tel" maxLength={20} required disabled={!ready} /></label>
               <label>Email<input type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={160} required disabled={!ready} /></label>
               {error && <p className="bs-error" role="alert">{error}</p>}
-              <button type="submit" className="ch-btn bs-cta" disabled={busy || !ready}>{busy ? PLACE.busy : say.submit}</button>
+              <button type="submit" className="ch-btn bs-cta" disabled={busy || !ready}>{busy ? PLACE.busy : PLACE.submit}</button>
               <p className="bs-consent">{PLACE.consent} <a href="/privacy">Privacy</a></p>
               <p className="bs-consent bs-agree">{PLACE.agree.before} <a href={PLACE.agree.href} target="_blank" rel="noopener noreferrer">{PLACE.agree.link}</a>{PLACE.agree.after}</p>
             </form>

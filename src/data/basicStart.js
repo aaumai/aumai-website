@@ -65,20 +65,21 @@ const START = {
   help: 'Need help setting up? Message us on WhatsApp',
 };
 
-// Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000); after the 25
-// places everyone pays the public price. OFFER_ON goes to false when all 25 places are taken.
+// Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000). Owner, 27 Dec
+// 2026: "keep 5k event after 25 clinic", no limit for now, and the words change when the 25 are taken. The page does that by
+// itself (src/components/BasicOffer.js): `title`, "for the first 25 clinics" and `after` while places are left, then `on`.
+// OFFER_ON false takes the offer off the page whatever Aumy answers.
 const OFFER_ON = true;
 const OFFER = {
   places: 25, first: 5000,
-  // The page states the offer plainly and shows no running count (owner, 26 Dec 2026). The site backend still counts the
-  // places (a partner block of 15 + every clinic that saves one) so the page can close the offer when all are gone.
+  // The page states the offer plainly and shows no running count (owner, 26 Dec 2026).
   title: 'The first 25 clinics pay half. For life.',
   line: 'a month, for life',
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   after: 'From clinic number 26, Basic is',
   gst: 'All prices are per clinic, + 18% GST.',
-  full: 'All 25 places are taken.',
-  fullLine: 'Join the waiting list. If a place opens up, the next clinic on the list gets it.',
+  // Once the first 25 are taken: the same price, for every clinic that signs up by itself.
+  on: { price: 'for life.', title: 'Your price stays the same. For life.' },
 };
 
 // The short form (src/components/BasicPlaceForm.js) no longer stands before the sign-up. The owner's decision of 26 Dec
@@ -127,7 +128,7 @@ const NEEDS = {
   waLink: 'https://wa.me/918007189868?text=' + encodeURIComponent('Hi, I want to start Aumy Basic and need help from your team first. Please call me.'),
   phone: 'Or call us on 80071 89868.',
   /** Under the call: their place is kept. */
-  still: { wait: 'Your place at ₹5,000 a month is saved too.', full: 'You are on the waiting list for Basic too.' },
+  still: 'Your place at ₹5,000 a month is saved too.',
   training: 'Training videos for your staff are part of Basic.',
   trainingCall: 'Want our team to train them? Book a call',
   trainingWa: 'Want our team to train them? WhatsApp us',
@@ -152,17 +153,12 @@ const PLACE = {
   error: 'That did not go through. Please try again, or WhatsApp us on 80071 89868.',
   doneTitle: 'Your place is saved.',
   done: 'Aumy for ₹5,000 a month (+ 18% GST), for life. We will WhatsApp you as soon as sign-up opens, so you can start.',
-  fullTitle: 'Join the waiting list',
-  fullIntro: 'All 25 places are taken. Leave your details and we will WhatsApp you if one opens up.',
-  fullSubmit: 'Join the waiting list',
-  fullDoneTitle: 'You are on the waiting list.',
-  fullDone: 'We will WhatsApp you if a place opens up.',
   service: 'Aumy Basic: place',
 };
 
 // The film under the headline (owner, 25 Dec 2026: "same funnel same vsl on basic page"): 11:51, cut from the home film for
 // a clinic that starts by itself, with "Rs 5,000 a month for life, first 25 clinics" in big letters three times. When the 25
-// places are taken it says a price nobody can get any more: put the other cut in, or take it off, the same day.
+// places are taken its "first 25" is old: put the other cut in, or take it off, the same day.
 const FILM_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 const FILM = {
   name: 'Aumy Basic: the film',
@@ -181,6 +177,7 @@ const FILM = {
 // under the film (null = none; the old line about Pro belonged to the old film). In it he says "for the first 25 clinics, it
 // is Rs 5,000 only a month, plus GST, and that is for life", "if within 30 days ... we refund what you paid" and "moved
 // from your old software ... in a day": when the offer or those promises change, the film changes the same day.
+// The page's own words change by themselves when the 25 are taken (OFFER); the film cannot. Aumy then opens a ticket for us.
 const VSL = {
   src720: `${FILM_BASE}/aumy-basic-film-v2-720.mp4`,
   src1080: `${FILM_BASE}/aumy-basic-film-v2-1080.mp4`,

@@ -6,7 +6,7 @@ import BasicStart from './BasicStart';
 // Sign-up closed (the owner's SIGNUP_OPEN switch): the page must still not be a dead end. The button goes to the short
 // form on the page, which takes a place, as it did before 26 Dec 2026.
 jest.mock('../data/basicStart', () => ({ ...jest.requireActual('../data/basicStart'), SIGNUP_OPEN: false }));
-jest.mock('../components/BasicPlaces', () => ({ useBasicPlaces: () => ({ places: null, refresh: () => {} }) }));
+jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => 'first' })); // the other two states: BasicStart.offer.test.js
 
 beforeEach(() => {
   window.fbq = jest.fn();
