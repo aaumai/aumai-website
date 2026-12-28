@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
 import { GET, KNOW, GROW, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
@@ -35,6 +35,7 @@ beforeEach(() => {
   window.fbq = jest.fn();
   window.scrollTo = jest.fn();
   window.localStorage.clear();
+  window.sessionStorage.clear();
   lastClick = null;
   document.addEventListener('click', watchClick);
 });
@@ -45,7 +46,9 @@ afterEach(() => {
 });
 
 const tapEvent = (to, place) => ['trackCustom', 'BasicStartTap', { content_name: 'aumy_basic', to, place }, { eventID: expect.stringMatching(/^basictap_\d+_[a-z0-9]+$/) }];
-const buttons = (name) => screen.getAllByRole('link', { name });
+// The page's own main buttons; the menu's button (since 28 Dec 2026) has tests of its own.
+const buttons = (name) => screen.getAllByRole('link', { name }).filter((a) => a.classList.contains('bs-cta'));
+const menu = () => screen.getByRole('navigation', { name: 'Main' });
 
 describe('the page as it arrives, before it knows the device', () => {
   const html = renderToString(<BasicStart />).replace(/<!-- -->/g, ''); // React's marks between two pieces of text
@@ -116,7 +119,35 @@ describe('an Android phone', () => {
     expect(screen.queryByText(WEB_LINE)).toBeNull();
     expect(screen.queryByRole('link', { name: 'Start with Aumy Basic' })).toBeNull();
     expect(screen.queryAllByRole('textbox')).toHaveLength(0); // no form anywhere (BASIC_FILM_OPTIN is off)
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Toggle navigation menu']);
+  });
+
+  test("the site's menu is on top: its links leave the page, its button does what the main button does", () => {
+    render(<BasicStart />);
+    const links = within(menu()).getAllByRole('link');
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')]).slice(0, 4)).toEqual([
+      ['Pricing', '/pricing'], ['Services', '/services'], ['Contact', '/contact'], ['Log in', 'https://aumy.aumai.co.in/login'],
+    ]);
+    expect(links).toHaveLength(5);
+    expect(links[4]).toHaveTextContent('Download Aumy on Google Play');
+    expect(links[4]).toHaveAttribute('href', buttons('Download Aumy on Google Play')[0].getAttribute('href'));
+    fireEvent.click(links[4]);
+    expect(window.fbq).toHaveBeenLastCalledWith(...tapEvent('play', 'menu'));
+    expect(within(menu()).queryByRole('link', { name: /Book a call/ })).toBeNull(); // a small clinic downloads Aumy; the call is not for it
+  });
+
+  test('somebody who looked at Pricing and came back by a link still carries the ad to Google Play', () => {
+    on(ANDROID, '?fbclid=IwAR0abc&utm_source=ig&ad_id=120250398201800403&campaign_id=120250365102080403');
+    const first = render(<BasicStart />);
+    first.unmount();
+    on(ANDROID, '');
+    // The address is a stand-in here (above), so it changes by hand where the page changes it.
+    const back = jest.spyOn(window.history, 'replaceState').mockImplementation((_state, _title, url) => { window.location.search = new URL(url, 'https://aumai.co.in').search; });
+    render(<BasicStart />);
+    back.mockRestore();
+    const referrer = new URL(buttons('Download Aumy on Google Play')[0].href).searchParams.get('referrer');
+    expect(new URLSearchParams(referrer).get('ad_id')).toBe('120250398201800403');
+    expect(new URLSearchParams(referrer).get('campaign_id')).toBe('120250365102080403');
   });
 
   test('a tap tells the pixel where it leads and which button it was, and the link is followed by the tap itself', () => {

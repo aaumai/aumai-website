@@ -20,7 +20,7 @@ const inPlaceForm = (label) => screen.getAllByLabelText(label).slice(-1)[0];
 test('closed: every main button goes to the form on the page, never to a store or the sign-up', () => {
   render(<BasicStart />);
   const all = screen.getAllByRole('link', { name: 'Take my place' });
-  expect(all).toHaveLength(4);
+  expect(all).toHaveLength(5); // the page's four and the menu's
   all.forEach((a) => expect(a).toHaveAttribute('href', '#place'));
   expect(inPlaceForm('WhatsApp number')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Take my place' })).toBeInTheDocument();

@@ -717,7 +717,7 @@ const routes = [
     description: BASIC_START.SEO.description,
     canonical: `${ORIGIN}/basic`,
     // The finished page itself, drawn from src/pages/BasicStart.js (scripts/staticPage.js): it shows before any other file arrives.
-    page: { file: 'pages/BasicStart.js', wrap: 'App site-lux bs-page', later: ['on', 'bs-seen', 'bs-asking'] },
+    page: { file: 'pages/BasicStart.js', wrap: 'App site-lux bs-page', later: ['on', 'bs-seen', 'bs-asking', 'scrolled', 'nav-open', 'active'] },
     // The opt-in before the film: hidden before the first paint for who has opted in; what is typed stays ours.
     headScript: BASIC_GATE.GATE_JS,
   },
