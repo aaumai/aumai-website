@@ -59,8 +59,8 @@ describe('the page as it arrives, before it knows the device', () => {
     expect(html).not.toContain(REOPEN);
   });
 
-  test('"What you get with Aumy Basic" is in it, all eight, above the offer and before the steps', () => {
-    expect(GET.items).toHaveLength(8);
+  test('"What you get with Aumy Basic" is in it, all ten, above the offer and before the steps', () => {
+    expect(GET.items).toHaveLength(10); // two more since 28 Dec 2026: advised treatment, check-ups (BASIC_MORE_FOLLOW_UPS)
     expect(html).toContain('<h2 class="bs-h">What you get with Aumy Basic</h2>');
     expect(html).toContain('One app for your whole clinic, and an AI receptionist that answers for you.');
     const text = html.replace(/&#x27;/g, "'");
