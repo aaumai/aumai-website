@@ -37,8 +37,11 @@ const START = BASIC_START.BOTH_STORES_OPEN
 
 // Basic's second button (owner, 28 Dec 2026: "from our pricing page for aumy basic we need see details button which
 // navigates to basic page so they can watch vsl"): /basic has the film and all that Basic does. Not shown while the first
-// button itself opens /basic.
-const DETAILS = BASIC_START.BOTH_STORES_OPEN ? { label: 'See details', to: BASIC_PAGE } : null;
+// button itself opens /basic. No utm tags on a link inside our own site: they would replace the ad the visitor came from.
+const DETAILS = BASIC_START.BOTH_STORES_OPEN ? { label: 'See details', to: '/basic' } : null;
+// Pro and Ultra (the same morning: "for pro and ulta we ca send them to /start or whatever our other vsl page is"): the
+// main film, with the booking under it. /start and /apply forward to it. The BM website serves it: a plain link, never <Link>.
+const MAIN_FILM = { label: 'See details', to: '/call' };
 
 // The setup fee (owner, 25 Dec 2026: "tell users no set up fee for basic if they self serve and no data to migrate for data
 // migration a set up fee applies and ask to call 8007189868"). Never its amount. /basic says the same two lines.
@@ -121,6 +124,7 @@ const PLANS = [
     ].filter(Boolean),
     chats: 2000,
     minutes: 300,
+    details: MAIN_FILM,
   },
   {
     id: 'ultra',
@@ -138,6 +142,7 @@ const PLANS = [
     chats: 3000,
     minutes: 600,
     small: 'You pay your ad budget to Meta directly.',
+    details: MAIN_FILM,
   },
   {
     id: 'business',

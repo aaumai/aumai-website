@@ -111,6 +111,9 @@
 .ch-home .pr-plan-featured .pr-plan-btn { background: var(--lux-gold-2, #dcc594); border-color: var(--lux-gold-2, #dcc594); color: var(--lux-navy, #0a0f22); }
 .site-lux .ch-home .pr-plan-featured .pr-plan-btn:hover,
 .ch-home .pr-plan-featured .pr-plan-btn:hover { background: #fff; border-color: #fff; color: var(--lux-navy, #0a0f22); }
+/* "See details" on the navy card: an outline, so the call stays the first thing to press. */
+.site-lux .ch-home .pr-plan-featured .pr-details-btn,
+.ch-home .pr-plan-featured .pr-details-btn { background: transparent; border-color: rgba(220, 197, 148, 0.6); color: #fff; }
 
 /* Three straight answers under the plans */
 .pr-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1160px; margin: 34px auto 0; }
