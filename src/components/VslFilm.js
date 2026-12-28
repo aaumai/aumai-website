@@ -3,6 +3,7 @@ import { vslFilmFor } from '../data/homeOneProduct';
 import { useBookingConfig } from '../utils/bookingConfig';
 import { markVideoTouched } from '../utils/videoFocus';
 import { trackVsl } from '../utils/vslWatch';
+import { formGatePasses, formGatePassedInTab, rememberFormGatePass, watchMeter } from '../utils/vslFormGate';
 
 /**
  * The Aumy sales video (VSL, 11:41: the Remotion film since 2026-12-02) in the home hero (owner 2026-12-01).
@@ -44,6 +45,20 @@ const VslFilm = ({ film }) => {
 
   // A fresh tracker per cut and language (the <video> is keyed by both); it only counts, never plays or pauses anything.
   useEffect(() => (track ? trackVsl(ref.current, version.key) : undefined), [track, version.key, cut]);
+
+  // The 30% rule (owner, 28 Dec 2026): the share of the film really played, kept for this tab; the hero's booking button
+  // waits for it (VslGatedCta.js). Listeners only: the player is never changed. Real length: video.duration.
+  useEffect(() => {
+    if (!track || !ref.current) return undefined;
+    let passed = formGatePassedInTab();
+    return watchMeter(ref.current, (share) => {
+      try {
+        if (passed || !formGatePasses(share)) return;
+        passed = true;
+        rememberFormGatePass();
+      } catch (e) { /* never break the player */ }
+    });
+  }, [track, version.key, cut]);
 
   const pick = (key) => {
     if (key === langKey) return;

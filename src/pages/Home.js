@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
 import ClinicsServed from '../components/ClinicsServed';
 import VslFilm from '../components/VslFilm';
+import VslGatedCta from '../components/VslGatedCta';
 import DrPriyankaFilm from '../components/DrPriyankaFilm';
 import SwitchBand from '../components/SwitchBand';
 import PlatformCounters from '../components/PlatformCounters';
@@ -68,7 +69,8 @@ const Home = () => {
             <p className="hero3-stepbystep">{HERO.stepByStep}</p>
             <p className="hero3-proof">{HERO.proof}</p>
             <div className="ch-hero-cta">
-              <Link to={HERO.cta.to} className="ch-btn ch-btn-primary">{HERO.cta.label}</Link>
+              {/* 28 Dec 2026 (owner: "gate that forward on the same 30% rule"): under 30% of the film, a line and the Aumy Basic WhatsApp link. */}
+              <VslGatedCta cta={HERO.cta} />
             </div>
             <p className="ch-hero-trust op-hero-guarantee">{HERO.ctaNote}</p>
           </div>
