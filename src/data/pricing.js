@@ -30,9 +30,15 @@ const CALL = { label: APPLY.CTA_LABEL, to: APPLY.PATH };
 // button and say Run your clinic on AI within 5 minutes same thing we do on basic page"). His line and the download
 // button switch on with BOTH_STORES_OPEN (basicStart.js: both stores hold a version that signs up on first open); until then
 // the button opens /basic, which sends each phone to its own store. The other plans: the call.
+const BASIC_PAGE = '/basic?utm_source=website&utm_medium=pricing';
 const START = BASIC_START.BOTH_STORES_OPEN
   ? { line: 'Run your clinic on AI within 5 minutes.', label: 'Download the app', to: '/app?from=pricing' }
-  : { line: null, label: BASIC_START.HERO.cta, to: '/basic?utm_source=website&utm_medium=pricing' };
+  : { line: null, label: BASIC_START.HERO.cta, to: BASIC_PAGE };
+
+// Basic's second button (owner, 28 Dec 2026: "from our pricing page for aumy basic we need see details button which
+// navigates to basic page so they can watch vsl"): /basic has the film and all that Basic does. Not shown while the first
+// button itself opens /basic.
+const DETAILS = BASIC_START.BOTH_STORES_OPEN ? { label: 'See details', to: BASIC_PAGE } : null;
 
 // The setup fee (owner, 25 Dec 2026: "tell users no set up fee for basic if they self serve and no data to migrate for data
 // migration a set up fee applies and ask to call 8007189868"). Never its amount. /basic says the same two lines.
@@ -78,6 +84,7 @@ const PLANS = [
     badge: UNREAD.badge,
     offer: UNREAD.offer,
     start: START,
+    details: DETAILS,
     setup: SETUP,
     includes: [
       'Your clinic software: appointments, records, prescriptions and bills',

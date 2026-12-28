@@ -62,6 +62,7 @@ const PricingPage = () => {
                       {p.start.line && <p className="pr-start-line">{p.start.line}</p>}
                       {/* A full page load on purpose: /app sends a phone to its store before anything is drawn. */}
                       <a href={p.start.to} className="ch-btn ch-btn-primary pr-plan-btn">{p.start.label}</a>
+                      {p.details && <a href={p.details.to} className="ch-btn ch-btn-ghost pr-ghost pr-plan-btn pr-details-btn" aria-label={`${p.details.label} of ${p.name}, with the film`}>{p.details.label}</a>}
                       <Link to={CALL.to} className="pr-call-link" aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
                       <div className="pr-setup">
                         <p><strong>{p.setup.none}</strong> {p.setup.paper}</p>
