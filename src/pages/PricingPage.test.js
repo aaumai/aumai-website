@@ -15,14 +15,16 @@ test('/pricing: Basic is ₹5,000, the other plans as before, and ₹10,000 stan
   expect(container.textContent + JSON.stringify([PLANS, FAQS, SEO]) + SUMMARY).not.toMatch(/10,?000/);
 });
 
-// Owner, 28 Dec 2026: "from our pricing page for aumy basic we need see details button which navigates to basic page".
-test('/pricing: Basic has "See details", which opens /basic with the film; no other plan has it', () => {
+// Owner, 28 Dec 2026: "from our pricing page for aumy basic we need see details button which navigates to basic page", then
+// "and for pro and ulta we ca send them to /start or whatever our other vsl page is" (/start forwards to /call).
+test('/pricing: "See details" opens each plan\'s own film page, under the button that comes first', () => {
   window.scrollTo = jest.fn();
   const { container } = render(<MemoryRouter><PricingPage /></MemoryRouter>);
   const buttons = [...container.querySelectorAll('a')].filter((a) => a.textContent === 'See details');
-  expect(buttons).toHaveLength(1);
-  expect(buttons[0]).toHaveAttribute('href', '/basic?utm_source=website&utm_medium=pricing');
-  expect(buttons[0].closest('article')).toHaveAttribute('id', 'basic');
-  // Under the download button, which stays the first thing to press.
-  expect(buttons[0].previousElementSibling).toHaveTextContent('Download the app');
+  // No utm tags: on our own links they would replace the ad a visitor came from.
+  expect(buttons.map((a) => [a.closest('article').id, a.getAttribute('href'), a.previousElementSibling.textContent])).toEqual([
+    ['basic', '/basic', 'Download the app'],
+    ['pro', '/call', 'Book a call with Jayesh'],
+    ['ultra', '/call', 'Book a call with Jayesh'],
+  ]);
 });

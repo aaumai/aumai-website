@@ -71,7 +71,10 @@ const PricingPage = () => {
                     </>
                   )}
                   {!p.start && (
-                    <Link to={CALL.to} className={`ch-btn pr-plan-btn ${p.featured ? 'ch-btn-primary' : 'ch-btn-ghost pr-ghost'}`} aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
+                    <>
+                      <Link to={CALL.to} className={`ch-btn pr-plan-btn ${p.featured ? 'ch-btn-primary' : 'ch-btn-ghost pr-ghost'}`} aria-label={`${CALL.label} about ${p.name}`}>{CALL.label}</Link>
+                      {p.details && <a href={p.details.to} className="ch-btn ch-btn-ghost pr-ghost pr-plan-btn pr-details-btn" aria-label={`${p.details.label} of ${p.name}, with the film`}>{p.details.label}</a>}
+                    </>
                   )}
                 </div>
               </article>
