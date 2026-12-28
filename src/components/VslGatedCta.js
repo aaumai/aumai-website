@@ -9,9 +9,12 @@ import { formGatePassedInTab, onFormGatePass } from '../utils/vslFormGate';
  * offered. At 30% it is the button again, and its forward says ?watched=1: the booking page then skips the video, as it does
  * for the site's own watchers. Rule and measure: utils/vslFormGate.js; the pass is kept for the tab.
  */
-// DRAFT, pending the owner's approval (28 Dec 2026): not approved yet.
+// The page never states a percentage. DRAFT, pending the owner's approval (28 Dec 2026): not approved yet.
 const WORDS = {
-  underThirty: 'You have not watched enough of the video for us to know if Aumy is right for your clinic yet. Start with Aumy Basic on WhatsApp.',
+  // Shown above the button once the video has been watched enough.
+  qualifyLine: 'To qualify for a call, watch the full film and answer the questions honestly. Junk or short answers will be rejected.',
+  // Shown instead of the button until then. DRAFT, pending the owner's approval (28 Dec 2026): not approved yet.
+  underThirty: 'To qualify for a call, watch the full film first. In the meantime, start with Aumy Basic on WhatsApp.',
 };
 
 export default function VslGatedCta({ cta }) {
@@ -22,7 +25,12 @@ export default function VslGatedCta({ cta }) {
   }, []);
 
   if (passed) {
-    return <Link to={`${cta.to}?watched=1`} className="ch-btn ch-btn-primary">{cta.label}</Link>;
+    return (
+      <>
+        <p className="vsl-gate-qualify">{WORDS.qualifyLine}</p>
+        <Link to={`${cta.to}?watched=1`} className="ch-btn ch-btn-primary">{cta.label}</Link>
+      </>
+    );
   }
   return (
     <div className="vsl-gate-under">
