@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
+import FilmPageHeader from '../components/FilmPageHeader';
 import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicOffer } from '../components/BasicOffer';
@@ -10,19 +11,21 @@ import {
 } from '../data/basicStart';
 import { FIRST_ROUTE, playUrl, startRoute, webSignupUrl } from '../lib/basicStartRoute';
 import { newTapId, tellStoreTap } from '../lib/basicStoreTap';
+import { keepAdTags } from '../lib/keepAdTags';
 import './HomeClinic.css';
 import './BasicStart.css';
 
 /**
- * /basic: ad landing page for one and two chair clinics (words and switches: src/data/basicStart.js). Its own page with
- * no menu, so there is one thing to do: start. No form since 26 Dec 2026 (owner): the main button opens the phone's own
+ * /basic: ad landing page for one and two chair clinics (words and switches: src/data/basicStart.js). The site's menu is
+ * on top since 28 Dec 2026 (owner: "so people can browse around as needed"; src/components/FilmPageHeader.js); its button
+ * is this page's own: start. No form since 26 Dec 2026 (owner): the main button opens the phone's own
  * store, or the sign-up in the browser on a computer (src/lib/basicStartRoute.js). The browser sign-up gets everything
  * that is on this page's address (the ad's click id and utm tags), which is how that registration is matched back to the
  * ad; Google Play gets the click, the ad and this one tap's id as its referrer; the App Store takes nothing.
  *
  * Our pixel: BasicStartTap on every tap that starts. `to` = 'play' | 'appstore' | 'web' (where it leads), `place` = 'top'
  * (under the film) | 'after_list' (after "What you get") | 'bottom' (the last section) | 'sticky' (the bar at the foot of a
- * phone's screen). The form's events (BasicForm, BasicFormQualified) went with the form.
+ * phone's screen) | 'menu' (the menu's button). The form's events (BasicForm, BasicFormQualified) went with the form.
  *
  * Aumy itself: a tap on a store button is also told to Aumy with the ad click this browser carries (STORE_TAPS,
  * src/lib/basicStoreTap.js), because the app that is then installed knows little of the ad. The browser route is not told:
@@ -71,7 +74,8 @@ const BasicStart = () => {
   // Where the main button leads. The page arrives already drawn, before it can know the device, so it starts as the
   // sign-up in the browser (a real link, good on anything) and becomes the phone's own store once this code runs.
   const [route, setRoute] = useState(FIRST_ROUTE);
-  useEffect(() => { if (SIGNUP_OPEN) setRoute(startRoute()); }, []);
+  // The ad's names go back on the address first (keepAdTags): the store link and the browser sign-up read them there.
+  useEffect(() => { keepAdTags(); if (SIGNUP_OPEN) setRoute(startRoute()); }, []);
   const leaving = useRef(false);
   const tap = (to, place) => (e) => {
     if (leaving.current) { e.preventDefault(); return; }
@@ -114,12 +118,12 @@ const BasicStart = () => {
   else if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {OFFER.price}</p>;
   else if (SHOW_PRICE) price = <p className="bs-price">{free && <><strong>{free.price}</strong> {free.after} </>}{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}{by}</p>;
 
-  return (
-    <div className="ch-home bs">
-      <header className="bs-top">
-        <img src="/aumy-waves-lockup-dark.png" alt="Aumy" width="132" height="40" />
-      </header>
+  const menuCta = SIGNUP_OPEN ? { label: say.cta, href: route.href, onClick: tap(route.to, 'menu') } : { label: HERO.ctaClosed, href: '#place' };
 
+  return (
+    <>
+    <FilmPageHeader cta={menuCta} />
+    <div className="ch-home bs">
       <section className="bs-hero">
         <div className="bs-wrap">
           {/* While Aumy gives the first month free, that is the headline (owner, 27 Dec 2026); the title goes under it. */}
@@ -265,6 +269,7 @@ const BasicStart = () => {
 
       <div className={`bs-stick${stick ? ' on' : ''}`}>{startAt('sticky')}</div>
     </div>
+    </>
   );
 };
 

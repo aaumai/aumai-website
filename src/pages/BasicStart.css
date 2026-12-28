@@ -1,6 +1,7 @@
 /* /basic: ad landing page for one and two chair clinics. Phone first: most people arrive from Instagram. */
-/* The site's pages leave room for the fixed menu; this page has no menu. */
+/* The site's other pages leave room for the fixed menu; here the menu (since 28 Dec 2026) takes its own room and stays on top. */
 .App.bs-page { padding-top: 0; }
+.App.bs-page > .film-header { position: sticky; }
 .App.bs-page .ch-home.bs { margin-top: 0; padding-top: 0; }
 .bs { background: var(--lux-ivory); padding-bottom: 88px; }
 .bs-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }

@@ -1,23 +1,15 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
+import { NAV_ITEMS, LOGIN } from '../data/siteMenu';
 import { WaitlistBanner } from './SpecialtyWaitlist';
 import './Header.css';
 
 // The menu (owner 2026-11-02: Aumy is ONE product; "the website is very noisy … keep it clean simple").
-// Five plain links (Services added 2026-11-05) plus the one call to action; Home (Aumy) is the logo. No module names, no services
-// dropdown. Pricing is in the menu since 2026-12-24 (owner: "we should be transparent"). The module pages, the
-// services, the Growth Hub, the podcast and the calculators keep their URLs and are linked from the footer
-// and from scripts/prerender.js SITE_LINKS. The group code below stays for any future dropdown.
-const NAV_ITEMS = [
-  // "How it works" left the header on 2026-12-03 (owner: no how-it-works or feature pages on the site).
-  // "Watch demos" left the header on 2026-12-03 (owner: /demos taken down, 301 to home).
-  // The masterclass link left the header (owner 3 Dec 2026: "Stop the masterclass … we focus only on Aumy"; the page stays live for members, unlinked).
-  // Dental ads, dental websites and dental SEO on one page (owner 2026-11-05).
-  { path: '/pricing', label: 'Pricing' },
-  { path: '/services', label: 'Services' },
-  { path: '/contact', label: 'Contact' },
-];
+// A few plain links (src/data/siteMenu.js, shared with the film pages' header) plus the one call to action; Home (Aumy) is
+// the logo. No module names, no services dropdown. The module pages, the services, the Growth Hub, the podcast and the
+// calculators keep their URLs and are linked from the footer and from scripts/prerender.js SITE_LINKS. The group code below
+// stays for any future dropdown.
 
 const isActive = (pathname, path) => pathname === path || pathname.startsWith(`${path}/`);
 
@@ -291,9 +283,8 @@ const Header = () => {
               )}
             </ul>
             <div className="nav-cta">
-              {/* Clinics already on Aumy sign in to the app (owner 22 Nov 2026). */}
-              <a href="https://aumy.aumai.co.in/login" className="nav-login" onClick={closeMobileMenu}>
-                Log in
+              <a href={LOGIN.href} className="nav-login" onClick={closeMobileMenu}>
+                {LOGIN.label}
               </a>
               {/* Owner 2026-11-28: one call to action on every page, the call with Jayesh (was the free clinic audit). */}
               <Link to={APPLY_PATH} className="btn btn-primary" onClick={closeMobileMenu}>
