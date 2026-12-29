@@ -1,13 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BANNER, FOOTER_LINE, FORM, THANKS, CLINIC_TYPES, BANNER_KEY } from '../data/waitlist';
+import { FOOTER_LINE, FORM, THANKS, CLINIC_TYPES } from '../data/waitlist';
 import WhatsAppNumberField from './WhatsAppNumberField';
 import './SpecialtyWaitlist.css';
 
 /**
- * Skin and Hair Clinics waitlist (owner 2026-12-01): a thin top banner above the navigation (closeable, remembered in
- * localStorage) and one quiet line above the footer, on every page. Both open the same small form, kept by
- * WaitlistProvider so nothing typed is lost when it is closed and opened again. Words: src/data/waitlist.js.
+ * Skin and Hair Clinics waitlist (owner 2026-12-01): one quiet line above the footer, on every page, that opens a small
+ * form. The form is kept by WaitlistProvider so nothing typed is lost when it is closed and opened again. Its thin banner
+ * on top of every page was removed for good on 29 Dec 2026 (owner: "remove the skin and hair clinics banner"). Words:
+ * src/data/waitlist.js.
  *
  * The form's class is "wl-form", never "ch-audit-form" or "contact-form": BM's website tag counts those as a Lead,
  * and this is not a dental lead. The site backend forwards the entry to BM with no automatic messages.
@@ -133,32 +134,6 @@ function WaitlistDialog({ onClose, children }) {
       </div>
     </div>,
     document.body,
-  );
-}
-
-const readClosed = () => {
-  try { return window.localStorage.getItem(BANNER_KEY) === 'closed'; } catch { return false; }
-};
-
-/** The thin top banner, inside the fixed header above the navigation. */
-export function WaitlistBanner() {
-  const { openWaitlist } = useContext(WaitlistContext);
-  const [closed, setClosed] = useState(readClosed);
-  if (closed) return null;
-  const close = () => {
-    setClosed(true);
-    try { window.localStorage.setItem(BANNER_KEY, 'closed'); } catch { /* private window: closes for this visit only */ }
-  };
-  return (
-    <div className="wl-banner" role="note">
-      <span className="wl-banner-text">
-        {BANNER.text}{' '}
-        <button type="button" className="wl-banner-link" onClick={openWaitlist}>{BANNER.link}</button>
-      </span>
-      <button type="button" className="wl-banner-close" onClick={close} aria-label="Close this notice">
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>
   );
 }
 

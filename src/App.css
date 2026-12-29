@@ -6,8 +6,6 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  /* room for a notice bar inside the fixed header, if one is ever added (sets --notice-h); none since 2026-11-03 */
-  padding-top: var(--notice-h, 0px);
 }
 
 /* Ensure content pushes footer down */
