@@ -118,7 +118,6 @@ const PLANS = [
       !BASIC_MORE_FOLLOW_UPS && 'Every advised treatment followed up until they decide',
       !BASIC_MORE_FOLLOW_UPS && 'Patients called back for their check‑ups',
       'Patients who stopped coming asked to come back',
-      'Patients told when their lab work is ready',
       'A thank-you to every patient who refers someone',
       BASIC_MORE_FOLLOW_UPS && 'More WhatsApp conversations and call minutes every month',
     ].filter(Boolean),
