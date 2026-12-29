@@ -136,7 +136,6 @@ const PLANS = [
       'Everything in Pro',
       'Facebook and Instagram ads made in Aumy, with the cost of each booking',
       'WhatsApp campaigns to your own patients',
-      'Inventory: your stock and orders',
       'Customisations for your clinic', // owner, 27 Dec 2026: "simply just mention customisations as per clinic"
     ],
     chats: 3000,
@@ -183,7 +182,7 @@ const NOTES = [
 ];
 
 const FAQS = [
-  { q: 'Which plan fits my clinic?', a: `Every plan works for any number of doctors. Basic is best for a small clinic, often with up to 3 doctors. If you also want ${BASIC_MORE_FOLLOW_UPS ? 'patients who stopped coming asked to come back, and more WhatsApp conversations and call minutes' : 'advised treatment followed up and patients called back for their check‑ups'}: Pro. If you want ads, campaigns and inventory, or your clinic is very busy: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.` },
+  { q: 'Which plan fits my clinic?', a: `Every plan works for any number of doctors. Basic is best for a small clinic, often with up to 3 doctors. If you also want ${BASIC_MORE_FOLLOW_UPS ? 'patients who stopped coming asked to come back, and more WhatsApp conversations and call minutes' : 'advised treatment followed up and patients called back for their check‑ups'}: Pro. If you want ads and campaigns, or your clinic is very busy: Ultra. Two or more clinics: Business. If you are not sure, Jayesh will tell you on the call.` },
   { q: 'What counts as a WhatsApp conversation?', a: 'One patient on one day is one conversation, however many messages they send that day.' },
   { q: 'What happens if we go over the limit?', a: 'Aumy keeps answering your patients and there is no extra charge for that month. If it happens two months in a row, you move to the next plan, and we tell you in writing before that.' },
   { q: 'Is there a setup fee?', a: 'Not on Basic, when you sign up yourself and have no patient data to move. If you want us to move your data from another software, a one-time setup fee applies: call 80071 89868. Pro, Ultra and Business have a one-time setup fee. It covers moving your data, setting up your WhatsApp and calls, and training your team. We agree it on the call with Jayesh, before anything starts.' },

@@ -44,11 +44,10 @@ const OFFER = {
   headline: 'Stress-free dentistry.',
   subhead: 'Get your best hours back.',
   sub: 'Aumy is your clinic software, CRM, marketing engine and AI front desk in one. Your team steps in only when a person is really needed.',
-  // The six small chips under the hero sub-line (owner 23 Dec 2026, canonical block, exact words). What Aumy covers, in
+  // The small chips under the hero sub-line (owner 23 Dec 2026, canonical block, exact words; his stock chip out again on 29 Dec 2026: we do not sell stock management). What Aumy covers, in
   // one glance; not a feature list (no rows, no detail, no prices).
   heroChips: [
     'Appointments, records & billing',
-    'Automatic inventory',
     'Calls & WhatsApp answered 24/7',
     'Reminders & recalls sent',
     'Every lead followed up till it books',
