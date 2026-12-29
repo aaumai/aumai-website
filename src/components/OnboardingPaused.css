@@ -1,0 +1,60 @@
+/* "New onboardings are paused" (owner 29 Dec 2026): the banner above the menu and the page /waitlist. The form and its
+   window are the site's waitlist ones (SpecialtyWaitlist.css). Navy on soft gold, with one filled blue button. */
+
+.App > .op-bar,
+.App > .op-shell { flex: 0 0 auto; }
+
+/* In the page, above the menu: it scrolls away, and nothing hides under it. */
+.op-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 10px 20px;
+  background: #f3e7c9; /* soft gold: navy text holds 13:1 on it */
+  border-bottom: 1px solid rgba(184, 151, 90, 0.35);
+  color: #0a0f22;
+  font-family: 'DM Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  text-align: center;
+}
+
+.op-text { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; color: inherit; text-wrap: balance; }
+
+.op-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: #1d4ed8; /* white holds 6.7:1 on it */
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.op-form .wl-submit { background: #1d4ed8; }
+.op-button:hover,
+.op-form .wl-submit:hover { background: #17307c; color: #fff; }
+.op-button:focus-visible { outline: 3px solid #0a0f22; outline-offset: 2px; }
+
+/* The site's header is fixed to the screen's top edge. Under the banner it takes no room of its own, as before, starts
+   below the banner and stays on top once the banner has scrolled away. */
+.op-shell { position: sticky; top: 0; height: 0; z-index: 1000; }
+.op-shell > .header { position: absolute; }
+
+/* ── /waitlist ── */
+.op-page { padding: 48px 0 72px; }
+.op-page .op-sheet { max-width: 480px; margin: 0 auto; }
+.site-lux .op-page h1 { margin: 0 0 14px; text-align: center; }
+.op-card { padding: 24px; background: #fff; border: 1px solid var(--lux-line, #e2dbcd); border-radius: 6px; }
+
+@media (max-width: 600px) {
+  .op-bar { padding: 10px 16px 12px; }
+  .op-text { font-size: 15px; }
+  .op-page { padding: 24px 0 48px; }
+  .op-card { padding: 18px 16px; }
+}

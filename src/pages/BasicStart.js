@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { setPageSeo } from '../utils/seo';
 import FilmPageHeader from '../components/FilmPageHeader';
+import OnboardingPausedBanner from '../components/OnboardingPaused';
 import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicOffer } from '../components/BasicOffer';
@@ -122,6 +123,7 @@ const BasicStart = () => {
 
   return (
     <>
+    <OnboardingPausedBanner path="/basic" />
     <FilmPageHeader cta={menuCta} />
     <div className="ch-home bs">
       <section className="bs-hero">

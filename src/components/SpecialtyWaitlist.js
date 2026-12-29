@@ -1,20 +1,16 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { FOOTER_LINE, FORM, THANKS, CLINIC_TYPES } from '../data/waitlist';
 import WhatsAppNumberField from './WhatsAppNumberField';
-import './SpecialtyWaitlist.css';
+import WaitlistDialog, { WaitlistThanks, useWaitlistSend } from './WaitlistDialog';
 
 /**
  * Skin and Hair Clinics waitlist (owner 2026-12-01): one quiet line above the footer, on every page, that opens a small
- * form. The form is kept by WaitlistProvider so nothing typed is lost when it is closed and opened again. Its thin banner
- * on top of every page was removed for good on 29 Dec 2026 (owner: "remove the skin and hair clinics banner"). Words:
+ * form. Its thin banner on top of every page was removed for good on 29 Dec 2026 (owner: "remove the skin and hair clinics
+ * banner"). The form is kept by WaitlistProvider so nothing typed is lost when it is closed and opened again. Words:
  * src/data/waitlist.js.
  *
- * The form's class is "wl-form", never "ch-audit-form" or "contact-form": BM's website tag counts those as a Lead,
- * and this is not a dental lead. The site backend forwards the entry to BM with no automatic messages.
+ * The site backend forwards the entry to BM with no automatic messages.
  */
-
-const API = `${process.env.REACT_APP_SITE_API || 'https://site-api.aumai.co.in'}/api/aumai/waitlist`;
 const EMPTY = { name: '', whatsapp: '', whatsapp_country: 'IN', clinic_type: '', city: '', clinic: '' };
 
 const WaitlistContext = createContext({ openWaitlist: () => {} });
@@ -22,9 +18,7 @@ const WaitlistContext = createContext({ openWaitlist: () => {} });
 export function WaitlistProvider({ children }) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState('');
-  const [done, setDone] = useState(false);
+  const { sending, error, done, send } = useWaitlistSend(FORM.error);
   const opener = useRef(null);
 
   const openWaitlist = useCallback(() => {
@@ -37,41 +31,15 @@ export function WaitlistProvider({ children }) {
     if (back && typeof back.focus === 'function') setTimeout(() => back.focus(), 0);
   }, []);
 
-  const submit = async (e) => {
-    e.preventDefault();
-    if (sending) return;
-    const sent = form;
-    setSending(true);
-    setError('');
-    try {
-      const r = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...sent, page: window.location.pathname }),
-      });
-      const data = await r.json().catch(() => ({}));
-      if (r.ok && data.success) setDone(true);
-      // A message from the server is written for the person; the form keeps what was typed.
-      else setError(data.error || FORM.error);
-    } catch {
-      setError(FORM.error);
-    } finally {
-      setSending(false);
-    }
-  };
+  const submit = (e) => { e.preventDefault(); send(form); };
 
   const value = useMemo(() => ({ openWaitlist }), [openWaitlist]);
   return (
     <WaitlistContext.Provider value={value}>
       {children}
       {open && (
-        <WaitlistDialog onClose={close}>
-          {done ? (
-            <div className="wl-thanks" role="status">
-              <p>{THANKS}</p>
-              <button type="button" className="wl-submit" onClick={close}>Close</button>
-            </div>
-          ) : (
+        <WaitlistDialog title={FORM.title} onClose={close}>
+          {done ? <WaitlistThanks text={THANKS} onClose={close} /> : (
             <form className="wl-form" onSubmit={submit} aria-describedby="wl-intro">
               <p id="wl-intro" className="wl-intro">{FORM.intro}</p>
               <label>
@@ -108,32 +76,6 @@ export function WaitlistProvider({ children }) {
         </WaitlistDialog>
       )}
     </WaitlistContext.Provider>
-  );
-}
-
-/** The small modal: Esc or the backdrop closes it; focus starts on the first field and goes back to the opener. */
-function WaitlistDialog({ onClose, children }) {
-  const box = useRef(null);
-  useEffect(() => {
-    const first = box.current && (box.current.querySelector('input') || box.current.querySelector('button'));
-    if (first) first.focus();
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
-  }, [onClose]);
-  return createPortal(
-    <div className="wl-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="wl-dialog" role="dialog" aria-modal="true" aria-labelledby="wl-title" ref={box}>
-        <div className="wl-dialog-head">
-          <h2 id="wl-title">{FORM.title}</h2>
-          <button type="button" className="wl-close" onClick={onClose} aria-label="Close"><span aria-hidden="true">×</span></button>
-        </div>
-        {children}
-      </div>
-    </div>,
-    document.body,
   );
 }
 

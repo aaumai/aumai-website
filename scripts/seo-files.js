@@ -36,6 +36,8 @@ const RYC = require('../src/data/runYourClinic');
 const SVCS = require('../src/data/services');
 // Pages hidden for now (owner 2026-11-06): kept out of sitemap.xml and llms.txt.
 const VIS = require('../src/data/visibility');
+// New onboardings are paused (owner 2026-12-29): /waitlist and one line in llms.txt, only while the switch is on.
+const PAUSED = require('../src/data/onboardingPaused');
 
 const BUILD = path.join(__dirname, '..', 'build');
 const MARKET = process.env.REACT_APP_MARKET || 'in';
@@ -87,6 +89,7 @@ const SITEMAPS = {
     ['/compliance', 0.7, 'monthly'],
     ['/about', 0.6, 'monthly'],
     ['/contact', 0.5, 'yearly'],
+    ...(PAUSED.ONBOARDING_PAUSED ? [[PAUSED.PATH, 0.5, 'monthly']] : []),
     ['/privacy', 0.2, 'yearly'],
     ['/terms', 0.2, 'yearly'],
   ],
@@ -173,7 +176,7 @@ ${OUTCOME.line} ${OUTCOME.sub}
 - For clinics on Aumy, our team also runs dental websites, dental SEO and dental ads; never sold on their own.
 
 ## Key facts
-- Setup is done for the clinic.
+${PAUSED.ONBOARDING_PAUSED ? `- ${PAUSED.LLMS_LINE}: ${ORIGIN}${PAUSED.PATH}\n` : ''}- Setup is done for the clinic.
 - AUM AI is an NVIDIA Inception member.
 - Founder: Jayesh Chaudhari — 18 years in healthcare technology; built Aumy after working closely with dental clinics in the USA, Dubai and India. ${ORIGIN}/about
 - Category: AI dental clinic software, built in and for India (AAUMAI Healthcare Solution Private Limited, Pune).

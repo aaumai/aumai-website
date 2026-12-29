@@ -128,6 +128,12 @@ const STORES = require('../src/data/appStores');
 // Skin and Hair Clinics waitlist (owner 2026-12-01): the same words as the footer line
 // (src/components/SpecialtyWaitlist.js), on every India page.
 const WAITLIST = require('../src/data/waitlist');
+// "New onboardings are paused" (owner 2026-12-29): the banner on top of the pages and /waitlist. One switch, one copy of the
+// words. Drawn as the app draws it (src/components/OnboardingPaused.js), so the page does not move when the app takes over.
+const PAUSED = require('../src/data/onboardingPaused');
+const pausedBannerHtml = (p) => (MARKET === 'us' || !PAUSED.showsBanner(p) ? ''
+  : `<div class="op-bar" role="region" aria-label="Notice" data-nosnippet=""><p class="op-text">${esc(PAUSED.BANNER.text)}</p>`
+    + `${PAUSED.showsButton(p) ? `<a href="${PAUSED.PATH}" class="op-button">${esc(PAUSED.BANNER.button)}</a>` : ''}</div>`);
 const storeLinksHtml = (name) =>
   `<a href="${STORES.APP_STORE_URL}" aria-label="Start ${esc(name)}: download Aumy on the App Store">Download on the App Store</a> · ` +
   `<a href="${STORES.PLAY_STORE_URL}" aria-label="Start ${esc(name)}: get Aumy on Google Play">Get it on Google Play</a>`;
@@ -317,7 +323,7 @@ function apply(html, r) {
   // The "1,000 Aumy credits" bar was removed on every page (owner 2026-11-03).
   out = out.replace(
     '<div id="root"></div>',
-    `<div id="root"><div class="ch-home">${r.content}</div></div>`
+    `<div id="root">${pausedBannerHtml(`/${r.slug}`)}<div class="ch-home">${r.content}</div></div>`
   );
   return out;
 }
@@ -1078,6 +1084,18 @@ const routes = [
         <p><a href="/growth/dental-clinic-missed-calls-revenue-loss">Read how much revenue missed calls really cost</a> · <a href="/leak-calculator">Run the complete 60-second check</a> · <a href="/growth-audit">Get my free Clinic Audit</a></p>
       </div></section>`,
   },
+  // The waitlist form as a page of its own (owner 2026-12-29), only while onboardings are paused: src/pages/WaitlistPage.js.
+  ...(PAUSED.ONBOARDING_PAUSED ? [{
+    slug: PAUSED.PATH.slice(1),
+    title: PAUSED.SEO.title,
+    description: PAUSED.SEO.description,
+    canonical: `${ORIGIN}${PAUSED.PATH}`,
+    content: `
+      <section class="ch-section"><div class="ch-container ch-narrow">
+        <h1>${esc(PAUSED.FORM.title)}</h1>
+        <p>${esc(PAUSED.FORM.intro)}</p>
+      </div></section>`,
+  }] : []),
   {
     slug: 'contact',
     title: 'Contact AUM AI — Clinic Growth & Healthcare Engineering',

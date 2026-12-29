@@ -4,6 +4,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { WaitlistProvider, WaitlistFooterLine } from './components/SpecialtyWaitlist';
+import { PausedBannerOver } from './components/OnboardingPaused';
+import { ONBOARDING_PAUSED } from './data/onboardingPaused';
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -28,6 +30,7 @@ import ServicesPage from './pages/ServicesPage';
 import PricingPage from './pages/PricingPage';
 import BasicStart from './pages/BasicStart';
 import GetApp from './pages/GetApp';
+import WaitlistPage from './pages/WaitlistPage';
 import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
@@ -101,7 +104,8 @@ function App() {
               <WaitlistProvider>
               <LuxReveal />
               <Analytics />
-              <Header />
+              {/* "New onboardings are paused" (owner, 29 Dec 2026; switched off): src/data/onboardingPaused.js. */}
+              <PausedBannerOver><Header /></PausedBannerOver>
               <Routes>
                 <Route path="/" element={<Home />} />
                 {/* The old US healthcare-IT engineering pages (projects, case studies,
@@ -112,6 +116,7 @@ function App() {
                 <Route path="/services" element={<ServicesPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/waitlist" element={ONBOARDING_PAUSED ? <WaitlistPage /> : <Navigate to="/" replace />} />
                 {/* Legacy health-system-OS Aumy page (pages/AumyProduct.js stays
                     in code) — its story conflicts with the dental positioning,
                     so the URL lands on the dental product page instead. */}
