@@ -9,6 +9,7 @@
  * BASIC_FREE_MONTH_IN_BUILD: also what is read before Aumy has answered (the built pages, Google, llms.txt) says the first
  *   month is free. False until the free month is on in Aumy (platform_settings.self_serve_free_month): with false nothing here
  *   speaks of it before Aumy does, so the site can go live first. Set it true and build again once it is on.
+ *   False again since 29 Dec 2026: the free month is off in Aumy (owner: "remove that so client has to pay 5900 when signing up").
  * BASIC_FREE_MONTH_SIGN_UP_BY: the last day to sign up for it ("Lets start with 31st January and then extend it"), read only
  *   with BASIC_FREE_MONTH_IN_BUILD. There the free month always stands with this date and its year, so nothing is wrong the
  *   day after. The pages themselves show the day Aumy sends (sign_up_by). When it moves in Aumy, move it here too.
@@ -23,7 +24,7 @@
  * build turns it into an import, and a file with both import and module.exports exports nothing ("CALL is not exported").
  */
 const BASIC_FREE_MONTH = true;
-const BASIC_FREE_MONTH_IN_BUILD = true;
+const BASIC_FREE_MONTH_IN_BUILD = false;
 const BASIC_FREE_MONTH_SIGN_UP_BY = '2027-01-31';
 const BASIC_MORE_FOLLOW_UPS = true;
 const BASIC_FILM_OPTIN = false;
