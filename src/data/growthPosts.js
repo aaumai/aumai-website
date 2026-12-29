@@ -1036,7 +1036,7 @@ const growthPosts = [
     excerpt: "Your PMS is a system of record: appointments, charts, billing. Coordinating the patient journey lives in a different layer — enquiries, follow-ups, care gaps, reviews. You need both, and you should not confuse one for the other.",
     description: "Dental practice management software (PMS) vs a patient-journey coordination layer: what each does, why clinics need both, and how to add AI-powered patient engagement on top of the PMS you already use — without migrating anything.",
     body: `
-<p>Every serious dental clinic in India runs some kind of practice management software — appointments, patient records, billing, maybe inventory. And almost every owner who searches "dental practice management software" is actually trying to solve a problem their PMS was never designed for: <em>more patients, fewer no-shows, better retention.</em></p>
+<p>Every serious dental clinic in India runs some kind of practice management software — appointments, patient records and billing. And almost every owner who searches "dental practice management software" is actually trying to solve a problem their PMS was never designed for: <em>more patients, fewer no-shows, better retention.</em></p>
 <p>It helps to name the difference plainly.</p>
 
 <h2>A PMS is a system of record</h2>
@@ -1228,7 +1228,7 @@ const growthPosts = [
 <h2>The kinds of dental software you will find</h2>
 
 <h3>1. Dental practice management software</h3>
-<p>The system of record: appointments, patient records with a tooth chart, treatment plans, prescriptions, GST invoices, and reminders by SMS or WhatsApp. Many add inventory, lab work, multi-branch management and a doctor app. Some publish their prices; many ask you to book a demo or fill in a form first.</p>
+<p>The system of record: appointments, patient records with a tooth chart, treatment plans, prescriptions, GST invoices, and reminders by SMS or WhatsApp. Many add lab work, multi-branch management and a doctor app. Some publish their prices; many ask you to book a demo or fill in a form first.</p>
 <p><strong>Suits:</strong> most single clinics and small groups whose front desk keeps up with calls and messages, and who want a clean calendar, charting and billing.</p>
 
 <h3>2. Multi-specialty clinic software with a dental module</h3>
