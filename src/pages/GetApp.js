@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { setPageSeo } from '../utils/seo';
+import OnboardingPausedBanner from '../components/OnboardingPaused';
 import { StoreBadge } from '../components/AppDownload';
 import { GET_APP } from '../data/appStores';
 import { GO, SIGNUP_OPEN, SIGNUP_URL } from '../data/basicStart';
@@ -19,6 +20,8 @@ const GetApp = () => {
   }, []);
 
   return (
+    <>
+    <OnboardingPausedBanner path="/app" />
     <div className="ch-home bs ga">
       <header className="bs-top">
         <img src="/aumy-waves-lockup-dark.png" alt="Aumy" width="132" height="40" />
@@ -40,6 +43,7 @@ const GetApp = () => {
         </div>
       </section>
     </div>
+    </>
   );
 };
 

@@ -1,4 +1,5 @@
-/* Skin and Hair Clinics waitlist (owner 2026-12-01): a quiet line above the footer and one small form.
+/* Skin and Hair Clinics waitlist (owner 2026-12-01): a quiet line above the footer and one small form. The
+   form and its window are also the "onboardings are paused" waitlist's (OnboardingPaused.js, owner 2026-12-29).
    The site's own tokens (src/styles/lux.css). */
 
 .wl-line-link {
@@ -126,3 +127,4 @@
 
 .wl-thanks { display: grid; gap: 14px; padding-top: 6px; }
 .wl-thanks p { margin: 0; font-size: 16px; line-height: 1.5; color: #0a0f22; }
+.wl-thanks:focus { outline: none; } /* takes the focus so it is read out; it is not a control */
