@@ -97,8 +97,7 @@ function App() {
           path="*"
           element={
             <div className="App site-lux">
-              {/* Skin and Hair Clinics waitlist (owner 2026-12-01): the banner in the header and the line above the
-                  footer open one small form. */}
+              {/* Skin and Hair Clinics waitlist (owner 2026-12-01): the line above the footer opens one small form. */}
               <WaitlistProvider>
               <LuxReveal />
               <Analytics />

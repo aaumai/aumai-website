@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
 import { NAV_ITEMS, LOGIN } from '../data/siteMenu';
-import { WaitlistBanner } from './SpecialtyWaitlist';
 import './Header.css';
 
 // The menu (owner 2026-11-02: Aumy is ONE product; "the website is very noisy … keep it clean simple").
@@ -34,26 +33,6 @@ const Header = () => {
   const hoverTimer = useRef(null);
   // The "Launching in Dubai soon!" bar (owner 2026-11-15) was removed on every page (owner 2026-12-01). The Dubai
   // pages stay; the bar is in git history.
-  const noticesRef = useRef(null);
-
-  // The fixed header grows by its notice bar's height (the Skin and Hair Clinics waitlist banner);
-  // .App pads by --notice-h so nothing hides under it. Measured on every size change, so closing a bar or a bar
-  // wrapping on a phone moves the page with it.
-  useEffect(() => {
-    const root = document.documentElement;
-    const el = noticesRef.current;
-    if (!el) return undefined;
-    const apply = () => {
-      const h = el.offsetHeight;
-      if (h) root.style.setProperty('--notice-h', `${h}px`); else root.style.removeProperty('--notice-h');
-    };
-    apply();
-    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(apply) : null;
-    if (ro) ro.observe(el);
-    window.addEventListener('resize', apply);
-    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', apply); root.style.removeProperty('--notice-h'); };
-  }, []);
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -251,10 +230,6 @@ const Header = () => {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       {/* The "1,000 Aumy credits" bar was removed on every page (owner 2026-11-03: no pricing, trial or credits). */}
-      <div className="header-notices" ref={noticesRef}>
-        {/* Skin and Hair Clinics waitlist (owner 2026-12-01): thin, closeable, opens the small form. */}
-        <WaitlistBanner />
-      </div>
       <div className="container header-container">
         <div className="header-content">
           <div className="logo">

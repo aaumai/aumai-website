@@ -1,26 +1,6 @@
-/* Skin and Hair Clinics waitlist (owner 2026-12-01): a thin banner above the navigation, a quiet line above the
-   footer, and one small form. Navy text on soft gold, the site's own tokens (src/styles/lux.css). */
+/* Skin and Hair Clinics waitlist (owner 2026-12-01): a quiet line above the footer and one small form.
+   The site's own tokens (src/styles/lux.css). */
 
-/* ── Thin top banner (inside the fixed header; Header.js measures it into --notice-h) ── */
-.wl-banner {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f3e7c9; /* soft gold: --lux-gold-2 lightened, navy text holds 13:1 on it */
-  color: var(--lux-navy, #0a0f22);
-  font-family: var(--lux-sans, system-ui, sans-serif);
-  font-size: 14px;
-  line-height: 1.4;
-  text-align: center;
-  padding: 7px 48px;
-  border-bottom: 1px solid rgba(184, 151, 90, 0.35);
-}
-
-.wl-banner-text { min-width: 0; }
-
-.wl-banner-link,
 .wl-line-link {
   display: inline;
   border: 0;
@@ -36,42 +16,11 @@
   white-space: nowrap;
 }
 
-.wl-banner-link:hover,
-.wl-banner-link:focus-visible { text-decoration-thickness: 2px; }
-
-.wl-banner-link:focus-visible,
-.wl-banner-close:focus-visible,
 .wl-line-link:focus-visible,
 .wl-close:focus-visible {
   outline: 2px solid var(--lux-navy-3, #17307c);
   outline-offset: 2px;
   border-radius: 2px;
-}
-
-.wl-banner-close {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.75;
-}
-
-.wl-banner-close:hover { opacity: 1; background: rgba(10, 15, 34, 0.08); }
-
-@media (max-width: 600px) {
-  .wl-banner { font-size: 13px; padding: 6px 44px 6px 16px; }
 }
 
 /* ── Quiet line above the footer ── */
