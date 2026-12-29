@@ -100,7 +100,7 @@ const PLANS = [
       'Every patient checked on after treatment', // owner 25 Dec 2026: "yes add it" (was in Pro)
       'Happy patients asked for a Google review',
     ].filter(Boolean),
-    chats: 1000,
+    chats: 500, // owner 29 Dec 2026: "reduce the basic allowance to 500 conversations and 100 voice minutes" (was 1,000)
     minutes: 100, // owner 25 Dec 2026: 100 a month (was 200)
   },
   {

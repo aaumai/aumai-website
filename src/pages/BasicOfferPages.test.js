@@ -65,15 +65,13 @@ test.each([
 });
 
 // The built pages say it since the free month is on (BASIC_FREE_MONTH_IN_BUILD), always with its last day.
-test('Aumy cannot be read: the built words stand, the free month with its last day', async () => {
+test('Aumy cannot be read: no page offers a free month (off since 29 Dec 2026); ₹5,000 stays', async () => {
   const pricing = await text(PricingPage, '2026-12-28', offline);
-  expect(pricing).toMatch(OFFERED);
-  expect(pricing).toContain('31 January 2027');
-  expect(pricing).toContain('₹5,000 a month + GST');
+  expect(pricing).not.toMatch(OFFERED);
+  expect(pricing).toContain('₹5,000');
   expect(pricing).not.toMatch(/10,000/);
   const refund = await text(CancellationRefund, '2026-12-28', offline);
-  expect(refund).toContain('31 January 2027');
-  expect(refund).toContain('Cancel before your free month ends and nothing more is taken.');
+  expect(refund).not.toMatch(/free month|31 January/);
 });
 
 test('we ended the price for life (price_open false): the free month and ₹5,000, and nothing for life', async () => {
