@@ -228,7 +228,6 @@ const STAGES = [
     items: [
       { n: 'F2', foundation: true, name: 'Visit documentation', t: 'Every visit written down the same day: advised, planned, done, declined, and the next step. Nobody can follow up what was never written down.' },
       { n: '5', name: 'Advised to Accepted', t: '“I’ll think about it” gets an answer: the doctor’s advice in writing, the real worry answered, and two touches in 14 days.' },
-      { n: 'F3', foundation: true, name: 'Lab order management', t: 'Every lab case tracked from sent to received, and the patient booked within a day of it arriving.' },
       { n: '6', name: 'Finish Line', t: 'Half-done treatment gets finished: the crown after the root canal, the last aligner, the remaining skin sessions.' },
       { n: '7', name: 'BIT: Be In Touch', t: 'A check-in in the doctor’s name within 2 days of the visit, about the procedure they had, and what to do with every reply.' },
     ],

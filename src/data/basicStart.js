@@ -344,7 +344,7 @@ const GROW = {
   next: {
     label: 'When your clinic grows', name: 'Aumy Pro', intro: 'Unlocks more superpowers:',
     items: BASIC_MORE_FOLLOW_UPS
-      ? ['Patients who stopped coming asked to come back', 'Patients told when their lab work is ready', 'A thank-you to every patient who refers someone', 'More chats and call minutes every month']
+      ? ['Patients who stopped coming asked to come back', 'A thank-you to every patient who refers someone', 'More chats and call minutes every month']
       : ['Patients called back for their check-ups', 'Advised treatment followed up until they decide', 'Patients who stopped coming asked to come back', 'More chats and call minutes every month'],
   },
   foot: 'Same app, same patients, same team. Nothing to move and nothing to learn again.',
