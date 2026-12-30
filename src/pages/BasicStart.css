@@ -168,7 +168,8 @@
 .bs-play-in svg { width: 26px; height: 26px; }
 .site-lux .ch-home.bs a.bs-play:hover .bs-play-in { background: #fff; }
 .site-lux .ch-home.bs a.bs-play:focus-visible { outline: 3px solid var(--lux-gold-2); outline-offset: -3px; }
-.bs-film figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
+/* The line under the film corrects the price the film says (OFFER.over), so it is read as easily as the text around it. */
+.bs-film figcaption { max-width: 34em; margin: 12px auto 0; font-size: 16px; line-height: 1.5; color: #fff; text-wrap: balance; }
 @media (max-width: 600px) {
   .bs-film { margin-bottom: 20px; }
   .bs-play-in { min-height: 44px; font-size: 16px; }

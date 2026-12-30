@@ -5,9 +5,9 @@ import BasicFilm from '../components/BasicFilm';
 import BasicPlaceForm from '../components/BasicPlaceForm';
 import { useBasicOffer } from '../components/BasicOffer';
 import { INDIA_WHATSAPP } from '../config/contact';
-import { PLANS, inr, PER_MONTH, GST_NOTE, CALL, SETUP } from '../data/pricing';
+import { inr, GST_NOTE, CALL, SETUP } from '../data/pricing';
 import {
-  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, GET, KNOW, OFFER_ON, OFFER, VSL, VSL_FREE, freeWords, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
+  SIGNUP_OPEN, IOS_NEEDS_REOPEN, SHOW_PRICE, STORE_TAPS, HERO, START, SETUP_CALL, GET, KNOW, OFFER, VSL, VSL_FREE, freeWords, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
 } from '../data/basicStart';
 import { FIRST_ROUTE, playUrl, startRoute, webSignupUrl } from '../lib/basicStartRoute';
 import { newTapId, tellStoreTap } from '../lib/basicStoreTap';
@@ -31,7 +31,6 @@ import './BasicStart.css';
  * src/lib/basicStoreTap.js), because the app that is then installed knows little of the ad. The browser route is not told:
  * it carries its own click.
  */
-const BASIC = PLANS.find((p) => p.id === 'basic');
 const HELP_WHATSAPP = `https://wa.me/${INDIA_WHATSAPP.number}`;
 // The sign-up opens in this same tab, so the tap waits this long for the pixel's event to leave before the page does.
 const LEAVE_MS = 300;
@@ -95,9 +94,8 @@ const BasicStart = () => {
     setTimeout(() => { leaving.current = false; window.location.assign(webSignupUrl()); }, LEAVE_MS);
   };
 
-  // The price words, by Aumy's own answer (src/components/BasicOffer.js): with or without the first month free.
+  // The price is OFFER, whatever Aumy answers; the first month free only when Aumy gives it (src/components/BasicOffer.js).
   const now = useBasicOffer();
-  const offer = SHOW_PRICE && OFFER_ON && now.price !== 'over';
   const free = now.free && freeWords(now.free);
   // The free month stands in place of the 30-day refund (src/data/basicStart.js KNOW).
   const know = KNOW.items.map((k) => (free && k.decide ? free.know : k));
@@ -114,9 +112,8 @@ const BasicStart = () => {
   );
   const by = free && free.by && <span className="bs-by">{free.by}</span>;
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
-  if (offer && free) price = <p className="bs-price"><strong>{free.price}</strong> {free.after} {inr(OFFER.first)} a month {GST_NOTE}. {free.life}{by}</p>;
-  else if (offer) price = <p className="bs-price"><strong>{inr(OFFER.first)} {GST_NOTE} {PER_MONTH}</strong> {OFFER.price}</p>;
-  else if (SHOW_PRICE) price = <p className="bs-price">{free && <><strong>{free.price}</strong> {free.after} </>}{inr(BASIC.monthly)} {PER_MONTH} {GST_NOTE}{by}</p>;
+  if (SHOW_PRICE && free) price = <p className="bs-price"><strong>{free.price}</strong> {free.after} {inr(OFFER.first)} a month {GST_NOTE}.{by}</p>;
+  else if (SHOW_PRICE) price = <p className="bs-price"><strong>{inr(OFFER.first)} a month {GST_NOTE}</strong></p>;
 
   const menuCta = SIGNUP_OPEN ? { label: say.cta, href: route.href, onClick: tap(route.to, 'menu') } : { label: HERO.ctaClosed, href: '#place' };
 
@@ -130,7 +127,7 @@ const BasicStart = () => {
           {free ? (
             <>
               <h1 className="bs-free">{free.big.month} <strong>{free.big.free}</strong></h1>
-              <p className="bs-then">{offer && free.big.then} {free.by}</p>
+              <p className="bs-then">{SHOW_PRICE && free.big.then} {free.by}</p>
               <p className="bs-title">{HERO.title}</p>
             </>
           ) : (
@@ -148,6 +145,7 @@ const BasicStart = () => {
             <p className="bs-more">
               {route.to !== 'web' && <a href={webSignupUrl()} onClick={tap('web', 'top')}>{START.browser}</a>}
               <a href={HELP_WHATSAPP}>{START.help}</a>
+              <a href={SETUP_CALL.url} target="_blank" rel="noopener noreferrer">{SETUP_CALL.text}</a>
             </p>
           )}
         </div>
@@ -181,7 +179,7 @@ const BasicStart = () => {
         </div>
       </section>
 
-      {offer && (
+      {SHOW_PRICE && (
         <section className="bs-offer">
           <div className="bs-wrap">
             {free ? <h2>{free.title}</h2> : <h2>{OFFER.title}</h2>}

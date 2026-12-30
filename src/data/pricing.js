@@ -60,17 +60,16 @@ const HERO = {
   sub: 'Any number of doctors in every plan. Choose what fits today, and move up when you grow.',
 };
 
-/** The words of Basic that depend on the offer. `o` = src/components/BasicOffer.js. "For life" is for who signs up itself. */
+/** The words of Basic that depend on the free first month. `o` = src/components/BasicOffer.js. */
 const basicOffer = (o) => {
   const free = o.free ? BASIC_START.freeWords(o.free) : null;
-  const life = o.price !== 'over';
   return {
-    free, life,
+    free,
     badge: free ? 'First month free' : null,
     offer: free ? {
       title: 'The first month is free when you sign up yourself.',
       by: free.by,
-      text: `${o.free.nothing_to_pay ? 'You pay nothing when you sign up.' : `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}.`} After your free month, ${inr(BASIC_START.OFFER.first)} a month + GST${life ? ', for life' : ''}.`,
+      text: `${o.free.nothing_to_pay ? 'You pay nothing when you sign up.' : `You approve autopay with your UPI app and pay just ₹${o.free.approval_minor / 100}.`} After your free month, ${inr(BASIC_START.OFFER.first)} a month + GST.`,
     } : null,
   };
 };
@@ -83,12 +82,13 @@ const PLANS = [
     name: 'Basic',
     who: 'Best for up to 3 doctors',
     line: 'No patient goes unanswered.',
-    monthly: BASIC_START.OFFER.first, // ₹5,000 for every clinic (owner, 27 Dec 2026: "make price of basic as 5k per month from 10k")
+    monthly: BASIC_START.OFFER.first, // ₹7,000 for every new clinic (owner, 30 Dec 2026: "7k + gst for all the new clients going forward")
     badge: UNREAD.badge,
     offer: UNREAD.offer,
     start: START,
     details: DETAILS,
     setup: SETUP,
+    setupCall: BASIC_START.SETUP_CALL, // free help while they set it up themselves (owner, 30 Dec 2026)
     includes: [
       'Your clinic software: appointments, records, prescriptions and bills',
       'Visit notes written for you: just say what you did', // owner 25 Dec 2026: "Visit notes is part of basic and Pro"
@@ -189,8 +189,8 @@ const FAQS = [
   { q: 'Is there a contract?', a: 'No contract for Basic when you sign up for it yourself: you accept our online terms. Pro, Ultra and Business: a written service agreement, with its notice and cancellation terms.', link: { label: 'Read our Cancellation & Refund policy', to: '/refund' } },
 ];
 /** The free first month: the same rules as on /basic (basicStart.js freeWords). */
-const freeFaqs = ({ free, life }) => (free ? [
-  { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up itself${free.day ? ` by ${free.day}` : ''}. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${life ? `${free.life} ` : ''}${free.rules.one}` },
+const freeFaqs = ({ free }) => (free ? [
+  { q: 'Is the first month of Basic free?', a: `Yes, for every clinic that signs up itself${free.day ? ` by ${free.day}` : ''}. ${free.rules.approve} ${free.rules.month} ${free.rules.then} ${free.rules.one}` },
   { q: 'How do I stop Basic before my free month ends?', a: free.rules.stop },
 ] : []);
 const withFree = (b) => FAQS.slice(0, 1).concat(freeFaqs(b), FAQS.slice(1));

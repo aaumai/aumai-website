@@ -34,7 +34,7 @@ const IOS_NEEDS_REOPEN = false;
 // itself (src/data/pricing.js); until then it opens this page, which knows the phone.
 const BOTH_STORES_OPEN = ANDROID_APP_SIGNUP_OPEN && IOS_APP_SIGNUP_OPEN && !IOS_NEEDS_REOPEN;
 // Owner decides: false = "See the price" link, true = the price line under the button, taken from pricing.js.
-const SHOW_PRICE = true; // owner, 24 Dec 2026: "clearly mention in our offer" the price for the first 25 clinics
+const SHOW_PRICE = true; // owner, 24 Dec 2026: "clearly mention in our offer" the price
 
 const SIGNUP_URL = 'https://aumy.aumai.co.in/signup?plan=basic';
 
@@ -66,18 +66,32 @@ const START = {
   help: 'Need help setting up? Message us on WhatsApp',
 };
 
-// Owner, 24 Dec 2026: "first 25 clinics get it for 5000 per month for life" (replaces 12 months, then 7,000). Owner, 27 Dec
-// 2026: "keep 5k event after 25 clinic", then "make price of basic as 5k per month from 10k" on /pricing. So "the first 25
-// clinics pay half" is gone: ₹5,000 is the price for everybody, and the words are the ones he approved for after the 25.
-// OFFER_ON false takes the offer off the page whatever Aumy answers.
-const OFFER_ON = true;
+// Owner, 30 Dec 2026: "for Basic we give them my calendar link to book a 30 minutes setup call also tell our users that if they
+// are stuck anywhere they can book a free setup call with Aumy team". A quiet link on /basic, in the Basic card on /pricing and
+// on /app; the filled button stays the sign-up. Help with the set-up only: moving old data and training the staff are paid (SETUP
+// in src/data/pricing.js, NEEDS below). The sales AI gives the same link (aumy-bm-api, basic-offer.logic.ts).
+const SETUP_CALL = {
+  text: 'Stuck anywhere? Book a free 30‑minute setup call with the Aumy team.', // "30‑minute" with the hyphen that never breaks a line
+  url: 'https://calendar.app.google/tecaeebTBEWSoJnV7',
+};
+
+// Owner, 30 Dec 2026: "I want the price or basic to be 7k + gst for all the new clients going forward", and no "for life" for
+// them. Before that ₹5,000 for life: for the first 25 clinics (24 Dec 2026), then for every clinic (27 Dec 2026); a clinic that
+// already uses Basic keeps it. `first` is the price of a new clinic, on /basic and /pricing. It is the same whatever Aumy
+// answers (src/components/BasicOffer.js), so the website goes live FIRST and the sign-up's price right after it: in the
+// minutes between the two nobody pays more than this page says.
+// `over` stands under the film, which still speaks of the first 25 clinics (owner, the same day: "Let that be we will say 1st 25
+// are done"). Only 17 of the 25 places were used, so nothing here ever says that they are full or taken.
+const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+const withGst = (n) => rupees(Math.round(n * 1.18));
+const BASIC_PRICE = 7000;
 const OFFER = {
-  first: 5000,
-  // The page states the offer plainly and shows no running count (owner, 26 Dec 2026).
-  title: '₹5,000 a month. For life.',
-  price: 'for life.',
+  first: BASIC_PRICE,
+  // The page states the price plainly and shows no running count (owner, 26 Dec 2026).
+  title: `${rupees(BASIC_PRICE)} a month + GST.`,
+  over: `The ₹5,000 offer for the first 25 clinics is over. Aumy Basic is now ${rupees(BASIC_PRICE)} a month + GST.`,
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
-  gst: 'All prices are per clinic, + 18% GST.',
+  gst: `${withGst(BASIC_PRICE)} a month with 18% GST, for one clinic.`,
 };
 
 // The first month free (owner, 27 Dec 2026; basicSwitches.js). The first sentences are the ones he says in the film. `n` = the
@@ -89,17 +103,15 @@ const OFFER = {
 // UNREAD: what a page says before Aumy has answered, which is also what the build writes: no free month until
 // BASIC_FREE_MONTH_IN_BUILD. `year`: its date has the year, so the words are true whenever they are read.
 const UNREAD = {
-  price: 'on',
   free: BASIC_FREE_MONTH && BASIC_FREE_MONTH_IN_BUILD ? { days: 30, start_within_days: 7, approval_minor: 100, nothing_to_pay: true, sign_up_by: BASIC_FREE_MONTH_SIGN_UP_BY, year: true } : null,
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** '2027-01-31' → "31 January", with the year when asked. */
 const dayWords = (iso, year) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}${year ? ` ${y}` : ''}`; };
-const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const freeWords = (n) => {
   const today = rupees(n.approval_minor / 100);
   const none = n.nothing_to_pay === true;
-  const month = rupees(Math.round(OFFER.first * 1.18));
+  const month = withGst(OFFER.first);
   const day = n.sign_up_by ? dayWords(n.sign_up_by, n.year) : null;
   // Whole sentences, the same on /basic, /pricing and /refund.
   const rules = {
@@ -120,13 +132,12 @@ const freeWords = (n) => {
     // to not notice"): two lines in the ads' own look, above the film. `then` stands right under it, so nobody reads FREE
     // without the price after it.
     big: { month: 'First month', free: 'FREE', then: `Then ${rupees(OFFER.first)} a month + GST.` },
-    // Under the button: `price` in gold, then the price after it, then `life`, then `by`.
+    // Under the button: `price` in gold, then the price after it, then `by`.
     price: 'The first month is free.',
     after: 'After that,',
-    life: 'That price is yours for life.',
     // The gold band, with every rule under it.
     title: 'The first month is free.',
-    line: 'a month + GST after that, yours for life',
+    line: 'a month + GST after that',
     rules,
     // In place of "Pay for your first month" (STEPS) and "30 days to decide" (KNOW).
     step: none ? { title: 'Your free month begins', text: 'Nothing to pay today. You pay only if you keep Aumy after your free month.' }
@@ -207,7 +218,7 @@ const NEEDS = {
   waLink: 'https://wa.me/918007189868?text=' + encodeURIComponent('Hi, I want to start Aumy Basic and need help from your team first. Please call me.'),
   phone: 'Or call us on 80071 89868.',
   /** Under the call: their place is kept. */
-  still: 'Your place at ₹5,000 a month is saved too.',
+  still: 'Your place for Aumy Basic is saved too.',
   training: 'Training videos for your staff are part of Basic.',
   trainingCall: 'Want our team to train them? Book a call',
   trainingWa: 'Want our team to train them? WhatsApp us',
@@ -231,13 +242,13 @@ const PLACE = {
   badMobile: 'Please check the WhatsApp number. It should have 10 digits.',
   error: 'That did not go through. Please try again, or WhatsApp us on 80071 89868.',
   doneTitle: 'Your place is saved.',
-  done: 'Aumy for ₹5,000 a month (+ 18% GST), for life. We will WhatsApp you as soon as sign-up opens, so you can start.',
+  done: `Aumy Basic for ${rupees(BASIC_PRICE)} a month + GST. We will WhatsApp you as soon as sign-up opens, so you can start.`,
   service: 'Aumy Basic: place',
 };
 
 // The film under the headline (owner, 25 Dec 2026: "same funnel same vsl on basic page"): 11:51, cut from the home film for
-// a clinic that starts by itself, with "Rs 5,000 a month for life, first 25 clinics" in big letters three times. When the 25
-// places are taken its "first 25" is old: put the other cut in, or take it off, the same day.
+// a clinic that starts by itself, with "Rs 5,000 a month for life, first 25 clinics" in big letters three times. That offer is
+// over since 30 Dec 2026: this film does not play while VSL_FILE is set, and never without OFFER.over under it.
 const FILM_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 const FILM = {
   name: 'Aumy Basic: the film',
@@ -257,11 +268,13 @@ const FILM = {
 // under the film (null = none; the old line about Pro belonged to the old film). In v2 he says "for the first 25 clinics, it
 // is Rs 5,000 only a month, plus GST, and that is for life", "if within 30 days ... we refund what you paid" and "moved
 // from your old software ... in a day": when the offer or those promises change, the film changes the same day.
-// The page's own words change by themselves (src/components/BasicOffer.js); the film cannot.
+// The page's own words change by themselves (src/components/BasicOffer.js); the film cannot. Since 30 Dec 2026 its ₹5,000 is
+// over and the film stays (owner): `note`, the line under it, says so.
 // Two films, one line each to change (the file name, and the minutes the form before the film says): <name>-720.mp4, <name>-1080.mp4 and <name>-poster.jpg in FILM_BASE.
 //   VSL_FILE        while Aumy gives no free month. v2 speaks of the first 25 clinics and the 30-day refund.
 //   VSL_FREE_FILE   while Aumy gives one ("your first month is free"): the page changes to it by itself, with its words, and
-//                   back when the free month ends. Null = VSL_FILE plays then too, and says something else than the page.
+//                   back when the free month ends. Null = VSL_FILE plays then too, and says something else than the page. It
+//                   also says "₹5,000 a month, yours for life", so the free month needs a new film before it comes back.
 const VSL_FILE = ['aumy-basic-film-v2', 6];
 const VSL_FREE_FILE = ['aumy-basic-film-v3', 7]; // 6:36, shot 27 Dec 2026: "your first month is free"
 const film = ([name, minutes]) => ({
@@ -269,7 +282,7 @@ const film = ([name, minutes]) => ({
   src720: `${FILM_BASE}/${name}-720.mp4`,
   src1080: `${FILM_BASE}/${name}-1080.mp4`,
   poster: `${FILM_BASE}/${name}-poster.jpg`,
-  note: null,
+  note: OFFER.over,
 });
 const VSL = film(VSL_FILE);
 const VSL_FREE = VSL_FREE_FILE ? film(VSL_FREE_FILE) : VSL;
@@ -370,7 +383,7 @@ const SEO = {
 };
 
 module.exports = {
-  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, FILM, VSL, VSL_FREE, GET, KNOW, OFFER_ON, OFFER,
+  SIGNUP_OPEN, ANDROID_APP_SIGNUP_OPEN, IOS_APP_SIGNUP_OPEN, IOS_NEEDS_REOPEN, BOTH_STORES_OPEN, SHOW_PRICE, SIGNUP_URL, HERO, START, SETUP_CALL, FILM, VSL, VSL_FREE, GET, KNOW, OFFER,
   HANDOVER_ON, STORE_TAPS, CHAIRS, NEEDS, GO, PLACE, STEPS, GROW, APP, FIT, FINAL, SEO,
   UNREAD, freeWords, refundWords,
 };

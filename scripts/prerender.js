@@ -704,7 +704,8 @@ const routes = [
       <section class="ch-hero"><div class="ch-container ch-narrow">
         <h1 class="ch-hero-title">${esc(STORES.GET_APP.heading)}</h1>
         <p class="ch-hero-sub">${esc(STORES.GET_APP.line)}</p>
-        <p><a href="${STORES.APP_STORE_URL}">Download on the App Store</a> <a href="${esc(STORES.PLAY_STORE_URL)}">Get it on Google Play</a></p>
+        <p><a href="${STORES.APP_STORE_URL}">Download on the App Store</a> <a href="${esc(STORES.PLAY_STORE_URL)}">Get it on Google Play</a></p>${BASIC_START.SIGNUP_OPEN ? `
+        <p><a href="${BASIC_START.SETUP_CALL.url}">${esc(BASIC_START.SETUP_CALL.text)}</a></p>` : ''}
       </div></section>`,
   },
   {
@@ -757,7 +758,8 @@ const routes = [
         <p>${esc(PRICE.usageLine(p))}${PRICE.extraLine(p) ? ` ${esc(PRICE.extraLine(p))}` : ''}${p.small ? ` ${esc(p.small)}` : ''}</p>${p.start ? `
         <p>${p.offer ? `${esc(PRICE.offerWords(p))} ` : ''}${p.start.line ? `${esc(p.start.line)} ` : ''}<a href="${esc(p.start.to)}">${esc(p.start.label)}</a>${p.details ? ` <a href="${esc(p.details.to)}">${esc(p.details.label)}</a>` : ''}</p>` : ''}${!p.start && p.details ? `
         <p><a href="${esc(p.details.to)}">${esc(p.details.label)}</a></p>` : ''}${p.setup ? `
-        <p>${esc(p.setup.none)} ${esc(p.setup.paper)} ${esc(p.setup.move)} <a href="${p.setup.tel}">${esc(p.setup.call)}</a></p>` : ''}
+        <p>${esc(p.setup.none)} ${esc(p.setup.paper)} ${esc(p.setup.move)} <a href="${p.setup.tel}">${esc(p.setup.call)}</a></p>
+        <p><a href="${p.setupCall.url}">${esc(p.setupCall.text)}</a></p>` : ''}
         </div>`).join('\n        ')}
         ${PRICE.NOTES.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`).join('\n        ')}
         <p><a href="${PRICE.CALL.to}">${esc(PRICE.CALL.label)}</a></p>
