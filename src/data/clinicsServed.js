@@ -200,6 +200,17 @@ const clinicsServed = [
     logo: '/logos/clinics/vinay-multi-speciality-dental.png',
     consent: true, // owner 2026-12-26: sent the logo for the website ("Vinay Dental") — back it with the permission email
   },
+  {
+    // Dr Alka Yadav's clinic, on Aumy since 30 Dec 2026 (Aumy Basic, signed up by itself). The name as its own logo and
+    // website write it; its Google listing says "Thyme Dental Clinic Gurgaon".
+    name: 'Thyme Dental',
+    // Their own site: "Golf Course Road · DLF Phase 1, Gurgaon" (checked 2026-12-30). DLF Phase 1 is the neighbourhood.
+    locality: 'DLF Phase 1',
+    city: 'Gurgaon',
+    // The header logo from their site (thymedental.com/img/logo.png, 236x128 PNG), trimmed to its artwork; otherwise untouched.
+    logo: '/logos/clinics/thyme-dental.png',
+    consent: true, // owner 2026-12-30: "put thyme dental logo on our marketing site" — back it with the permission email
+  },
 ];
 
 /** Only these are ever rendered. */
