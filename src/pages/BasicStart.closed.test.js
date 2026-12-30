@@ -6,7 +6,7 @@ import BasicStart from './BasicStart';
 // Sign-up closed (the owner's SIGNUP_OPEN switch): the page must still not be a dead end. The button goes to the short
 // form on the page, which takes a place, as it did before 26 Dec 2026.
 jest.mock('../data/basicStart', () => ({ ...jest.requireActual('../data/basicStart'), SIGNUP_OPEN: false }));
-jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'on', free: { days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' } }) })); // the other two states: BasicStart.offer.test.js
+jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ free: null }) }));
 
 beforeEach(() => {
   window.fbq = jest.fn();
@@ -27,6 +27,7 @@ test('closed: every main button goes to the form on the page, never to a store o
   expect(screen.getByRole('heading', { name: 'Take your place' })).toBeInTheDocument();
   expect(screen.queryByText(/Download Aumy on/)).toBeNull();
   expect(screen.queryByText('Need help setting up? Message us on WhatsApp')).toBeNull();
+  expect(screen.queryByText(/setup call/)).toBeNull(); // nothing to set up yet
   fireEvent.click(all[0]);
   expect(window.fbq).not.toHaveBeenCalled();
 });

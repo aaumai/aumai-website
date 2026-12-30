@@ -3,20 +3,21 @@ import { BASIC_FREE_MONTH } from '../data/basicSwitches';
 import { UNREAD } from '../data/basicStart';
 
 /**
- * Which price words /basic, /pricing and /refund show, from Aumy itself: GET /public/basic-offer, the same answer the
- * sign-up goes by.
+ * Whether /basic, /pricing and /refund offer the first month free, from Aumy itself: GET /public/basic-offer, the same
+ * answer the sign-up goes by.
  *
- *   price 'on'    ₹5,000 for life for a clinic that signs up by itself (owner, 27 Dec 2026: "keep 5k event after 25 clinic");
- *                 also what the page arrives with, and what stays when the answer cannot be read
- *         'over'  we ended that (price_open false): the price on /pricing, and no offer on the page
  *   free           the free first month (owner, 27 Dec 2026), or null. Aumy sends free_month only while it gives one, so no page
- *                  offers what the sign-up does not give.
+ *                  offers what the sign-up does not give. BASIC_FREE_MONTH false (since 30 Dec 2026) = always null.
+ *
+ * The price is NOT read here since 30 Dec 2026 (owner: ₹7,000 a month + GST for every new clinic): it is OFFER in
+ * src/data/basicStart.js, so the pages say the same before and after the sign-up's own price changes. Aumy's price_open
+ * (the ₹5,000 of before) changes nothing on the site.
  *
  * Until Aumy has answered, and when it cannot be read, the page says UNREAD (src/data/basicStart.js): no free month, until
  * BASIC_FREE_MONTH_IN_BUILD. From the day after the last day to sign up the free month goes by itself, whatever Aumy says.
  *
  * The page never shows a number of places (owner, 26 Dec 2026). Read on opening, and again when the visitor comes back to
- * the page. An older Aumy that does not send price_open counts as not read.
+ * the page.
  */
 const API = 'https://aumy.aumai.co.in/api/v1/public/basic-offer';
 
@@ -33,13 +34,13 @@ const freeMonth = (f) => {
 export function useBasicOffer() {
   const [offer, setOffer] = useState(UNREAD);
   useEffect(() => {
-    setOffer((o) => (o.free && !still(o.free) ? { price: o.price, free: null } : o));
+    setOffer((o) => (o.free && !still(o.free) ? { free: null } : o));
     const read = async () => {
       try {
         const r = await fetch(API, { headers: { Accept: 'application/json' } });
         const { success, data } = await r.json();
-        if (!r.ok || !success || typeof data.price_open !== 'boolean') return;
-        setOffer({ price: data.price_open ? 'on' : 'over', free: freeMonth(data.free_month) });
+        if (!r.ok || !success || !data) return;
+        setOffer({ free: freeMonth(data.free_month) });
       } catch (e) { /* the words on the page stay */ }
     };
     const back = () => { if (document.visibilityState === 'visible') read(); };

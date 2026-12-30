@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { setPageSeo } from '../utils/seo';
 import { StoreBadge } from '../components/AppDownload';
 import { GET_APP } from '../data/appStores';
-import { GO, SIGNUP_OPEN, SIGNUP_URL } from '../data/basicStart';
+import { GO, SETUP_CALL, SIGNUP_OPEN, SIGNUP_URL } from '../data/basicStart';
 import './HomeClinic.css';
 import './BasicStart.css';
 import './GetApp.css';
@@ -37,6 +37,7 @@ const GetApp = () => {
           </div>
           {SIGNUP_OPEN && <p className="bs-appnote"><a href={SIGNUP_URL}>{GO.browser}</a></p>}
           <p className="bs-appnote">{GET_APP.help} <a href={GET_APP.telHref}>{GET_APP.tel}</a></p>
+          {SIGNUP_OPEN && <p className="bs-appnote"><a href={SETUP_CALL.url} target="_blank" rel="noopener noreferrer">{SETUP_CALL.text}</a></p>}
         </div>
       </section>
     </div>

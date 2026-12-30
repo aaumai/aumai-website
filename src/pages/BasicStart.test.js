@@ -3,9 +3,9 @@ import { renderToString } from 'react-dom/server';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
-import { GET, KNOW, GROW, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
+import { GET, KNOW, GROW, NEEDS, PLACE, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
 
-jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ price: 'on', free: { days: 30, start_within_days: 7, approval_minor: 100, nothing_to_pay: true, sign_up_by: '2027-01-31' } }) })); // the other two states: BasicStart.offer.test.js
+jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ free: { days: 30, start_within_days: 7, approval_minor: 100, nothing_to_pay: true, sign_up_by: '2027-01-31' } }) })); // drawn with the first month free; the page without it, as it is since 30 Dec 2026: BasicStart.offer.test.js
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
@@ -19,6 +19,8 @@ const WEB_LINE = 'Sign up here, then download the app on Android or iPhone.';
 const REOPEN = 'On iPhone: after installing, close the app and open it once more to see Sign up.';
 const HELP = 'Need help setting up? Message us on WhatsApp';
 const BROWSER = 'Sign up in your browser instead';
+const CALL = 'Stuck anywhere? Book a free 30‑minute setup call with the Aumy team.';
+const CALL_URL = 'https://calendar.app.google/tecaeebTBEWSoJnV7';
 
 const realLocation = window.location;
 let lastClick; // how React left the last click: jsdom cannot follow a link, so the test stops it afterwards
@@ -92,18 +94,43 @@ describe('the page as it arrives, before it knows the device', () => {
   });
 
   test('the first month is free, the money is exact, and nothing counts places, promises or says trial', () => {
-    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹5,000 a month + GST. That price is yours for life.<span class="bs-by">Sign up by 31 January.</span></p>');
+    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹7,000 a month + GST.<span class="bs-by">Sign up by 31 January.</span></p>');
     expect(html).toContain('<h2>The first month is free.</h2>');
     const words = html.replace(/<[^>]+>/g, ' ');
     expect(words).toContain('You pay nothing when you sign up.');
-    expect(words).toContain('After your free month, Aumy Basic is ₹5,900 a month: ₹5,000 + 18% GST. Nothing is taken by itself');
+    expect(words).toContain('After your free month, Aumy Basic is ₹8,260 a month: ₹7,000 + 18% GST. Nothing is taken by itself');
     expect(words).toContain('Your free month begins');
     expect(words).not.toMatch(/₹1(?![,\d])/);
     expect(words).not.toContain(STEPS.items[1].title); // "Pay for your first month"
-    expect(words).not.toMatch(/\btrial\b|guarantee|first 25|pay half|10,000|places? (left|taken)|\d+ (places?|clinics?) (left|taken)/i);
+    expect(words.replace('The ₹5,000 offer for the first 25 clinics is over.', '')).not.toMatch(/\btrial\b|guarantee|first 25|5,000|for life|pay half|10,000|places? (left|taken)|\d+ (places?|clinics?) (left|taken)/i);
     // The list says "app". (One older line elsewhere on the page still says "software": the offer's, about another software.)
     expect(JSON.stringify(GET)).not.toMatch(/software|\bPMS\b|chatbot/i);
   });
+});
+
+// Owner, 30 Dec 2026: "if they are stuck anywhere they can book a free setup call with Aumy team".
+describe('the free setup call', () => {
+  test.each([['an Android phone', ANDROID], ['an iPhone', IPHONE], ['a computer', WINDOWS]])('%s: a quiet link right after "Need help setting up?", never a second filled button', (_name, agent) => {
+    on(agent);
+    render(<BasicStart />);
+    const call = screen.getByRole('link', { name: CALL });
+    expect(call).toHaveAttribute('href', CALL_URL);
+    expect(call).not.toHaveClass('ch-btn');
+    expect(call.previousElementSibling).toHaveTextContent(HELP);
+    expect(call.compareDocumentPosition(screen.getAllByRole('link').filter((a) => a.classList.contains('bs-cta'))[0])).toBe(Node.DOCUMENT_POSITION_PRECEDING);
+    fireEvent.click(call);
+    expect(window.fbq).not.toHaveBeenCalled(); // not a tap that starts
+  });
+  test('moving old data and training the staff are still our paid work, never this call', () => {
+    expect(NEEDS.callText.data).toContain('for a one-time setup fee');
+    expect(NEEDS.trainingCall).toBe('Want our team to train them? Book a call');
+    expect(JSON.stringify([NEEDS, KNOW, STEPS])).not.toMatch(/setup call|calendar\.app\.google/);
+  });
+});
+
+test('the words of the closed form have the price of today, and nothing for life', () => {
+  expect(PLACE.done).toBe('Aumy Basic for ₹7,000 a month + GST. We will WhatsApp you as soon as sign-up opens, so you can start.');
+  expect(NEEDS.still).toBe('Your place for Aumy Basic is saved too.');
 });
 
 describe('an Android phone', () => {
