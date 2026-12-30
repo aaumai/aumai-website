@@ -123,12 +123,10 @@ test.each([
   ['something that is not our answer', () => Promise.resolve({ ok: true, json: () => Promise.reject(new Error('not JSON')) })],
 ])('not read (%s): the words stay as they are', async (_name, fetchMock) => {
   const c = await pageWith(fetchMock);
-  // The built words: the free month, with its last day and year (BASIC_FREE_MONTH_IN_BUILD).
-  expect(c.textContent).toContain('The first month is free.');
-  expect(c.textContent).toContain('Sign up by 31 January 2027.');
-  expect(c.textContent).toContain('You pay nothing when you sign up.');
-  expect(c.textContent).not.toMatch(/₹1(?![,\d])/);
-  expect(c.textContent).not.toMatch(/30 days to decide|refund what you paid|10,000/i);
+  // The built words: paid from the first month since 29 Dec 2026 (BASIC_FREE_MONTH_IN_BUILD false), with the refund.
+  expect(c.textContent).toContain('Pay for your first month');
+  expect(c.textContent).toContain('tell us and we refund what you paid.');
+  expect(c.textContent).not.toMatch(/free month|month is free|pay nothing|10,000/i);
 });
 
 test('Aumy starts to give the free month while the page is open: the words change when the visitor comes back to it', async () => {
