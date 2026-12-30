@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Call</title>
+<!-- For our own team's follow-up sheet (owner, 29 Dec 2026: "so team can dial it from the sheet itself"). Google Sheets
+     opens web links only, not tel: links, so each number there opens this page: /dial.html#91XXXXXXXXXX. It opens the
+     phone's dialler with the number filled in; the person presses call. The number is behind the #, so it never reaches
+     our server or its logs. Indian numbers only. No analytics here, on purpose. -->
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{width:100%;max-width:340px;padding:24px;box-sizing:border-box;text-align:center}
+  #number{font-size:26px;font-weight:600;margin:0 0 20px;white-space:nowrap}
+  #call{display:block;padding:14px 20px;border-radius:10px;background:#1d4ed8;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+  #call[hidden]{display:none}
+  #call:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  #note{margin:16px 0 0;font-size:15px;line-height:1.5;color:#475569}
+</style>
+</head>
+<body>
+<main>
+  <p id="number"></p>
+  <a id="call" hidden>Call now</a>
+  <p id="note">This page needs a number. Go back to the sheet and open the number from there.</p>
+</main>
+<script>
+  (function () {
+    function show() {
+      var digits = (location.hash || '').replace(/\D/g, '');
+      if (!/^91\d{10}$/.test(digits)) return;
+      var tel = 'tel:+' + digits;
+      document.getElementById('number').textContent = '+91 ' + digits.slice(2, 7) + ' ' + digits.slice(7);
+      var call = document.getElementById('call');
+      call.href = tel;
+      call.hidden = false;
+      document.getElementById('note').textContent = 'On a laptop: dial this number from your phone. After the call, go back to the sheet and write what happened.';
+      if (/Android|iPhone|iPad/i.test(navigator.userAgent)) location.href = tel;
+    }
+    window.addEventListener('hashchange', show);
+    show();
+  })();
+</script>
+</body>
+</html>
