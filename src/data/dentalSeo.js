@@ -8,7 +8,7 @@
  *
  * Honest proof only. Sterling: we built sterlingdentalclinic.com (live 15 Oct 2026) and run its
  * SEO: a blog post every Saturday, an SEO routine every Monday, a monthly Search Console report
- * across five countries against the 6 Oct 2026 baseline. Vinaykia and Dr Rajat's sites are being
+ * across five countries against the 6 Oct 2026 baseline. Vinaykia's site is being
  * built. NO traffic, ranking or enquiry numbers until a report measures them, NO review or rating
  * markup, NO price (we quote after the free audit).
  *
@@ -84,12 +84,6 @@ const WORK = {
       tag: 'Website and SEO',
       text: 'An implant-led clinic that treats patients from many countries. We built sterlingdentalclinic.com and run its SEO: a new article every Saturday, an SEO check every Monday, its Google profile, and a monthly Search Console report across five countries, measured against the baseline we took before launch.',
       link: { href: '/clinic-websites#sterling', label: 'Read the Sterling case study', internal: true },
-    },
-    {
-      name: 'Dr Rajat Sachdeva’s dental implant clinic',
-      place: 'Ashok Vihar, Delhi',
-      tag: 'Website and SEO',
-      text: 'We rebuilt dentalimplantindia.co.in around implants and smile makeovers, kept every page address the old site was found for, and look after its SEO and Google profile.',
     },
     {
       name: 'Vinaykia Dental Care',
