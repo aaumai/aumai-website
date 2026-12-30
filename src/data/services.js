@@ -12,9 +12,9 @@
  *   with Jayesh.
  * - Ad budget is paid by the clinic straight to Meta and Google, separate from our fee (owner 2026-10-23).
  * - Clients named only with an OK on file: Sterling (agreed to the public "Website by AUM AI" credit;
- *   already the case study on /clinic-websites and /dental-seo) and Dr Rajat Sachdeva (owner 2026-10-23:
- *   "let Dr Rajat be"; site live 2026-11-04) and Vinaykia Dental Care (owner 2026-11-05: "Vinaykia is ok
- *   put them on the page too"). No other client by name.
+ *   already the case study on /clinic-websites and /dental-seo) and Vinaykia Dental Care (owner
+ *   2026-11-05: "Vinaykia is ok put them on the page too"). No other client by name. Dr Rajat Sachdeva's
+ *   clinic left on 2026-12-30 (owner: no longer a client, "Yes, remove it").
  * - Proof stays qualitative: no traffic, ranking, enquiry or ad-result numbers until a monthly report
  *   measures them and the owner clears them.
  * - Copy for established dental practice owners (owner 2026-11-02 persona); never say "premium".
@@ -114,12 +114,6 @@ const WORK = {
       tag: 'Website and SEO',
       text: 'We rebuilt sterlingdentalclinic.com and run its SEO: a new article every Saturday, an SEO check every Monday, its Google profile, and a monthly Search Console report measured against the baseline we took before launch.',
       link: { href: '/clinic-websites#sterling', label: 'Read the Sterling case study' },
-    },
-    {
-      name: 'Dr Rajat Sachdeva’s dental implant clinic',
-      place: 'Ashok Vihar, Delhi',
-      tag: 'Website and SEO',
-      text: 'We rebuilt dentalimplantindia.co.in around implants and smile makeovers, kept every page address the old site was found for, and look after its SEO and Google profile.',
     },
     {
       name: 'Vinaykia Dental Care',
