@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PATH as APPLY_PATH, CTA_LABEL as CALL_LABEL } from '../data/apply';
 import { NAV_ITEMS, LOGIN } from '../data/siteMenu';
+import TryBar from './TryBar';
 import './Header.css';
 
 // The menu (owner 2026-11-02: Aumy is ONE product; "the website is very noisy … keep it clean simple").
@@ -229,6 +230,7 @@ const Header = () => {
 
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+      <TryBar />
       {/* The "1,000 Aumy credits" bar was removed on every page (owner 2026-11-03: no pricing, trial or credits). */}
       <div className="container header-container">
         <div className="header-content">
