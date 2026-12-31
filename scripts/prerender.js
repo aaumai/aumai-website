@@ -54,6 +54,7 @@ const VIS = require('../src/data/visibility');
 // Outcome pages (owner 2026-12-03: no feature lists anywhere on the site): same words as src/pages/OutcomePage.js.
 const OUT = require('../src/data/outcomePages');
 const { OFFER, OUTCOME, SWITCH } = require('../src/data/offer');
+const { TRY } = require('../src/data/tryAumy');
 // "How to Run Your Clinic" video series (owner 2026-10-13): same file as src/pages/RunYourClinic*.js.
 const RYC = require('../src/data/runYourClinic');
 // Home, Aumy as ONE product (owner 2026-11-02): same file as src/pages/Home.js.
@@ -423,6 +424,7 @@ function homeContent() {
         <h1 class="ch-hero-title"><span class="ch-eyebrow">${esc(HERO.eyebrow)}</span> ${esc(HERO.title)}</h1>
         <p class="hero3-subhead">${esc(HERO.subhead)}</p>
         <p class="ch-hero-sub">${esc(HERO.sub)}</p>
+        <p><strong>${esc(TRY.title)}.</strong> ${esc(TRY.line)} <a href="${TRY.whatsapp.href}">${esc(TRY.whatsapp.label)} ${TRY.whatsapp.number}</a> · <a href="${TRY.call.href}">${esc(TRY.call.label)} ${TRY.call.number}</a></p>
         <h2>${esc(HERO.chipsTitle)}</h2>
         <ul class="hero3-chips">${HERO.chips.map((c) => '<li>' + esc(c) + '</li>').join('')}</ul>
         <p><strong>${esc(HERO.guarantee)}</strong></p>

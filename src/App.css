@@ -3,6 +3,8 @@
    ================================ */
 
 .App {
+  /* room for the bar at the top of the fixed header (src/components/TryBar.js measures it into --notice-h) */
+  padding-top: var(--notice-h, 0px);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
