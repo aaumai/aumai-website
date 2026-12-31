@@ -51,6 +51,8 @@ const DADS = require('../src/data/dentalAds');
 const SVCS = require('../src/data/services');
 // Pages hidden for now (owner 2026-11-06): /dental-ads becomes a noindex stub pointing at /services.
 const VIS = require('../src/data/visibility');
+// /ads-partner: same words as src/pages/AdsPartnerPage.js.
+const { ADS_PARTNER } = require('../src/data/adsPartner');
 // Outcome pages (owner 2026-12-03: no feature lists anywhere on the site): same words as src/pages/OutcomePage.js.
 const OUT = require('../src/data/outcomePages');
 const { OFFER, OUTCOME, SWITCH } = require('../src/data/offer');
@@ -294,11 +296,11 @@ function apply(html, r) {
     .flatMap((o) => o.mainEntity || [])
     .filter((q) => !String(r.content || '').includes(esc(q.name)) && !String(r.content || '').includes(q.name));
   // The Skin and Hair Clinics line above the footer, as the app shows it (owner 2026-12-01).
-  const wlFoot = MARKET === 'us' ? '' : `<p class="wl-line-static">${esc(WAITLIST.FOOTER_LINE.text)} ${esc(WAITLIST.FOOTER_LINE.link)}${esc(WAITLIST.FOOTER_LINE.end)}</p>`;
+  const wlFoot = MARKET === 'us' || r.bare ? '' : `<p class="wl-line-static">${esc(WAITLIST.FOOTER_LINE.text)} ${esc(WAITLIST.FOOTER_LINE.link)}${esc(WAITLIST.FOOTER_LINE.end)}</p>`;
   r = { ...r, content: (r.content || '')
     + (faqExtra.length ? `<section><div class="ch-container ch-narrow"><h2>Questions, answered</h2>${faqExtra.map((q) => `<h3>${esc(q.name)}</h3><p>${esc(q.acceptedAnswer && q.acceptedAnswer.text)}</p>`).join('')}</div></section>` : '')
     + wlFoot
-    + (MARKET === 'us' ? '' : SITE_LINKS) };
+    + (MARKET === 'us' || r.bare ? '' : SITE_LINKS) };
   if (r.refresh) out = out.replace('</head>', `<meta http-equiv="refresh" content="0; url=${r.refresh}"></head>`);
   // First thing in the head, so a phone leaves for its store before the page's own files load (/app).
   if (r.headScript) out = out.replace(/<head>/, () => `<head><script>${r.headScript}</script>`);
@@ -694,6 +696,23 @@ function servicesRoute() {
 
 // ---- routes ---------------------------------------------------------------
 const routes = [
+  {
+    // A Meta ads specialist applies to work with us (owner, 31 Dec 2026). Ad traffic only: noindex, not in the sitemap,
+    // and `bare` = none of the site's links or the waitlist line under it.
+    slug: ADS_PARTNER.path.slice(1),
+    noindex: true,
+    bare: true,
+    title: ADS_PARTNER.title,
+    description: ADS_PARTNER.description,
+    canonical: `${ORIGIN}${ADS_PARTNER.path}`,
+    content: `
+      <section><div class="ch-container ch-narrow">
+        <h1>${esc(ADS_PARTNER.h1)}</h1>
+        <p>${esc(ADS_PARTNER.line)}</p>
+        ${ADS_PARTNER.blocks.map((b) => `<h2>${esc(b.title)}</h2><ul>${b.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`).join('')}
+        <p>${esc(ADS_PARTNER.notFit)}</p>
+      </div></section>`,
+  },
   {
     // One short link for the app (owner, 25 Dec 2026), for messages and invitations: noindex, not in the sitemap.
     slug: 'app',
