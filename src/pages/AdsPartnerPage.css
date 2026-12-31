@@ -49,3 +49,14 @@
 .ap-send:disabled { opacity: 0.65; cursor: wait; }
 .ap-thanks { border: 1px solid var(--lux-line, #e2dbcd); border-radius: 8px; padding: 24px; font-size: 20px; text-align: center; }
 @media (max-width: 760px) { .ap-blocks { grid-template-columns: 1fr; } }
+/* The three steps. */
+.ap [hidden] { display: none !important; }
+.ap-form h2 { margin-bottom: 6px; }
+.ap-note { margin: 0 0 20px; color: var(--lux-body, #4a5163); }
+.ap-form h3.ap-step { font-size: 18px; font-weight: 700; margin: 0 0 8px; font-family: inherit; color: inherit; scroll-margin-top: 12px; }
+.ap-bar { height: 4px; background: #dbeafe; border-radius: 2px; margin: 0 0 20px; }
+.ap-bar div { height: 100%; background: #2563eb; border-radius: 2px; }
+.ap-group { border-top: 1px solid var(--lux-line, #e2dbcd); padding-top: 14px; }
+.ap-group h4 { margin: 0 0 12px; font-size: 18px; }
+.ap-below { margin-top: 8px; }
+.ap-back { display: block; min-height: 48px; margin: 8px auto 0; padding: 0 24px; border: 0; background: none; cursor: pointer; font: inherit; color: var(--lux-body, #4a5163); text-decoration: underline; }
