@@ -28,6 +28,7 @@ import ServicesPage from './pages/ServicesPage';
 import PricingPage from './pages/PricingPage';
 import BasicStart from './pages/BasicStart';
 import GetApp from './pages/GetApp';
+import AdsPartnerPage from './pages/AdsPartnerPage';
 import DENTAL_SEO from './data/dentalSeo';
 import DENTAL_ADS from './data/dentalAds';
 import VIS from './data/visibility';
@@ -91,6 +92,9 @@ function App() {
         {/* One short link for the app (owner, 25 Dec 2026): phones go straight to their store (script in the page's head,
             scripts/prerender.js); a computer sees both buttons and a scan code. */}
         <Route path="/app" element={<div className="App site-lux bs-page"><Analytics /><GetApp /></div>} />
+
+        {/* A Meta ads specialist applies to work with us (owner, 31 Dec 2026): ad traffic only, logo only, no menu, no bar. */}
+        <Route path="/ads-partner" element={<div className="App site-lux"><Analytics /><AdsPartnerPage /></div>} />
 
         {/* Main site with header/footer */}
         <Route
