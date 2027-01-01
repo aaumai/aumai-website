@@ -247,9 +247,11 @@ const VSL_BASE = 'https://d2o0sstcslm0d8.cloudfront.net/vsl';
 // sound and poster, names vsl/aumy-vsl-v9-english-*. Rollback: English back to v8.
 // English v10 (owner 2026-12-30, no stock and no lab work anywhere): v9 without those lines, 15:28, names vsl/aumy-vsl-v10-english-*,
 // the v5 poster stays. Rollback: English back to v9.
+// English v11 (owner 2027-01-01): v10 + a 10-second scene of Kakatiya Dental's 2nd clinic at 8:37, 15:38, names
+// vsl/aumy-vsl-v11-english-*, the v5 poster stays. Rollback: English back to v10.
 // English only since 2026-12-18, evening (owner: "Put the new one everywhere"): the Hinglish v4 version is off the hero (one
 // version = no language switch, VslFilm.js); its files stay in S3. Rollback: add the hinglish entry back to versions.
-const VSL_CUT = { hinglish: 'v4', english: 'v10' };
+const VSL_CUT = { hinglish: 'v4', english: 'v11' };
 const vslPoster = (lang) => (lang === 'english' ? `${VSL_BASE}/aumy-vsl-v5-english-poster.jpg` : `${VSL_BASE}/aumy-vsl-v3-${lang}-poster.jpg`);
 const vslSrc = (lang, res) => `${VSL_BASE}/aumy-vsl-${VSL_CUT[lang]}-${lang}-${res}.mp4`;
 const VSL_FILM_NOFEE = {
@@ -257,7 +259,7 @@ const VSL_FILM_NOFEE = {
   name: 'Aumy: the video',
   switchLabel: 'Video language',
   playLabel: 'Watch the video',
-  duration: 'PT15M28S',
+  duration: 'PT15M38S',
   poster: vslPoster('english'),
   versions: [
     { key: 'english', label: 'English', lang: 'en', poster: vslPoster('english'), src720: vslSrc('english', 720), src1080: vslSrc('english', 1080) },
