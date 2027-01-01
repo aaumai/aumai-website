@@ -199,6 +199,17 @@ const clinicsServed = [
     logo: '/logos/clinics/thyme-dental.png',
     consent: true, // owner 2026-12-30: "put thyme dental logo on our marketing site" — back it with the permission email
   },
+  {
+    // New client 2027-01-01, Dr Nehas's clinic (smyleartz.com). The name their own logo leads with; their site's full name is
+    // "Smyle Artz Maxillofacial Diagnostics & Implant Centre".
+    name: 'Smyle Artz',
+    // Their Google listing: "Residency Rd, near nairs hospital, Asramam, Kollam 691008" (checked 2027-01-01).
+    locality: 'Asramam',
+    city: 'Kollam',
+    // The logo from their own site (680x639, white background, which suits this white band), trimmed to its artwork; otherwise untouched.
+    logo: '/logos/clinics/smyle-artz.png',
+    consent: true, // owner 2027-01-01: "lets put their logo on our website" — back it with the permission email / MSA clause
+  },
 ];
 
 /** Only these are ever rendered. */
