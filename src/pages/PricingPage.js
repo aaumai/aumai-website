@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { setPageSeo } from '../utils/seo';
 import { useBasicOffer } from '../components/BasicOffer';
 import {
-  inr, CALL, HERO, PER_MONTH, priceNote, extraLine, usageLine, NOTES, FINAL, SEO, pricingFor,
+  inr, CALL, HERO, PER_MONTH, priceNote, extraLine, usageLine, dealLine, NOTES, FINAL, SEO, pricingFor,
 } from '../data/pricing';
 import './HomeClinic.css';
 import './PricingPage.css';
@@ -54,6 +54,7 @@ const PricingPage = () => {
                 </ul>
                 <div className="pr-usage">
                   <p>{usageLine(p)}</p>
+                  {dealLine(p) && <p className="pr-deal">{dealLine(p)}</p>}
                   {extraLine(p) && <p>{extraLine(p)}</p>}
                   {p.small && <p>{p.small}</p>}
                   {p.start && (

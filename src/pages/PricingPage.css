@@ -90,6 +90,9 @@
 .pr-plan-featured .pr-plan-who,
 .pr-plan-featured .pr-per,
 .pr-plan-featured .pr-usage p { color: rgba(255, 255, 255, 0.78); }
+/* "Only ₹5,000 more than Pro": the one line on the card that compares two plans */
+.pr-usage .pr-deal { font-weight: 600; color: var(--c-ink); }
+.pr-plan-featured .pr-usage .pr-deal { color: #fff; }
 .pr-plan-featured .pr-gst { color: var(--lux-gold-2, #dcc594); }
 .pr-plan-featured .pr-list { border-top-color: rgba(255, 255, 255, 0.14); }
 .pr-plan-featured .pr-list li { color: rgba(255, 255, 255, 0.92); }

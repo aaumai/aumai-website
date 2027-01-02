@@ -108,11 +108,9 @@ const PLANS = [
     // rename existing pro to Ultra".
     id: 'pro',
     name: 'Pro',
-    badge: 'Recommended', // never "Most popular" until it is true
     who: 'Best for a growing clinic',
     line: BASIC_MORE_FOLLOW_UPS ? 'Patients who stopped coming are asked to come back.' : 'Patients come back and finish their treatment.',
     monthly: 15000,
-    featured: true,
     includes: [
       'Everything in Basic',
       !BASIC_MORE_FOLLOW_UPS && 'Every advised treatment followed up until they decide',
@@ -126,18 +124,22 @@ const PLANS = [
     details: MAIN_FILM,
   },
   {
+    // Owner, 2 Jan 2027: Ultra is the plan we recommend, and Pro beside it shows why: ₹5,000 more for twice of everything.
     id: 'ultra',
     name: 'Ultra',
+    badge: 'Recommended', // never "Most popular" until it is true
     who: 'Best for a busy clinic that runs ads',
     line: 'Reach new patients, and see which ads bring bookings.',
     monthly: 20000,
+    featured: true,
+    morePlan: 'pro', // `dealLine` compares with this plan
     includes: [
       'Everything in Pro',
       'Facebook and Instagram ads made in Aumy, with the cost of each booking',
       'WhatsApp campaigns to your own patients',
       'Customisations for your clinic', // owner, 27 Dec 2026: "simply just mention customisations as per clinic"
     ],
-    chats: 3000,
+    chats: 4000, // owner, 2 Jan 2027: twice Pro (was 3,000)
     minutes: 600,
     small: 'You pay your ad budget to Meta directly.',
     details: MAIN_FILM,
@@ -167,6 +169,12 @@ const PER_MONTH = '/ month';
 const GST_NOTE = '+ GST';
 const priceNote = (p) => [GST_NOTE, p.priceNote].filter(Boolean).join(', ');
 const extraLine = (p) => (p.extraBranch ? `Each extra clinic: ${inr(p.extraBranch)} a month + GST.` : null);
+/** "Only ₹5,000 more than Pro: …" (owner, 2 Jan 2027). Worked out from the two plans: "twice" is said only while it is true. */
+const dealLine = (p) => {
+  const less = PLANS.find((x) => x.id === p.morePlan);
+  if (!less || p.chats !== less.chats * 2 || p.minutes !== less.minutes * 2) return null;
+  return `Only ${inr(p.monthly - less.monthly)} more than ${less.name}: twice the conversations, twice the call minutes, ads and campaigns.`;
+};
 const offerWords = (p) => [p.offer.title, p.offer.by, p.offer.text].filter(Boolean).join(' ');
 // One sentence for search engines and AI assistants.
 const setupLine = (p) => (p.setup ? `${p.setup.none} ${p.setup.paper} ${p.setup.move}` : 'A one-time setup fee is agreed on the call.');
@@ -222,5 +230,5 @@ const SUMMARY =
   + '. Basic has no setup fee when the clinic signs up by itself and has no data to move; moving data from another software has a one-time setup fee (call 80071 89868). Pro, Ultra and Business have a one-time setup fee, agreed on the call. No extra charge for going over a limit; two months in a row over it means moving to the next plan.';
 
 module.exports = {
-  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, setupLine, SETUP, NOTES, FAQS: withFree(UNREAD), FINAL, SEO, SUMMARY, pricingFor, offerWords,
+  inr, CALL, HERO, PLANS, PER_MONTH, GST_NOTE, priceNote, extraLine, usageLine, dealLine, setupLine, SETUP, NOTES, FAQS: withFree(UNREAD), FINAL, SEO, SUMMARY, pricingFor, offerWords,
 };
