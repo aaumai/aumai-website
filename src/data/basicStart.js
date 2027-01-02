@@ -277,21 +277,21 @@ const FILM = {
 // under the film (null = none; the old line about Pro belonged to the old film). In v2 he says "for the first 25 clinics, it
 // is Rs 5,000 only a month, plus GST, and that is for life", "if within 30 days ... we refund what you paid" and "moved
 // from your old software ... in a day": when the offer or those promises change, the film changes the same day.
-// The page's own words change by themselves (src/components/BasicOffer.js); the film cannot. Since 30 Dec 2026 its ₹5,000 is
-// over and the film stays (owner): `note`, the line under it, says so.
+// The page's own words change by themselves (src/components/BasicOffer.js); the film cannot. Since 2 Jan 2027 v4 plays: the
+// same film without the ₹5,000 offer. `note` is the line under a film that still names an old offer (v3).
 // Two films, one line each to change (the file name, and the minutes the form before the film says): <name>-720.mp4, <name>-1080.mp4 and <name>-poster.jpg in FILM_BASE.
-//   VSL_FILE        while Aumy gives no free month. v2 speaks of the first 25 clinics and the 30-day refund.
+//   VSL_FILE        while Aumy gives no free month. v4 shows the price on a card and speaks of the 30-day refund.
 //   VSL_FREE_FILE   while Aumy gives one ("your first month is free"): the page changes to it by itself, with its words, and
 //                   back when the free month ends. Null = VSL_FILE plays then too, and says something else than the page. It
 //                   also says "₹5,000 a month, yours for life", so the free month needs a new film before it comes back.
-const VSL_FILE = ['aumy-basic-film-v2', 6];
-const VSL_FREE_FILE = ['aumy-basic-film-v3', 7]; // 6:36, shot 27 Dec 2026: "your first month is free"
-const film = ([name, minutes]) => ({
+const VSL_FILE = ['aumy-basic-film-v4', 6]; // 6:18, cut 2 Jan 2027 from v2: no spoken price, ₹6,740 stands on a card. A new price = a new card and a new file.
+const VSL_FREE_FILE = ['aumy-basic-film-v3', 7, OFFER.over]; // 6:36, shot 27 Dec 2026: "your first month is free"
+const film = ([name, minutes, note = null]) => ({
   minutes,
   src720: `${FILM_BASE}/${name}-720.mp4`,
   src1080: `${FILM_BASE}/${name}-1080.mp4`,
   poster: `${FILM_BASE}/${name}-poster.jpg`,
-  note: OFFER.over,
+  note,
 });
 const VSL = film(VSL_FILE);
 const VSL_FREE = VSL_FREE_FILE ? film(VSL_FREE_FILE) : VSL;
