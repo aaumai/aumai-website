@@ -45,6 +45,8 @@
 .site-lux .ch-home.bs .bs-hero .bs-more a:not(.ch-btn) { display: block; width: fit-content; margin: 0 auto; padding: 9px 8px; color: rgba(255, 255, 255, 0.86); text-decoration-color: var(--lux-gold); text-wrap: balance; }
 .site-lux .ch-home.bs .bs-hero .bs-more a:not(.ch-btn):hover { color: #fff; }
 .bs-price { margin: 16px 0 0; font-size: 16px; color: rgba(255, 255, 255, 0.86); }
+.bs-day { display: block; }
+.site-lux .ch-home.bs .bs-hero .bs-wacall { max-width: 30em; margin: 14px auto 0; font-size: 16px; line-height: 1.45; color: #fff; text-wrap: balance; }
 .site-lux .ch-home.bs .bs-hero .bs-price a:not(.ch-btn) { color: #fff; text-decoration-color: var(--lux-gold); }
 
 .bs-section { padding: 48px 0; }
@@ -61,7 +63,7 @@
 .bs-section .bs-does { margin: 12px auto 0; font-size: 15px; }
 .site-lux .bs .bs-section .bs-cta:hover { background: var(--lux-navy); border-color: var(--lux-navy); color: #fff; }
 .site-lux .bs .bs-section .bs-cta:focus-visible { outline-color: var(--lux-navy); }
-.bs-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.bs-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
 .bs-steps li { counter-increment: s; }
 .bs-steps li::before { content: counter(s); display: block; font-family: var(--lux-serif); font-size: 44px; line-height: 1; color: var(--lux-bronze); }
 .site-lux .bs .bs-steps h3 { margin: 10px 0 6px; font-family: var(--lux-sans); font-weight: 600; font-size: 18px; color: var(--lux-navy); }
@@ -149,7 +151,7 @@
 .bs-form .bs-chairs input:focus-visible { outline: none; }
 .bs-form .bs-needs { grid-template-columns: 1fr; }
 .bs-form .bs-needs label { padding: 10px 14px; line-height: 1.35; }
-.bs-call { margin: 0 0 24px; }
+.site-lux .ch-home.bs .bs-hero .bs-call { margin: 0 0 24px; }
 .bs-form .bs-error { margin: 0; color: #a3261c; font-weight: 600; }
 .bs-form .bs-consent { margin: 0; font-size: 14px; }
 .bs-form .bs-consent a { color: inherit; }

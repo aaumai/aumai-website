@@ -9,7 +9,7 @@ import { UNREAD } from '../data/basicStart';
  *   free           the free first month (owner, 27 Dec 2026), or null. Aumy sends free_month only while it gives one, so no page
  *                  offers what the sign-up does not give. BASIC_FREE_MONTH false (since 30 Dec 2026) = always null.
  *
- * The price is NOT read here since 30 Dec 2026 (owner: ₹7,000 a month + GST for every new clinic): it is OFFER in
+ * The price is NOT read here since 30 Dec 2026 (one price for every new clinic, ₹6,740 a month + GST since 2 Jan 2027): it is OFFER in
  * src/data/basicStart.js, so the pages say the same before and after the sign-up's own price changes. Aumy's price_open
  * (the ₹5,000 of before) changes nothing on the site.
  *

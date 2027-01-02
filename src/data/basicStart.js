@@ -66,29 +66,38 @@ const START = {
   help: 'Need help setting up? Message us on WhatsApp',
 };
 
-// Owner, 30 Dec 2026: "for Basic we give them my calendar link to book a 30 minutes setup call also tell our users that if they
-// are stuck anywhere they can book a free setup call with Aumy team". A quiet link on /basic, in the Basic card on /pricing and
-// on /app; the filled button stays the sign-up. Help with the set-up only: moving old data and training the staff are paid (SETUP
-// in src/data/pricing.js, NEEDS below). The sales AI gives the same link (aumy-bm-api, basic-offer.logic.ts).
+// The one call of a Basic clinic. Owner, 2 Jan 2027: "make sure that customers are aware that we need to get on a 15 minutes call
+// to connect their whatsapp to our platform for ai receptionist". `line` says so under the first button and in the Basic card on
+// /pricing, and is a step of its own (STEPS). `text` is the quiet link to the same calendar, also on /app (owner, 30 Dec 2026: "if
+// they are stuck anywhere they can book a free setup call with Aumy team"); it names no length, so the page speaks of one call
+// and one length. The filled button stays the sign-up. Help with the set-up only: moving old data and training the staff are paid
+// (SETUP in src/data/pricing.js, NEEDS below). The sales AI gives the same link (aumy-bm-api, basic-offer.logic.ts).
 const SETUP_CALL = {
-  text: 'Stuck anywhere? Book a free 30‑minute setup call with the Aumy team.', // "30‑minute" with the hyphen that never breaks a line
+  line: 'One short call: we connect your WhatsApp to the AI receptionist together, in 15 minutes. Free.',
+  text: 'Stuck anywhere? Book a free call with the Aumy team.',
   url: 'https://calendar.app.google/tecaeebTBEWSoJnV7',
 };
 
 // Owner, 30 Dec 2026: "I want the price or basic to be 7k + gst for all the new clients going forward", and no "for life" for
-// them. Before that ₹5,000 for life: for the first 25 clinics (24 Dec 2026), then for every clinic (27 Dec 2026); a clinic that
+// them. ₹6,740 since 2 Jan 2027 (owner: a price that "looks like it was properly calculated"). Before both ₹5,000 for life: for the first 25 clinics (24 Dec 2026), then for every clinic (27 Dec 2026); a clinic that
 // already uses Basic keeps it. `first` is the price of a new clinic, on /basic and /pricing. It is the same whatever Aumy
 // answers (src/components/BasicOffer.js), so the website goes live FIRST and the sign-up's price right after it: in the
 // minutes between the two nobody pays more than this page says.
 // `over` stands under the film, which still speaks of the first 25 clinics (owner, the same day: "Let that be we will say 1st 25
 // are done"). Only 17 of the 25 places were used, so nothing here ever says that they are full or taken.
 const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
-const withGst = (n) => rupees(Math.round(n * 1.18));
-const BASIC_PRICE = 7000;
+/** To the paisa, as Aumy charges it: 6740 -> "₹7,953.20", 7000 -> "₹8,260". */
+const withGst = (n) => {
+  const paise = Math.round(n * 118);
+  return `₹${(paise / 100).toLocaleString('en-IN', { minimumFractionDigits: paise % 100 ? 2 : 0 })}`;
+};
+const BASIC_PRICE = 6740;
 const OFFER = {
   first: BASIC_PRICE,
   // The page states the price plainly and shows no running count (owner, 26 Dec 2026).
   title: `${rupees(BASIC_PRICE)} a month + GST.`,
+  // On /basic only, under the price (owner, 2 Jan 2027).
+  day: `About ${rupees(Math.round(BASIC_PRICE / 30))} a day + GST`,
   over: `The ₹5,000 offer for the first 25 clinics is over. Aumy Basic is now ${rupees(BASIC_PRICE)} a month + GST.`,
   demand: 'Nearly 200 small clinics asked us for Aumy in the last three months.',
   gst: `${withGst(BASIC_PRICE)} a month with 18% GST, for one clinic.`,
@@ -340,7 +349,8 @@ const STEPS = {
     { title: 'Sign up', text: 'A few details about you and your clinic.' },
     // `pay`: while the first month is free, freeWords().step stands in its place.
     { pay: true, title: 'Pay for your first month', text: 'Safely, through Razorpay. You get a GST invoice.' },
-    { title: 'Switch Aumy on', text: 'Your messages, reminders and follow-ups are already set up for you. Connect your WhatsApp and phone, and Aumy starts answering.' },
+    { title: 'Connect your WhatsApp with us', text: SETUP_CALL.line },
+    { title: 'Switch Aumy on', text: 'Your messages, reminders and follow-ups are already set up for you. Aumy starts answering.' },
   ],
 };
 

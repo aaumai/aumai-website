@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BasicStart from './BasicStart';
-import { GET, KNOW, GROW, NEEDS, PLACE, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
+import { GET, KNOW, GROW, NEEDS, PLACE, SETUP_CALL, STEPS, STORE_TAPS, freeWords } from '../data/basicStart';
 
 jest.mock('../components/BasicOffer', () => ({ useBasicOffer: () => ({ free: { days: 30, start_within_days: 7, approval_minor: 100, nothing_to_pay: true, sign_up_by: '2027-01-31' } }) })); // drawn with the first month free; the page without it, as it is since 30 Dec 2026: BasicStart.offer.test.js
 
@@ -19,7 +19,7 @@ const WEB_LINE = 'Sign up here, then download the app on Android or iPhone.';
 const REOPEN = 'On iPhone: after installing, close the app and open it once more to see Sign up.';
 const HELP = 'Need help setting up? Message us on WhatsApp';
 const BROWSER = 'Sign up in your browser instead';
-const CALL = 'Stuck anywhere? Book a free 30‑minute setup call with the Aumy team.';
+const CALL = 'Stuck anywhere? Book a free call with the Aumy team.';
 const CALL_URL = 'https://calendar.app.google/tecaeebTBEWSoJnV7';
 
 const realLocation = window.location;
@@ -94,11 +94,11 @@ describe('the page as it arrives, before it knows the device', () => {
   });
 
   test('the first month is free, the money is exact, and nothing counts places, promises or says trial', () => {
-    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹7,000 a month + GST.<span class="bs-by">Sign up by 31 January.</span></p>');
+    expect(html).toContain('<strong>The first month is free.</strong> After that, ₹6,740 a month + GST.<span class="bs-by">Sign up by 31 January.</span></p>');
     expect(html).toContain('<h2>The first month is free.</h2>');
     const words = html.replace(/<[^>]+>/g, ' ');
     expect(words).toContain('You pay nothing when you sign up.');
-    expect(words).toContain('After your free month, Aumy Basic is ₹8,260 a month: ₹7,000 + 18% GST. Nothing is taken by itself');
+    expect(words).toContain('After your free month, Aumy Basic is ₹7,953.20 a month: ₹6,740 + 18% GST. Nothing is taken by itself');
     expect(words).toContain('Your free month begins');
     expect(words).not.toMatch(/₹1(?![,\d])/);
     expect(words).not.toContain(STEPS.items[1].title); // "Pay for your first month"
@@ -106,6 +106,17 @@ describe('the page as it arrives, before it knows the device', () => {
     // The list says "app". (One older line elsewhere on the page still says "software": the offer's, about another software.)
     expect(JSON.stringify(GET)).not.toMatch(/software|\bPMS\b|chatbot/i);
   });
+});
+
+// Owner, 2 Jan 2027: "make sure that customers are aware that we need to get on a 15 minutes call to connect their whatsapp to our
+// platform for ai receptionist".
+test('the page says before the sign-up, and again in the steps, that the WhatsApp is connected on a short call; no other length stands on it', () => {
+  const LINE = 'One short call: we connect your WhatsApp to the AI receptionist together, in 15 minutes. Free.';
+  expect(SETUP_CALL.line).toBe(LINE);
+  expect(STEPS.items.map((x) => x.title)).toEqual(['Sign up', 'Pay for your first month', 'Connect your WhatsApp with us', 'Switch Aumy on']);
+  const { container } = render(<BasicStart />);
+  expect(screen.getAllByText(LINE)).toHaveLength(2);
+  expect(container.textContent).not.toMatch(/30.minute/);
 });
 
 // Owner, 30 Dec 2026: "if they are stuck anywhere they can book a free setup call with Aumy team".
@@ -129,7 +140,7 @@ describe('the free setup call', () => {
 });
 
 test('the words of the closed form have the price of today, and nothing for life', () => {
-  expect(PLACE.done).toBe('Aumy Basic for ₹7,000 a month + GST. We will WhatsApp you as soon as sign-up opens, so you can start.');
+  expect(PLACE.done).toBe('Aumy Basic for ₹6,740 a month + GST. We will WhatsApp you as soon as sign-up opens, so you can start.');
   expect(NEEDS.still).toBe('Your place for Aumy Basic is saved too.');
 });
 

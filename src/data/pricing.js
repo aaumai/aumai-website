@@ -82,13 +82,13 @@ const PLANS = [
     name: 'Basic',
     who: 'Best for low-volume clinics with 1 or 2 chairs',
     line: 'No patient goes unanswered.',
-    monthly: BASIC_START.OFFER.first, // ₹7,000 for every new clinic (owner, 30 Dec 2026: "7k + gst for all the new clients going forward")
+    monthly: BASIC_START.OFFER.first, // ₹6,740 for every new clinic (owner, 2 Jan 2027; ₹7,000 from 30 Dec 2026)
     badge: UNREAD.badge,
     offer: UNREAD.offer,
     start: START,
     details: DETAILS,
     setup: SETUP,
-    setupCall: BASIC_START.SETUP_CALL, // free help while they set it up themselves (owner, 30 Dec 2026)
+    setupCall: BASIC_START.SETUP_CALL, // the short call that connects their WhatsApp, and help before it (owner, 30 Dec 2026 and 2 Jan 2027)
     includes: [
       'Your clinic software: appointments, records, prescriptions and bills',
       'Visit notes written for you: just say what you did', // owner 25 Dec 2026: "Visit notes is part of basic and Pro"

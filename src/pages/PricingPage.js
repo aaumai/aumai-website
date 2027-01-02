@@ -68,6 +68,7 @@ const PricingPage = () => {
                       <div className="pr-setup">
                         <p><strong>{p.setup.none}</strong> {p.setup.paper}</p>
                         <p>{p.setup.move} <a href={p.setup.tel}>{p.setup.call}</a>.</p>
+                        <p>{p.setupCall.line}</p>
                         <p><a className="pr-setup-call" href={p.setupCall.url} target="_blank" rel="noopener noreferrer">{p.setupCall.text}</a></p>
                       </div>
                     </>
