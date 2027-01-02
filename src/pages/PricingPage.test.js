@@ -10,6 +10,9 @@ import { PLANS, FAQS, SEO, SUMMARY } from '../data/pricing';
 const CALL_URL = 'https://calendar.app.google/tecaeebTBEWSoJnV7';
 const CALL = 'Stuck anywhere? Book a free 30‑minute setup call with the Aumy team.';
 
+// "₹5,000" was Basic's price until 30 Dec 2026 and must stand nowhere, except in Ultra's one sentence against Pro.
+const withoutDeal = (s) => s.split('Only ₹5,000 more than Pro:').join('');
+
 // Owner, 30 Dec 2026: "I want the price or basic to be 7k + gst for all the new clients going forward". The other plans did not change.
 test('/pricing: Basic is ₹7,000, the other plans as before, and no older price stands anywhere', () => {
   window.scrollTo = jest.fn();
@@ -17,7 +20,7 @@ test('/pricing: Basic is ₹7,000, the other plans as before, and no older price
   const { container } = render(<MemoryRouter><PricingPage /></MemoryRouter>);
   expect([...container.querySelectorAll('.pr-price')].map((p) => p.textContent)).toEqual(['₹7,000/ month', '₹15,000/ month', '₹20,000/ month', '₹30,000/ month']);
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Basic ₹7,000,'));
-  expect(container.textContent + JSON.stringify([PLANS, FAQS, SEO]) + SUMMARY).not.toMatch(/₹5,?000|5,?900|10,?000|for life/);
+  expect(withoutDeal(container.textContent + JSON.stringify([PLANS, FAQS, SEO]) + SUMMARY)).not.toMatch(/₹5,?000|5,?900|10,?000|for life/);
 });
 
 // Owner, 28 Dec 2026: "from our pricing page for aumy basic we need see details button which navigates to basic page", then
@@ -43,7 +46,7 @@ test('/pricing and /refund: the same whatever Aumy answers', async () => {
     const before = container.textContent;
     await act(async () => { await new Promise((ok) => { setTimeout(ok, 0); }); });
     expect(container.textContent).toBe(before);
-    expect(before).not.toMatch(/₹5,000|5,900|for life|month is free|free month/i);
+    expect(withoutDeal(before)).not.toMatch(/₹5,000|5,900|for life|month is free|free month/i);
     unmount();
   }
 });
@@ -62,4 +65,16 @@ test('the free setup call: in the Basic card only, and on /app, a quiet link eac
   render(<GetApp />);
   expect(screen.getByRole('link', { name: CALL })).toHaveAttribute('href', CALL_URL);
   expect(screen.getByRole('link', { name: 'Or sign up in your browser' })).toHaveAttribute('href', 'https://aumy.aumai.co.in/signup?plan=basic');
+});
+
+// Owner, 2 Jan 2027: Ultra is the plan we recommend, and the card says why, from the two plans' own numbers.
+test('/pricing: Ultra is the recommended plan, with its one line against Pro', () => {
+  window.scrollTo = jest.fn();
+  const { container } = render(<MemoryRouter><PricingPage /></MemoryRouter>);
+  expect([...container.querySelectorAll('.pr-badge')].map((b) => [b.closest('article').id, b.textContent])).toEqual([['ultra', 'Recommended']]);
+  expect([...container.querySelectorAll('.pr-plan-featured')].map((a) => a.id)).toEqual(['ultra']);
+  expect([...container.querySelectorAll('.pr-deal')].map((d) => [d.closest('article').id, d.textContent])).toEqual([
+    ['ultra', 'Only ₹5,000 more than Pro: twice the conversations, twice the call minutes, ads and campaigns.'],
+  ]);
+  expect(container.querySelector('#ultra .pr-usage p').textContent).toBe('4,000 WhatsApp conversations and 600 call minutes a month.');
 });
