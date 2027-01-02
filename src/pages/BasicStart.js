@@ -113,7 +113,7 @@ const BasicStart = () => {
   const by = free && free.by && <span className="bs-by">{free.by}</span>;
   let price = <p className="bs-price"><a href="/pricing#basic">{HERO.price}</a></p>;
   if (SHOW_PRICE && free) price = <p className="bs-price"><strong>{free.price}</strong> {free.after} {inr(OFFER.first)} a month {GST_NOTE}.{by}</p>;
-  else if (SHOW_PRICE) price = <p className="bs-price"><strong>{inr(OFFER.first)} a month {GST_NOTE}</strong></p>;
+  else if (SHOW_PRICE) price = <p className="bs-price"><strong>{inr(OFFER.first)} a month {GST_NOTE}</strong><span className="bs-day">{OFFER.day}</span></p>;
 
   const menuCta = SIGNUP_OPEN ? { label: say.cta, href: route.href, onClick: tap(route.to, 'menu') } : { label: HERO.ctaClosed, href: '#place' };
 
@@ -141,6 +141,8 @@ const BasicStart = () => {
           <div ref={heroRef}>{startAt('top')}</div>
           {does}
           {price}
+          {/* Before anybody signs up: their WhatsApp is connected with us, on a short call (owner, 2 Jan 2027). */}
+          {SIGNUP_OPEN && <p className="bs-wacall">{SETUP_CALL.line}</p>}
           {SIGNUP_OPEN && (
             <p className="bs-more">
               {route.to !== 'web' && <a href={webSignupUrl()} onClick={tap('web', 'top')}>{START.browser}</a>}

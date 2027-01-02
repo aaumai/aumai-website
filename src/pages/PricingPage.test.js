@@ -8,19 +8,19 @@ import CancellationRefund from './CancellationRefund';
 import { PLANS, FAQS, SEO, SUMMARY } from '../data/pricing';
 
 const CALL_URL = 'https://calendar.app.google/tecaeebTBEWSoJnV7';
-const CALL = 'Stuck anywhere? Book a free 30‑minute setup call with the Aumy team.';
+const CALL = 'Stuck anywhere? Book a free call with the Aumy team.';
 
 // "₹5,000" was Basic's price until 30 Dec 2026 and must stand nowhere, except in Ultra's one sentence against Pro.
 const withoutDeal = (s) => s.split('Only ₹5,000 more than Pro:').join('');
 
-// Owner, 30 Dec 2026: "I want the price or basic to be 7k + gst for all the new clients going forward". The other plans did not change.
-test('/pricing: Basic is ₹7,000, the other plans as before, and no older price stands anywhere', () => {
+// Owner, 30 Dec 2026: "I want the price or basic to be 7k + gst for all the new clients going forward"; ₹6,740 since 2 Jan 2027. The other plans did not change.
+test('/pricing: Basic is ₹6,740, the other plans as before, and no older price stands anywhere', () => {
   window.scrollTo = jest.fn();
-  expect(PLANS.map((p) => p.monthly)).toEqual([7000, 15000, 20000, 30000]);
+  expect(PLANS.map((p) => p.monthly)).toEqual([6740, 15000, 20000, 30000]);
   const { container } = render(<MemoryRouter><PricingPage /></MemoryRouter>);
-  expect([...container.querySelectorAll('.pr-price')].map((p) => p.textContent)).toEqual(['₹7,000/ month', '₹15,000/ month', '₹20,000/ month', '₹30,000/ month']);
-  expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Basic ₹7,000,'));
-  expect(withoutDeal(container.textContent + JSON.stringify([PLANS, FAQS, SEO]) + SUMMARY)).not.toMatch(/₹5,?000|5,?900|10,?000|for life/);
+  expect([...container.querySelectorAll('.pr-price')].map((p) => p.textContent)).toEqual(['₹6,740/ month', '₹15,000/ month', '₹20,000/ month', '₹30,000/ month']);
+  expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Basic ₹6,740,'));
+  expect(withoutDeal(container.textContent + JSON.stringify([PLANS, FAQS, SEO]) + SUMMARY)).not.toMatch(/₹5,?000|5,?900|₹7,?000|10,?000|for life/);
 });
 
 // Owner, 28 Dec 2026: "from our pricing page for aumy basic we need see details button which navigates to basic page", then

@@ -11,9 +11,9 @@ const API = 'https://aumy.aumai.co.in/api/v1/public/basic-offer';
 const answer = (data, ok = true) => () => Promise.resolve({ ok, json: () => Promise.resolve({ success: ok, data }) });
 const LEFT = { places_total: 25, places_taken: 16, places_left: 9, signup_open: true, price_open: true };
 const FREE = { on: true, days: 30, start_within_days: 7, approval_minor: 100, sign_up_by: '2027-01-31' };
-const FREE_PRICE = 'The first month is free. After that, ₹7,000 a month + GST.Sign up by 31 January.';
-const OVER = 'The ₹5,000 offer for the first 25 clinics is over. Aumy Basic is now ₹7,000 a month + GST.';
-const PRICE = '₹7,000 a month + GST';
+const FREE_PRICE = 'The first month is free. After that, ₹6,740 a month + GST.Sign up by 31 January.';
+const OVER = 'The ₹5,000 offer for the first 25 clinics is over. Aumy Basic is now ₹6,740 a month + GST.';
+const PRICE = '₹6,740 a month + GSTAbout ₹225 a day + GST';
 const GONE = { ...LEFT, places_taken: 25, places_left: 0 };
 const NEVER = /waiting list|places? (are |is )?(left|taken)|\b(9|16) (places?|clinics?)\b/i;
 
@@ -48,7 +48,7 @@ test('while the first month is free, that is the headline above the film, with t
   const c = await pageWith(answer({ ...LEFT, free_month: FREE }));
   const h1 = screen.getByRole('heading', { level: 1 });
   expect(h1).toHaveTextContent('First month FREE');
-  expect(h1.nextSibling).toHaveTextContent('Then ₹7,000 a month + GST. Sign up by 31 January.');
+  expect(h1.nextSibling).toHaveTextContent('Then ₹6,740 a month + GST. Sign up by 31 January.');
   expect(block('bs-title').textContent).toBe('Aumy is now for one-chair clinics too.');
   expect(c.querySelectorAll('h1')).toHaveLength(1);
   document.body.innerHTML = '';
@@ -66,7 +66,7 @@ test('the numbers are the ones Aumy sends', async () => {
 test('the money after the free month is the price of today, with GST', async () => {
   const c = await pageWith(answer({ ...GONE, price_open: false, free_month: FREE }));
   expect(price()).toBe(FREE_PRICE);
-  expect(c.textContent).toContain('After your free month, autopay takes ₹8,260 a month: ₹7,000 + 18% GST.');
+  expect(c.textContent).toContain('After your free month, autopay takes ₹7,953.20 a month: ₹6,740 + 18% GST.');
   expect(c.textContent).not.toMatch(/for life|5,900|10,000/);
 });
 

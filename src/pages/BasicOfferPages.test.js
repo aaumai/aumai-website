@@ -31,7 +31,7 @@ test('the free month is on: both pages say it, with the last day', async () => {
   expect(pricing).toContain('First month free');
   expect(pricing).toContain('The first month is free when you sign up yourself.Sign up by 31 January.You approve autopay');
   expect(pricing).toContain('Yes, for every clinic that signs up itself by 31 January.');
-  expect(pricing).toContain('After your free month, ₹7,000 a month + GST.');
+  expect(pricing).toContain('After your free month, ₹6,740 a month + GST.');
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('the first month is free when you sign up yourself by 31 January.'));
   const refund = await text(CancellationRefund, '2026-12-28', answer({ ...LEFT, free_month: FREE }));
   expect(refund).toContain('The first month is free for a clinic that signs up for Aumy Basic itself by 31 January.');
@@ -58,8 +58,8 @@ test.each([
 ])('no free month, %s: neither page offers it; the price stays', async (_name, day, fetchMock) => {
   const pricing = await text(PricingPage, day, fetchMock);
   expect(pricing).not.toMatch(OFFERED);
-  expect(pricing).toContain('₹7,000/ month+ GST');
-  expect(pricing).not.toMatch(/5,000 a month|₹5,000|10,000|for life/);
+  expect(pricing).toContain('₹6,740/ month+ GST');
+  expect(pricing).not.toMatch(/5,000 a month|₹5,000(?! more than Pro)|10,000|for life/);
   expect(document.querySelector('meta[name="description"]').getAttribute('content')).not.toMatch(/free/);
   const refund = await text(CancellationRefund, day, fetchMock);
   expect(refund).not.toMatch(OFFERED);
@@ -70,8 +70,8 @@ test.each([
 test('Aumy cannot be read: no page offers a free month (off since 29 Dec 2026); the price stays', async () => {
   const pricing = await text(PricingPage, '2026-12-28', offline);
   expect(pricing).not.toMatch(OFFERED);
-  expect(pricing).toContain('₹7,000');
-  expect(pricing).not.toMatch(/₹5,000|10,000/);
+  expect(pricing).toContain('₹6,740');
+  expect(pricing).not.toMatch(/₹5,000(?! more than Pro)|10,000/);
   const refund = await text(CancellationRefund, '2026-12-28', offline);
   expect(refund).not.toMatch(/free month|31 January/);
 });
@@ -79,8 +79,8 @@ test('Aumy cannot be read: no page offers a free month (off since 29 Dec 2026); 
 test('the words of the free month have no "for life" and no older price, whatever Aumy says about the ₹5,000 of before', async () => {
   for (const price_open of [true, false]) {
     const pricing = await text(PricingPage, '2026-12-28', answer({ ...LEFT, price_open, free_month: FREE }));
-    expect(pricing).toContain('After your free month, ₹7,000 a month + GST.');
-    expect(pricing).toContain('autopay takes ₹8,260 a month: ₹7,000 + 18% GST.');
-    expect(pricing).not.toMatch(/for life|₹5,000|5,900|10,000/);
+    expect(pricing).toContain('After your free month, ₹6,740 a month + GST.');
+    expect(pricing).toContain('autopay takes ₹7,953.20 a month: ₹6,740 + 18% GST.');
+    expect(pricing).not.toMatch(/for life|₹5,000(?! more than Pro)|5,900|10,000/);
   }
 });

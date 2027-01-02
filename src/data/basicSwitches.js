@@ -6,7 +6,7 @@
  *   at sign-up (owner, 28 Dec 2026: "no autopay set up for trial"), then the monthly price; it replaces the 30-day refund for clinics that sign up from then on.
  *   /basic, /pricing and /refund follow Aumy's own answer (src/components/BasicOffer.js): no free_month in it = no page
  *   offers one. False = the pages as they were before, refund and all, whatever Aumy answers about free_month.
- *   False since 30 Dec 2026: the price is ₹7,000 a month + GST with no first month free (owner), and the free month's film
+ *   False since 30 Dec 2026: the price is one a month + GST with no first month free (owner), and the free month's film
  *   (VSL_FREE_FILE in basicStart.js) says ₹5,000 for life. Put a new film there before this is true again.
  * BASIC_FREE_MONTH_IN_BUILD: also what is read before Aumy has answered (the built pages, Google, llms.txt) says the first
  *   month is free. False until the free month is on in Aumy (platform_settings.self_serve_free_month): with false nothing here

@@ -12,9 +12,9 @@ const MORE = /advised|unfinished|check.ups/i;
 
 test('free month on: the rules with their numbers, and every price as before', () => {
   const { price, start } = load(true, false);
-  expect(price.PLANS.map((p) => p.monthly)).toEqual([7000, 15000, 20000, 30000]);
+  expect(price.PLANS.map((p) => p.monthly)).toEqual([6740, 15000, 20000, 30000]);
   const said = JSON.stringify([price.FAQS, start.refundWords(start.UNREAD.free).rules]);
-  expect(said).toContain('₹8,260 a month: ₹7,000 + 18% GST');
+  expect(said).toContain('₹7,953.20 a month: ₹6,740 + 18% GST');
   expect(said).toContain('keeps our refund promise');
   expect(JSON.stringify([price.PLANS[0].offer, price.FAQS, price.SEO, price.SUMMARY, start.refundWords(start.UNREAD.free)])).not.toMatch(/trial|guarantee|first 25|₹5,000|5,900|for life|10,000/i);
 });
@@ -30,7 +30,7 @@ test('the built words: the free month always stands with the last day to sign up
 // Until the free month is on in Aumy (BASIC_FREE_MONTH_IN_BUILD false), and with the whole thing off.
 test.each([[true, false], [false, true]])('the built words without the free month (on %s, in the build %s): the pages as they were', (free, inBuild) => {
   const { price, start } = load(free, false, inBuild);
-  expect(price.PLANS.map((p) => p.monthly)).toEqual([7000, 15000, 20000, 30000]);
+  expect(price.PLANS.map((p) => p.monthly)).toEqual([6740, 15000, 20000, 30000]);
   expect(plan(price, 'basic').offer).toBeNull();
   expect(plan(price, 'basic').badge).toBeNull();
   expect(price.FAQS).toHaveLength(6);
