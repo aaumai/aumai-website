@@ -17,7 +17,11 @@
   color: var(--c-ink);
   font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  /* Never `overflow-x: hidden` alone here: it turns this frame into its own scroll area, and on a phone the finger then
+     pulls the frame (18px, the sections waiting to slide in) instead of the page (owner, 2 Jan 2027). clip = no scroll
+     area at all; hidden on both sides = the same for browsers without clip. */
+  overflow: hidden;
+  overflow: clip;
   padding-top: 88px; /* clear the fixed header so hero content isn't clipped */
 }
 
