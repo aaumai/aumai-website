@@ -159,7 +159,7 @@ const PLANS = [
       'One login and one bill for all your clinics',
       'The Aumy assistant for your staff',
     ],
-    chats: 3000,
+    chats: 4000, // owner, 2 Jan 2027: the same as Ultra, for each clinic (was 3,000)
     minutes: 600,
     perBranch: true,
   },
