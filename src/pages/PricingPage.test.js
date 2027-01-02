@@ -77,4 +77,6 @@ test('/pricing: Ultra is the recommended plan, with its one line against Pro', (
     ['ultra', 'Only ₹5,000 more than Pro: twice the conversations, twice the call minutes, ads and campaigns.'],
   ]);
   expect(container.querySelector('#ultra .pr-usage p').textContent).toBe('4,000 WhatsApp conversations and 600 call minutes a month.');
+  // "Everything in Ultra, in every clinic" holds for the numbers too.
+  expect(container.querySelector('#business .pr-usage p').textContent).toBe('4,000 WhatsApp conversations and 600 call minutes a month, for each clinic.');
 });
